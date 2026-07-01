@@ -135,7 +135,7 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-5 - Name KrigingSPDE.January_temp.estim - Locator NA
+1 - Name KrigingSPDE.January_temp.estim
  Nb of data          =      11097
  Nb of active values =       3092
  Minimum value       =     -5.600
@@ -143,7 +143,7 @@ Data Base Statistics
  Mean value          =      1.840
  Standard Deviation  =      1.520
  Variance            =      2.310
-6 - Name Kriging.January_temp.estim - Locator z1
+2 - Name Kriging.January_temp.estim
  Nb of data          =      11097
  Nb of active values =       3092
  Minimum value       =     -5.585
