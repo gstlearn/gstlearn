@@ -25,7 +25,7 @@ namespace gstlrn
   CalcSimuSubstitution::CalcSimuSubstitution(Id nbsimu, Id seed, bool verbose)
     : ACalcSimulation(nbsimu, seed)
     , _verbose(verbose)
-    , _iattOut(-1)
+    , _colidsOut()
     , _subparam()
     , _planes()
   {
@@ -121,7 +121,7 @@ namespace gstlrn
           double valloc = _planes[ip].getValue() / 2.;
           valtot += (prod + _planes[ip].getIntercept() > 0) ? valloc : -valloc;
         }
-        dbgrid->setValue(dbgrid->fromUID(_iattOut), iech, valtot);
+        dbgrid->setValue(_colidsOut[0], iech, valtot);
       }
 
       /* Printout statistics on the information process */
@@ -144,7 +144,7 @@ namespace gstlrn
     {
       if (!dbgrid->isActive(iech)) continue;
       double value = (_subparam.isFlagDirect())
-                     ? dbgrid->getValue(dbgrid->fromUID(_iattOut), iech)
+                     ? dbgrid->getValue(_colidsOut[0], iech)
                      : dbgrid->getValue(RoleID(ERole::Z, 0), iech);
       if (value < vmin) vmin = value;
       if (value > vmax) vmax = value;
@@ -206,12 +206,12 @@ namespace gstlrn
       {
         if (!dbgrid->isActive(iech)) continue;
         double value = (_subparam.isFlagDirect())
-                       ? dbgrid->getValue(dbgrid->fromUID(_iattOut), iech)
+                       ? dbgrid->getValue(_colidsOut[0], iech)
                        : dbgrid->getValue(RoleID(ERole::Z, 0), iech);
         Id ival = static_cast<Id>((value - vmin) / (vmax - vmin) * nstates);
         if (ival < 0) ival = 0;
         if (ival >= nstates) ival = nstates - 1;
-        dbgrid->setValue(dbgrid->fromUID(_iattOut), iech, 1 + status[ival]);
+        dbgrid->setValue(_colidsOut[0], iech, 1 + status[ival]);
       }
 
       /* Printout statistics */
@@ -355,9 +355,8 @@ namespace gstlrn
   {
     if (!ACalcSimulation::_preprocess()) return false;
 
-    auto colids = _addVariableDb(2, 1, ELoc::SIMU, 0, 1, 1);
-    if (!colids.empty()) _iattOut = colids[0].getUID();
-    return (_iattOut >= 0);
+    _colidsOut = _addVariableDb(2, 1, ELoc::SIMU, 0, 1, 1);
+    return (!_colidsOut.empty());
   }
 
   bool CalcSimuSubstitution::_run()
@@ -373,7 +372,7 @@ namespace gstlrn
     _cleanVariableDb(2);
 
     _renameVariable(
-      2, VectorString(), ELoc::Z, 1, _iattOut, String(), getNbSimu());
+      2, _colidsOut, VectorString(), ELoc::Z, String(), getNbSimu());
     return true;
   }
 

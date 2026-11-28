@@ -3086,6 +3086,13 @@ namespace gstlrn
     return _data.getColumnIndices(multid);
   }
 
+  ColIDs Db::getColIDsFromUID(Id iuid, Id number) const
+  {
+    ColIDs colids;
+    for (Id i = 0; i < number; i++) colids.push_back(fromUID(iuid + i));
+    return colids;
+  }
+
   /**
    * @brief Returns the list of names matching the input argument
    * This function has been inserted here simply to test the interface
@@ -4367,14 +4374,13 @@ namespace gstlrn
 
     VectorString nameloc = getNames(fromUIDs(iuids));
     dbStatisticsVariables(
-      this, nameloc, opers, colids[0].getUID(), proba, vmin, vmax);
+      this, nameloc, opers, getUIDFromColIDs(colids), proba, vmin, vmax);
 
-    namconv.setOutput(VectorString(), 0, this, colids[0].getUID());
+    namconv.setMultiColumns(this, colids);
     for (Id i = 0; i < noper; i++)
     {
       const EStatOption& oper = opers[i];
-      namconv.setOutput(
-        VectorString(), 0, this, colids[i].getUID(), String{oper.getKey()});
+      namconv.setMultiColumns(this, {colids[i]}, String{oper.getKey()});
     }
   }
 

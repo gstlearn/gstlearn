@@ -116,7 +116,7 @@ namespace gstlrn
       VectorDouble& tab);
 
   private:
-    Id _iattOut;
+    ColIDs _colidsOut;
     VectorInt _iuids;
     Id _nversion;
     Id _distType;

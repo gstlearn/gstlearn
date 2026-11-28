@@ -10,6 +10,7 @@
 /******************************************************************************/
 #pragma once
 
+#include "DataBase/ColID.hpp"
 #include "Matrix/MatrixT.hpp"
 #include "gstlearn_export.hpp"
 
@@ -74,7 +75,7 @@ namespace gstlrn
 
     Id _nvar;
     Id _nExtD;
-    Id _iptrSel;
+    ColID _colidSel;
     VectorInt _iptrZ;
     VectorInt _iptrVerr;
     VectorInt _iptrExtD;

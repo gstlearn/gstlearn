@@ -1403,7 +1403,7 @@ namespace gstlrn
     for (Id ivar = 0; ivar < nvar; ivar++)
     {
       Id iatt_in = dbgrid->getUID(RoleID(ERole::Z, ivar));
-      dbgrid->duplicateColumnByUID(iatt_in, colids[ivar].getUID());
+      dbgrid->duplicateColumnByUID(iatt_in, getUIDFromColIDs(colids, ivar));
     }
 
     Id nech = dbgrid->getNSample();

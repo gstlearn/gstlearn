@@ -233,10 +233,9 @@ namespace gstlrn
   /**
    * Define the characteristics of the variables created by a Db2Db Calculator
    * @param whichDb     1 if the variable belongs to 'dbin'; 2 if it belongs to 'dbout'
+   * @param colids      Column descriptors of the variables to be renamed
    * @param names       Names of the variables in 'dbin' (or empty)
    * @param locatorType Locator for the names of input variables (or ELoc::UNDEFINED)
-   * @param nvar        Number of variables (when constructed from locator)
-   * @param iptr        IUID of the (first) variable to be renamed
    * @param qualifier   Name which will serve as 'qualifier' (when provided)
    * @param count       Number of variable named from the same basic name (using version number)
    * @param flagSetLocator True if the locator must be defined
@@ -244,23 +243,22 @@ namespace gstlrn
    */
   void ACalcDbToDb::_renameVariable(
     Id whichDb,
+    const ColIDs& colids,
     const VectorString& names,
     const ELoc& locatorType,
-    Id nvar,
-    Id iptr,
     const String& qualifier,
     Id count,
     bool flagSetLocator,
     Id locatorShift)
   {
-    if (iptr < 0) return;
+    if (colids.empty()) return;
     auto nameloc = names;
     if (nameloc.empty() && _dbin != nullptr)
       nameloc = _dbin->getNames(toERole(locatorType));
     auto* db = (whichDb == 1) ? _dbin : _dbout;
 
-    _namconv.setOutput(
-      nameloc, nvar, db, iptr, qualifier, count, flagSetLocator, locatorShift);
+    _namconv.setMultiColumns(
+      db, colids, qualifier, nameloc, count, flagSetLocator, locatorShift);
   }
 
   void ACalcDbToDb::_cleanVariableDb(Id status)

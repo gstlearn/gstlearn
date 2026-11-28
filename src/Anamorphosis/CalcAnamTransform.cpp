@@ -270,15 +270,14 @@ namespace gstlrn
 
     if (_flagVars)
     {
-      auto nvar = _getNVar();
-      _renameVariable(nvar, _colids_Var[0].getUID(), ELoc::Z, String(), 1);
+      _renameVariable(_colids_Var, ELoc::Z, String(), 1);
       return true;
     }
 
     if (_flagToFactors)
     {
       auto nfact = _getNfact();
-      _renameVariable(1, _colids_Fac[0].getUID(), ELoc::Z, String(), nfact);
+      _renameVariable(_colids_Fac, ELoc::Z, String(), nfact);
       return true;
     }
 
@@ -287,8 +286,7 @@ namespace gstlrn
       auto nsel = _getNSel();
       for (Id i = 0; i < nsel; i++)
         _renameVariable(
-          1, _colids_Sel[i].getUID(), ELoc::UNDEFINED,
-          _selectivity->getVariableName(i), 1);
+          {_colids_Sel[i]}, ELoc::UNDEFINED, _selectivity->getVariableName(i));
       return true;
     }
 
@@ -297,8 +295,7 @@ namespace gstlrn
       auto nsel = _getNSel();
       for (Id i = 0; i < nsel; i++)
         _renameVariable(
-          1, _colids_Sel[i].getUID(), ELoc::Z, _selectivity->getVariableName(i),
-          1);
+          {_colids_Sel[i]}, ELoc::Z, _selectivity->getVariableName(i), 1);
       return true;
     }
 
@@ -307,8 +304,7 @@ namespace gstlrn
       auto nsel = _getNSel();
       for (Id i = 0; i < nsel; i++)
         _renameVariable(
-          1, _colids_Sel[i].getUID(), ELoc::Z, _selectivity->getVariableName(i),
-          1);
+          {_colids_Sel[i]}, ELoc::Z, _selectivity->getVariableName(i), 1);
       return true;
     }
 
@@ -362,15 +358,15 @@ namespace gstlrn
     if (_flagCondExp)
     {
       return (!_conditionalExpectation(
-        getDb(), _anam, _selectivity, _colids_Sel[0].getUID(), _iptrEst[0],
-        _iptrStd[0], _flagOK, _proba, _nbsimu));
+        getDb(), _anam, _selectivity, getUIDFromColIDs(_colids_Sel),
+        _iptrEst[0], _iptrStd[0], _flagOK, _proba, _nbsimu));
     }
 
     if (_flagUniCond)
     {
       auto* anam_hermite = dynamic_cast<AnamHermite*>(_anam);
       return (!_uniformConditioning(
-        getDb(), anam_hermite, _selectivity, _colids_Sel[0].getUID(),
+        getDb(), anam_hermite, _selectivity, getUIDFromColIDs(_colids_Sel),
         _iptrEst[0], _iptrStd[0]));
     }
 
@@ -480,17 +476,20 @@ namespace gstlrn
     {
       case EAnam::E_HERMITIAN:
         anam_hermite->factor2Selectivity(
-          getDb(), _selectivity, _iptrEst, _iptrStd, _colids_Sel[0].getUID());
+          getDb(), _selectivity, _iptrEst, _iptrStd,
+          getUIDFromColIDs(_colids_Sel));
         return true;
 
       case EAnam::E_DISCRETE_DD:
         anam_discrete_DD->factor2Selectivity(
-          getDb(), _selectivity, _iptrEst, _iptrStd, _colids_Sel[0].getUID());
+          getDb(), _selectivity, _iptrEst, _iptrStd,
+          getUIDFromColIDs(_colids_Sel));
         return true;
 
       case EAnam::E_DISCRETE_IR:
         anam_discrete_IR->factor2Selectivity(
-          getDb(), _selectivity, _iptrEst, _iptrStd, _colids_Sel[0].getUID());
+          getDb(), _selectivity, _iptrEst, _iptrStd,
+          getUIDFromColIDs(_colids_Sel));
         return true;
 
       default:

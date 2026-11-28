@@ -46,11 +46,10 @@ namespace gstlrn
     Id _getNVar() const;
 
     void _renameVariable(
-      Id nvar,
-      Id iptr,
-      const ELoc& locatorInType,
+      const ColIDs& colids,
+      const ELoc& locatorType,
       const String& qualifier,
-      Id count);
+      Id count = 1);
     void _storeInVariableList(Id status, const ColIDs& colids);
     void _cleanVariableDb(Id status);
 

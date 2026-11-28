@@ -54,8 +54,8 @@ namespace gstlrn
 
     VectorString _nameCoord;
 
-    Id _iptrEst;
-    Id _iptrStd;
+    ColIDs _colidsEst;
+    ColIDs _colidsStd;
 
     VectorInt _iuidFactors;
 

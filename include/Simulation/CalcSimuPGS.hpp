@@ -94,11 +94,11 @@ namespace gstlrn
     bool _flagStat;
     bool _flagCond;
     VectorInt _iattZ{2, -1};
-    Id _iptrRP;
-    Id _iptrRF;
-    Id _iptrDF;
-    Id _iptrDN;
-    Id _iptrRN;
+    ColIDs _colidsRP;
+    ColIDs _colidsRF;
+    ColIDs _colidsDF;
+    ColIDs _colidsDN;
+    ColIDs _colidsRN;
     Id _nechInitial;
     VectorVectorBool _flagUsed{{false, false}, {false, false}};
     VectorDouble _propCst;

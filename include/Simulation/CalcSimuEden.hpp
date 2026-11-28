@@ -129,10 +129,10 @@ namespace gstlrn
     ///\li                       the initial valid fluid information
     ///\li                       the cork (different from shale)
     bool _showFluid;
-    Id _iptrStatFluid;
-    Id _iptrStatCork;
-    Id _iptrFluid;
-    Id _iptrDate;
+    ColIDs _colidsStatFluid;
+    ColIDs _colidsStatCork;
+    ColIDs _colidsFluid;
+    ColIDs _colidsDate;
     Id _niter; /// Number of iterations
     Id _nfacies; /// number of facies (facies 0 excluded)
     Id _nfluids; /// number of fluids

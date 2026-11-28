@@ -83,7 +83,8 @@ namespace gstlrn
     /* Storage of the simulations in the output file */
     colids = db->addEmptyColumns(VectorString(), 0., 0, nbsimu);
     if (colids.empty()) goto label_end;
-    db->setLocatorsByUIDRange(nbsimu, colids[0].getUID(), ELoc::FACIES, 0);
+    db->setLocatorsByUIDRange(
+      nbsimu, getUIDFromColIDs(colids), ELoc::FACIES, 0);
 
     /* Identify the Non conditional simulations at target points */
     for (igrf = 0; igrf < 2; igrf++)

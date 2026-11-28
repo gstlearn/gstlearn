@@ -410,8 +410,8 @@ namespace gstlrn
         }
 
         /* Store the results */
-        _vmap_store(res_nn, _colids_W[ijvar].getUID());
-        _vmap_store(res_gg, _colids_V[ijvar].getUID());
+        _vmap_store(res_nn, getUIDFromColIDs(_colids_W, ijvar));
+        _vmap_store(res_gg, getUIDFromColIDs(_colids_V, ijvar));
       }
 
     return 0;

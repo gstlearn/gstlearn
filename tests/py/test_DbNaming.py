@@ -75,7 +75,7 @@ colids = grid.addMultiColumns(
     ["second"], 5.0, gl.VectorDouble(), gl.ERole.Z, 1, False, False, 0, 0, 3
 )
 print(
-    f"Attribute corresponding to the first variable named 'second-x' = {colids[0].getUID()}"
+    f"Attribute corresponding to the first variable named 'second-x' = {gl.getUIDFromColIDs(colids)}"
 )
 grid
 

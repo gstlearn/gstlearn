@@ -1567,8 +1567,8 @@ namespace gstlrn
     /* Perform the conversion from Depth to Time */
 
     st_seismic_z2t_convert(
-      db_z, iatt_z, nz, z0, z1, dz, db_t, colids_t[0].getUID(), nt, t0, t1, dt,
-      db_v, iatt_v, natt, tz.data(), zt.data(), at.data(), az.data());
+      db_z, iatt_z, nz, z0, z1, dz, db_t, getUIDFromColIDs(colids_t), nt, t0,
+      t1, dt, db_v, iatt_v, natt, tz.data(), zt.data(), at.data(), az.data());
 
     /* Set the error return code */
 
@@ -1633,8 +1633,8 @@ namespace gstlrn
     /* Perform the conversion from Time to Depth */
 
     st_seismic_t2z_convert(
-      db_t, iatt_t, nt, t0, t1, dt, db_z, colids_z[0].getUID(), nz, z0, z1, dz,
-      db_v, iatt_v, natt, tz.data(), zt.data(), at.data(), az.data());
+      db_t, iatt_t, nt, t0, t1, dt, db_z, getUIDFromColIDs(colids_z), nz, z0,
+      z1, dz, db_v, iatt_v, natt, tz.data(), zt.data(), at.data(), az.data());
 
     /* Set the error return code */
 
@@ -1679,7 +1679,7 @@ namespace gstlrn
     if (colids_out.empty()) return 1;
 
     if (st_seismic_operate(
-          db, oper, natt, nt, iatt_in, colids_out[0].getUID(), dt))
+          db, oper, natt, nt, iatt_in, getUIDFromColIDs(colids_out), dt))
       return (1);
 
     return (0);
@@ -1902,7 +1902,7 @@ namespace gstlrn
 
         for (iz = 0; iz < nz; iz++)
           TR_OUT(
-            db, colids_out[0].getUID(), iatt, itrace, iz,
+            db, getUIDFromColIDs(colids_out), iatt, itrace, iz,
             (FFFF(TR_IN(db, iatt_in, iatt, itrace, iz))) ? TEST
                                                          : tab2[iz + shift]);
       }

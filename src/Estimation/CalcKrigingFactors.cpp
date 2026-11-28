@@ -22,8 +22,8 @@ namespace gstlrn
     , _flagEst(flag_est)
     , _flagStd(flag_std)
     , _nameCoord()
-    , _iptrEst(-1)
-    , _iptrStd(-1)
+    , _colidsEst()
+    , _colidsStd()
     , _iuidFactors()
     , _modelLocal(nullptr)
   {
@@ -121,17 +121,15 @@ namespace gstlrn
 
     if (_flagEst)
     {
-      auto colids =
+      _colidsEst =
         _addVariableDb(2, 1, ELoc::UNDEFINED, 0, _getNFactors(), 1, 0.);
-      if (colids.empty()) return false;
-      _iptrEst = colids[0].getUID();
+      if (_colidsEst.empty()) return false;
     }
     if (_flagStd)
     {
-      auto colids =
+      _colidsStd =
         _addVariableDb(2, 1, ELoc::UNDEFINED, 0, _getNFactors(), 1, 0.);
-      if (colids.empty()) return false;
-      _iptrStd = colids[0].getUID();
+      if (_colidsStd.empty()) return false;
     }
     return true;
   }
@@ -143,9 +141,8 @@ namespace gstlrn
 
     getDbin()->setLocators(_iuidFactors, ELoc::Z, 0);
 
-    auto nfactor = _getNFactors();
-    _renameVariable(2, VectorString(), ELoc::Z, nfactor, _iptrStd, "stdev", 1);
-    _renameVariable(2, VectorString(), ELoc::Z, nfactor, _iptrEst, "estim", 1);
+    _renameVariable(2, _colidsStd, VectorString(), ELoc::Z, "stdev", 1);
+    _renameVariable(2, _colidsEst, VectorString(), ELoc::Z, "estim", 1);
 
     // Centering the information (only when a change of support is defined)
     if (_hasChangeSupport() && !_nameCoord.empty())
@@ -175,7 +172,7 @@ namespace gstlrn
   {
     KrigingSystem ksys(
       getDbin(), getDbout(), getModelGeneric(), getNeigh(), getKrigopt());
-    if (ksys.updKrigOptEstim(_iptrEst, _iptrStd, -1)) return 1;
+    if (ksys.updKrigOptEstim(_colidsEst, _colidsStd, ColIDs())) return 1;
     if (ksys.setKrigOptFactorKriging(true)) return 1;
     if (!ksys.isReady()) return 1;
 
@@ -185,12 +182,15 @@ namespace gstlrn
     Id iproc = 0;
     for (Id iclass = 1; iclass <= _getNFactors(); iclass++)
     {
-      Id jptr_est = (_flagEst) ? _iptrEst + iclass - 1 : -1;
-      Id jptr_std = (_flagStd) ? _iptrStd + iclass - 1 : -1;
+      ColIDs colids_class_est =
+        _flagEst ? ColIDs(1, _colidsEst[iclass - 1]) : ColIDs();
+      ColIDs colids_class_std =
+        (_flagStd) ? ColIDs(1, _colidsStd[iclass - 1]) : ColIDs();
       getDbin()->clearLocators(ELoc::Z);
       getDbin()->setLocator(
         getDbin()->fromUID(_iuidFactors[iclass - 1]), ELoc::Z, 0);
-      if (ksys.updKrigOptEstim(jptr_est, jptr_std, -1)) return 1;
+      if (ksys.updKrigOptEstim(colids_class_est, colids_class_std, ColIDs()))
+        return 1;
       if (ksys.updKrigOptIclass(iclass, _getNFactors())) return 1;
 
       for (Id iech_out = 0; iech_out < getDbout()->getNSample(); iech_out++)

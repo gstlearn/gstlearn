@@ -86,7 +86,7 @@ namespace gstlrn
     static VectorVectorInt _getActiveRanks(const DbGrid* dblocal);
 
   private:
-    Id _iattOut;
+    ColIDs _colidsOut;
 
     bool _flagFilter;
     bool _flagFFT;

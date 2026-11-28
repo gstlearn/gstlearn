@@ -2007,14 +2007,14 @@ namespace gstlrn
         {
           // Read the pile from the 3D input grid
           grid3Din->getGridPileInPlace(
-            colids_out[ivar].getUID(), indg, idim0, vecin);
+            getUIDFromColIDs(colids_out, ivar), indg, idim0, vecin);
 
           // Perform the squeeze-and-stretch forward operation
           VH::squeezeAndStretchInPlaceForward(vecin, vecout, z0, dz, top, bot);
 
           // Write the resulting pile in the output 3D grid
           grid3Dout->setGridPileInPlace(
-            colids_out[ivar].getUID(), indg, idim0, vecout);
+            getUIDFromColIDs(colids_out, ivar), indg, idim0, vecout);
         }
       }
     return grid3Dout;
@@ -2146,7 +2146,7 @@ namespace gstlrn
         {
           // Read the pile from the 3D input grid
           grid3Din->getGridPileInPlace(
-            colids_out[ivar].getUID(), indg, idim0, vecin);
+            getUIDFromColIDs(colids_out, ivar), indg, idim0, vecin);
 
           // Perform the squeeze-and-stretch operation backwards
           VH::squeezeAndStretchInPlaceBackward(
@@ -2154,7 +2154,7 @@ namespace gstlrn
 
           // Write the resulting pile in the output 3D grid
           grid3Dout->setGridPileInPlace(
-            colids_out[ivar].getUID(), indg, idim0, vecout);
+            getUIDFromColIDs(colids_out, ivar), indg, idim0, vecout);
         }
       }
     return grid3Dout;

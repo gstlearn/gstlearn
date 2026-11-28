@@ -65,7 +65,7 @@ namespace gstlrn
     void _rollback() override;
 
   private:
-    Id _iattOut;
+    ColIDs _colidsOut;
     bool _dboutMustBeGrid;
     bool _flagStats;
     EStatOption _oper;

@@ -1020,7 +1020,7 @@ namespace gstlrn
 
     auto colids = dbgrid->addEmptyColumns(VectorString(), 0., 0, nclass);
     if (colids.empty()) return 1;
-    dbgrid->setLocatorsByUIDRange(nclass, colids[0].getUID(), ELoc::P, 0);
+    dbgrid->setLocatorsByUIDRange(nclass, getUIDFromColIDs(colids), ELoc::P, 0);
 
     /* Loop on the samples of the input data Db */
 

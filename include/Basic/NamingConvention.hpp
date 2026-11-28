@@ -98,16 +98,6 @@ namespace gstlrn
       const String& delim = ".",
       bool cleanSameLocator = true);
 
-    void setOutput(
-      const VectorString& names,
-      Id nvar,
-      Db* dbout,
-      Id iattout_start,
-      const String& qualifier = "",
-      Id nitems = 1,
-      bool flagSetLocator = true,
-      Id locatorShift = 0) const;
-
     void setOneColumn(
       Db* dbout,
       const ColID& colid,
@@ -150,6 +140,16 @@ namespace gstlrn
   private:
     static Id
       _getNames(const VectorString& names, Id nvar, VectorString& nameloc);
+
+    void _setOutput(
+      const VectorString& names,
+      Id nvar,
+      Db* dbout,
+      Id iattout_start,
+      const String& qualifier = String(),
+      Id nitems = 1,
+      bool flagSetLocator = true,
+      Id locatorShift = 0) const;
 
     void _setNames(
       Db* dbout,

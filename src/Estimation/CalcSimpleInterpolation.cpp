@@ -25,8 +25,8 @@ namespace gstlrn
     : ACalcInterpolator()
     , _flagEst(true)
     , _flagStd(false)
-    , _iattEst(-1)
-    , _iattStd(-1)
+    , _colidsEst()
+    , _colidsStd()
     , _flagMovAve(false)
     , _flagMovMed(false)
     , _flagInvDist(false)
@@ -78,15 +78,13 @@ namespace gstlrn
 
     if (_flagEst)
     {
-      auto colids = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
-      if (colids.empty()) return false;
-      _iattEst = colids[0].getUID();
+      _colidsEst = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
+      if (_colidsEst.empty()) return false;
     }
     if (_flagStd)
     {
-      auto colids = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
-      if (colids.empty()) return false;
-      _iattStd = colids[0].getUID();
+      _colidsStd = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
+      if (_colidsStd.empty()) return false;
     }
     return true;
   }
@@ -96,8 +94,8 @@ namespace gstlrn
     /* Free the temporary variables */
     _cleanVariableDb(2);
 
-    _renameVariable(2, VectorString(), ELoc::Z, 1, _iattEst, "estim", 1);
-    _renameVariable(2, VectorString(), ELoc::Z, 1, _iattStd, "stdev", 1);
+    _renameVariable(2, _colidsEst, VectorString(), ELoc::Z, "estim", 1);
+    _renameVariable(2, _colidsStd, VectorString(), ELoc::Z, "stdev", 1);
     return true;
   }
 
@@ -330,7 +328,7 @@ namespace gstlrn
       Id nSize = static_cast<Id>(nbgh.size());
       if (nSize < ndrift)
       {
-        dbout->setValue(dbout->fromUID(_iattEst), iech, TEST);
+        dbout->setValue(_colidsEst[0], iech, TEST);
         continue;
       }
 
@@ -365,7 +363,7 @@ namespace gstlrn
       double result = X.innerProduct(Vtarget);
 
       // Assign the result
-      dbout->setValue(dbout->fromUID(_iattEst), iech, result);
+      dbout->setValue(_colidsEst[0], iech, result);
     }
     return 0;
   }
@@ -496,8 +494,8 @@ namespace gstlrn
       dbout->getCoordinatesInPlace(cooref, iech);
       if (dbin->coordinateToIndicesInPlace(cooref, indref))
       {
-        if (_flagEst) dbout->setValue(dbout->fromUID(_iattEst), iech, TEST);
-        if (_flagStd) dbout->setValue(dbout->fromUID(_iattStd), iech, TEST);
+        if (_flagEst) dbout->setValue(_colidsEst[0], iech, TEST);
+        if (_flagStd) dbout->setValue(_colidsStd[0], iech, TEST);
         continue;
       }
 
@@ -656,8 +654,8 @@ namespace gstlrn
     }
 
     // Assign the result
-    if (_flagEst) dbout->setValue(dbout->fromUID(_iattEst), iech, result);
-    if (_flagStd) dbout->setValue(dbout->fromUID(_iattStd), iech, stdev);
+    if (_flagEst) dbout->setValue(_colidsEst[0], iech, result);
+    if (_flagStd) dbout->setValue(_colidsStd[0], iech, stdev);
   }
 
 } // namespace gstlrn

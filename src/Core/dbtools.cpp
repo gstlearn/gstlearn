@@ -783,7 +783,7 @@ namespace gstlrn
     colids = dbgrid->addMultiColumns(
       VectorString(), TEST, VectorDouble(), ERole::G, 1, false, false, 0, 0,
       ndim);
-    auto iptr = colids[0].getUID();
+    auto iptr = getUIDFromColIDs(colids);
 
     /* Calculate the Gradient components */
 
@@ -1013,7 +1013,7 @@ namespace gstlrn
     else
     {
       auto colid_grad = db_gradient_components(dbgrid);
-      iptr_grad = colid_grad[0].getUID();
+      iptr_grad = getUIDFromColIDs(colid_grad);
     }
     if (iptr_grad < 0) goto label_end;
 

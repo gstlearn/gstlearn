@@ -78,12 +78,11 @@ namespace gstlrn
       double valinit = 0.);
     void _renameVariable(
       Id whichDb,
+      const ColIDs& colids,
       const VectorString& names,
       const ELoc& locatorType,
-      Id nvar,
-      Id iptr,
       const String& qualifier,
-      Id count,
+      Id count = 1,
       bool flagSetLocator = true,
       Id locatorShift = 0);
     void _storeInVariableList(Id whichDb, Id status, const ColIDs& colids);

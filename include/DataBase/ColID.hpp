@@ -141,4 +141,6 @@ namespace gstlrn
 
   using ColIDs = std::vector<ColID>;
 
+  Id getUIDFromColIDs(const ColIDs& colids, Id shift = 0);
+
 } // namespace gstlrn

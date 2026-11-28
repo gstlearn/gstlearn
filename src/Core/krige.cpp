@@ -2797,7 +2797,7 @@ namespace gstlrn
     dbin->clearLocators(ELoc::Z);
     dbin->setLocator(dbin->fromUID(iuids[0]), ELoc::Z, 0);
     KrigingSystem ksys(dbin, dbout, model, neigh);
-    if (ksys.updKrigOptEstim(colids_EST[0].getUID(), -1, -1)) return 1;
+    if (ksys.updKrigOptEstim(colids_EST)) return 1;
     if (ksys.setKrigOptFlagLTerm(true)) return 1;
     if (!ksys.isReady()) return 1;
 
@@ -2808,7 +2808,7 @@ namespace gstlrn
       dbin->clearLocators(ELoc::Z);
       dbin->setLocator(dbin->fromUID(iuids[ivar]), ELoc::Z, 0);
       if (ksys.resetData()) return 1;
-      if (ksys.updKrigOptEstim(colids_EST[ivar].getUID(), -1, -1)) return 1;
+      if (ksys.updKrigOptEstim(ColIDs{colids_EST[ivar]})) return 1;
       (void)gslSPrintf(string, "Kriging of variable #%d at sample", ivar + 1);
 
       /* Loop on the targets to be processed */
@@ -3585,17 +3585,17 @@ namespace gstlrn
   static void
     st_declustering_stats(Id mode, Id method, Db* db, const ColID& colid_iptr)
   {
-    double mean, var, zval, coeff, mini, maxi, sumwgt;
-
-    mean = var = sumwgt = 0.;
-    mini = MAXIMUM_BIG;
-    maxi = MINIMUM_BIG;
+    double mean = 0.;
+    double var = 0.;
+    double sumwgt = 0.;
+    double mini = MAXIMUM_BIG;
+    double maxi = MINIMUM_BIG;
     for (Id iech = 0; iech < db->getNSample(); iech++)
     {
       if (!db->isActive(iech)) continue;
-      zval = db->getValue(RoleID(ERole::Z, 0), iech);
+      double zval = db->getValue(RoleID(ERole::Z, 0), iech);
       if (FFFF(zval)) continue;
-      coeff = (mode == 0) ? 1. : db->getValue(colid_iptr, iech);
+      double coeff = (mode == 0) ? 1. : db->getValue(colid_iptr, iech);
       coeff = ABS(coeff);
       sumwgt += coeff;
       mean += coeff * zval;
@@ -3637,10 +3637,10 @@ namespace gstlrn
    **  Truncate the negative weights and scale the remaining ones
    **
    ** \param[in]  db        Db structure
-   ** \param[in]  iptr      Rank of the Weight variable
+   ** \param[in]  colid     Column ID of the Weight variable
    **
    *****************************************************************************/
-  static void st_declustering_truncate_and_rescale(Db* db, Id iptr)
+  static void st_declustering_truncate_and_rescale(Db* db, const ColID& colid)
   {
     double total, coeff;
 
@@ -3651,9 +3651,9 @@ namespace gstlrn
     {
       if (!db->isActive(iech)) continue;
       if (FFFF(db->getValue(RoleID(ERole::Z, 0), iech))) continue;
-      coeff = db->getValue(db->fromUID(iptr), iech);
+      coeff = db->getValue(colid, iech);
       if (coeff < 0)
-        db->setValue(db->fromUID(iptr), iech, 0.);
+        db->setValue(colid, iech, 0.);
       else
         total += coeff;
     }
@@ -3664,7 +3664,7 @@ namespace gstlrn
     {
       if (!db->isActive(iech)) continue;
       if (FFFF(db->getValue(RoleID(ERole::Z, 0), iech))) continue;
-      db->updValue(db->fromUID(iptr), iech, EOperator::DIVIDE, total);
+      db->updValue(colid, iech, EOperator::DIVIDE, total);
     }
   }
 
@@ -3761,18 +3761,17 @@ namespace gstlrn
     const ColID& colid_iptr)
   {
     // TODO: next line should be deleted when passing ColID to setKrigOptDataWeight()
-    auto iuid = colid_iptr.getUID();
     KrigOpt krigopt;
     krigopt.setOptionCalcul(EKrigOpt::DRIFT);
     KrigingSystem ksys(db, db, model, neigh, krigopt);
-    if (ksys.setKrigOptDataWeights(iuid, true)) return 1;
+    if (ksys.setKrigOptDataWeights({colid_iptr}, true)) return 1;
     if (!ksys.isReady()) return 1;
     if (ksys.estimate(0)) return 1;
     ksys.conclusion();
 
     /* Truncate the negative weights */
 
-    st_declustering_truncate_and_rescale(db, iuid);
+    st_declustering_truncate_and_rescale(db, colid_iptr);
 
     return 0;
   }
@@ -3820,12 +3819,10 @@ namespace gstlrn
 
     /* Setting options */
 
-    // TODO: next line should be deleted when passing ColID to setKrigOptDataWeight()
-    auto iuid = colid_iptr.getUID();
     KrigOpt krigopt;
     krigopt.setOptionCalcul(EKrigOpt::BLOCK, ndiscs);
     KrigingSystem ksys(db, dbgrid, model, neigh, krigopt);
-    if (ksys.setKrigOptDataWeights(iuid, false)) return 1;
+    if (ksys.setKrigOptDataWeights({colid_iptr}, false)) return 1;
     if (!ksys.isReady()) return 1;
 
     /* Loop on the targets to be processed */
@@ -3840,7 +3837,7 @@ namespace gstlrn
 
     /* Truncate the negative weights */
 
-    st_declustering_truncate_and_rescale(db, iuid);
+    st_declustering_truncate_and_rescale(db, colid_iptr);
 
     return 0;
   }

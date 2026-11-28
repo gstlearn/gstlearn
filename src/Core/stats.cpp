@@ -724,7 +724,8 @@ namespace gstlrn
       VectorString(), TEST, VectorDouble(), ERole::UNDEFINED, 1, false, false,
       0, 0, ncol);
     if (colids_iptr.empty()) goto label_end;
-    dbgrid2->setLocatorsByUIDRange(ncol, colids_iptr[0].getUID(), ELoc::Z, 0);
+    dbgrid2->setLocatorsByUIDRange(
+      ncol, getUIDFromColIDs(colids_iptr), ELoc::Z, 0);
 
     /* Core allocation */
 

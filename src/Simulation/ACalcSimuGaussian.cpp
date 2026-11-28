@@ -23,7 +23,7 @@ namespace gstlrn
 
   ACalcSimuGaussian::ACalcSimuGaussian(Id nbsimu, Id seed, bool verbose)
     : ACalcSimulation(nbsimu, seed, verbose)
-    , _iattOut(-1)
+    , _colidsOut()
     , _flagCond(false)
     , _flagBayes(false)
     , _flagPGS(false)
@@ -80,10 +80,8 @@ namespace gstlrn
         if (colids_in.empty()) return false;
       }
 
-      auto colids_out =
-        _addVariableDb(2, 1, ELoc::SIMU, 0, nvar, getNbSimu(), TEST);
-      if (colids_out.empty()) return false;
-      _iattOut = colids_out[0].getUID();
+      _colidsOut = _addVariableDb(2, 1, ELoc::SIMU, 0, nvar, getNbSimu(), TEST);
+      if (_colidsOut.empty()) return false;
     }
 
     // Perform the global statements valid whatever the simulation method
@@ -98,20 +96,20 @@ namespace gstlrn
     /* Set the error return flag */
 
     if (!_isAllocationAlreadyDone())
-      _renameVariable(
-        2, VectorString(), ELoc::Z, _getNVar(), _iattOut, String(), 1);
+    {
+      _renameVariable(2, _colidsOut, VectorString(), ELoc::Z, String());
+    }
 
     return true;
   }
 
   void ACalcSimuGaussian::_initializeOutputAttribute()
   {
-    if (_iattOut >= 0) return;
+    if (!_colidsOut.empty()) return;
 
-    auto colids = getDbout()->addMultiColumns(
+    _colidsOut = getDbout()->addMultiColumns(
       {"Simu"}, 0., VectorDouble(), ERole::SIMU, getNbSimu(), false, false, 0,
       0, getNVar());
-    if (!colids.empty()) _iattOut = colids[0].getUID();
   }
 
   bool ACalcSimuGaussian::_run()
@@ -640,8 +638,8 @@ namespace gstlrn
 
     /* Add the attributes for storing the results */
 
-    Id iptr_est = dbout->getColumnIndex(RoleID(ERole::SIMU, 0));
-    if (iptr_est < 0) return 1;
+    auto colids_est = dbout->getColIDs(ERole::SIMU);
+    if (colids_est.empty()) return 1;
 
     /* Setting options */
 
@@ -650,7 +648,7 @@ namespace gstlrn
 
     KrigingSystem ksys(dbin, dbout, modelGeneric, neigh, krigopt);
     if (ksys.setKrigOptFlagSimu(true, nbsimu, _getIcase())) return 1;
-    if (ksys.updKrigOptEstim(iptr_est, -1, -1, true)) return 1;
+    if (ksys.updKrigOptEstim(colids_est, ColIDs(), ColIDs(), true)) return 1;
     if (ksys.setKrigOptBayes(_getFlagBayes())) return 1;
     if (!ksys.isReady()) return 1;
 

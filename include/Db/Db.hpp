@@ -489,6 +489,7 @@ namespace gstlrn
       bool cleanSameLocator = false);
 
     ColIDs getColIDs(const MultID& multid) const;
+    ColIDs getColIDsFromUID(Id iuid, Id number = 1) const;
 
     // TODO: still to be upgraded
     void deleteColumnsByUIDRange(Id i_del, Id n_del);

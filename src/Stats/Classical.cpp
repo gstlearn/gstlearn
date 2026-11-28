@@ -1004,7 +1004,7 @@ namespace gstlrn
             indg[aux1] = i1;
             _updateProportions(dbin, indg, nfacies, prop);
           }
-          _scaleAndAffect(dbout, colids[0].getUID(), iech, nfacies, prop);
+          _scaleAndAffect(dbout, getUIDFromColIDs(colids), iech, nfacies, prop);
         }
       }
       else
@@ -1024,7 +1024,7 @@ namespace gstlrn
               indg[aux2] = i2;
               _updateProportions(dbin, indg, nfacies, prop);
             }
-          _scaleAndAffect(dbout, colids[0].getUID(), iech, nfacies, prop);
+          _scaleAndAffect(dbout, getUIDFromColIDs(colids), iech, nfacies, prop);
         }
       }
     }
@@ -1106,7 +1106,7 @@ namespace gstlrn
             indg[aux1] = i1;
             _updateTransition(dbin, pos, indg, nfacies, orient, trans);
           }
-          _scaleAndAffect(dbout, colids[0].getUID(), iech, nitem, trans);
+          _scaleAndAffect(dbout, getUIDFromColIDs(colids), iech, nitem, trans);
         }
       }
       else
@@ -1126,7 +1126,7 @@ namespace gstlrn
               indg[aux2] = i2;
               _updateTransition(dbin, pos, indg, nfacies, orient, trans);
             }
-          _scaleAndAffect(dbout, colids[0].getUID(), iech, nitem, trans);
+          _scaleAndAffect(dbout, getUIDFromColIDs(colids), iech, nitem, trans);
         }
       }
     }

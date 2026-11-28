@@ -256,7 +256,7 @@ namespace gstlrn
   {
     auto colids_out =
       _addVariableDb(1, 2, ELoc::UNDEFINED, 0, _getNDim(), 1, TEST);
-    Id iuid_out = colids_out[0].getUID();
+    Id iuid_out = getUIDFromColIDs(colids_out);
     for (Id idim = 0; idim < _getNDim(); idim++)
     {
       Id iuid_in = getDbin()->getUID(RoleID(ERole::X, idim));

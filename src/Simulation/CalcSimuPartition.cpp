@@ -32,7 +32,7 @@ namespace gstlrn
     bool verbose)
     : ACalcSimulation(nbsimu, seed, verbose)
     , _mode(mode)
-    , _iattOut(-1)
+    , _colidsOut()
     , _parparam()
     , _modelLocal(nullptr)
   {
@@ -108,7 +108,7 @@ namespace gstlrn
 
     /* Save the grid in dbgrid */
 
-    dbgrid->setColumn(dbgrid->fromUID(_iattOut), simgrid);
+    dbgrid->setColumn(_colidsOut[0], simgrid);
 
     delete dbpoint;
     return true;
@@ -184,7 +184,7 @@ namespace gstlrn
                   ? planes[ip].getRndval()
                   : -planes[ip].getRndval();
       }
-      dbgrid->setValue(dbgrid->fromUID(_iattOut), iech, valtot);
+      dbgrid->setValue(_colidsOut[0], iech, valtot);
     }
 
     /* Printout statistics on the information process */
@@ -198,7 +198,7 @@ namespace gstlrn
     for (Id iech = 0; iech < dbgrid->getNSample(); iech++)
     {
       if (!dbgrid->isActive(iech)) continue;
-      double valref = dbgrid->getValue(dbgrid->fromUID(_iattOut), iech);
+      double valref = dbgrid->getValue(_colidsOut[0], iech);
       if (FFFF(valref)) continue;
 
       /* Check if the value has already been treated */
@@ -282,9 +282,8 @@ namespace gstlrn
   {
     if (!ACalcSimulation::_preprocess()) return false;
 
-    auto colids = _addVariableDb(2, 1, ELoc::SIMU, 0, getNbSimu(), 1);
-    if (!colids.empty()) _iattOut = colids[0].getUID();
-    return (_iattOut >= 0);
+    _colidsOut = _addVariableDb(2, 1, ELoc::SIMU, 0, getNbSimu(), 1);
+    return (!_colidsOut.empty());
   }
 
   bool CalcSimuPartition::_run()
@@ -304,7 +303,7 @@ namespace gstlrn
     _cleanVariableDb(2);
 
     _renameVariable(
-      2, VectorString(), ELoc::Z, 1, _iattOut, String(), getNbSimu());
+      2, _colidsOut, VectorString(), ELoc::Z, String(), getNbSimu());
     return true;
   }
 

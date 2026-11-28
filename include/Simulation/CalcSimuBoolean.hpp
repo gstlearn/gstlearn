@@ -94,9 +94,9 @@ namespace gstlrn
     SimuBooleanParam _boolparam;
     const ModelBoolean* _tokens;
     std::vector<BooleanObject> _objlist;
-    mutable Id _iptrSimu;
-    mutable Id _iptrRank;
-    mutable Id _iptrCover;
+    mutable ColIDs _colidsSimu;
+    mutable ColIDs _colidsRank;
+    mutable ColIDs _colidsCover;
   };
 
 } // namespace gstlrn

@@ -148,7 +148,7 @@ namespace gstlrn
    * output variables.
    * @param locatorShift Shift applied when assigning the locator.
    */
-  void NamingConvention::setOutput(
+  void NamingConvention::_setOutput(
     const VectorString& names,
     Id nvar,
     Db* dbout,
@@ -500,9 +500,27 @@ namespace gstlrn
     Id roleIndex) const
   {
     auto iuid = dbout->getUID(colid);
-    setOutput({name}, 1, dbout, iuid, radix, 1, flagSetRole, roleIndex);
+    _setOutput({name}, 1, dbout, iuid, radix, 1, flagSetRole, roleIndex);
   }
 
+  /**
+   * @brief Generate names for output variables.
+   *
+   * The generated names are assigned to the output variables starting at
+   * the specified attribute index. Depending on the options of the
+   * NamingConvention object, the input variable name and qualifier can be
+   * included in the generated names.
+   *
+   * The output variables can also be assigned the configured locator.
+   *
+   * @param dbout Output Db containing the variables to be named.
+   * @param colids Set of Column Identifiers of the output variable.
+   * @param radix Radix describing the output variables.
+   * @param names Names of the input variables.
+   * @param nitems Number of items generated for each variable.
+   * @param flagSetRole If true, assign the configured role to the output variables.
+   * @param roleIndex Index of the role to be assigned.
+   */
   void NamingConvention::setMultiColumns(
     Db* dbout,
     const ColIDs& colids,
@@ -521,7 +539,8 @@ namespace gstlrn
     // For the time being, the variables are assumed to be allocated continuously.
     // Then it suffices to consider the UID of the first variable to derive the whole set
     // TODO: this should be improved to allow for non-continuous allocation of the variable
-    auto iuid0 = colids[0].getUID();
-    setOutput(names, nvar, dbout, iuid0, radix, nitems, flagSetRole, roleIndex);
+    auto iuid0 = getUIDFromColIDs(colids);
+    _setOutput(
+      names, nvar, dbout, iuid0, radix, nitems, flagSetRole, roleIndex);
   }
 } // namespace gstlrn

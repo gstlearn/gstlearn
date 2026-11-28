@@ -28,7 +28,7 @@ namespace gstlrn
     , _useExtD(useExtD)
     , _nvar(0)
     , _nExtD(0)
-    , _iptrSel(-1)
+    , _colidSel()
     , _iptrZ()
     , _iptrVerr()
     , _iptrExtD()
@@ -46,9 +46,10 @@ namespace gstlrn
     _index.resize(_nvar);
 
     // Column index for selection (if 'useSel' and if present)
-    _iptrSel = (_useSel && _db->hasLocator(ELoc::SEL))
-               ? _db->getColumnIndex(ERole::SEL)
-               : -1;
+    if (_useSel && _db->hasLocator(ELoc::SEL))
+      _colidSel = _db->getColumnIndex(ERole::SEL);
+    else
+      _colidSel = ColID();
 
     // Column indices for variables (if 'useZ' and if present)
     _iptrZ = VectorInt();
@@ -95,9 +96,9 @@ namespace gstlrn
       {
         if (!_elligible.getValue(ivar, iabs)) continue;
         // Check against a possible selection
-        if (_iptrSel >= 0)
+        if (!_colidSel.empty())
         {
-          value = _db->getValue(_iptrSel, static_cast<Id>(iabs));
+          value = _db->getValue(_colidSel, static_cast<Id>(iabs));
           if (value <= 0)
           {
             _elligible.setValue(ivar, iabs, false);
@@ -153,7 +154,7 @@ namespace gstlrn
     , _useExtD(r._useExtD)
     , _nvar(r._nvar)
     , _nExtD(r._nExtD)
-    , _iptrSel(r._iptrSel)
+    , _colidSel(r._colidSel)
     , _iptrZ(r._iptrZ)
     , _iptrVerr(r._iptrVerr)
     , _iptrExtD(r._iptrExtD)
@@ -176,7 +177,7 @@ namespace gstlrn
       _useExtD = r._useExtD;
       _nvar = r._nvar;
       _nExtD = r._nExtD;
-      _iptrSel = r._iptrSel;
+      _colidSel = r._colidSel;
       _iptrZ = r._iptrZ;
       _iptrVerr = r._iptrVerr;
       _iptrExtD = r._iptrExtD;

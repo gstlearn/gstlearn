@@ -112,7 +112,7 @@ namespace gstlrn
 
     mutable Id _iechout;
     mutable Id _iter;
-    mutable Id _iattOut;
+    mutable ColIDs _colidsOut;
     mutable Id _niter;
     mutable Id _nvarOut;
     mutable VectorInt _nfact;

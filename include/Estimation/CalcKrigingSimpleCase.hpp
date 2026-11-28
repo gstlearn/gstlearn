@@ -60,9 +60,9 @@ namespace gstlrn
     VectorString _nameCoord;
     Id _iechSingleTarget;
 
-    Id _iptrEst;
-    Id _iptrStd;
-    Id _iptrVarZ;
+    ColIDs _colidsEst;
+    ColIDs _colidsStd;
+    ColIDs _colidsVarZ;
 
     Krigtest_Res _ktest;
   };

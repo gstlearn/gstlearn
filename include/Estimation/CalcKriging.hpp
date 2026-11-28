@@ -133,10 +133,10 @@ namespace gstlrn
     bool _flagNeighOnly;
     Id _nbNeigh;
 
-    Id _iptrEst;
-    Id _iptrStd;
-    Id _iptrVarZ;
-    Id _iptrNeigh;
+    ColIDs _colidsEst;
+    ColIDs _colidsStd;
+    ColIDs _colidsVarZ;
+    ColIDs _colidsNeigh;
 
     Krigtest_Res _ktest;
   };

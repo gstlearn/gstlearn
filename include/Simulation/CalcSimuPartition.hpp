@@ -61,7 +61,7 @@ namespace gstlrn
 
   private:
     Id _mode;
-    Id _iattOut;
+    ColIDs _colidsOut;
     SimuPartitionParam _parparam;
     Model* _modelLocal;
   };

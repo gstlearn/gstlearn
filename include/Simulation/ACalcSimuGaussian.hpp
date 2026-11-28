@@ -120,7 +120,7 @@ namespace gstlrn
       VectorVectorDouble& tab);
 
   private:
-    Id _iattOut;
+    ColIDs _colidsOut;
     bool _flagCond;
     bool _flagBayes;
     bool _flagPGS;

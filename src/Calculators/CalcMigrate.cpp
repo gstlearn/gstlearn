@@ -613,7 +613,7 @@ namespace gstlrn
 
   CalcMigrate::CalcMigrate()
     : ACalcDbToDb(false)
-    , _iattOut(-1)
+    , _colidsOut()
     , _iuids()
     , _nversion(0)
     , _distType(1)
@@ -674,10 +674,9 @@ namespace gstlrn
   {
     if (!ACalcDbToDb::_preprocess()) return false;
 
-    auto colids_out =
+    _colidsOut =
       _addVariableDb(2, 1, ELoc::UNDEFINED, 0, _getNVar(), _getNVersions(), 0.);
-    _iattOut = colids_out[0].getUID();
-    return (_iattOut >= 0);
+    return (!_colidsOut.empty());
   }
 
   bool CalcMigrate::_postprocess()
@@ -685,13 +684,10 @@ namespace gstlrn
     /* Free the temporary variables */
     _cleanVariableDb(2);
 
-    auto nvar = _getNVar();
-    _renameVariable(
-      2, getDbin()->getNames(getDbin()->fromUIDs(_iuids)), ELoc::UNDEFINED,
-      nvar, _iattOut, String(), 1);
+    auto names = getDbin()->getNames(getDbin()->fromUIDs(_iuids));
+    _renameVariable(2, _colidsOut, names, ELoc::UNDEFINED, String());
 
-    if (_flagLocate)
-      getDbout()->setLocatorsByUIDRange(nvar, _iattOut, _locatorType, 0);
+    if (_flagLocate) getDbout()->setLocators(_colidsOut, _locatorType, 0);
 
     return true;
   }
@@ -717,10 +713,8 @@ namespace gstlrn
       for (Id version = 0, nversion = _getNVersions(); version < nversion;
            version++)
       {
-        Id iatt1 = _iuids[ivar];
-        Id iatt2 = _iattOut + ivar;
-        auto colid_iatt1 = getDbin()->fromUID(iatt1, version);
-        auto colid_iatt2 = getDbout()->fromUID(iatt2, version);
+        auto colid_iatt1 = getDbin()->fromUID(_iuids[ivar], version);
+        auto colid_iatt2 = ColID(_colidsOut[ivar]).setVersion(version);
         if (_migrate(
               getDbin(), getDbout(), colid_iatt1, colid_iatt2, _distType, _dmax,
               _flagFill, _flagInter, _flagBall))
