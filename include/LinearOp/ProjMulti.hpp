@@ -40,6 +40,9 @@ namespace gstlrn
 
     Id getNLatent() const { return _nlatent; }
 
+    std::optional<std::reference_wrapper<const IProj>>
+      getProj(Id i, Id j) const;
+
     ~ProjMulti() override = default;
 
     bool empty() const { return _projs.empty(); }
