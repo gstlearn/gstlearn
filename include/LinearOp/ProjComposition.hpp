@@ -43,6 +43,13 @@ namespace gstlrn
       return (_projs.size() == 0 ? 0 : _projs.back().get().getNPoint());
     }
 
+    Id getNProj() const { return static_cast<Id>(_projs.size()); }
+
+    std::reference_wrapper<const IProj> getProj(Id i) const
+    {
+      return _projs[i];
+    }
+
 #ifndef SWIG
 
     Id setWorkArrays(vect work1, vect work2 = {});
