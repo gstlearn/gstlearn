@@ -11,6 +11,7 @@
 #pragma once
 
 #include "Basic/AStringable.hpp"
+#include "DataBase/ColID.hpp"
 #include "geoslib_define.h"
 #include "gstlearn_export.hpp"
 
@@ -97,15 +98,22 @@ namespace gstlrn
       const String& delim = ".",
       bool cleanSameLocator = true);
 
-    void setOutput(
-      const VectorString& names,
-      Id nvar,
+    void setOneColumn(
       Db* dbout,
-      Id iattout_start,
-      const String& qualifier = "",
+      const ColID& colid,
+      const String& radix = "",
+      const String& name = String(),
+      bool flagSetRole = true,
+      Id roleIndex = 0) const;
+
+    void setMultiColumns(
+      Db* dbout,
+      const ColIDs& colids,
+      const String& radix = "",
+      const VectorString& names = VectorString(),
       Id nitems = 1,
-      bool flagSetLocator = true,
-      Id locatorShift = 0) const;
+      bool flagSetRole = true,
+      Id roleIndex = 0) const;
 
     void setLocatorOutType(const ELoc& l) { _locatorOutType = l; }
 
@@ -130,6 +138,19 @@ namespace gstlrn
     static bool isOldStyle();
 
   private:
+    static Id
+      _getNames(const VectorString& names, Id nvar, VectorString& nameloc);
+
+    void _setOutput(
+      const VectorString& names,
+      Id nvar,
+      Db* dbout,
+      Id iattout_start,
+      const String& qualifier = String(),
+      Id nitems = 1,
+      bool flagSetLocator = true,
+      Id locatorShift = 0) const;
+
     void _setNames(
       Db* dbout,
       Id iattout_start,

@@ -55,19 +55,19 @@ namespace gstlrn
     , _krigopt()
     , _means()
     , _meansTarget()
-    , _iptrEst(-1)
-    , _iptrStd(-1)
-    , _iptrVarZ(-1)
+    , _colidsEst()
+    , _colidsStd()
+    , _colidsVarZ()
     , _flagEst(false)
     , _flagStd(false)
     , _flagVarZ(false)
     , _flagDataChanged(false)
-    , _iptrWeights(-1)
+    , _colidsWeights()
     , _flagWeights(false)
     , _flagSet(true)
     , _flagLTerm(false)
     , _neighUnique(false)
-    , _iptrNeigh(-1)
+    , _colidsNeigh()
     , _ndim(0)
     , _nvar(0)
     , _dbinUidToBeDeleted()
@@ -243,10 +243,9 @@ namespace gstlrn
           double wgt = algebra.getLambda()->getValue(jech, ivarCL);
           Id iech = (*algebra.getSampleRanksByVariable(0))[jech];
           if (_flagSet)
-            _dbin->setValue(_dbin->fromUID(_iptrWeights), iech, wgt);
+            _dbin->setValue(_colidsWeights[0], iech, wgt);
           else
-            _dbin->updValue(
-              _dbin->fromUID(_iptrWeights), iech, EOperator::ADD, wgt);
+            _dbin->updValue(_colidsWeights[0], iech, EOperator::ADD, wgt);
         }
       }
     }
@@ -264,7 +263,7 @@ namespace gstlrn
       /* Store the parameter */
 
       double value = (status == 0) ? tab[i] : TEST;
-      _dbout->setValue(_dbout->fromUID(_iptrNeigh + i), iechout, value);
+      _dbout->setValue(_colidsNeigh[i], iechout, value);
     }
 
     if (OptDbg::query(EDbg::NBGH) && status == 0)
@@ -305,8 +304,7 @@ namespace gstlrn
       return;
     }
     for (Id ivarCL = 0; ivarCL < 1; ivarCL++)
-      _dbout->setValue(
-        _dbout->fromUID(_iptrEst + ivarCL), iechout, local[ivarCL]);
+      _dbout->setValue(_colidsEst[ivarCL], iechout, local[ivarCL]);
   }
 
   /****************************************************************************/
@@ -327,8 +325,7 @@ namespace gstlrn
     if (local.size() <= 0) return;
     for (Id ivarCL = 0; ivarCL < 1; ivarCL++)
       _dbout->setValue(
-        _dbout->fromUID(_iptrStd + ivarCL), iechout,
-        status ? TEST : local[ivarCL]);
+        _colidsStd[ivarCL], iechout, status ? TEST : local[ivarCL]);
   }
 
   /****************************************************************************/
@@ -348,8 +345,7 @@ namespace gstlrn
     DECLARE_UNUSED(status)
     for (Id ivarCL = 0; ivarCL < 1; ivarCL++)
       _dbout->setValue(
-        _dbout->fromUID(_iptrVarZ + ivarCL), iechout,
-        algebra.getVarianceZstar(ivarCL));
+        _colidsVarZ[ivarCL], iechout, algebra.getVarianceZstar(ivarCL));
   }
 
   void KrigingSystemSimpleCase::updateLHS(
@@ -558,21 +554,17 @@ namespace gstlrn
       // Printout of the Estimation
 
       message("Variable Z%-2d\n", ivar + 1);
-      if (_iptrEst >= 0)
+      if (!_colidsEst.empty())
       {
         double value =
-          (status == 0)
-            ? _dbout->getValue(_dbout->fromUID(_iptrEst + ivar), iechout)
-            : TEST;
+          (status == 0) ? _dbout->getValue(_colidsEst[ivar], iechout) : TEST;
         printElement(value, " - Estimate  = ");
         message("\n");
       }
-      if (_iptrStd >= 0)
+      if (!_colidsStd.empty())
       {
         double value =
-          (status == 0)
-            ? _dbout->getValue(_dbout->fromUID(_iptrStd + ivar), iechout)
-            : TEST;
+          (status == 0) ? _dbout->getValue(_colidsStd[ivar], iechout) : TEST;
         printElement(value, " - Std. Dev. = ");
         message("\n");
         printElement(FFFF(value) ? TEST : value * value, " - Variance  = ");
@@ -582,12 +574,10 @@ namespace gstlrn
         printElement(value, " - Cov(h=0)  = ");
         message("\n");
       }
-      if (_iptrVarZ >= 0)
+      if (!_colidsVarZ.empty())
       {
         double value =
-          (status == 0)
-            ? _dbout->getValue(_dbout->fromUID(_iptrVarZ + ivar), iechout)
-            : TEST;
+          (status == 0) ? _dbout->getValue(_colidsVarZ[ivar], iechout) : TEST;
         printElement(value, " - Var(Z*)   = ");
         message("\n");
       }
@@ -596,26 +586,26 @@ namespace gstlrn
 
   /**
    * Set the calculation options
-   * @param iptrEst  UID for storing the estimation(s)
-   * @param iptrStd  UID for storing the Standard deviations(s)
-   * @param iptrVarZ UID for storing the Variance(s) of estimator
+   * @param colidsEst  Column descriptors for storing the estimation(s)
+   * @param colidsStd  Column descriptors for storing the Standard deviations(s)
+   * @param colidsVarZ Column descriptors for storing the Variance(s) of estimator
    * @param forceNoDual Force that the algebra is not using the Dual option
    * @return Error returned code
    * @remark If a term must not be calculated, its UID must be negative
    */
   Id KrigingSystemSimpleCase::updKrigOptEstim(
-    Id iptrEst,
-    Id iptrStd,
-    Id iptrVarZ,
+    const ColIDs& colidsEst,
+    const ColIDs& colidsStd,
+    const ColIDs& colidsVarZ,
     bool forceNoDual)
   {
-    _iptrEst = iptrEst;
-    _iptrStd = iptrStd;
-    _iptrVarZ = iptrVarZ;
+    _colidsEst = colidsEst;
+    _colidsStd = colidsStd;
+    _colidsVarZ = colidsVarZ;
 
-    _flagEst = _iptrEst >= 0;
-    _flagStd = (_iptrStd >= 0);
-    _flagVarZ = (_iptrVarZ >= 0);
+    _flagEst = (!colidsEst.empty());
+    _flagStd = (!colidsStd.empty());
+    _flagVarZ = (!colidsVarZ.empty());
 
     _flagDataChanged = true;
 
@@ -632,17 +622,18 @@ namespace gstlrn
     return 0;
   }
 
-  Id
-    KrigingSystemSimpleCase::setKrigOptDataWeights(Id iptrWeights, bool flagSet)
+  Id KrigingSystemSimpleCase::setKrigOptDataWeights(
+    const ColIDs& colidsWeights,
+    bool flagSet)
   {
     _isReady = false;
     auto nvar = _getNVar();
-    if (iptrWeights >= 0 && nvar > 1)
+    if (!colidsWeights.empty() && nvar > 1)
     {
       messerr("The storage of the weights is only coded for Monovariate case");
       return 1;
     }
-    _iptrWeights = iptrWeights;
+    _colidsWeights = colidsWeights;
     _flagWeights = true;
     _flagSet = flagSet;
     return 0;

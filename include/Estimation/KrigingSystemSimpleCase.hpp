@@ -53,15 +53,15 @@ namespace gstlrn
     virtual ~KrigingSystemSimpleCase();
 
     Id setKrigOptCalcul(const EKrigOpt& calcul);
-    Id setKrigOptDataWeights(Id iptrWeights, bool flagSet = true);
+    Id setKrigOptDataWeights(const ColIDs& colidsWeights, bool flagSet = true);
     Id setKrigOptFlagGlobal(bool flag_global);
     Id setKrigOptFlagLTerm(bool flag_lterm);
 
     // The subsequent methods do not require isReady() validation
     Id updKrigOptEstim(
-      Id iptrEst,
-      Id iptrStd,
-      Id iptrVarZ,
+      const ColIDs& colidsEst = ColIDs(),
+      const ColIDs& colidsStd = ColIDs(),
+      const ColIDs& colidsVarZ = ColIDs(),
       bool forceNoDual = false);
     bool isReady(VectorDouble& tabwork);
     void updateLHS(
@@ -145,16 +145,16 @@ namespace gstlrn
     VectorDouble _meansTarget; // Means for target (possible using matLC)
 
     /// UID for storage
-    Id _iptrEst;
-    Id _iptrStd;
-    Id _iptrVarZ;
+    ColIDs _colidsEst;
+    ColIDs _colidsStd;
+    ColIDs _colidsVarZ;
     bool _flagEst;
     bool _flagStd;
     bool _flagVarZ;
     bool _flagDataChanged;
 
     /// Option for Weights at Data locations
-    Id _iptrWeights;
+    ColIDs _colidsWeights;
     bool _flagWeights;
     bool _flagSet;
 
@@ -163,7 +163,7 @@ namespace gstlrn
 
     /// Option for Neighboring test
     bool _neighUnique;
-    Id _iptrNeigh;
+    ColIDs _colidsNeigh;
 
     /// Local variables
     Id _ndim;

@@ -227,7 +227,7 @@ namespace gstlrn
     double* coor);
   GSTLEARN_EXPORT Id point_to_point(Db* db, const double* coor);
   GSTLEARN_EXPORT Id point_inside_grid(Db* db, Id iech, const DbGrid* dbgrid);
-  GSTLEARN_EXPORT Id db_gradient_components(DbGrid* dbgrid);
+  GSTLEARN_EXPORT ColIDs db_gradient_components(DbGrid* dbgrid);
   GSTLEARN_EXPORT Id db_streamline(
     DbGrid* dbgrid,
     Db* dbpoint,
@@ -254,28 +254,13 @@ namespace gstlrn
     double dlim,
     double* dtab,
     double* gtab);
-  GSTLEARN_EXPORT Id db_grid_copy(
-    DbGrid* db1,
-    DbGrid* db2,
-    const Id* ind1,
-    const Id* ind2,
-    Id ncol,
-    const Id* cols);
-  GSTLEARN_EXPORT Id db_grid_copy_dilate(
-    DbGrid* db1,
-    Id iatt1,
-    DbGrid* db2,
-    Id iatt2,
-    Id mode,
-    const Id* nshift);
+
   GSTLEARN_EXPORT Id
     db_proportion(Db* db, DbGrid* dbgrid, Id nfac1max, Id nfac2max, Id* nclout);
-  GSTLEARN_EXPORT Id db_merge(Db* db, Id ncol, const Id* cols);
   GSTLEARN_EXPORT Id db_count_defined(Db* db, Id icol);
 
   GSTLEARN_EXPORT Id db_prop_read(DbGrid* db, Id ix, Id iy, double* props);
   GSTLEARN_EXPORT Id db_prop_write(DbGrid* db, Id ix, Id iy, double* props);
-  GSTLEARN_EXPORT Id db_resind(Db* db, Id ivar, const VectorDouble& zcut);
   GSTLEARN_EXPORT Id db_gradient_modang_to_component(
     Db* db,
     Id ang_conv,
@@ -501,8 +486,8 @@ namespace gstlrn
     const ELoc& locatorType,
     Id nbsimu,
     Id nvar,
-    Id* iptr_ce_arg,
-    Id* iptr_cstd_arg);
+    ColIDs& colids_ce,
+    ColIDs& colids_cstd);
 
   /*****************************************/
   /* Prototyping the functions in simreg.c */
@@ -567,7 +552,7 @@ namespace gstlrn
     Id niter,
     Id seed,
     Id nbsimu,
-    Id icol_pinch,
+    const ColID& colid_pinch,
     Id flag_drift,
     Id flag_ce,
     Id flag_cstd,

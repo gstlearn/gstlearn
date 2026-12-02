@@ -30,7 +30,7 @@ namespace gstlrn
 {
   CalcImage::CalcImage()
     : ACalcInterpolator()
-    , _iattOut(-1)
+    , _colidsOut()
     , _flagFilter(false)
     , _flagFFT(false)
     , _seed(13242)
@@ -111,16 +111,15 @@ namespace gstlrn
 
     auto nvar = _getNVar();
     if (_flagFilter)
-      _iattOut = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, nvar, 1, 0.);
+      _colidsOut = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, nvar, 1, 0.);
 
     if (_flagMorpho)
-      _iattOut = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, _nvarMorpho, 1, 0.);
+      _colidsOut = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, _nvarMorpho, 1, 0.);
 
     if (_flagSmooth)
-      _iattOut = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
+      _colidsOut = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
 
-    if (_iattOut < 0) return false;
-    return true;
+    return (!_colidsOut.empty());
   }
 
   bool CalcImage::_postprocess()
@@ -129,17 +128,14 @@ namespace gstlrn
     _cleanVariableDb(2);
 
     if (_flagFilter)
-      _renameVariable(
-        2, VectorString(), ELoc::Z, getDbin()->getNLoc(ELoc::Z), _iattOut,
-        String(), 1);
+      _renameVariable(2, _colidsOut, VectorString(), ELoc::Z, String());
 
     if (_flagMorpho)
       _renameVariable(
-        2, VectorString(), ELoc::Z, 1, _iattOut, String{_oper.getKey()},
-        _nvarMorpho);
+        2, _colidsOut, VectorString(), ELoc::Z, String{_oper.getKey()});
 
     if (_flagSmooth)
-      _renameVariable(2, VectorString(), ELoc::Z, 1, _iattOut, String(), 1);
+      _renameVariable(2, _colidsOut, VectorString(), ELoc::Z, String());
 
     return true;
   }
@@ -194,12 +190,12 @@ namespace gstlrn
     VectorVectorInt ranks = _getActiveRanks(dblocal);
 
     Db* target = Db::createFromOnePoint(VectorDouble(ndim));
-    auto iuid = target->addColumnsByConstant(nvar);
+    auto colids = target->addEmptyColumns(VectorString(), 0., 0, nvar);
 
     // We perform a Kriging of the center 'dbaux' in Unique Neighborhood
     NeighUnique* neighU = NeighUnique::create();
     KrigingSystem ksys(dblocal, target, modelGeneric, neighU, getKrigopt());
-    if (ksys.updKrigOptEstim(iuid, -1, -1, true)) return false;
+    if (ksys.updKrigOptEstim(colids, ColIDs(), ColIDs(), true)) return false;
     if (!ksys.isReady()) return false;
     if (ksys.estimate(0)) return false;
     MatrixDense wgt = ksys.getWeights();
@@ -216,13 +212,15 @@ namespace gstlrn
     if (!_flagFFT)
     {
       retcode = conv.ConvolveSparse(
-        _iattOut, ranks, wgt, means, static_cast<Id>(_verbose));
+        getUIDFromColIDs(_colidsOut), ranks, wgt, means,
+        static_cast<Id>(_verbose));
     }
     else
     {
       DbGrid* marpat =
         _buildMarpat(neighI, ranks, wgt, static_cast<Id>(_verbose));
-      retcode = conv.ConvolveFFT(_iattOut, nvar, marpat, means);
+      retcode =
+        conv.ConvolveFFT(getUIDFromColIDs(_colidsOut), nvar, marpat, means);
       delete marpat;
     }
     return (retcode == 0);
@@ -252,8 +250,9 @@ namespace gstlrn
 
     // Create the relevant DbGrid
     DbGrid* dbgrid = DbGrid::create(nx);
-    Id iuid =
-      dbgrid->addColumnsByConstant(nvar * nvar, 1, 0., "Weights", ELoc::Z);
+    auto colids = dbgrid->addMultiColumns(
+      {"Weights"}, 0., VectorDouble(), ERole::Z, 1, false, false, 0, 0,
+      nvar * nvar);
     VectorInt center = dbgrid->getCenterIndices();
 
     // Loop on the valid weights
@@ -268,8 +267,7 @@ namespace gstlrn
       for (Id ivar = 0; ivar < nvar; ivar++)
         for (Id jvar = 0; jvar < nvar; jvar++, ecr++)
           dbgrid->setValue(
-            dbgrid->fromUID(iuid + ecr), iadd,
-            wgt.getValue(nbneigh * jvar + ineigh, ivar));
+            colids[ecr], iadd, wgt.getValue(nbneigh * jvar + ineigh, ivar));
     }
 
     // Optional printout
@@ -316,15 +314,17 @@ namespace gstlrn
     if (_flagMorpho)
     {
       if (db_morpho_calc(
-            dbgrid, _iattOut, _oper, _vmin, _vmax, _option, _radius, _distErode,
-            _verbose))
+            dbgrid, getUIDFromColIDs(_colidsOut), _oper, _vmin, _vmax, _option,
+            _radius, _distErode, _verbose))
         return false;
     }
 
     if (_flagSmooth)
     {
       const auto* neighI = dynamic_cast<const NeighImage*>(getNeigh());
-      _image_smoother(dbgrid, neighI, _smoothType, _smoothRange, _iattOut);
+      _image_smoother(
+        dbgrid, neighI, _smoothType, _smoothRange,
+        getUIDFromColIDs(_colidsOut));
     }
 
     return true;

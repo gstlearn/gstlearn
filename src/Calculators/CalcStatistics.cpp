@@ -23,7 +23,7 @@ namespace gstlrn
 {
   CalcStatistics::CalcStatistics()
     : ACalcDbToDb()
-    , _iattOut(-1)
+    , _colidsOut()
     , _dboutMustBeGrid(false)
     , _flagStats(false)
     , _oper(EStatOption::UNDEFINED)
@@ -80,13 +80,12 @@ namespace gstlrn
     if (!ACalcDbToDb::_preprocess()) return false;
 
     if (_flagStats)
-      _iattOut = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, _getNVar(), 1, 0.);
+      _colidsOut = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, _getNVar(), 1, 0.);
 
     if (_flagRegr)
-      _iattOut = _addVariableDb(1, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
+      _colidsOut = _addVariableDb(1, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
 
-    if (_iattOut < 0) return false;
-    return true;
+    return (!_colidsOut.empty());
   }
 
   bool CalcStatistics::_postprocess()
@@ -95,11 +94,10 @@ namespace gstlrn
     _cleanVariableDb(2);
 
     if (_flagStats)
-      _renameVariable(
-        2, VectorString(), ELoc::Z, _getNVar(), _iattOut, String(), 1);
+      _renameVariable(2, _colidsOut, VectorString(), ELoc::Z, String());
 
     if (_flagRegr)
-      _renameVariable(1, VectorString(), ELoc::Z, 1, _iattOut, String(), 1);
+      _renameVariable(1, _colidsOut, VectorString(), ELoc::Z, String());
     return true;
   }
 
@@ -122,7 +120,8 @@ namespace gstlrn
       auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
       VectorString names = getDbin()->getNames(ERole::Z);
       if (dbStatisticsInGridTool(
-            getDbin(), dbgrid, names, _oper, _radius, _iattOut))
+            getDbin(), dbgrid, names, _oper, _radius,
+            getUIDFromColIDs(_colidsOut)))
         return false;
     }
     if (_flagRegr)
@@ -131,8 +130,8 @@ namespace gstlrn
         getDbin(), _nameResp, _nameAux, _regrMode, _flagCst, getDbout(),
         _model);
       if (reg.apply(
-            getDbin(), _iattOut, _nameResp, _nameAux, _regrMode, _flagCst,
-            getDbout(), _model))
+            getDbin(), getUIDFromColIDs(_colidsOut), _nameResp, _nameAux,
+            _regrMode, _flagCst, getDbout(), _model))
         return false;
     }
     return true;

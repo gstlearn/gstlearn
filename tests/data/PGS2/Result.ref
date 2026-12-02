@@ -111,7 +111,7 @@ Coor #2 - Min =       0.000 - Max =      99.000 - Ext = 99
 
 Data Base Statistics
 --------------------
-1 - Name Facies.S1.S1
+1 - Name Facies.V1.S1
  Nb of data          =       10000
  Nb of active values =       10000
  Minimum value       =       1.000
@@ -119,7 +119,7 @@ Data Base Statistics
  Mean value          =       1.470
  Standard Deviation  =       0.726
  Variance            =       0.527
-2 - Name Facies.S1.S2
+2 - Name Facies.V1.S2
  Nb of data          =       10000
  Nb of active values =       10000
  Minimum value       =       1.000
@@ -127,7 +127,7 @@ Data Base Statistics
  Mean value          =       1.146
  Standard Deviation  =       0.393
  Variance            =       0.154
-3 - Name Facies.S2.S1
+3 - Name Facies.V2.S1
  Nb of data          =       10000
  Nb of active values =       10000
  Minimum value       =       1.000
@@ -135,7 +135,7 @@ Data Base Statistics
  Mean value          =       1.477
  Standard Deviation  =       0.595
  Variance            =       0.353
-4 - Name Facies.S2.S2
+4 - Name Facies.V2.S2
  Nb of data          =       10000
  Nb of active values =       10000
  Minimum value       =       1.000
@@ -146,7 +146,7 @@ Data Base Statistics
 
 Data Base Contents
 ------------------
-            Facies.S1.S1Facies.S1.S2Facies.S2.S1Facies.S2.S2
+            Facies.V1.S1Facies.V1.S2Facies.V2.S1Facies.V2.S2
       [  0,]       1.000       1.000       1.000       3.000
       [  1,]       1.000       1.000       1.000       3.000
       [  2,]       1.000       1.000       1.000       3.000

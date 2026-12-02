@@ -64,11 +64,11 @@ namespace gstlrn
     , _flagStat(false)
     , _flagCond(false)
     , _iattZ(2, -1)
-    , _iptrRP(-1)
-    , _iptrRF(-1)
-    , _iptrDF(-1)
-    , _iptrDN(-1)
-    , _iptrRN(-1)
+    , _colidsRP()
+    , _colidsRF()
+    , _colidsDF()
+    , _colidsDN()
+    , _colidsRN()
     , _nechInitial(0)
     , _flagUsed(2, VectorBool(2, false))
     , _propCst()
@@ -345,56 +345,64 @@ namespace gstlrn
     /* Storage of the proportions */
     if (_flagProp)
     {
-      _iptrRP =
-        getDbout()->addColumnsByConstant(_nfactot, 1, 0., String(), ELoc::P);
-      if (_iptrRP < 0) return false;
+      _colidsRP = getDbout()->addMultiColumns(
+        VectorString(), 0., VectorDouble(), ERole::P, 1, false, false, 0, 0,
+        _nfactot);
+      if (_colidsRP.empty()) return false;
     }
 
     /* Storage of the facies simulations in the output file */
-    _iptrRF = getDbout()->addColumnsByConstant(
-      _numberPGS, getNbSimu(), 0., String(), ELoc::FACIES);
-    if (_iptrRF < 0) return false;
+    _colidsRF = getDbout()->addMultiColumns(
+      VectorString(), 0., VectorDouble(), ERole::FACIES, getNbSimu(), false,
+      false, 0, 0, _numberPGS);
+    if (_colidsRF.empty()) return false;
 
     /* Storage of the facies simulations in the input file */
     if (_flagCond)
     {
-      _iptrDF = getDbin()->addColumnsByConstant(
-        _numberPGS, getNbSimu(), 0., String(), ELoc::FACIES);
-      if (_iptrDF < 0) return false;
+      _colidsDF = getDbin()->addMultiColumns(
+        VectorString(), 0., VectorDouble(), ERole::FACIES, getNbSimu(), false,
+        false, 0, 0, _numberPGS);
+      if (_colidsDF.empty()) return false;
     }
 
     /* Gaussian transform of the facies input data */
     if (_flagCond)
     {
-      auto iptr = getDbin()->addColumnsByConstant(
-        _ngrftot, getNbSimu(), 0., String(), ELoc::GAUSFAC);
-      if (iptr < 0) return false;
+      auto colids = getDbin()->addMultiColumns(
+        VectorString(), 0., VectorDouble(), ERole::GAUSFAC, getNbSimu(), false,
+        false, 0, 0, _ngrftot);
+      if (colids.empty()) return false;
     }
 
     /* Non-conditional gaussian simulations at data points */
     if (_flagCond)
     {
-      _iptrDN = getDbin()->addColumnsByConstant(
-        _ngrftot, getNbSimu(), 0., String(), ELoc::SIMU);
-      if (_iptrDN < 0) return false;
+      _colidsDN = getDbin()->addMultiColumns(
+        VectorString(), 0., VectorDouble(), ERole::SIMU, getNbSimu(), false,
+        false, 0, 0, _ngrftot);
+      if (_colidsDN.empty()) return false;
     }
 
     /* Non-conditional gaussian simulations at target points */
-    _iptrRN = getDbout()->addColumnsByConstant(
-      _ngrftot, getNbSimu(), 0., String(), ELoc::SIMU);
-    if (_iptrRN < 0) return false;
+    _colidsRN = getDbout()->addMultiColumns(
+      VectorString(), 0., VectorDouble(), ERole::SIMU, getNbSimu(), false,
+      false, 0, 0, _ngrftot);
+    if (_colidsRN.empty()) return false;
 
     if (_flagCond)
     {
       /* Lower bound at input data points */
-      auto iptrl =
-        getDbin()->addColumnsByConstant(_ngrftot, 1, 0., String(), ELoc::L);
-      if (iptrl < 0) return false;
+      auto colids_L = getDbin()->addMultiColumns(
+        VectorString(), 0., VectorDouble(), ERole::L, 1, false, false, 0, 0,
+        _ngrftot);
+      if (colids_L.empty()) return false;
 
       /* Upper bound at input data points */
-      auto iptru =
-        getDbin()->addColumnsByConstant(_ngrftot, 1, 0., String(), ELoc::U);
-      if (iptru < 0) return false;
+      auto colids_U = getDbin()->addMultiColumns(
+        VectorString(), 0., VectorDouble(), ERole::U, 1, false, false, 0, 0,
+        _ngrftot);
+      if (colids_U.empty()) return false;
     }
     return true;
   }
@@ -591,46 +599,40 @@ namespace gstlrn
     /* Free the temporary variables */
     _cleanVariableDb(2);
 
-    // _renameVariable(
-    //   2, VectorString(), ELoc::Z, 1, _iattOut, String(), getNbSimu());
-
     auto namconv = getNamingConvention();
     if (getDbout() != nullptr)
     {
-      if (!_keep(RESULT, TYPE_PROP) && _iptrRP >= 0)
+      if (!_keep(RESULT, TYPE_PROP) && !_colidsRP.empty())
         getDbout()->deleteColumns(ERole::P);
       else
-        namconv.setOutput(
-          VectorString(), 0, getDbout(), _iptrRP, "Props", _nfactot, false);
+        namconv.setMultiColumns(
+          getDbout(), _colidsRP, "Props", VectorString(), 0, false);
 
-      if (!_keep(RESULT, TYPE_GAUS) && _iptrRN >= 0)
+      if (!_keep(RESULT, TYPE_GAUS) && !_colidsRN.empty())
         getDbout()->deleteColumns(ERole::SIMU);
       else
-        namconv.setOutput(
-          VectorString(), 0, getDbout(), _iptrRN, "Gaus", _ngrftot, false);
+        namconv.setMultiColumns(
+          getDbout(), _colidsRN, "Gaus", VectorString(), 0, false);
 
-      if (!_keep(RESULT, TYPE_FACIES) && _iptrRF >= 0)
+      if (!_keep(RESULT, TYPE_FACIES) && !_colidsRF.empty())
         getDbout()->deleteColumns(ERole::FACIES);
       else
-        namconv.setOutput(
-          VectorString(), 0, getDbout(), _iptrRF, String(), _numberPGS);
+        namconv.setMultiColumns(getDbout(), _colidsRF);
     }
 
     if (isConditional())
     {
-      if (!_keep(DATA, TYPE_GAUS) && _iptrDN >= 0)
+      if (!_keep(DATA, TYPE_GAUS) && !_colidsDN.empty())
         getDbin()->deleteColumns(ERole::SIMU);
       else
-        namconv.setOutput(
-          VectorString(), 0, getDbin(), _iptrDN, "Gaus", _ngrftot * getNbSimu(),
-          false);
+        namconv.setMultiColumns(
+          getDbin(), _colidsDN, "Gaus", VectorString(), 0, false);
 
-      if (!_keep(DATA, TYPE_FACIES) && _iptrDF >= 0)
+      if (!_keep(DATA, TYPE_FACIES) && !_colidsDF.empty())
         getDbin()->deleteColumns(ERole::FACIES);
       else
-        namconv.setOutput(
-          VectorString(), 0, getDbin(), _iptrDF, String(),
-          _numberPGS * getNbSimu(), false);
+        namconv.setMultiColumns(
+          getDbin(), _colidsDF, String(), VectorString(), 0, false);
 
       getDbin()->deleteColumns(ERole::GAUSFAC);
       getDbin()->deleteColumns(ERole::L);

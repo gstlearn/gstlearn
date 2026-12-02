@@ -457,153 +457,6 @@ namespace gstlrn
     return 0;
   }
 
-  /****************************************************************************/
-  /*!
-   **  Copy a set of variables from a grid Db to another grid Db
-   **
-   ** \return  Error return code
-   **
-   ** \param[in]  db1     Input Grid Db structure
-   ** \param[in]  db2     Output Grid Db structure
-   ** \param[in]  ind1    Vector of indices in the first Db
-   ** \param[in]  ind2    Vector of indices in the second Db
-   ** \param[in]  ncol    Number of variables to be copied
-   ** \param[in]  cols    Array of input variable columns
-   **
-   *****************************************************************************/
-  Id db_grid_copy(
-    DbGrid* db1,
-    DbGrid* db2,
-    const Id* ind1,
-    const Id* ind2,
-    Id ncol,
-    const Id* cols)
-  {
-    /* Set the constant indices in the input Grid Db */
-
-    Id ndim1 = db1->getNDim();
-    VectorInt iwork1(ndim1);
-    for (Id idim = 0; idim < ndim1; idim++) iwork1[idim] = ind1[idim] - 1;
-
-    /* Set the variable index to 1 only for subsequent test */
-
-    Id ndim2 = db2->getNDim();
-    for (Id idim = 0; idim < ndim2; idim++)
-      if (ind2[idim] != 0) iwork1[ind2[idim] - 1] = 1;
-    for (Id idim = 0; idim < ndim1; idim++)
-    {
-      if (iwork1[idim] < 0 || iwork1[idim] >= db1->getNX(idim))
-      {
-        messerr("The index %d of the input Grid Db is not assigned", idim);
-        messerr("Copy operation is cancelled");
-        return 1;
-      }
-    }
-
-    /* Add the variables */
-
-    Id iptr = db2->addColumnsByConstant(ncol, 1, TEST);
-
-    /* Loop on the output grid Db */
-
-    for (Id iech = 0; iech < db2->getNSample(); iech++)
-    {
-
-      /* Find the indices of the target grid node */
-
-      db2->rankToIndice(iech, iwork1);
-      for (Id idim = 0; idim < db2->getNDim(); idim++)
-      {
-        if (ind2[idim] > 0)
-          iwork1[ind2[idim] - 1] = iwork1[idim];
-        else
-          iwork1[-ind2[idim] - 1] = db2->getNX(idim) - iwork1[idim] - 1;
-      }
-
-      /* Restrain the indices to the extension of the first Grid Db */
-
-      for (Id idim = 0; idim < db1->getNDim(); idim++)
-      {
-        Id indice = iwork1[idim];
-        if (FFFF(indice)) messageAbort("This error should not happen");
-        if (indice < 0) indice = 0;
-        if (indice >= db1->getNX(idim)) indice = db1->getNX(idim) - 1;
-        iwork1[idim] = indice;
-      }
-
-      /* Convert into absolute index */
-
-      Id jech = db1->indiceToRank(iwork1);
-
-      /* Loop on the variables to be copied */
-
-      for (Id icol = 0; icol < ncol; icol++)
-        db2->setValue(
-          db2->fromUID(iptr + icol), iech,
-          db1->getValue(db1->fromUID(cols[icol]), jech));
-    }
-
-    return 0;
-  }
-
-  /****************************************************************************/
-  /*!
-   **  Copy one variable from a grid Db to another grid Db
-   **
-   ** \return  Error return code
-   **
-   ** \param[in]  db1     Input Grid Db structure
-   ** \param[in]  iatt1   Rank of the attribute in Db1
-   ** \param[in]  db2     Output Grid Db structure
-   ** \param[in]  iatt2   Rank of the attribute in Db2
-   ** \param[in]  mode    1 for dilation; -1 for compression
-   ** \param[in]  nshift  Vector of dilation/compression defined in cell
-   *number
-   **                     along each space direction
-   **
-   *****************************************************************************/
-  Id db_grid_copy_dilate(
-    DbGrid* db1,
-    Id iatt1,
-    DbGrid* db2,
-    Id iatt2,
-    Id mode,
-    const Id* nshift)
-  {
-    double value;
-
-    /* Initializations */
-
-    Id ndim = db1->getNDim();
-    VectorInt indg(ndim);
-
-    /* Check that the grids are compatible */
-
-    if (!db1->hasSameDimension(db2)) return 1;
-    if (!db1->isGrid() || !db2->isGrid())
-    {
-      messerr("The function 'db_grid_copy_dilate' requires two grid Dbs");
-      return 1;
-    }
-
-    /* Loop on the samples of the second Db */
-
-    for (Id iech2 = 0; iech2 < db2->getNSample(); iech2++)
-    {
-      db2->rankToIndice(iech2, indg);
-      for (Id idim = 0; idim < ndim; idim++) indg[idim] += mode * nshift[idim];
-      Id iech1 = db1->indiceToRank(indg);
-
-      if (iech1 < 0)
-        value = TEST;
-      else
-        value = db1->getValue(db1->fromUID(iatt1), iech1);
-
-      db2->setValue(db2->fromUID(iatt2), iech2, value);
-    }
-    return 0;
-  }
-
   /*****************************************************************************/
   /*!
    **  Returns the rank of the closest isolated point
@@ -1019,9 +872,9 @@ namespace gstlrn
 
     /* Allocate the variables */
 
-    Id iptr = dbgrid->addColumnsByConstant(nclass, 1, 0.);
-    if (iptr < 0) return 1;
-    dbgrid->setLocatorsByUIDRange(nclass, iptr, ELoc::P, 0);
+    auto colids = dbgrid->addEmptyColumns(VectorString(), 0., 0, nclass);
+    if (colids.empty()) return 1;
+    dbgrid->setLocatorsByUIDRange(nclass, getUIDFromColIDs(colids), ELoc::P, 0);
 
     /* Loop on the samples of the input data Db */
 
@@ -1085,55 +938,6 @@ namespace gstlrn
 
     *nclout = nclass;
     return 0;
-  }
-
-  /****************************************************************************/
-  /*!
-   **  Merge a set of variables in a Db
-   **
-   ** \return  Error return code
-   **
-   ** \param[in]  db      Db structure
-   ** \param[in]  ncol    Number of variables to be merged
-   ** \param[in]  cols    Array of input variable columns
-   **
-   *****************************************************************************/
-  Id db_merge(Db* db, Id ncol, const Id* cols)
-  {
-    Id iptr, iech, icol;
-    double value = TEST;
-
-    /* Preliminary check */
-
-    if (ncol < 1)
-    {
-      messerr("This procedure requires at least one variable to be merged");
-      return (1);
-    }
-
-    /* Add the new variable */
-
-    iptr = db->addColumnsByConstant(1, 1, TEST);
-
-    /* Loop on the samples */
-
-    for (iech = 0; iech < db->getNSample(); iech++)
-    {
-
-      /* Loop on the other variables until a defined value is found */
-
-      for (icol = 0; icol < ncol; icol++)
-      {
-        value = db->getValue(db->fromUID(cols[icol]), iech);
-        if (!FFFF(value)) break;
-      }
-
-      /* Save the current value */
-
-      db->setValue(db->fromUID(iptr), iech, value);
-    }
-
-    return (0);
   }
 
   /****************************************************************************/
@@ -1691,26 +1495,25 @@ namespace gstlrn
     double vmin,
     double vmax)
   {
-    DbGrid* ss_grid;
-    Id error, ndim, nech, flag_refuse, isel, icopy, iech;
+    Id flag_refuse, iech;
     Id mini, maxi, ecart, size;
     double value, retval;
-    VectorInt nx;
-    VectorDouble x0;
 
     // Initializations */
 
-    error = 1;
-    ss_grid = nullptr;
+    Id error = 1;
+    DbGrid* ss_grid = nullptr;
 
     // Core allocation
 
-    nech = db_grid->getNSample();
-    ndim = db_grid->getNDim();
+    Id nech = db_grid->getNSample();
+    Id ndim = db_grid->getNDim();
     VectorInt indcur(ndim);
     VectorInt indmin(ndim, nech);
     VectorInt indmax(ndim, -1);
     VectorDouble coor(ndim, 0.);
+    VectorInt nx;
+    VectorDouble x0;
 
     // Loop on the input grid
 
@@ -1786,7 +1589,8 @@ namespace gstlrn
 
     if (flag_sel)
     {
-      isel = ss_grid->addColumnsByConstant(1, 1, 0., String(), ELoc::SEL);
+      auto colid_isel =
+        ss_grid->addOneColumn("Selection", 0., VectorDouble(), ERole::SEL);
       for (Id i = 0; i < ss_grid->getNSample(); i++)
       {
         ss_grid->rankToIndice(i, indcur);
@@ -1794,7 +1598,7 @@ namespace gstlrn
         iech = db_grid->indiceToRank(indcur);
         value = db_grid->getValue(db_grid->fromUID(iptr), iech);
         retval = (value >= vmin && value < vmax);
-        ss_grid->setValue(ss_grid->fromUID(isel), i, retval);
+        ss_grid->setValue(colid_isel, i, retval);
       }
     }
 
@@ -1802,7 +1606,8 @@ namespace gstlrn
 
     if (flag_copy)
     {
-      icopy = ss_grid->addColumnsByConstant(1, 1, 0., String(), ELoc::SEL);
+      auto colid_icopy =
+        ss_grid->addOneColumn("Copy", 0., VectorDouble(), ERole::SEL);
       for (Id i = 0; i < ss_grid->getNSample(); i++)
       {
         ss_grid->rankToIndice(i, indcur);
@@ -1816,7 +1621,7 @@ namespace gstlrn
           value = db_grid->getValue(db_grid->fromUID(iptr), iech);
           if (value < vmin || value >= vmax) retval = 0.;
         }
-        ss_grid->setValue(ss_grid->fromUID(icopy), i, retval);
+        ss_grid->setValue(colid_icopy, i, retval);
       }
     }
 

@@ -28,7 +28,7 @@ namespace gstlrn
     , _useExtD(useExtD)
     , _nvar(0)
     , _nExtD(0)
-    , _iptrSel(-1)
+    , _colidSel()
     , _iptrZ()
     , _iptrVerr()
     , _iptrExtD()
@@ -46,8 +46,10 @@ namespace gstlrn
     _index.resize(_nvar);
 
     // Column index for selection (if 'useSel' and if present)
-    _iptrSel =
-      (_useSel && _db->hasLocator(ELoc::SEL)) ? _db->getColIdx(ERole::SEL) : -1;
+    if (_useSel && _db->hasLocator(ELoc::SEL))
+      _colidSel = _db->getColumnIndex(ERole::SEL);
+    else
+      _colidSel = ColID();
 
     // Column indices for variables (if 'useZ' and if present)
     _iptrZ = VectorInt();
@@ -55,7 +57,7 @@ namespace gstlrn
     {
       _iptrZ.resize(_nvar);
       for (Id ivar = 0; ivar < _nvar; ivar++)
-        _iptrZ[ivar] = _db->getColIdx(RoleID(ERole::Z, ivar));
+        _iptrZ[ivar] = _db->getColumnIndex(RoleID(ERole::Z, ivar));
     }
 
     // Column indices for variance of measurement error (if 'useVerr' and if present)
@@ -64,7 +66,7 @@ namespace gstlrn
     {
       _iptrVerr.resize(_nvar);
       for (Id ivar = 0; ivar < _nvar; ivar++)
-        _iptrVerr[ivar] = _db->getColIdx(RoleID(ERole::V, ivar));
+        _iptrVerr[ivar] = _db->getColumnIndex(RoleID(ERole::V, ivar));
     }
 
     // Column indices for external drifts (if 'useExtD' and if present)
@@ -75,7 +77,7 @@ namespace gstlrn
       _nExtD = _db->getNLoc(ELoc::F);
       _iptrExtD.resize(_nExtD);
       for (Id iext = 0; iext < _nExtD; iext++)
-        _iptrExtD[iext] = _db->getColIdx(RoleID(ERole::F, iext));
+        _iptrExtD[iext] = _db->getColumnIndex(RoleID(ERole::F, iext));
     }
     _initElligible();
   }
@@ -94,9 +96,9 @@ namespace gstlrn
       {
         if (!_elligible.getValue(ivar, iabs)) continue;
         // Check against a possible selection
-        if (_iptrSel >= 0)
+        if (!_colidSel.empty())
         {
-          value = _db->getValue(_iptrSel, static_cast<Id>(iabs));
+          value = _db->getValue(_colidSel, static_cast<Id>(iabs));
           if (value <= 0)
           {
             _elligible.setValue(ivar, iabs, false);
@@ -152,7 +154,7 @@ namespace gstlrn
     , _useExtD(r._useExtD)
     , _nvar(r._nvar)
     , _nExtD(r._nExtD)
-    , _iptrSel(r._iptrSel)
+    , _colidSel(r._colidSel)
     , _iptrZ(r._iptrZ)
     , _iptrVerr(r._iptrVerr)
     , _iptrExtD(r._iptrExtD)
@@ -175,7 +177,7 @@ namespace gstlrn
       _useExtD = r._useExtD;
       _nvar = r._nvar;
       _nExtD = r._nExtD;
-      _iptrSel = r._iptrSel;
+      _colidSel = r._colidSel;
       _iptrZ = r._iptrZ;
       _iptrVerr = r._iptrVerr;
       _iptrExtD = r._iptrExtD;

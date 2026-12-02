@@ -58,7 +58,7 @@ namespace gstlrn
 
   private:
     bool _verbose;
-    Id _iattOut;
+    ColIDs _colidsOut;
     SimuSubstitutionParam _subparam;
     std::vector<Plane> _planes;
   };

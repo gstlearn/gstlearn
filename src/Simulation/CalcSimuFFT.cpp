@@ -475,7 +475,7 @@ namespace gstlrn
    *****************************************************************************/
   bool CalcSimuFFT::_simulate(Id isimu)
   {
-    DECLARE_UNUSED(isimu);
+    law_set_random_seed(getSeedPerSimu(isimu));
 
     for (Id i = 0; i < _sizes_alloc; i++) _u[i] = _cmat[i] * law_gaussian();
     for (Id i = 0; i < _sizes_alloc; i++) _v[i] = _cmat[i] * law_gaussian();

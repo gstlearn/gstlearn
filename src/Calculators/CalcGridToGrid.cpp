@@ -20,11 +20,11 @@ namespace gstlrn
 
   CalcGridToGrid::CalcGridToGrid()
     : ACalcDbToDb()
-    , _iattOut(-1)
+    , _colidsOut()
     , _flagCopy(false)
     , _flagExpand(false)
     , _flagShrink(false)
-    , _iattAux(-1)
+    , _colidsAux()
     , _flagInter(false)
     , _nameTops()
     , _nameBots()
@@ -143,13 +143,13 @@ namespace gstlrn
     if (!ACalcDbToDb::_preprocess()) return false;
 
     // Number of variables
-    _iattOut = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
-    if (_iattOut < 0) return false;
+    _colidsOut = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
+    if (_colidsOut.empty()) return false;
 
     if (_flagShrink)
     {
-      _iattAux = _addVariableDb(2, 2, ELoc::UNDEFINED, 0, 1, 1, 0.);
-      if (_iattAux < 0) return false;
+      _colidsAux = _addVariableDb(2, 2, ELoc::UNDEFINED, 0, 1, 1, 0.);
+      if (_colidsAux.empty()) return false;
     }
     return true;
   }
@@ -159,7 +159,7 @@ namespace gstlrn
     /* Free the temporary variables */
     _cleanVariableDb(2);
 
-    _renameVariable(2, VectorString(), ELoc::Z, 1, _iattOut, String(), 1);
+    _renameVariable(2, _colidsOut, VectorString(), ELoc::Z, String());
     return true;
   }
 
@@ -270,7 +270,7 @@ namespace gstlrn
     {
       if (!getDbin()->isActive(iech)) continue;
       double value = getDbin()->getValue(RoleID(ERole::Z, 0), iech);
-      getDbout()->setValue(getDbout()->fromUID(_iattOut), iech, value);
+      getDbout()->setValue(_colidsOut[0], iech, value);
     }
     return true;
   }
@@ -290,7 +290,7 @@ namespace gstlrn
       _reduceIndices(indgOut, indgIn);
       Id iech_in = getGridin()->indiceToRank(indgIn);
       double value = getDbin()->getValue(RoleID(ERole::Z, 0), iech_in);
-      getDbout()->setValue(getDbout()->fromUID(_iattOut), iech_out, value);
+      getDbout()->setValue(_colidsOut[0], iech_out, value);
     }
     return true;
   }
@@ -312,28 +312,24 @@ namespace gstlrn
       double value = getDbout()->getValue(RoleID(ERole::Z, 0), iech_out);
       if (!FFFF(value))
       {
-        value += getDbout()->getValue(getDbout()->fromUID(_iattOut), iech_out);
-        getDbout()->setValue(getDbout()->fromUID(_iattOut), iech_out, value);
-        double count =
-          getDbout()->getValue(getDbout()->fromUID(_iattAux), iech_out);
-        getDbout()->setValue(
-          getDbout()->fromUID(_iattAux), iech_out, count + 1.);
+        value += getDbout()->getValue(_colidsOut[0], iech_out);
+        getDbout()->setValue(_colidsOut[0], iech_out, value);
+        double count = getDbout()->getValue(_colidsAux[0], iech_out);
+        getDbout()->setValue(_colidsAux[0], iech_out, count + 1.);
       }
     }
 
     // Normalization
     for (Id iech_out = 0; iech_out < getDbout()->getNSample(true); iech_out++)
     {
-      double ratio =
-        getDbout()->getValue(getDbout()->fromUID(_iattAux), iech_out);
+      double ratio = getDbout()->getValue(_colidsAux[0], iech_out);
       if (ratio > 0.)
       {
-        double value =
-          getDbout()->getValue(getDbout()->fromUID(_iattOut), iech_out) / ratio;
-        getDbout()->setValue(getDbout()->fromUID(_iattOut), iech_out, value);
+        double value = getDbout()->getValue(_colidsOut[0], iech_out) / ratio;
+        getDbout()->setValue(_colidsOut[0], iech_out, value);
       }
       else
-        getDbout()->setValue(getDbout()->fromUID(_iattOut), iech_out, TEST);
+        getDbout()->setValue(_colidsOut[0], iech_out, TEST);
     }
     return true;
   }
@@ -374,7 +370,7 @@ namespace gstlrn
         double valBot = getDbin()->getValue(RoleID(ERole::Z, 1), iech_in);
         value = _interpolate(nvar, valTop, valBot, coorTop, coorBot, coorOut);
       }
-      getDbout()->setValue(getDbout()->fromUID(_iattOut), iech_out, value);
+      getDbout()->setValue(_colidsOut[0], iech_out, value);
     }
     return true;
   }

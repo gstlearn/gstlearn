@@ -39,10 +39,10 @@ namespace gstlrn
     , AStringable()
     , _verbose(verbose)
     , _showFluid(false)
-    , _iptrStatFluid(-1)
-    , _iptrStatCork(-1)
-    , _iptrFluid(-1)
-    , _iptrDate(-1)
+    , _colidsStatFluid()
+    , _colidsStatCork()
+    , _colidsFluid()
+    , _colidsDate()
     , _niter(niter)
     , _nfacies(nfacies)
     , _nfluids(nfluids)
@@ -665,7 +665,7 @@ namespace gstlrn
   {
     double value = (isNA(idate)) ? TEST : idate;
     auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
-    dbgrid->setValue(dbgrid->fromUID(_iptrDate), iech, value);
+    dbgrid->setValue(_colidsDate[0], iech, value);
   }
 
   /*****************************************************************************/
@@ -877,17 +877,14 @@ namespace gstlrn
 
       auto ifluid = _getFLUID(iech);
       if (ifluid > 0)
-        dbgrid->updValue(
-          dbgrid->fromUID(_iptrStatFluid + ifluid - 1), iech, EOperator::ADD,
-          1);
+        dbgrid->updValue(_colidsStatFluid[ifluid - 1], iech, EOperator::ADD, 1);
 
       /* Update the Cork statistics */
 
       Id ifacies =
         static_cast<Id>(dbgrid->getValue(dbgrid->fromUID(_indFacies), iech));
       if (ifacies < 0)
-        dbgrid->updValue(
-          dbgrid->fromUID(_iptrStatCork), iech, EOperator::ADD, 1);
+        dbgrid->updValue(_colidsStatCork[0], iech, EOperator::ADD, 1);
     }
   }
 
@@ -963,13 +960,13 @@ namespace gstlrn
 
       for (Id ifluid = 0; ifluid < _nfluids; ifluid++)
         dbgrid->updValue(
-          dbgrid->fromUID(_iptrStatFluid + ifluid), iech, EOperator::DIVIDE,
+          _colidsStatFluid[ifluid], iech, EOperator::DIVIDE,
           static_cast<double>(niter));
 
       /* Update the Cork statistics */
 
       dbgrid->updValue(
-        dbgrid->fromUID(_iptrStatCork), iech, EOperator::DIVIDE,
+        _colidsStatCork[0], iech, EOperator::DIVIDE,
         static_cast<double>(niter));
     }
   }
@@ -1028,19 +1025,19 @@ namespace gstlrn
 
     if (_niter > 1)
     {
-      _iptrStatFluid =
+      _colidsStatFluid =
         _addVariableDb(2, 1, ELoc::UNDEFINED, 0, _nfluids, 1, 0.);
-      if (_iptrStatFluid < 0) return false;
-      _iptrStatCork = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
-      if (_iptrStatCork < 0) return false;
+      if (_colidsStatFluid.empty()) return false;
+      _colidsStatCork = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
+      if (_colidsStatCork.empty()) return false;
     }
 
     /* Add the attributes for storing the Fluid and Data informations */
 
-    _iptrFluid = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
-    if (_iptrFluid < 0) return false;
-    _iptrDate = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, TEST);
-    return (_iptrDate >= 0);
+    _colidsFluid = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, 0.);
+    if (_colidsFluid.empty()) return false;
+    _colidsDate = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, 1, 1, TEST);
+    return (!_colidsDate.empty());
   }
 
   bool CalcSimuEden::_run()
@@ -1055,16 +1052,16 @@ namespace gstlrn
     /* Free the temporary variables */
     _cleanVariableDb(2);
 
-    if (_iptrStatFluid >= 0)
+    if (!_colidsStatFluid.empty())
       _renameVariable(
-        2, VectorString(), ELoc::Z, 1, _iptrStatFluid, "Stat_Fluid", _niter);
-    if (_iptrStatCork >= 0)
+        2, _colidsStatFluid, VectorString(), ELoc::Z, "Stat_Fluid", _niter);
+    if (!_colidsStatCork.empty())
       _renameVariable(
-        2, VectorString(), ELoc::Z, 1, _iptrStatCork, "Stat_Cork", _niter);
-    if (_iptrFluid)
-      _renameVariable(2, VectorString(), ELoc::Z, 1, _iptrFluid, "Fluid", 1);
-    if (_iptrDate)
-      _renameVariable(2, VectorString(), ELoc::Z, 1, _iptrDate, "Date", 1);
+        2, _colidsStatCork, VectorString(), ELoc::Z, "Stat_Cork", _niter);
+    if (!_colidsFluid.empty())
+      _renameVariable(2, _colidsFluid, VectorString(), ELoc::Z, "Fluid");
+    if (!_colidsDate.empty())
+      _renameVariable(2, _colidsDate, VectorString(), ELoc::Z, "Date");
     return true;
   }
 

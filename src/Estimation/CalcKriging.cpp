@@ -10,6 +10,7 @@
 /******************************************************************************/
 #include "Estimation/CalcKriging.hpp"
 #include "Basic/OptDbg.hpp"
+#include "DataBase/ColID.hpp"
 #include "Db/Db.hpp"
 #include "Db/DbGrid.hpp"
 #include "Estimation/CalcKrigingSimpleCase.hpp"
@@ -43,10 +44,10 @@ namespace gstlrn
     , _flagXvalidVarZ(0)
     , _flagNeighOnly(false)
     , _nbNeigh(5)
-    , _iptrEst(-1)
-    , _iptrStd(-1)
-    , _iptrVarZ(-1)
-    , _iptrNeigh(-1)
+    , _colidsEst()
+    , _colidsStd()
+    , _colidsVarZ()
+    , _colidsNeigh()
   {
   }
 
@@ -87,27 +88,27 @@ namespace gstlrn
 
     if (_flagEst)
     {
-      _iptrEst =
+      _colidsEst =
         _addVariableDb(2, status, ELoc::UNDEFINED, 0, _getNVar(), 1, TEST);
-      if (_iptrEst < 0) return false;
+      if (_colidsEst.empty()) return false;
     }
     if (_flagStd)
     {
-      _iptrStd =
+      _colidsStd =
         _addVariableDb(2, status, ELoc::UNDEFINED, 0, _getNVar(), 1, TEST);
-      if (_iptrStd < 0) return false;
+      if (_colidsStd.empty()) return false;
     }
     if (_flagVarZ)
     {
-      _iptrVarZ =
+      _colidsVarZ =
         _addVariableDb(2, status, ELoc::UNDEFINED, 0, _getNVar(), 1, TEST);
-      if (_iptrVarZ < 0) return false;
+      if (_colidsVarZ.empty()) return false;
     }
     if (_flagNeighOnly)
     {
-      _iptrNeigh =
+      _colidsNeigh =
         _addVariableDb(2, status, ELoc::UNDEFINED, 0, _nbNeigh, 1, TEST);
-      if (_iptrNeigh < 0) return false;
+      if (_colidsNeigh.empty()) return false;
     }
 
     // Centering the Data (for DGM only)
@@ -132,44 +133,43 @@ namespace gstlrn
     /* Free the temporary variables */
     _cleanVariableDb(2);
 
-    auto nvar = _getNVar();
     if (_flagXvalid)
     {
       if (_flagXvalidStd > 0)
         _renameVariable(
-          2, VectorString(), ELoc::Z, nvar, _iptrStd, "stderr", 1, false);
+          2, _colidsStd, VectorString(), ELoc::Z, "stderr", 1, false);
       else if (_flagXvalidStd < 0)
         _renameVariable(
-          2, VectorString(), ELoc::Z, nvar, _iptrStd, "stdev", 1, false);
+          2, _colidsStd, VectorString(), ELoc::Z, "stdev", 1, false);
 
       if (_flagXvalidEst > 0)
-        _renameVariable(
-          2, VectorString(), ELoc::Z, nvar, _iptrEst, "esterr", 1);
+        _renameVariable(2, _colidsEst, VectorString(), ELoc::Z, "esterr", 1);
       else if (_flagXvalidEst < 0)
-        _renameVariable(2, VectorString(), ELoc::Z, nvar, _iptrEst, "estim", 1);
+        _renameVariable(2, _colidsEst, VectorString(), ELoc::Z, "estim", 1);
 
       if (_flagXvalidVarZ != 0)
-        _renameVariable(2, VectorString(), ELoc::Z, nvar, _iptrVarZ, "varz", 1);
+        _renameVariable(2, _colidsVarZ, VectorString(), ELoc::Z, "varz", 1);
     }
     else if (_flagNeighOnly)
     {
-      _renameVariable(2, VectorString(), ELoc::Z, 1, _iptrNeigh, "Number", 1);
       _renameVariable(
-        2, VectorString(), ELoc::Z, 1, _iptrNeigh + 1, "MaxDist", 1);
+        2, {_colidsNeigh[0]}, VectorString(), ELoc::Z, "Number", 1);
       _renameVariable(
-        2, VectorString(), ELoc::Z, 1, _iptrNeigh + 2, "MinDist", 1);
+        2, {_colidsNeigh[1]}, VectorString(), ELoc::Z, "MaxDist", 1);
       _renameVariable(
-        2, VectorString(), ELoc::Z, 1, _iptrNeigh + 3, "NbNESect", 1);
+        2, {_colidsNeigh[2]}, VectorString(), ELoc::Z, "MinDist", 1);
       _renameVariable(
-        2, VectorString(), ELoc::Z, 1, _iptrNeigh + 4, "NbCESect", 1);
+        2, {_colidsNeigh[3]}, VectorString(), ELoc::Z, "NbNESect", 1);
+      _renameVariable(
+        2, {_colidsNeigh[4]}, VectorString(), ELoc::Z, "NbCESect", 1);
     }
     else if (getKrigopt().hasFlagDGM())
     {
       if (!_nameCoord.empty()) getDbin()->setLocators(_nameCoord, ELoc::X, 0);
 
-      _renameVariable(2, VectorString(), ELoc::Z, nvar, _iptrVarZ, "varz", 1);
-      _renameVariable(2, VectorString(), ELoc::Z, nvar, _iptrStd, "stdev", 1);
-      _renameVariable(2, VectorString(), ELoc::Z, nvar, _iptrEst, "estim", 1);
+      _renameVariable(2, _colidsVarZ, VectorString(), ELoc::Z, "varz", 1);
+      _renameVariable(2, _colidsStd, VectorString(), ELoc::Z, "stdev", 1);
+      _renameVariable(2, _colidsEst, VectorString(), ELoc::Z, "estim", 1);
     }
     else
     {
@@ -178,19 +178,16 @@ namespace gstlrn
         // In case of Kriging Test, no output variable should be stored
         if (_iechSingleTarget < 0)
         {
-          _renameVariable(
-            2, VectorString(), ELoc::Z, nvar, _iptrVarZ, "varz", 1);
-          _renameVariable(
-            2, VectorString(), ELoc::Z, nvar, _iptrStd, "stdev", 1);
-          _renameVariable(
-            2, VectorString(), ELoc::Z, nvar, _iptrEst, "estim", 1);
+          _renameVariable(2, _colidsVarZ, VectorString(), ELoc::Z, "varz", 1);
+          _renameVariable(2, _colidsStd, VectorString(), ELoc::Z, "stdev", 1);
+          _renameVariable(2, _colidsEst, VectorString(), ELoc::Z, "estim", 1);
         }
       }
       else
       {
-        _renameVariable(2, {"LC"}, ELoc::UNDEFINED, nvar, _iptrVarZ, "varz", 1);
-        _renameVariable(2, {"LC"}, ELoc::UNDEFINED, nvar, _iptrStd, "stdev", 1);
-        _renameVariable(2, {"LC"}, ELoc::UNDEFINED, nvar, _iptrEst, "estim", 1);
+        _renameVariable(2, _colidsVarZ, {"LC"}, ELoc::UNDEFINED, "varz", 1);
+        _renameVariable(2, _colidsStd, {"LC"}, ELoc::UNDEFINED, "stdev", 1);
+        _renameVariable(2, _colidsEst, {"LC"}, ELoc::UNDEFINED, "estim", 1);
       }
     }
 
@@ -233,7 +230,7 @@ namespace gstlrn
     Id nvar = _getNVar();
     Id nech = _ktest.nech;
     auto names = getDbin()->getNames(ERole::Z);
-    auto iuid = getDbin()->addColumnsByConstant(nvar * nvar, 1, TEST, "Weight");
+    auto colids = getDbin()->addEmptyColumns({"Weight"}, TEST, 0, nvar * nvar);
 
     // Loop on the variables
     for (Id ivar = 0; ivar < nvar; ++ivar)
@@ -251,11 +248,11 @@ namespace gstlrn
           if (FFFF(value)) continue;
 
           getDbin()->setValue(
-            getDbin()->fromUID(iuid + jvar + nvar * ivar), jech,
+            colids[jvar + nvar * ivar], jech,
             100. * _ktest.wgt.getValue(lec++, ivar));
         }
     }
-    namconv.setOutput(names, nvar, getDbin(), iuid, String(), nvar, false);
+    namconv.setMultiColumns(getDbin(), colids, "", names);
   }
 
   /****************************************************************************/
@@ -269,7 +266,7 @@ namespace gstlrn
   {
     KrigingSystem ksys(
       getDbin(), getDbout(), getModelGeneric(), getNeigh(), getKrigopt());
-    if (ksys.updKrigOptEstim(_iptrEst, _iptrStd, _iptrVarZ)) return false;
+    if (ksys.updKrigOptEstim(_colidsEst, _colidsStd, _colidsVarZ)) return false;
     if (_flagBayes)
     {
       ksys.setKrigOptBayes(true);
@@ -287,7 +284,7 @@ namespace gstlrn
     }
     if (_flagNeighOnly)
     {
-      if (ksys.updKrigOptNeighOnly(_iptrNeigh)) return false;
+      if (ksys.updKrigOptNeighOnly(_colidsNeigh)) return false;
     }
     if (!ksys.isReady()) return false;
 

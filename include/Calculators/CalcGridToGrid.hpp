@@ -67,11 +67,11 @@ namespace gstlrn
       const VectorDouble& coorOut);
 
   private:
-    Id _iattOut;
+    ColIDs _colidsOut;
     bool _flagCopy;
     bool _flagExpand;
     bool _flagShrink;
-    Id _iattAux;
+    ColIDs _colidsAux;
     bool _flagInter;
     VectorString _nameTops;
     VectorString _nameBots;

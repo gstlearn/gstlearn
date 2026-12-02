@@ -1,6 +1,5 @@
 // Sensitive file ! Keep Order
 
-
 // Global files to be wrapped from C++ library
 // Remind that swig %include doesn't follow #include inclusion.
 // You must cite below each single header file that you want to export!
@@ -12,25 +11,25 @@
 %include Basic/VectorT.hpp
 typedef unsigned char UChar; // Add to allow aliasing Boolean and UChar
 typedef std::string String;  // Add to allow aliasing String and std::string
-%template(VectorTInt)         gstlrn::VectorT< long long >;
-%template(VectorTDouble)      gstlrn::VectorT< double >;
-%template(VectorTFloat)       gstlrn::VectorT< float >;
-%template(VectorBool)         gstlrn::VectorT< UChar >; // See VectorT.hpp
-%template(VectorString)       gstlrn::VectorT< String >;
+%template(VectorTInt)          gstlrn::VectorT< long long >;
+%template(VectorTDouble)       gstlrn::VectorT< double >;
+%template(VectorTFloat)        gstlrn::VectorT< float >;
+%template(VectorBool)          gstlrn::VectorT< UChar >; // See VectorT.hpp
+%template(VectorString)        gstlrn::VectorT< String >;
 
 %include Basic/VectorNumT.hpp
-%template(VectorInt)          gstlrn::VectorNumT< long long >;
-%template(VectorDouble)       gstlrn::VectorNumT< double >;
-%template(VectorFloat)        gstlrn::VectorNumT< float >;
-%template(VectorUChar)        gstlrn::VectorNumT< UChar >;
+%template(VectorInt)           gstlrn::VectorNumT< long long >;
+%template(VectorDouble)        gstlrn::VectorNumT< double >;
+%template(VectorFloat)         gstlrn::VectorNumT< float >;
+%template(VectorUChar)         gstlrn::VectorNumT< UChar >;
 
 %template(VectorTVectorInt)    gstlrn::VectorT< VectorNumT< long long > >;
 %template(VectorTVectorDouble) gstlrn::VectorT< VectorNumT< double > >;
 %template(VectorTVectorFloat)  gstlrn::VectorT< VectorNumT< float > >;
 
-%template(VectorVectorInt)    gstlrn::VectorNumT< VectorNumT< long long > >;
-%template(VectorVectorDouble) gstlrn::VectorNumT< VectorNumT< double > >;
-%template(VectorVectorFloat)  gstlrn::VectorNumT< VectorNumT< float > >;
+%template(VectorVectorInt)     gstlrn::VectorNumT< VectorNumT< long long > >;
+%template(VectorVectorDouble)  gstlrn::VectorNumT< VectorNumT< double > >;
+%template(VectorVectorFloat)   gstlrn::VectorNumT< VectorNumT< float > >;
 
 %include Basic/ICloneable.hpp
 %include Basic/RepeatMacro.hpp

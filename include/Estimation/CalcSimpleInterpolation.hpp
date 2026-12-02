@@ -90,8 +90,8 @@ namespace gstlrn
   private:
     bool _flagEst;
     bool _flagStd;
-    Id _iattEst;
-    Id _iattStd;
+    ColIDs _colidsEst;
+    ColIDs _colidsStd;
     bool _flagMovAve;
     bool _flagMovMed;
     bool _flagInvDist;

@@ -29,9 +29,9 @@ namespace gstlrn
     , _boolparam()
     , _tokens(nullptr)
     , _objlist()
-    , _iptrSimu(-1)
-    , _iptrRank(-1)
-    , _iptrCover(-1)
+    , _colidsSimu()
+    , _colidsRank()
+    , _colidsCover()
   {
   }
 
@@ -61,9 +61,8 @@ namespace gstlrn
   {
     if (!isConditional()) return;
     {
-      auto colid = getDbin()->fromUID(_iptrCover);
       for (Id iech = 0, nech = getDbin()->getNSample(); iech < nech; iech++)
-        getDbin()->setValue(colid, iech, 0);
+        getDbin()->setValue(_colidsCover[0], iech, 0);
     }
   }
 
@@ -97,8 +96,8 @@ namespace gstlrn
     for (Id iobj = 0, nobj = _getNObjects(); iobj < nobj; iobj++)
     {
       _objlist[iobj].projectToGrid(
-        dbout, _iptrSimu, _iptrRank, isimu,
-        static_cast<Id>(_boolparam.getFacies()), iobj + 1);
+        dbout, getUIDFromColIDs(_colidsSimu), getUIDFromColIDs(_colidsRank),
+        isimu, static_cast<Id>(_boolparam.getFacies()), iobj + 1);
     }
   }
 
@@ -147,7 +146,7 @@ namespace gstlrn
       if (BooleanObject::isPore(db, iech)) continue;
 
       // Check if the grain is already covered
-      if (db->getValue(db->fromUID(_iptrCover), iech) > 0) continue;
+      if (db->getValue(_colidsCover[0], iech) > 0) continue;
 
       // Return the index of the grain if it is the one we are looking for
       if (number == rank) return iech;
@@ -229,7 +228,8 @@ namespace gstlrn
       _objlist.push_back(*object);
 
       // Update the coverage
-      draw_more = object->coverageUpdate(dbin, _iptrCover, 1);
+      draw_more =
+        object->coverageUpdate(dbin, getUIDFromColIDs(_colidsCover), 1);
     }
 
     if (getVerbose())
@@ -284,7 +284,7 @@ namespace gstlrn
         _objlist.push_back(*object);
 
         // Update the coverage
-        object->coverageUpdate(dbin, _iptrCover, 1);
+        object->coverageUpdate(dbin, getUIDFromColIDs(_colidsCover), 1);
       }
       else
       {
@@ -346,13 +346,14 @@ namespace gstlrn
     /* Check if the object can be deleted */
 
     BooleanObject& object = _objlist[iref];
-    if (!object.isCompatibleGrainDelete(dbin, _iptrCover)) return false;
+    if (!object.isCompatibleGrainDelete(dbin, getUIDFromColIDs(_colidsCover)))
+      return false;
 
     /* Erase the object from the list*/
     _objlist.erase(_objlist.begin() + iref);
 
     // Update the coverage
-    object.coverageUpdate(dbin, _iptrCover, -1);
+    object.coverageUpdate(dbin, getUIDFromColIDs(_colidsCover), -1);
 
     return true;
   }
@@ -430,25 +431,25 @@ namespace gstlrn
   {
     if (!ACalcSimulation::_preprocess()) return false;
 
-    _iptrCover = -1;
+    _colidsCover.clear();
     if (getDbin() != nullptr)
     {
-      _iptrCover = _addVariableDb(1, 2, ELoc::SIMU, 0, 1, 1, 0.);
-      if (_iptrCover < 0) return false;
+      _colidsCover = _addVariableDb(1, 2, ELoc::SIMU, 0, 1, 1, 0.);
+      if (_colidsCover.empty()) return false;
     }
-    _iptrSimu = -1;
+    _colidsSimu.clear();
     if (_flagSimu)
     {
-      _iptrSimu = _addVariableDb(
+      _colidsSimu = _addVariableDb(
         2, 1, ELoc::SIMU, 0, 1, getNbSimu(), _boolparam.getBackground());
-      if (_iptrSimu < 0) return false;
+      if (_colidsSimu.empty()) return false;
     }
-    _iptrRank = -1;
+    _colidsRank.clear();
     if (_flagRank)
     {
-      _iptrRank = _addVariableDb(
+      _colidsRank = _addVariableDb(
         2, 1, ELoc::SIMU, 0, 1, getNbSimu(), _boolparam.getBackground());
-      if (_iptrRank < 0) return false;
+      if (_colidsRank.empty()) return false;
     }
     return true;
   }
@@ -473,9 +474,8 @@ namespace gstlrn
     /* Free the temporary variables */
     _cleanVariableDb(2);
 
-    _renameVariable(2, VectorString(), ELoc::Z, 1, _iptrSimu, "Facies", 1);
-
-    _renameVariable(2, VectorString(), ELoc::Z, 1, _iptrRank, "Rank", 1);
+    _renameVariable(2, _colidsSimu, VectorString(), ELoc::Z, "Facies");
+    _renameVariable(2, _colidsRank, VectorString(), ELoc::Z, "Rank");
     return true;
   }
 

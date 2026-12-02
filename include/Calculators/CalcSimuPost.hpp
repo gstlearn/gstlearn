@@ -23,6 +23,11 @@
 
 namespace gstlrn
 {
+  /**
+   * @brief This class implements the post-processing of simulation results stored in a database.
+   * It provides functionality for various post-processing operations such as upsampling,
+   * statistics calculation, and result output.
+   */
   class GSTLEARN_EXPORT CalcSimuPost: public ACalcDbToDb
   {
   public:
@@ -110,13 +115,13 @@ namespace gstlrn
     std::vector<EPostStat> _stats;
     VectorString _names;
 
-    mutable Id _iechout;
-    mutable Id _iter;
-    mutable Id _iattOut;
-    mutable Id _niter;
-    mutable Id _nvarOut;
-    mutable VectorInt _nfact;
-    mutable VectorVectorInt _iuids;
+    Id _iechout;
+    Id _iter;
+    ColIDs _colidsOut;
+    Id _niter;
+    Id _nvarOut;
+    VectorInt _nfact;
+    VectorVectorInt _iuids;
   };
 
   GSTLEARN_EXPORT Id simuPost(

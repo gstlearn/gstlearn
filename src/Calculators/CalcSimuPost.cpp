@@ -32,7 +32,7 @@ namespace gstlrn
     , _names()
     , _iechout(0)
     , _iter(-1)
-    , _iattOut(0)
+    , _colidsOut()
     , _niter(0)
     , _nvarOut(0)
     , _nfact()
@@ -127,27 +127,26 @@ namespace gstlrn
     if (!ACalcDbToDb::_preprocess()) return false;
 
     if (_flagUpscale)
-      _iattOut = _addVariableDb(2, 1, ELoc::UNDEFINED, 0, _getNVarout(), 1, 0.);
+      _colidsOut =
+        _addVariableDb(2, 1, ELoc::UNDEFINED, 0, _getNVarout(), 1, 0.);
     else
-      _iattOut = _addVariableDb(1, 1, ELoc::UNDEFINED, 0, _getNVarout(), 1, 0.);
-    if (_iattOut < 0) return false;
-
-    return true;
+      _colidsOut =
+        _addVariableDb(1, 1, ELoc::UNDEFINED, 0, _getNVarout(), 1, 0.);
+    return (!_colidsOut.empty());
   }
 
   bool CalcSimuPost::_postprocess()
   {
     Id ecr = 0;
     for (Id ivar = 0, nvar = _getNEff(); ivar < nvar; ivar++)
-      for (Id istat = 0, nstat = _getNStats(); istat < nstat; istat++)
+      for (Id istat = 0, nstat = _getNStats(); istat < nstat; istat++, ecr++)
       {
         std::ostringstream oper;
         oper << "Var" << ivar + 1 << "." << _stats[istat].getDescr();
         Id whichDb = _flagUpscale ? 2 : 1;
         _renameVariable(
-          whichDb, VectorString(), ELoc::UNDEFINED, 0, _iattOut + ecr,
+          whichDb, {_colidsOut[ecr]}, VectorString(), ELoc::UNDEFINED,
           oper.str(), 1, false);
-        ecr++;
       }
     return true;
   }
@@ -216,8 +215,7 @@ namespace gstlrn
   void CalcSimuPost::_writeOut(Id iech, const VectorDouble& tabout) const
   {
     for (Id ivar = 0; ivar < _getNVarout(); ivar++)
-      getDbout()->setValue(
-        getDbout()->fromUID(_iattOut + ivar), iech, tabout[ivar]);
+      getDbout()->setValue(_colidsOut[ivar], iech, tabout[ivar]);
   }
 
   /**
@@ -569,8 +567,6 @@ namespace gstlrn
       else
         local = _samplesInCellDifferentSpaceDimension();
       if (local.empty()) continue;
-
-      // Modif DR
 
       if (_mustBeChecked(0))
       {

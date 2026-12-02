@@ -34,9 +34,9 @@ namespace gstlrn
     , _flagVarZ(flag_varZ)
     , _nameCoord()
     , _iechSingleTarget(-1)
-    , _iptrEst(-1)
-    , _iptrStd(-1)
-    , _iptrVarZ(-1)
+    , _colidsEst()
+    , _colidsStd()
+    , _colidsVarZ()
   {
   }
 
@@ -75,21 +75,21 @@ namespace gstlrn
 
     if (_flagEst)
     {
-      _iptrEst =
+      _colidsEst =
         _addVariableDb(2, status, ELoc::UNDEFINED, 0, _getNVar(), 1, TEST);
-      if (_iptrEst < 0) return false;
+      if (_colidsEst.empty()) return false;
     }
     if (_flagStd)
     {
-      _iptrStd =
+      _colidsStd =
         _addVariableDb(2, status, ELoc::UNDEFINED, 0, _getNVar(), 1, TEST);
-      if (_iptrStd < 0) return false;
+      if (_colidsStd.empty()) return false;
     }
     if (_flagVarZ)
     {
-      _iptrVarZ =
+      _colidsVarZ =
         _addVariableDb(2, status, ELoc::UNDEFINED, 0, _getNVar(), 1, TEST);
-      if (_iptrVarZ < 0) return false;
+      if (_colidsVarZ.empty()) return false;
     }
 
     return true;
@@ -100,11 +100,9 @@ namespace gstlrn
     /* Free the temporary variables */
     _cleanVariableDb(2);
 
-    auto nvar = _getNVar();
-
-    _renameVariable(2, VectorString(), ELoc::Z, nvar, _iptrVarZ, "varz", 1);
-    _renameVariable(2, VectorString(), ELoc::Z, nvar, _iptrStd, "stdev", 1);
-    _renameVariable(2, VectorString(), ELoc::Z, nvar, _iptrEst, "estim", 1);
+    _renameVariable(2, _colidsVarZ, VectorString(), ELoc::Z, "varz", 1);
+    _renameVariable(2, _colidsStd, VectorString(), ELoc::Z, "stdev", 1);
+    _renameVariable(2, _colidsEst, VectorString(), ELoc::Z, "estim", 1);
 
     return true;
   }
@@ -141,7 +139,7 @@ namespace gstlrn
 
     KrigingSystemSimpleCase ksys(
       getDbin(), getDbout(), getModelGeneric(), getNeigh());
-    if (ksys.updKrigOptEstim(_iptrEst, _iptrStd, _iptrVarZ)) return false;
+    if (ksys.updKrigOptEstim(_colidsEst, _colidsStd, _colidsVarZ)) return false;
     VectorDouble tabwork(getDbin()->getNSample());
     if (!ksys.isReady(tabwork)) return false;
 
