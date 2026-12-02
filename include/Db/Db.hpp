@@ -318,7 +318,7 @@ namespace gstlrn
       Id icase,
       Id nvar);
 
-    /** @addtogroup DB_Add_Column Methods for adding one or several Columns
+    /** @addtogroup DB_Add_Column Methods for adding one or several Columns to a Db
      * \ingroup DB
      *
      * @param name Name assigned to new column (see remarks)
@@ -345,6 +345,7 @@ namespace gstlrn
      *  - Concerning 'nechInit' and 'nvarInit':
      *    When the Data Base already contains some information, the number of samples is known and 'nechInit' is not used.
      *    When the Data Base is empty, 'nechInit' is used to set the number of samples for the new column(s).
+     *  @{
      */
     ColID addOneColumn(
       const String& name = String(),
