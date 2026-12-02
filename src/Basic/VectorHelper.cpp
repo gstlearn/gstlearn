@@ -279,39 +279,46 @@ namespace gstlrn
   VectorDouble
     VectorHelper::quantiles(const VectorDouble& vec, const VectorDouble& probas)
   {
-    Id nproba = static_cast<Id>(probas.size());
-    Id nech = static_cast<Id>(vec.size());
+    const auto nproba = static_cast<Id>(probas.size());
+    const auto nech = static_cast<Id>(vec.size());
     if (nech <= 0 || nproba <= 0) return VectorDouble();
 
-    VectorDouble retval(nproba, TEST);
+    // Sort values once in ascending order before evaluating probabilities
+    const VectorDouble sorted = VH::sort(vec, true);
+    const double* sorted_data = sorted.data();
+    const double* probas_data = probas.data();
 
-    // Sort the data in ascending order
-    VectorDouble sorted = VH::sort(vec, true);
+    const auto dnech = static_cast<double>(nech);
+    const auto last_idx = nech - 1;
+    const double last_val = sorted_data[last_idx];
+
+    // Default to TEST so invalid or negative probabilities remain marked
+    VectorDouble retval(nproba, TEST);
+    double* out_data = retval.data();
 
     for (Id ip = 0; ip < nproba; ip++)
     {
-      double proba = probas[ip];
-      Id rank = static_cast<Id>(proba * static_cast<double>(nech));
+      const double proba = probas_data[ip];
+      if (!(proba >= 0.0)) continue; // Reject negative values and NaNs safely
 
-      double value = TEST;
-      if (rank < 0)
+      const double pos = proba * dnech;
+      const Id rank = static_cast<Id>(pos);
+      if (rank < 0) continue;
+
+      if (rank < last_idx)
       {
-        value = TEST;
-      }
-      else if (rank < nech - 1)
-      {
-        double v1 = sorted[rank];
-        double v2 = sorted[rank + 1];
-        double p1 = static_cast<double>(rank) / static_cast<double>(nech);
-        double p2 = static_cast<double>(1 + rank) / static_cast<double>(nech);
-        value = v1 + (proba - p1) * (v2 - v1) / (p2 - p1);
+        // Linear interpolation between adjacent sorted samples
+        const double frac = pos - static_cast<double>(rank);
+        const double v1 = sorted_data[rank];
+        const double v2 = sorted_data[rank + 1];
+        out_data[ip] = v1 + frac * (v2 - v1);
       }
       else
       {
-        value = sorted[nech - 1];
+        out_data[ip] = last_val;
       }
-      retval[ip] = value;
     }
+
     return retval;
   }
 
