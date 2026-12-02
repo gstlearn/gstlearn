@@ -238,6 +238,13 @@ namespace gstlrn
     return _pointNumber;
   }
 
+  std::optional<std::reference_wrapper<const IProj>>
+    ProjMulti::getProj(Id i, Id j) const
+  {
+    if (i < 0 || i >= _nvariable || j < 0 || j >= _nlatent) return {};
+    return _projs[i][j];
+  }
+
   String ProjMulti::toString(const AStringFormat* /*strfmt*/) const
   {
     std::stringstream sstr;
