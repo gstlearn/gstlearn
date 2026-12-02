@@ -321,8 +321,30 @@ namespace gstlrn
     /** @addtogroup DB_Add_Column Methods for adding one or several Columns
      * \ingroup DB
      *
-     * The added Columns can be dedicated to numerical variables or Selections.
-     *  @{
+     * @param name Name assigned to new column (see remarks)
+     * @param names Names assigned to new columns (see remarks)
+     * @param valinit Initial value for the new column
+     * @param tab Tab of values for the new column
+     * @param roleType Role type for the new column
+     * @param roleIndex Role index for the new column
+     * @param nversion Version number for the new column
+     * @param useSel When TRUE, the contents of 'tab' only concerns the active samples
+     * @param flagRandom When TRUE, the contents of 'tab' is simulated using a Uniform [0,1] distribution
+     * @param seed Seed used for the random number generator (if 'flagRandom' is True)
+     * @param nechInit Number of samples for the new column(s) (see remarks)
+     * @param nvarInit Number of variables for the new column(s)
+     *
+     *  @remarks
+     *  - Concerning 'name' or 'names':
+     *    If 'name' or 'names' is empty, a default name is automatically assigned to the new column(s).
+     *    If the dimension of 'names' does not match the number of variables, 'name' is considered as a radix from which the actual names are elaborated.
+     *  - Concerning 'tab':
+     *    'tab' is an optional argument.
+     *    If 'tab' is not present, all samples of the newly created columns are set to 'valinit'.
+     *    If 'tab' is provided, it contains the information of the new column(s): the sample index varies first, then the version number (if relevant), then the variable index.
+     *  - Concerning 'nechInit' and 'nvarInit':
+     *    When the Data Base already contains some information, the number of samples is known and 'nechInit' is not used.
+     *    When the Data Base is empty, 'nechInit' is used to set the number of samples for the new column(s).
      */
     ColID addOneColumn(
       const String& name = String(),
@@ -489,7 +511,6 @@ namespace gstlrn
       bool cleanSameLocator = false);
 
     ColIDs getColIDs(const MultID& multid) const;
-    ColIDs getColIDsFromUID(Id iuid, Id number = 1) const;
 
     // TODO: still to be upgraded
     void deleteColumnsByUIDRange(Id i_del, Id n_del);

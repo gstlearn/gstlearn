@@ -68,7 +68,6 @@ namespace gstlrn
       Id* iatt_in,
       Id* iatt_out,
       Id* numout);
-    static DbGrid* dbgrid_sampling(DbGrid* dbin, const VectorInt& nmult);
     static Id db_grid1D_fill(
       DbGrid* dbgrid,
       Id mode = 0,

@@ -38,7 +38,7 @@ namespace gstlrn
 
       // Information contained in DbData
       SerializeHDF5::writeValue(colG, "Role", _roleIDs[i].getRole().getValue());
-      SerializeHDF5::writeValue(colG, "Rank", _roleIDs[i].getIndex());
+      SerializeHDF5::writeValue(colG, "Index", _roleIDs[i].getIndex());
 
       // Information contained in DbCol
       if (!_cols[i].serializeH5(colG)) return false;
@@ -53,7 +53,7 @@ namespace gstlrn
 
     Id ncols;
     Id roleValue;
-    Id rank;
+    Id index;
 
     // Read number of columns
     SerializeHDF5::readValue(dbG, "NColumn", ncols);
@@ -67,14 +67,14 @@ namespace gstlrn
 
       // Read DbData information
       SerializeHDF5::readValue(colG, "Role", roleValue);
-      SerializeHDF5::readValue(colG, "Rank", rank);
+      SerializeHDF5::readValue(colG, "Index", index);
 
       // Read DbCol information
       _cols.push_back(DbCol::createEmpty());
 
       if (!_cols.back().deserializeH5(colG)) return false;
 
-      _roleIDs.emplace_back(ERole::fromValue(roleValue), rank);
+      _roleIDs.emplace_back(ERole::fromValue(roleValue), index);
     }
 
     _rebuildRoleMap();
@@ -476,11 +476,11 @@ namespace gstlrn
    *
    * @remark
    * If the Role of the new Column is already present in the already defined ones:
-   * - if the Rank of the new Column matches the one of the old matching Column:
-   *   the Old matching Column is moved to an UNDEFINED Role (and a Rank set to 0).
-   *   the New Column keeps its Role and Rank unchanged
-   * - if the Rank of the new Column does not match the one of the old matching Column,
-   *   this rank is calculated as the largest Rank found in matching Columns incremented by 1.
+   * - if the Index of the new Column matches the one of the old matching Column:
+   *   the Old matching Column is moved to an UNDEFINED Role (and a Index set to 0).
+   *   the New Column keeps its Role and Index unchanged
+   * - if the Index of the new Column does not match the one of the old matching Column,
+   *   this index is calculated as the largest Index found in matching Columns incremented by 1.
    * A safety patch:
    * - If a Column has several versions, the Role cannot be accepted (except for SIMU)
    */
@@ -534,7 +534,7 @@ namespace gstlrn
       // The new Column exists: it is undefined, but was defined previously
       if (wasDefined)
       {
-        // Look for all Columns with same ERole (but possibly different Rank)
+        // Look for all Columns with same ERole (but possibly different Index)
         for (Id icol = 0; icol < ncol; icol++)
         {
           if (icol == columnIndex0) continue;
@@ -544,7 +544,7 @@ namespace gstlrn
           auto curIndex = _roleIDs[icol].getIndex();
           if (curIndex > oldIndex)
           {
-            // Same role and a larger rank already exists: decrease the index of the old Column by one
+            // Same role and a larger Index already exists: decrease the index of the old Column by one
             _roleIDs[icol]._setIndex(curIndex - 1);
           }
         }
@@ -564,8 +564,8 @@ namespace gstlrn
     {
       if (id.getRole().isEqual(newRole) && id.getIndex() > newIndex)
       {
-        // Same role and a larger rank already exists:
-        // Decrease the rank of the old one by 1
+        // Same role and a larger Index already exists:
+        // Decrease the Index of the old one by 1
         id._setIndex(id.getIndex() - 1);
       }
     }
@@ -578,8 +578,7 @@ namespace gstlrn
    */
   void DbData::_rebuildRoleMap()
   {
-    if constexpr (areCountersActive)
-      DbOptim::incrementCounter("DbData::rebuildRoleMap");
+    DbOptim::incrementCounter("DbData::rebuildRoleMap");
 
     _roleToColMap.clear();
     const auto ncol = getNColumns();
@@ -595,8 +594,7 @@ namespace gstlrn
    */
   void DbData::_rebuildUIDMap()
   {
-    if constexpr (areCountersActive)
-      DbOptim::incrementCounter("DbData::rebuildUIDMap");
+    DbOptim::incrementCounter("DbData::rebuildUIDMap");
 
     _uidToColMap.clear();
     const Id ncol = getNColumns();
@@ -715,36 +713,36 @@ namespace gstlrn
   /* Internal helper classes for column access syntax                     */
   /* Only used for aliasing and slicing operations, not for data storage. */
   /************************************************************************/
-  DbData::ColProxy DbData::X(Id rank)
+  DbData::ColProxy DbData::X(Id index)
   {
-    return ColProxy(*this, ColID(RoleID(ERole::X, rank)));
+    return ColProxy(*this, ColID(RoleID(ERole::X, index)));
   }
 
-  DbData::ColProxy DbData::Z(Id rank)
+  DbData::ColProxy DbData::Z(Id index)
   {
-    return ColProxy(*this, ColID(RoleID(ERole::Z, rank)));
+    return ColProxy(*this, ColID(RoleID(ERole::Z, index)));
   }
 
-  DbData::ColProxy DbData::W(Id rank)
+  DbData::ColProxy DbData::W(Id index)
   {
-    DECLARE_UNUSED(rank);
+    DECLARE_UNUSED(index);
     return ColProxy(*this, ColID(ERole::W));
   }
 
-  DbData::ColProxy DbData::F(Id rank)
+  DbData::ColProxy DbData::F(Id index)
   {
-    return ColProxy(*this, ColID(RoleID(ERole::F, rank)));
+    return ColProxy(*this, ColID(RoleID(ERole::F, index)));
   }
 
-  DbData::ColProxy DbData::SEL(Id rank)
+  DbData::ColProxy DbData::SEL(Id index)
   {
-    DECLARE_UNUSED(rank);
+    DECLARE_UNUSED(index);
     return ColProxy(*this, ColID(ERole::SEL));
   }
 
-  DbData::ColProxy DbData::role(const ERole& role, Id rank)
+  DbData::ColProxy DbData::role(const ERole& role, Id index)
   {
-    return ColProxy(*this, ColID(role, rank));
+    return ColProxy(*this, ColID(role, index));
   }
 
   /**
@@ -754,7 +752,7 @@ namespace gstlrn
    *
    * @param colid Column Identifier
    * @param columnIndex0 Index of the Column initially identified
-   * @return Resulting rank of the column identified
+   * @return Resulting Index of the column identified
    */
   Id DbData::_checkUID(const ColID& colid, Id columnIndex0) const
   {
@@ -776,9 +774,7 @@ namespace gstlrn
       auto uidRef = _cols[columnIndex0].getUniqueIndex();
       if (uidRef == uidCol) return columnIndex0;
 
-      // In case of mismatch the Column is searched by UID instead of RoleID
-      if constexpr (areCountersActive)
-        DbOptim::incrementCounter("DbData::updateByUID");
+      DbOptim::incrementCounter("DbData::updateByUID");
     }
 
     columnIndex0 = _searchByUID(uidCol);
@@ -801,8 +797,7 @@ namespace gstlrn
 
   Id DbData::_searchByRole(const RoleID& roleid, bool verbose) const
   {
-    if constexpr (areCountersActive)
-      DbOptim::incrementCounter("DbData::searchByRole");
+    DbOptim::incrementCounter("DbData::searchByRole");
 
     auto it = _roleToColMap.find(roleid);
     if (it != _roleToColMap.end()) return it->second;
@@ -814,8 +809,7 @@ namespace gstlrn
 
   Id DbData::_searchByName(const String& name, bool verbose) const
   {
-    if constexpr (areCountersActive)
-      DbOptim::incrementCounter("DbData::searchByName");
+    DbOptim::incrementCounter("DbData::searchByName");
 
     auto ncol = getNColumns();
     for (Id jcol = 0; jcol < ncol; ++jcol)
@@ -829,8 +823,7 @@ namespace gstlrn
 
   Id DbData::_searchByUID(Id uniqueIndex) const
   {
-    if constexpr (areCountersActive)
-      DbOptim::incrementCounter("DbData::searchByUID");
+    DbOptim::incrementCounter("DbData::searchByUID");
 
     auto it = _uidToColMap.find(uniqueIndex);
     if (it != _uidToColMap.end()) return it->second;
@@ -857,7 +850,7 @@ namespace gstlrn
    * @remark: The Column Identifier (ColID) is searched in the following order:
    * - by Column index
    * - by Column Name
-   * - by Column Role (and Rank)
+   * - by Column Role (and Index)
    */
   std::optional<Id>
     DbData::_getColumnIndex(const ColID& colid, bool verbose) const
@@ -962,8 +955,7 @@ namespace gstlrn
     const VectorString& names = multid.getNames();
     if (!names.empty())
     {
-      if constexpr (areCountersActive)
-        DbOptim::incrementCounter("DbData::getColumnIndices::byName");
+      DbOptim::incrementCounter("DbData::getColumnIndices::byName");
 
       const VectorString matchNames = expandList(getNames(), names);
       colids.reserve(matchNames.size());
@@ -983,8 +975,7 @@ namespace gstlrn
     const ERole& role = multid.getRole();
     if (role.isDifferent(ERole::UNDEFINED))
     {
-      if constexpr (areCountersActive)
-        DbOptim::incrementCounter("DbData::getColumnIndices::byRole");
+      DbOptim::incrementCounter("DbData::getColumnIndices::byRole");
 
       // _roleToColMap is ordered by RoleID (so by ascending index for a given ERole)
       auto it = _roleToColMap.lower_bound(RoleID(role, 0));

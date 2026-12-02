@@ -16,8 +16,10 @@
 #include <string>
 #include <unordered_map>
 
-#ifndef GSTLEARN_DB_OPTIM
-#define GSTLEARN_DB_OPTIM 0
+#if defined(GSTLEARN_DB_OPTIM) && (GSTLEARN_DB_OPTIM != 0)
+#define GSTLEARN_DB_OPTIM_ACTIVE 1
+#else
+#define GSTLEARN_DB_OPTIM_ACTIVE 0
 #endif
 
 /**
@@ -28,7 +30,6 @@
  */
 namespace gstlrn
 {
-  inline constexpr bool areCountersActive = (GSTLEARN_DB_OPTIM != 0);
 
   /**
    * Loop / node pass counters (active when GSTLEARN_DB_OPTIM != 0)
@@ -37,11 +38,14 @@ namespace gstlrn
   {
   public:
     static void incrementCounter(const String& name);
-    static void resetCounters();
     static void displayCounters();
 
   private:
-    static std::unordered_map<std::string, long long> _counters;
+    static inline constexpr bool _areCountersActive =
+      (GSTLEARN_DB_OPTIM_ACTIVE != 0);
+
+  private:
+    static std::unordered_map<std::string, Id> _counters;
     static bool _atExitRegistered;
   };
 } // namespace gstlrn

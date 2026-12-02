@@ -132,7 +132,7 @@ namespace gstlrn
     Id _icol{-1};
     String _name{};
     RoleID _roleID{RoleID(ERole::UNDEFINED, 0)};
-    mutable Id _version{0};
+    Id _version{0};
     Id _uid{-1};
 
     friend class DbData;

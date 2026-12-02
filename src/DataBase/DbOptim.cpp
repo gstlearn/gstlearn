@@ -18,12 +18,12 @@
 
 namespace gstlrn
 {
-  std::unordered_map<std::string, long long> DbOptim::_counters{};
+  std::unordered_map<std::string, Id> DbOptim::_counters{};
   bool DbOptim::_atExitRegistered = false;
 
   void DbOptim::incrementCounter(const String& name)
   {
-    if constexpr (areCountersActive)
+    if constexpr (_areCountersActive)
     {
       // Register automatic summary output once on process exit
       if (!_atExitRegistered)
@@ -35,17 +35,9 @@ namespace gstlrn
     }
   }
 
-  void DbOptim::resetCounters()
-  {
-    if constexpr (areCountersActive)
-    {
-      _counters.clear();
-    }
-  }
-
   void DbOptim::displayCounters()
   {
-    if constexpr (areCountersActive)
+    if constexpr (_areCountersActive)
     {
       if (_counters.empty())
       {
@@ -55,7 +47,7 @@ namespace gstlrn
       }
 
       // Sort entries by descending hit count to highlight hotspots first
-      std::vector<std::pair<std::string, long long>> sorted(
+      std::vector<std::pair<std::string, Id>> sorted(
         _counters.begin(), _counters.end());
       std::sort(
         sorted.begin(), sorted.end(),

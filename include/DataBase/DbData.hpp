@@ -114,12 +114,12 @@ namespace gstlrn
 #endif
 
 #ifndef SWIG
-    ColProxy X(Id rank = 0);
-    ColProxy Z(Id rank = 0);
-    ColProxy W(Id rank = 0);
-    ColProxy F(Id rank = 0);
-    ColProxy SEL(Id rank = 0);
-    ColProxy role(const ERole& role, Id rank = 0);
+    ColProxy X(Id index = 0);
+    ColProxy Z(Id index = 0);
+    ColProxy W(Id index = 0);
+    ColProxy F(Id index = 0);
+    ColProxy SEL(Id index = 0);
+    ColProxy role(const ERole& role, Id index = 0);
 #endif
 
     bool renameColumn(ColID&& colid, const String& newName);

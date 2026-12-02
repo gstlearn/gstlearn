@@ -113,7 +113,7 @@ namespace gstlrn
    * @param csvfmt     Description of the CSV format
    * @param ncol_max   Maximum number of columns
    * @param nrow_max   Maximum number of rows
-   * @param flagAddSampleRank true if the sample rank must be generated
+   * @param flagAddSampleRank True if the sample "rank" variable must be generated
    */
   Id Db::resetFromCSV(
     const String& filename,
@@ -168,7 +168,7 @@ namespace gstlrn
    * @param ndim    Space dimension (used if 'coormin' and 'coormax' are empty)
    * @param extend  Extension of the bounding box (if positive)
    * @param seed    Seed for the random number generator
-   * @param flagAddSampleRank true if the Sample ranks must be generated
+   * @param flagAddSampleRank True if the Sample "rank" variable must be generated
    */
   Id Db::resetFromBox(
     Id nech,
@@ -222,7 +222,7 @@ namespace gstlrn
   /**
    * Create a Db from a single sample whose coordinates are provided in 'tab'
    * @param tab Array containing the coordinates of the single sample
-   * @param flagAddSampleRank true if the Sample ranks must be generated
+   * @param flagAddSampleRank True if the Sample "rank" variable must be generated
    */
   Id Db::resetFromOnePoint(const VectorDouble& tab, bool flagAddSampleRank)
   {
@@ -259,7 +259,7 @@ namespace gstlrn
   }
 
   /**
-   * Check if the argument 'iuid' is a valid user-designated rank
+   * Check if the argument 'iuid' is a valid Unique Column Identifier Index
    */
   bool Db::isUIDValid(Id iuid) const
   {
@@ -276,7 +276,7 @@ namespace gstlrn
   }
 
   /**
-   * Check if the argument 'iech' is a valid Sample index (0-based)
+   * Check if the argument 'iech' is a valid Sample index
    */
   bool Db::isSampleIndexValid(Id iech) const
   {
@@ -284,7 +284,7 @@ namespace gstlrn
   }
 
   /**
-   * Check if the argument 'iechs' are valid Sample indices (0-based)
+   * Check if the argument 'iechs' are valid Sample indices
    */
   bool Db::isSampleIndicesValid(const VectorInt& iechs, bool useSel) const
   {
@@ -629,10 +629,10 @@ namespace gstlrn
   }
 
   /**
-   * @brief In the SpacePoint 'P', define the sample rank and coordinates
+   * @brief In the SpacePoint 'P', define the sample Index and coordinates
    *
    * @param P SpacePoint reference (output)
-   * @param iabs Rank of the sample
+   * @param iabs Index of the sample
    *
    * @warning Space characteristics (type and dimension) are not checked
    */
@@ -684,7 +684,7 @@ namespace gstlrn
 
   /**
    * Load a Space Target with all possible contents gathered from Db
-   * @param iech Rank of the target sample
+   * @param iech Index of the target sample
    * @param P    Space Target (used to store information)
    */
   void Db::getSampleAsSTInPlace(Id iech, SpaceTarget& P) const
@@ -770,8 +770,8 @@ namespace gstlrn
 
   /**
    * Return the coordinate of a sample along one Space Dimension
-   * @param iech Rank of the sample
-   * @param idim Rank of the Space Dimension
+   * @param iech Index of the sample
+   * @param idim Index of the Space Dimension
    * @param flag_rotate Use the rotation (only for Grid)
    * @return
    */
@@ -787,7 +787,7 @@ namespace gstlrn
    * No check is done with respect to the dimension of the returned vector
    *
    * @param coor Returned vector of coordinates (should be dimensionned beforehand)
-   * @param iech Rank of the target
+   * @param iech Index of the target
    * @param flag_rotate True if Grid rotation must be taken into account
    */
   void Db::getCoordinatesInPlace(VectorDouble& coor, Id iech, bool flag_rotate)
@@ -806,9 +806,9 @@ namespace gstlrn
 
   /**
    * Returns the 1-D distance between samples 'iech' and 'jech' along the Space Dimension 'idim'
-   * @param iech Rank of the first sample
-   * @param jech Rank of the second sample
-   * @param idim Rank of the Space Dimension
+   * @param iech Index of the first sample
+   * @param jech Index of the second sample
+   * @param idim Index of the Space Dimension
    * @return 1-D distance (or TEST if one of the coordinates is undefined)
    */
   double Db::getDistance1D(Id iech, Id jech, Id idim) const
@@ -819,9 +819,9 @@ namespace gstlrn
 
   /**
    * Returns the 1-D increment from sample 'jech' to sample 'iech' along the Space Dimension 'idim'
-   * @param iech Rank of the first sample
-   * @param jech Rank of the second sample
-   * @param idim Rank of the Space Dimension
+   * @param iech Index of the first sample
+   * @param jech Index of the second sample
+   * @param idim Index of the Space Dimension
    * @return 1-D (signed) increment (or TEST if one of the coordinates is undefined)
    */
   double Db::getIncrement1D(Id iech, Id jech, Id idim) const
@@ -849,8 +849,8 @@ namespace gstlrn
 
   /**
    * Calculate the distance vector in place
-   * @param iech Rank of the first sample
-   * @param jech Rank of the second sample (from db2 if db2 provided)
+   * @param iech Index of the first sample
+   * @param jech Index of the second sample (from db2 if db2 provided)
    * @param dd   Vector for distances (It must be dimensioned to getNDim())
    * @param db2  Second Db if different from current one (or nullptr)
    * @return
@@ -977,6 +977,13 @@ namespace gstlrn
       setCoordinate(iech, idim, coor[idim]);
   }
 
+  /**
+   * @brief Very specific method to get the pointer to the contents of a given Column specified by the ColID mechanism.
+   * This method is intended for internal use only and should be used with caution.
+   *
+   * @param colid Column descriptor
+   * @return const double*
+   */
   const double* Db::getColumnPtrUnprotected(const ColID& colid) const
   {
     auto icol = getColumnIndex(colid);
@@ -1031,7 +1038,7 @@ namespace gstlrn
    * Setting the locator for a set of variables designated by their names
    * @param multid       Multi-Column descriptor
    * @param locatorType  Locator type
-   * @param locatorIndex Starting locator rank (starting from 0)
+   * @param locatorIndex Starting locator Index
    * @param cleanSameLocator When TRUE, clean variables with same locator beforehand
    *
    */
@@ -1066,7 +1073,7 @@ namespace gstlrn
    * Setting the locator for a variable designated by its UID
    * @param colid         Column descriptor
    * @param locatorType   Type of locator
-   * @param locatorIndex  Rank in the Locator (starting from 0)
+   * @param locatorIndex  Index in the Locator
    * @param cleanSameLocator When TRUE, clean variables with same locator beforehand
    */
   void Db::setLocator(
@@ -1102,7 +1109,7 @@ namespace gstlrn
    * @param number        Number of variables to be set
    * @param iuid          Index of the first UID
    * @param locatorType   Type of the Locator
-   * @param locatorIndex  Rank of the first Locator index (starting from 0)
+   * @param locatorIndex  Index of the first Locator
    * @param cleanSameLocator When TRUE, clean variables with same locator beforehand
    */
   void Db::setLocatorsByUIDRange(
@@ -1158,17 +1165,17 @@ namespace gstlrn
   }
 
   /**
-   * Create a new variable in a Db and initialize its contents to a constant value
-   * @param name     Name of the new variable
-   * @param valinit  Value to be used for variable initialization
-   * @param tab      Vector of values to be used for variable initialization
-   * @param roleType Generic Role assigned to new variables
+   * Create a new variable in a Db and initialize its contents
+   * @param name      Name of the new variable
+   * @param valinit   Value to be used for variable initialization
+   * @param tab       Vector of values to be used for variable initialization
+   * @param roleType  Generic Role assigned to new variables
    * @param roleIndex Role index (starting from 0)
-   * @param nversion Number of versions for the new variables (default is 1)
-   * @param useSel true if the Selection must be taken into account when using 'tab'
+   * @param nversion  Number of versions for the new variables (default is 1)
+   * @param useSel    True if the Selection must be taken into account when using 'tab'
    * @param flagRandom If true, the variable is initialized with random values
-   * @param seed     Seed value (used only when 'flagRandom' is true)
-   * @param nechInit Number of samples (used only if the Db is initially empty)
+   * @param seed      Seed value (used only when 'flagRandom' is true)
+   * @param nechInit  Number of samples (used only if the Db is initially empty)
    * @return The corresponding ColID
    *
    * @remark Naming:
@@ -1267,6 +1274,32 @@ namespace gstlrn
     return colid;
   }
 
+  /**
+   * Create several new variables in a Db and initialize their contents
+   * @param names     Vector of names of the new variables
+   * @param valinit   Value to be used for variable initialization
+   * @param tab       Vector of values to be used for variable initialization
+   * @param roleType  Generic Role assigned to new variables
+   * @param nversion  Number of versions for the new variables (default is 1)
+   * @param useSel    True if the Selection must be taken into account when using 'tab'
+   * @param flagRandom If true, the variable is initialized with random values
+   * @param seed      Seed value (used only when 'flagRandom' is true)
+   * @param nechInit  Number of samples (used only if the Db is initially empty)
+   * @param nvarInit  Number of variables (used only if the Db is initially empty)
+   * @return The corresponding vector of ColID (named ColIDs)
+   *
+   * @remark Naming:
+   * @remark If 'names' is not provided, the default name is set to "tempVar"
+   * @remark If the dimension of 'names' does not match the number of variables (as given by 'tab' or by 'nvarInit'), the first element of 'names' if used to generate a list of names (by appending a suffix)
+   *
+   * @remark Filling:
+   * @remark If 'tab' is provided, its values are used for initialization.
+   * @remark Otherwise, if 'flagRandom' is true, the variable is initialized with random values
+   * @remark Otherwise, the variable is initialized with the value 'valinit'
+   * @remark Note that when 'tab' is provided and 'useSel' is true, 'tab' is a compressed version (through selection)
+   *
+   * @remark The random values are generated using a normal distribution with mean 0 and standard deviation 1
+   */
   ColIDs Db::addMultiColumns(
     const VectorString& names,
     double valinit,
@@ -1746,7 +1779,7 @@ namespace gstlrn
    * @param testvar Name of the target variable
    * @param limits  Limits defining the Definition Domain to be tested (optional)
    * @param combine How to combine with an already existing selection (see combineSelection() for details)
-   * @return The rank of the newly created selection variable within the Db
+   * @return The Column descriptor of the newly created selection variable within the Db
    */
   ColID Db::addSelectionByLimit(
     const String& name,
@@ -2101,7 +2134,7 @@ namespace gstlrn
 
   /**
    * Return a Unit calculated for a Db (in a given Space dimension)
-   * @param idim Rank of the Space dimension
+   * @param idim Index of the Space dimension
    * @return
    *
    * @remarks This unit is defined as 1/1000 of the extension in the given space dimension
@@ -2612,12 +2645,12 @@ namespace gstlrn
   /**
    * Check if the information (ELOC.Z) for a sample is isotopic or not
    * Isotopic says that all variables (for this sample) are defined
-   * @param iech Rank of the sample
+   * @param iech Index of the sample
    * @param nvar_max Maximum number of variables to be checked (or -1)
    *
    * @remark
    * The returned answer is false is there is no variable defined
-   * or if the sample rank is not valid.
+   * or if the sample index is not valid.
    * If 'nvar_max' is defined, the test is performed on the 'nvar_max'
    * first variables. Otherwise, it is performed on all ELOC.Z variables
    */
@@ -2813,8 +2846,8 @@ namespace gstlrn
   }
 
   /**
-   * Return the absolute rank of a sample from its relative rank
-   * @param irel Relative rank
+   * Return the absolute Index of a sample from its relative Index
+   * @param irel Relative Index of the sample (among the active samples)
    * @return
    */
   Id Db::getRankRelativeToAbsolute(Id irel) const
@@ -2850,7 +2883,7 @@ namespace gstlrn
    *
    * @return A vector of (integer) addresses (dimension = total number of samples)
    *
-   * @remarks If a sample is masked, the corresponding returned relative rank value is set to TEST
+   * @remarks If a sample is masked, the corresponding returned relative Index value is set to TEST
    */
   VectorInt Db::getRankRelativeToAbsoluteVec() const
   {
@@ -3044,7 +3077,7 @@ namespace gstlrn
   }
 
   /**
-   * Returns the rank of the lastly added UID in the Db
+   * Returns the Index of the lastly added UID in the Db
    * @return
    */
   Id Db::getLastUID() const
@@ -3084,13 +3117,6 @@ namespace gstlrn
   ColIDs Db::getColIDs(const MultID& multid) const
   {
     return _data.getColumnIndices(multid);
-  }
-
-  ColIDs Db::getColIDsFromUID(Id iuid, Id number) const
-  {
-    ColIDs colids;
-    for (Id i = 0; i < number; i++) colids.push_back(fromUID(iuid + i));
-    return colids;
   }
 
   /**
@@ -3703,7 +3729,7 @@ namespace gstlrn
    *
    * @param ranks Vector of elligible sample ranks (Input/Output)
    * @param nbgh Set of potentiel sample ranks
-   * @param ivar Target variable rank
+   * @param ivar Target variable Index
    * @param useSel True if the selection must be taken into account
    * @param useZ   True if the definition of the target variable must be checked
    * @param useVerr True if the definition of the Variance of Measurement Error must be checked
@@ -3896,9 +3922,7 @@ namespace gstlrn
   }
 
   /**
-   * Returns the contents of a set of columns referred to by their rank
-   * interval (0 based)
-   *
+   * Returns the contents of a set of columns referred to by their index interval
    */
   VectorDouble Db::getColumnsByColIdxInterval(
     Id icol_beg,
@@ -4115,7 +4139,7 @@ namespace gstlrn
 
   /**
    * Returns the vector of coordinates along a given Space Dimension
-   * @param idim    Rank of the Space dimension
+   * @param idim    Index of the Space dimension
    * @param useSel  Use the Data Selection
    * @param flag_rotate Flag for rotation (only for Grid)
    * @return
@@ -4265,7 +4289,7 @@ namespace gstlrn
 
   /**
    * Paint the column 'icol' with sample rank (1-based)
-   * @param icol Index of the column to be painted (0-based)
+   * @param icol Index of the column to be painted
    */
   void Db::_createRank(Id icol)
   {
@@ -4277,7 +4301,7 @@ namespace gstlrn
   }
 
   /**
-   * Create the sample rank variable (1-based) assuming that the Db is empty
+   * Create the sample "rank" variable (1-based) assuming that the Db is empty
    * @param nech Number of samples requested
    */
   void Db::_addRank(Id nech)
@@ -4614,8 +4638,7 @@ namespace gstlrn
     if (getNColumn() <= 0) return;
     Id jcol = 0;
 
-    // Add the rank (optional)
-
+    // Add the Sample "rank" variable (optional)
     if (flagAddSampleRank)
     {
       for (Id iech = 0; iech < getNSample(); iech++)
@@ -4788,8 +4811,8 @@ namespace gstlrn
    **
    ** \return  Cosine of the angle
    **
-   ** \param[in]  iech1  rank of the first sample
-   ** \param[in]  iech2  rank of the second sample
+   ** \param[in]  iech1  Index of the first sample
+   ** \param[in]  iech2  Index of the second sample
    ** \param[in]  codir  Direction coefficient
    **
    *****************************************************************************/
@@ -4822,7 +4845,7 @@ namespace gstlrn
    * @param names      Vector of Names to be copied (empty: all names)
    * @param seed       Seed used for the random number generator
    * @param verbose    Verbose flag
-   * @param flagAddSampleRank true if the sample rank must be generated
+   * @param flagAddSampleRank true if the sample "rank" variable must be generated
    *
    * @remark A possible selection in 'dbin' will not be taken into account
    * @remark You can use either 'proportion' or 'number'
@@ -5091,8 +5114,7 @@ namespace gstlrn
    ** \param[in]  flag_repulsion True if repulsion is processed
    ** \param[in]  range       Repulsion range
    ** \param[in]  beta        Bending coefficient
-   ** \param[in]  flagAddSampleRank true if the Rank must be generated in the
-   *output Db
+   ** \param[in]  flagAddSampleRank true if the Sample "rank" variable must be generated
    **
    *****************************************************************************/
   Db* Db::createFromDbGrid(
@@ -5480,7 +5502,7 @@ namespace gstlrn
    * @param coormax Vector of maxima of the rectangle containing data (1s if
    * not defined)
    * @param seed Value for the Random Generator seed
-   * @param flagAddSampleRank true if the sample rank must be generated
+   * @param flagAddSampleRank True if the sample "rank" variable must be generated
    * @return A pointer to the newly created Db
    *
    * @remarks
@@ -5511,7 +5533,7 @@ namespace gstlrn
     Db* db = Db::create();
     VectorDouble buffer;
 
-    // Add the sample rank attribute
+    // Add the sample "rank" variable (optional)
     if (flagAddSampleRank) db->_addRank(ndat);
 
     // Generate the vector of coordinates
@@ -5609,7 +5631,7 @@ namespace gstlrn
     // Create the Db
     Db* db = Db::create();
 
-    // Add the sample rank attribute
+    // Add the sample "rank" variable (optional)
     if (flagAddSampleRank) db->_addRank(ndat);
 
     // Generate the vector of coordinates
@@ -5848,8 +5870,8 @@ namespace gstlrn
 
   /**
    * Return the name of Locator
-   * @param locatorType    Type of the Locator (can be negative for 'Rank')
-   * @param locatorIndex   Rank within the locator starting from 1 (can be <0 for the keyword only)
+   * @param locatorType    Type of the Locator
+   * @param locatorIndex   Index of the locator (<0 for the keyword only)
    * @return
    */
   String getLocatorName(const ELoc& locatorType, Id locatorIndex)
@@ -5862,7 +5884,7 @@ namespace gstlrn
    * Given a locator string, extract its characteristics
    * @param string     Locator string
    * @param ret_locatorType  Resulting Locator type
-   * @param ret_locatorIndex Resulting Locator rank (starting from 0)
+   * @param ret_locatorIndex Resulting Locator Index
    * @param ret_mult   Resulting Locator multiplicity (1: unique; 0: multiple)
    * @return Error code
    */

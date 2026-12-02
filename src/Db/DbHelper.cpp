@@ -1291,66 +1291,6 @@ namespace gstlrn
     return 0;
   }
 
-  /*****************************************************************************/
-  /*!
-   **  Sample a grid into a finer subgrid (all variables)
-   **
-   ** \return  Error return code
-   **
-   ** \param[in]  dbin  Descriptor of the grid parameters
-   ** \param[in]  nmult Array of multiplicity coefficients
-   **
-   *****************************************************************************/
-  DbGrid* DbHelper::dbgrid_sampling(DbGrid* dbin, const VectorInt& nmult)
-  {
-    Id iad, locatorIndex, mult;
-    ELoc locatorType;
-
-    /* Initializations */
-
-    Id ncol = dbin->getNColumn();
-    Id ndim = dbin->getNDim();
-    VectorDouble coor(ndim);
-
-    /* Create the subgrid */
-
-    DbGrid* dbout = DbGrid::createMultiple(dbin, nmult, 1);
-    if (dbout == nullptr) return dbout;
-
-    ColIDs colids_in;
-    for (Id icol = 0; icol < ncol; icol++)
-    {
-      colids_in.push_back(dbin->getColID(icol));
-    }
-    auto colids_out = dbout->addEmptyColumns(VectorString(), TEST, 0, ncol);
-    if (colids_out.empty()) return dbout;
-
-    for (Id icol = 0; icol < ncol; icol++)
-    {
-      (void)
-        dbin->getLocator(colids_in[icol], &locatorType, &locatorIndex, &mult);
-      dbout->setLocator(colids_out[icol], locatorType, locatorIndex);
-    }
-
-    /* Loop on the samples of the output grid */
-
-    for (Id iech = 0; iech < dbout->getNSample(); iech++)
-    {
-      if (!dbout->isActive(iech)) continue;
-      dbout->getCoordinatesInPlace(coor, iech);
-      iad = dbin->coordinateToRank(coor);
-      if (iad < 0) continue;
-
-      /* Loop on the variables of the input grid */
-
-      for (Id icol = 0; icol < ncol; icol++)
-        dbout->setValue(
-          colids_out[icol], iech, dbin->getValue(colids_in[icol], iad));
-    }
-
-    return dbout;
-  }
-
   /****************************************************************************/
   /*!
    **  Fill an incomplete 1-D grid
