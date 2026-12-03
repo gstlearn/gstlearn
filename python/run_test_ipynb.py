@@ -39,9 +39,26 @@ if out_type == "asciidoc":
 
 # Really read the notebook
 nb = nbformat.read(f, as_version=nbformat.NO_CONVERT)
+f.close()
+
 
 # Execute the Notebook
-ep = ExecutePreprocessor(timeout=-1, kernel_name="python3")
+class TracingPreprocessor(ExecutePreprocessor):
+    def preprocess_cell(self, cell, resources, index):
+        try:
+            return super().preprocess_cell(cell, resources, index)
+        except Exception as exc:
+            print(
+                f"\n--- Content of the cell #{index} ({type(exc).__name__}) ---\n"
+                f"{cell.source}\n"
+                f"--- End of cell #{index} ---",
+                file=sys.stderr,
+                flush=True,
+            )
+            raise
+
+
+ep = TracingPreprocessor(timeout=-1, kernel_name="python3")
 ep.preprocess(nb)
 
 # Export to asciidoc (dump only output cells for test purpose)
