@@ -31,7 +31,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     outputs:
       # https://docs.github.com/en/actions/using-jobs/defining-outputs-for-jobs
       project_full_version: ${{ steps.main_step.outputs.PROJECT_FULL_VERSION }}
