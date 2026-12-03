@@ -104,13 +104,20 @@ jobs:
 
     - name: Build demonstration HTMLs and save generated folder name in the environment
       id: main_step
-      #env:
-      #    PYTHONFAULTHANDLER: "1"   # Python trace in case of segfault
       run: |
         cmake --build ${{env.BUILD_DIR}} --parallel 3 --target build_courses
         PROJECT_FULL_VERSION=$(cmake --build ${{env.BUILD_DIR}} --target print_version | grep PROJECT_FULL_VERSION | cut -d "=" -f2 | xargs)
         echo "COURSES_FOLDER=${{env.BUILD_DIR}}/courses" >> "$GITHUB_ENV"
         echo "PROJECT_FULL_VERSION=${PROJECT_FULL_VERSION}" >> "$GITHUB_OUTPUT"
+
+    - name: Diagnostic
+      if: failure()
+      run: |
+        cat /etc/os-release
+        uv run python -VV
+        uv pip list
+        free -h
+        sudo dmesg | grep -iE "segfault|out of memory|killed process" | tail -20
 
     - uses: actions/upload-artifact@v6
       with:
