@@ -104,6 +104,8 @@ jobs:
 
     - name: Build demonstration HTMLs and save generated folder name in the environment
       id: main_step
+      #env:
+      #    PYTHONFAULTHANDLER: "1"   # Python trace in case of segfault
       run: |
         cmake --build ${{env.BUILD_DIR}} --parallel 3 --target build_courses
         PROJECT_FULL_VERSION=$(cmake --build ${{env.BUILD_DIR}} --target print_version | grep PROJECT_FULL_VERSION | cut -d "=" -f2 | xargs)
