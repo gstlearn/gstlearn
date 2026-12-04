@@ -137,7 +137,8 @@ namespace gstlrn
 
     virtual bool mayChangeSampleNumber() const { return true; }
 
-    virtual void resetDims(Id ncol, Id nech);
+    virtual void
+      resetDims(Id ncol, Id nech, const VectorInt& nversions = VectorInt());
 
     virtual bool isConsistent() const { return true; };
 

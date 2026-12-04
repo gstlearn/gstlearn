@@ -780,14 +780,19 @@ namespace gstlrn
   }
 
   /**
-   * Set dimension
+   * Set the dimension of the whole Data Base (number of columns and number of samples).
    * @param ncol Number of columns (= variables)
-   * @param nech Number of samples (ignore in case of Grid)
+   * @param nech Number of samples (ignored here, since it is derived from the grid)
+   * @param nversions Number of versions for each column (see remark)
+   *
+   * @remark The 'nversions' is the defined when resetting the dimensions
+   * taking into account that some variables may have multiple versions.
+   * If not provided, all the variables will be considered as having a single version.
    */
-  void DbGrid::resetDims(Id ncol, Id /*nech*/)
+  void DbGrid::resetDims(Id ncol, Id /*nech*/, const VectorInt& nversions)
   {
     Id nech = _grid.getNTotal();
-    Db::resetDims(ncol, nech);
+    Db::resetDims(ncol, nech, nversions);
   }
 
   bool DbGrid::isConsistent() const

@@ -318,7 +318,6 @@ namespace gstlrn
         out_data[ip] = last_val;
       }
     }
-
     return retval;
   }
 

@@ -110,17 +110,17 @@ namespace gstlrn
 
     template<typename VectorType>
     std::optional<span<typename VectorType::value_type>>
-      getVersion(Id iversion = 0);
+      getVectorByVersion(Id iversion = 0);
 
     template<typename VectorType>
     std::optional<span<const typename VectorType::value_type>>
-      getVersion(Id iversion = 0) const;
+      getVectorByVersion(Id iversion = 0) const;
 
     template<typename VectorType>
     bool setVector(const VectorType& values);
 
     template<typename VectorType>
-    bool setVersion(const VectorType& values, Id iversion = 0);
+    bool setVectorByVersion(const VectorType& values, Id iversion = 0);
 
     template<class F>
     void visitData(F&& f) const;
@@ -335,7 +335,7 @@ namespace gstlrn
 
   template<typename VectorType>
   std::optional<span<typename VectorType::value_type>>
-    DbCol::getVersion(Id iversion)
+    DbCol::getVectorByVersion(Id iversion)
   {
     auto* pv = _getArray<VectorType>();
     if (pv == nullptr) return {};
@@ -350,7 +350,7 @@ namespace gstlrn
 
   template<typename VectorType>
   std::optional<span<const typename VectorType::value_type>>
-    DbCol::getVersion(Id iversion) const
+    DbCol::getVectorByVersion(Id iversion) const
   {
     auto* pv = _getArray<VectorType>();
     if (pv == nullptr) return {};
@@ -378,7 +378,7 @@ namespace gstlrn
   }
 
   template<typename VectorType>
-  bool DbCol::setVersion(const VectorType& values, Id iversion)
+  bool DbCol::setVectorByVersion(const VectorType& values, Id iversion)
   {
     if (!checkVersion(iversion, getNVersions())) return false;
 
@@ -386,7 +386,7 @@ namespace gstlrn
 
     if (!_checkAllowedValues(values)) return false;
 
-    auto span = getVersion<VectorType>(iversion);
+    auto span = getVectorByVersion<VectorType>(iversion);
     if (!span) return false;
 
     std::copy(values.begin(), values.end(), span->begin());

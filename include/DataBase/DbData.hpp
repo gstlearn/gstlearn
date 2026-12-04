@@ -100,17 +100,20 @@ namespace gstlrn
 
     template<typename VectorType>
     span<typename VectorType::value_type>
-      getVersion(ColID&& colid, Id version = 0);
+      getColumnByVersion(ColID&& colid, Id version = 0);
 
     template<typename VectorType>
     span<const typename VectorType::value_type>
-      getVersion(ColID&& colid, Id version = 0) const;
+      getColumnByVersion(ColID&& colid, Id version = 0) const;
 
     template<typename VectorType>
     bool setColumn(ColID&& colid, const VectorType& values);
 
     template<typename VectorType>
-    bool setVersion(ColID&& colid, const VectorType& values, Id version = 0);
+    bool setColumnByVersion(
+      ColID&& colid,
+      const VectorType& values,
+      Id version = 0);
 #endif
 
 #ifndef SWIG
@@ -315,7 +318,7 @@ namespace gstlrn
       if (_mode == SliceMode::ALL_SAMPLES_SINGLE_VERSION)
       {
         span<const double> span =
-          _db.getVersion<VectorType>(ColID(_colid), _targetIdx);
+          _db.getColumnByVersion<VectorType>(ColID(_colid), _targetIdx);
         return VectorType(span.begin(), span.end());
       }
       if (_mode == SliceMode::SINGLE_SAMPLE_ALL_VERSIONS)
@@ -429,7 +432,7 @@ namespace gstlrn
     {
       if (_mode == SliceMode::ALL_SAMPLES_SINGLE_VERSION)
       {
-        _db.setVersion<VectorType>(ColID(_colid), values, _targetIdx);
+        _db.setColumnByVersion<VectorType>(ColID(_colid), values, _targetIdx);
       }
       else if (_mode == SliceMode::SINGLE_SAMPLE_ALL_VERSIONS)
       {
@@ -561,9 +564,9 @@ namespace gstlrn
     // ------------------------------------------------------------------------
 
     template<typename VectorType>
-    void setVersion(Id version, const VectorType& values)
+    void setColumnByVersion(Id version, const VectorType& values)
     {
-      _db.setVersion<VectorType>(ColID(_colid), values, version);
+      _db.setColumnByVersion<VectorType>(ColID(_colid), values, version);
     }
 
     // ------------------------------------------------------------------------
@@ -775,12 +778,12 @@ namespace gstlrn
 
   template<typename VectorType>
   span<typename VectorType::value_type>
-    DbData::getVersion(ColID&& colid, Id version)
+    DbData::getColumnByVersion(ColID&& colid, Id version)
   {
     auto col = _identifyColumn(std::move(colid));
     if (!col) return {};
 
-    auto span = col->get().template getVersion<VectorType>(version);
+    auto span = col->get().template getVectorByVersion<VectorType>(version);
     if (!span) return {};
 
     return *span;
@@ -788,12 +791,12 @@ namespace gstlrn
 
   template<typename VectorType>
   span<const typename VectorType::value_type>
-    DbData::getVersion(ColID&& colid, Id version) const
+    DbData::getColumnByVersion(ColID&& colid, Id version) const
   {
     auto col = _identifyColumn(std::move(colid));
     if (!col) return {};
 
-    auto span = col->get().template getVersion<VectorType>(version);
+    auto span = col->get().template getVectorByVersion<VectorType>(version);
     if (!span) return {};
 
     return *span;
@@ -809,12 +812,15 @@ namespace gstlrn
   }
 
   template<typename VectorType>
-  bool DbData::setVersion(ColID&& colid, const VectorType& values, Id version)
+  bool DbData::setColumnByVersion(
+    ColID&& colid,
+    const VectorType& values,
+    Id version)
   {
     auto col = _identifyColumn(std::move(colid));
     if (!col) return false;
 
-    return col->get().template setVersion<VectorType>(values, version);
+    return col->get().template setVectorByVersion<VectorType>(values, version);
   }
 
   template<class VectorType>
