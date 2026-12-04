@@ -350,16 +350,15 @@ MSYS2_PATH_TYPE=inherit
 
 ````
 pacman -Sy git
-pacman -Sy mingw-w64-x86_64-cmake
-pacman -Sy mingw-w64-x86_64-gcc
-pacman -Sy mingw-w64-x86_64-boost
-pacman -Sy mingw-w64-x86_64-eigen3
-pacman -Sy mingw-w64-x86_64-hdf5
-pacman -Sy mingw-w64-x86_64-texlive-latex-recommended
-pacman -Sy mingw-w64-x86_64-texlive-science
-pacman -Sy mingw-w64-x86_64-doxygen
-pacman -Sy mingw-w64-x86_64-nlopt
-pacman -Sy mingw-w64-x86_64-hdf5
+pacman -Sy mingw-w64-ucrt-x86_64-cmake
+pacman -Sy mingw-w64-ucrt-x86_64-gcc
+pacman -Sy mingw-w64-ucrt-x86_64-boost
+pacman -Sy mingw-w64-ucrt-x86_64-eigen3
+pacman -Sy mingw-w64-ucrt-x86_64-texlive-latex-recommended
+pacman -Sy mingw-w64-ucrt-x86_64-texlive-science
+pacman -Sy mingw-w64-ucrt-x86_64-doxygen
+pacman -Sy mingw-w64-ucrt-x86_64-nlopt
+pacman -Sy mingw-w64-ucrt-x86_64-hdf5
 ````
 
 ### Important Notes

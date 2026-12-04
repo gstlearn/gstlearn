@@ -48,10 +48,10 @@ jobs:
     - name: Install dependencies
       run: |
         pacman -Syu --noconfirm
-        pacman -Sy --noconfirm mingw-w64-x86_64-boost
-        pacman -Sy --noconfirm mingw-w64-x86_64-eigen3
-        pacman -Sy --noconfirm mingw-w64-x86_64-nlopt
-        pacman -Sy --noconfirm mingw-w64-x86_64-hdf5
+        pacman -Sy --noconfirm mingw-w64-ucrt-x86_64-boost
+        pacman -Sy --noconfirm mingw-w64-ucrt-x86_64-eigen3
+        pacman -Sy --noconfirm mingw-w64-ucrt-x86_64-nlopt
+        pacman -Sy --noconfirm mingw-w64-ucrt-x86_64-hdf5
 
     - name: Configure build directory
       run: |

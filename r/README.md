@@ -198,7 +198,7 @@ Note :
 
 ````
 pacman -Sy bison
-pacman -Sy mingw-w64-x86_64-pcre2
+pacman -Sy mingw-w64-ucrt-x86_64-pcre2
 ````
 
 4. In a directory of your choice, get the source of SWIG 4.3.0 [customized] by executing following commands (in the same shell):
