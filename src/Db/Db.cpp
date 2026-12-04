@@ -1600,28 +1600,17 @@ namespace gstlrn
     }
   }
 
-  /**
-   * @brief Duplicate a column from the input variable specified by 'iuid_in'
-   * and a possible version index 'versionIn'
-   * to the output variable specified by 'iuid_out' and a possible version index 'versionOut'.
-   *
-   * @param iuid_in
-   * @param iuid_out
-   * @param versionIn
-   * @param versionOut
-   */
-  void Db::duplicateColumnByUID(
-    Id iuid_in,
-    Id iuid_out,
-    Id versionIn,
-    Id versionOut)
+  void Db::copyColumn(const ColID& colidIn, const ColID& colidOut)
   {
-    if (!isUIDValid(iuid_in)) return;
-    if (!isUIDValid(iuid_out)) return;
-    auto colidIn = ColID(fromUID(iuid_in, versionIn));
-    auto colidOut = ColID(fromUID(iuid_out, versionOut));
-    for (Id iech = 0; iech < getNSample(); iech++)
-      setValue(colidOut, iech, getValue(colidIn, iech));
+    const Id nech = getNSample();
+    if (nech <= 0) return;
+
+    for (Id iech = 0; iech < nech; iech++)
+    {
+      const std::optional<double> val =
+        _data.getValue<double>(ColID(colidIn), iech);
+      _data.setValue<double>(ColID(colidOut), iech, val ? *val : TEST);
+    }
   }
 
   void Db::extractAllVersions(
@@ -1663,8 +1652,7 @@ namespace gstlrn
     if (colid_out.empty()) return;
 
     if (cleanSameLocator) clearLocators(locatorType);
-    duplicateColumnByUID(colid_in.getUID(), colid_out.getUID(), versionIn);
-
+    copyColumn(colid_in.setVersion(versionIn), colid_out);
     setLocator(colid_out, locatorType, locatorIndex);
   }
 
@@ -5790,19 +5778,6 @@ namespace gstlrn
       table.setValue(ivar, 0, getValue(localNames[ivar], iech));
     }
     return table;
-  }
-
-  void Db::copyColumn(const ColID& colidIn, const ColID& colidOut)
-  {
-    const Id nech = getNSample();
-    if (nech <= 0) return;
-
-    for (Id iech = 0; iech < nech; iech++)
-    {
-      const std::optional<double> val =
-        _data.getValue<double>(ColID(colidIn), iech);
-      _data.setValue<double>(ColID(colidOut), iech, val ? *val : TEST);
-    }
   }
 
   void Db::dumpGeometry(Id iech, Id jech) const
