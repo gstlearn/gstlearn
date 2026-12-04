@@ -587,13 +587,7 @@ namespace gstlrn
 
     VectorInt getUIDsDefined() const;
 
-    void copyByUID(Id iuidIn, Id iuidOut, Id versionIn = 0, Id versionOut = 0);
-    void copyByCol(Id icolIn, Id icolOut, Id versionIn = 0, Id versionOut = 0);
-    void copyByName(
-      const String& nameIn,
-      const String& nameOut,
-      Id versionIn = 0,
-      Id versionOut = 0);
+    void copyColumn(const ColID& colidIn, const ColID& colidOut);
 
     Id getNFacies(void) const;
     Id getNOccurence(const ELoc& locatorType) const;

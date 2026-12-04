@@ -5792,34 +5792,17 @@ namespace gstlrn
     return table;
   }
 
-  void Db::copyByUID(Id iuidIn, Id iuidOut, Id versionIn, Id versionOut)
+  void Db::copyColumn(const ColID& colidIn, const ColID& colidOut)
   {
-    auto icolIn = getColumnIndex(fromUID(iuidIn));
-    auto icolOut = getColumnIndex(fromUID(iuidOut));
-    copyByCol(icolIn, icolOut, versionIn, versionOut);
-  }
+    const Id nech = getNSample();
+    if (nech <= 0) return;
 
-  void Db::copyByCol(Id icolIn, Id icolOut, Id versionIn, Id versionOut)
-  {
-    if (!isColIdxValid(icolIn)) return;
-    if (!isColIdxValid(icolOut)) return;
-
-    auto colIDOut = ColID(icolOut, versionOut);
-    for (Id iech = 0, nech = getNSample(); iech < nech; iech++)
-      _data.setValue(
-        std::move(colIDOut), iech,
-        *_data.getValue<double>({icolIn, versionIn}, iech));
-  }
-
-  void Db::copyByName(
-    const String& nameIn,
-    const String& nameOut,
-    Id versionIn,
-    Id versionOut)
-  {
-    auto icolIn = getColumnIndex(nameIn);
-    auto icolOut = getColumnIndex(nameOut);
-    copyByCol(icolIn, icolOut, versionIn, versionOut);
+    for (Id iech = 0; iech < nech; iech++)
+    {
+      const std::optional<double> val =
+        _data.getValue<double>(ColID(colidIn), iech);
+      _data.setValue<double>(ColID(colidOut), iech, val ? *val : TEST);
+    }
   }
 
   void Db::dumpGeometry(Id iech, Id jech) const

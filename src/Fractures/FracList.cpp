@@ -1601,13 +1601,15 @@ namespace gstlrn
 
     /* Allocate the new variable */
 
+    auto colinput_perm = ColID(col_perm);
     colid_perm = dbgrid->addOneColumn("perm");
-    if (!isNA(col_perm)) dbgrid->copyByUID(col_perm, colid_perm.getUID());
+    if (!isNA(col_perm)) dbgrid->copyColumn(colinput_perm, colid_perm);
 
     if (flag_fluid)
     {
+      auto colinput_fluid = ColID(col_fluid);
       colid_fluid = dbgrid->addOneColumn("fluid");
-      if (!isNA(col_fluid)) dbgrid->copyByUID(col_fluid, colid_fluid.getUID());
+      if (!isNA(col_fluid)) dbgrid->copyColumn(colinput_fluid, colid_fluid);
     }
 
     /* Verbose option */
