@@ -184,9 +184,9 @@ namespace gstlrn
   GSTLEARN_EXPORT Id dbStatisticsInGridTool(
     Db* db,
     DbGrid* dbgrid,
-    const VectorString& names,
+    const ColIDs& colidsIn,
+    const ColIDs& colidsOut,
     const EStatOption& oper,
-    Id radius,
-    Id iptr0);
+    Id radius);
 
 } // namespace gstlrn
