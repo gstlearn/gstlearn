@@ -45,7 +45,7 @@
 
 namespace gstlrn
 {
-  static String UIDString = "VariableUID";
+  static String UIDString = "TempVar";
 
   // Default value for the Style used for Variable encoding
   bool Db::Old_Style_status = false;
@@ -436,7 +436,17 @@ namespace gstlrn
     return iuids;
   }
 
-  void Db::resetDims(Id ncol, Id nech)
+  /**
+   * Set the dimension of the whole Data Base (number of columns and number of samples).
+   * @param ncol Number of columns (= variables)
+   * @param nech Number of samples
+   * @param nversions Number of versions for each column (see remark)
+   *
+   * @remark The 'nversions' is the defined when resetting the dimensions
+   * taking into account that some variables may have multiple versions.
+   * If not provided, all the variables will be considered as having a single version.
+   */
+  void Db::resetDims(Id ncol, Id nech, const VectorInt& nversions)
   {
     _setNSamples(nech);
 
@@ -453,10 +463,12 @@ namespace gstlrn
     if (nech * ncol > 0)
     {
       auto colNames = generateMultipleNames(UIDString, ncol);
-      for (Id i = 0; i < ncol; ++i)
+      for (Id icol = 0; icol < ncol; ++icol)
       {
+        auto nversion =
+          (icol < static_cast<Id>(nversions.size())) ? nversions[icol] : 1;
         _data.addColumnEmpty<VectorDouble>(
-          colNames[i], nech, 1, RoleID(), getNA<double>());
+          colNames[icol], nech, nversion, RoleID(), getNA<double>());
       }
     }
   }
@@ -3896,6 +3908,18 @@ namespace gstlrn
     return tab;
   }
 
+  /**
+   * @brief Reads the contents of a Multi-Column descriptor and
+   * returns the values of the corresponding columns in a single vector.
+   *
+   * @param multid Multi-column descriptor
+   * @param useSel True if the selection must be taken into account
+   * @param flagCompress True if masked samples must be skipped
+   * @param origins Origins of the columns
+   * @return VectorDouble
+   *
+   * @note For multiversion variables, all versions are concerned
+   */
   VectorDouble Db::getColumns(
     const MultID& multid,
     bool useSel,
@@ -4513,118 +4537,185 @@ namespace gstlrn
   }
 
 #ifdef HDF5
+
   bool Db::serializeH5(H5::Group& grp) const
   {
     auto dbG = grp.createGroup("Db");
 
-    // HDF5 DataSpace should be manually created and passed to
-    // SerializeHDF5::writeVec or directly to Group::createDataSet()
+    auto colsG = dbG.createGroup("Columns");
 
-    // here the DataSpace is the number of rows in the Db (number of
-    // samples) and every Db column corresponds to a DataSet
-    const hsize_t dim = getNSample();
+    const auto dim = static_cast<hsize_t>(getNSample());
     const H5::DataSpace ds{1, &dim};
 
-    auto ncol = getNColumn();
-    VectorString locators = getLocators(true);
-    VectorString names = getNames("*");
+    const Id ncol = getNColumn();
+    const VectorString locators = getLocators(true);
+    const VectorString names = getNames("*");
+    SerializeHDF5::writeValue(dbG, "NColumn", ncol);
 
-    for (Id i = 0; i < ncol; ++i)
+    for (Id icol = 0; icol < ncol; ++icol)
     {
-      // Here we create H5::DataSet by hand to augment them with attributes
-      // The name may not be empty. In this case, we use "Undefined" as a placeholder name
-      // (it is not possible to have an empty name in HDF5, but it is possible in Db)
-      String temp = names[i];
-      if (temp.empty()) temp = "Col_" + std::to_string(i);
-      auto data = dbG.createDataSet(temp, H5::PredType::NATIVE_DOUBLE, ds);
-      // Locators are semantically close to Db columns and H5::Attribute has a
-      // nicer API than string H5::DataSets. Putting Locators inside Attribute
-      // also avoids checking array sizes during deserialization
-      // (Locators DataSet size vs. number of columns)
-      SerializeHDF5::writeValue(data, "Locators", locators[i]);
-      // Use H5::Attribute to store column index (H5::Datasets are
-      // sorted by name in h5 file)
-      SerializeHDF5::writeValue(data, "ColId", i);
-      data.write(getColumn({i, 0}).data(), H5::PredType::NATIVE_DOUBLE);
-    }
+      // Keep the original column name for deserialization and attributes
+      const String& origName = names[icol];
+      const String grpName =
+        origName.empty() ? ("Col_" + std::to_string(icol)) : origName;
 
+      // Each column is a group holding its metadata attributes and version datasets
+      auto colG = colsG.createGroup(grpName);
+      SerializeHDF5::writeValue(colG, "Name", origName);
+      SerializeHDF5::writeValue(colG, "Locator", locators[icol]);
+      SerializeHDF5::writeValue(colG, "ColIndex", icol);
+
+      ColID colid(origName);
+      const auto nversions = getNVersions(colid);
+      SerializeHDF5::writeValue(colG, "NVersions", static_cast<Id>(nversions));
+
+      for (Id version = 0; version < static_cast<Id>(nversions); ++version)
+      {
+        // Use a clean version key inside the column group so original names stay intact
+        const String vName = "v" + std::to_string(version);
+        auto dataV = colG.createDataSet(vName, H5::PredType::NATIVE_DOUBLE, ds);
+
+        const VectorDouble values =
+          getColumn(colid.setVersion(version), false, false);
+        dataV.write(values.data(), H5::PredType::NATIVE_DOUBLE);
+      }
+    }
     return true;
   }
 
   bool Db::deserializeH5(H5::Group& grp)
   {
     auto dbG = SerializeHDF5::getGroup(grp, "Db");
-    if (!dbG)
-    {
-      return false;
-    }
+    if (!dbG) return false;
 
-    // a DataSet == a Db column
-    VectorString locators;
-    VectorString names;
-    VectorInt colIds;
-    Id ncol{};
-    for (hsize_t i = 0; i < dbG->getNumObjs(); ++i)
-    {
-      if (dbG->getObjTypeByIdx(i) == H5G_DATASET)
-      {
-        ncol++;
-        names.push_back(dbG->getObjnameByIdx(i));
-      }
-    }
+    auto colsG = SerializeHDF5::getGroup(*dbG, "Columns");
+    if (!colsG) return false;
 
-    // assume every DataSet has the same DataSpace
+    Id ncol = static_cast<Id>(colsG->getNumObjs());
+    if (dbG->attrExists("NColumn"))
+    {
+      SerializeHDF5::readValue<Id>(*dbG, "NColumn", ncol);
+    }
+    if (ncol <= 0) return true;
+
+    VectorString locators(static_cast<size_t>(ncol));
+    VectorString names(static_cast<size_t>(ncol));
+    VectorInt colIndices(static_cast<size_t>(ncol), 0);
+    VectorInt nversionsPerCol(static_cast<size_t>(ncol), 1);
+
     hsize_t nech{};
-    {
-      const auto data = dbG->openDataSet(names.front());
-      const auto ds = data.getSpace();
-      ds.getSimpleExtentDims(&nech);
-    }
+    bool hasNech = false;
 
-    bool ret = true;
-    if (ncol > 0)
+    const hsize_t nObjs = colsG->getNumObjs();
+    for (hsize_t i = 0; i < nObjs; ++i)
     {
-      locators.resize(ncol);
-      colIds.resize(ncol);
-    }
+      if (colsG->getObjTypeByIdx(i) != H5G_GROUP) continue;
 
-    // Initialize the Db
-    resetDims(ncol, nech);
+      const String grpName = colsG->getObjnameByIdx(i);
+      auto colG = colsG->openGroup(grpName);
 
-    for (size_t i = 0; i < names.size(); ++i)
-    {
-      const auto data = dbG->openDataSet(names[i]);
-      // read the column locator (H5::Attribute)
-      SerializeHDF5::readValue(data, "Locators", locators[i]);
-      // read the column index (H5::Attribute)
-      SerializeHDF5::readValue<Id>(data, "ColId", colIds[i]);
-      // read the column values from H5::DataSet
-      auto& vec = _data.getColumn<VectorDouble>(colIds[i]);
-      data.read(vec.data(), H5::PredType::NATIVE_DOUBLE);
-    }
-
-    if (ret)
-    {
-      // Decode the locators
-      std::vector<ELoc> tabloc;
-      VectorInt tabnum;
-      Id inum = 0, mult = 0;
-      ELoc iloc;
-      for (const auto& loc: locators)
+      Id colIndex = static_cast<Id>(i);
+      if (colG.attrExists("ColIndex"))
       {
-        if (locatorIdentify(loc, &iloc, &inum, &mult) != 0) return true;
-        tabloc.push_back(iloc);
-        tabnum.push_back(inum);
+        SerializeHDF5::readValue<Id>(colG, "ColIndex", colIndex);
+      }
+      if (colIndex < 0 || colIndex >= ncol) continue;
+
+      const auto idx = static_cast<size_t>(colIndex);
+
+      // Store the index of the Column in _data for each group read from File
+      colIndices[i] = colIndex;
+
+      // Restore original column name; fall back to group name only if attribute is absent
+      String origName = grpName;
+      if (colG.attrExists("Name"))
+      {
+        SerializeHDF5::readValue(colG, "Name", origName);
+      }
+      names[idx] = origName;
+
+      if (colG.attrExists("Locator"))
+      {
+        SerializeHDF5::readValue(colG, "Locator", locators[idx]);
       }
 
-      // Update the column names and locators
-      for (Id i = 0; i < ncol; i++)
+      Id nversions = 1;
+      if (colG.attrExists("NVersions"))
       {
-        setName(fromUID(colIds[i]), names[i]);
-        setLocator(fromUID(colIds[i]), tabloc[i], tabnum[i]);
+        SerializeHDF5::readValue<Id>(colG, "NVersions", nversions);
+      }
+      nversionsPerCol[idx] = nversions;
+
+      if (!hasNech && nversions > 0)
+      {
+        const String firstV = "v0";
+        if (colG.nameExists(firstV)
+            && colG.childObjType(firstV) == H5O_TYPE_DATASET)
+        {
+          const auto dataV = colG.openDataSet(firstV);
+          const auto ds = dataV.getSpace();
+          ds.getSimpleExtentDims(&nech);
+          hasNech = true;
+        }
       }
     }
-    return ret;
+
+    // Initialize Db dimensions before loading version datasets
+    resetDims(ncol, nech, nversionsPerCol);
+
+    for (Id icol = 0; icol < ncol; ++icol)
+    {
+      const auto idx = static_cast<size_t>(colIndices[icol]);
+      const String grpName =
+        names[idx].empty() ? ("Col_" + std::to_string(icol)) : names[idx];
+      if (!colsG->nameExists(grpName)
+          || colsG->childObjType(grpName) != H5O_TYPE_GROUP)
+        continue;
+
+      auto colG = colsG->openGroup(grpName);
+      const Id nversions = nversionsPerCol[idx];
+      auto colid = ColID(idx);
+
+      for (Id version = 0; version < nversions; ++version)
+      {
+        const String vName = "v" + std::to_string(version);
+        if (!colG.nameExists(vName)
+            || colG.childObjType(vName) != H5O_TYPE_DATASET)
+          continue;
+
+        const auto dataV = colG.openDataSet(vName);
+        auto vecSpan =
+          _data.getColumnByVersion<VectorDouble>(std::move(colid), version);
+        if (nech > 0 && !vecSpan.empty())
+        {
+          dataV.read(vecSpan.data(), H5::PredType::NATIVE_DOUBLE);
+        }
+      }
+    }
+
+    // Decode locators and restore original names and locators
+    std::vector<ELoc> tabloc;
+    VectorInt tabnum;
+    tabloc.reserve(static_cast<size_t>(ncol));
+    tabnum.reserve(static_cast<size_t>(ncol));
+
+    Id inum = 0, mult = 0;
+    ELoc iloc;
+    for (const auto& loc: locators)
+    {
+      if (locatorIdentify(loc, &iloc, &inum, &mult) != 0) return false;
+      tabloc.push_back(iloc);
+      tabnum.push_back(inum);
+    }
+
+    for (Id icol = 0; icol < ncol; ++icol)
+    {
+      const auto idx = static_cast<size_t>(icol);
+      setName(fromUID(icol), names[idx]);
+      setLocator(fromUID(icol), tabloc[idx], tabnum[idx]);
+    }
+
+    return true;
   }
 #endif
 

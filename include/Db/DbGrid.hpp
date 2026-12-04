@@ -95,7 +95,8 @@ namespace gstlrn
 
     bool mayChangeSampleNumber() const override { return false; }
 
-    void resetDims(Id ncol, Id nech) override;
+    void resetDims(Id ncol, Id nech, const VectorInt& nversions = VectorInt())
+      override;
     bool isConsistent() const override;
 
     static DbGrid* createFromNF(const String& NFFilename, bool verbose = true);
