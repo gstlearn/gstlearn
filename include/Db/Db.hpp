@@ -292,26 +292,6 @@ namespace gstlrn
 
     /**@}*/
 
-    /**
-     * @brief Convert a unique identifier to a ColID.
-     *
-     * @param iuid Target UID number
-     * @param version Target version number (default is 0)
-     * @return ColID Returned ColID structure
-     *
-     * @remark This function is a temporary version to allow the soft transition for
-     * all methods of Db such as getXXXByUID() ou setXXXByUID().
-     */
-    ColID fromUID(Id iuid, Id version = 0) const
-    {
-      return _data.fromUID(iuid, version);
-    }
-
-    MultID fromUIDs(const VectorInt& iuids) const
-    {
-      return _data.fromUIDs(iuids);
-    }
-
     static ColID buildColIDForSim(
       const ELoc& locatorType,
       Id isimu,
@@ -461,11 +441,16 @@ namespace gstlrn
 
     void deleteColumn(const ColID& colid);
 
+    VectorDouble
+      getAllColumns(bool useSel = false, bool flagCompress = true) const;
+
     Id getNSampleActiveAndDefined(const ColID& colid) const;
 
     const double* getColumnPtrUnprotected(const ColID& colid) const;
 
-    ColID getColID(const ColID& colid) const;
+    ColID resolveColID(const ColID& colid) const;
+    ColIDs resolveMultID(const MultID& multid) const;
+    ColIDs getAllColIDs() const;
 
     /**@}*/
 
@@ -477,8 +462,6 @@ namespace gstlrn
      */
 
     VectorString getNames(const MultID& multid) const;
-    VectorInt getColumnIndices(const MultID& multid) const;
-    VectorInt getUIDs(const MultID& multid) const;
     Id getNLoc(const ELoc& locatorType) const;
 
     void deleteColumns(const MultID& multid);
@@ -514,14 +497,6 @@ namespace gstlrn
 
     ColIDs getColIDs(const MultID& multid) const;
 
-    // TODO: still to be upgraded
-    void deleteColumnsByUIDRange(Id i_del, Id n_del);
-    void setLocatorsByUIDRange(
-      Id number,
-      Id iuid,
-      const ELoc& locatorType = ELoc::fromKey("UNDEFINED"),
-      Id locatorIndex = 0,
-      bool cleanSameLocator = false);
     /**@}*/
 
     VectorString getAllNames(
@@ -558,9 +533,7 @@ namespace gstlrn
     void resizeSamples(Id nnew);
     Id deleteVersion(const String& name, Id version = 0);
 
-    Id getLastColumn(Id number = 0) const;
-    Id getLastUID() const;
-    String getLastName(Id number = 0) const;
+    ColID getLastColumn(Id number = 0) const;
 
     void extractVersion(
       const String& nameIn,
@@ -570,11 +543,7 @@ namespace gstlrn
       Id locatorIndex = 0,
       bool cleanSameLocator = false);
 
-    void duplicateColumnByUID(
-      Id iuid_in,
-      Id iuid_out,
-      Id versionIn = 0,
-      Id versionOut = 0);
+    void copyColumn(const ColID& colidIn, const ColID& colidOut);
     void extractAllVersions(
       const String& name,
       const ELoc& locatorType = ELoc::fromKey("UNDEFINED"),
@@ -584,16 +553,6 @@ namespace gstlrn
     VectorString getLocators(
       bool anyLocator = true,
       const ELoc& locatorType = ELoc::fromKey("UNDEFINED")) const;
-
-    VectorInt getUIDsDefined() const;
-
-    void copyByUID(Id iuidIn, Id iuidOut, Id versionIn = 0, Id versionOut = 0);
-    void copyByCol(Id icolIn, Id icolOut, Id versionIn = 0, Id versionOut = 0);
-    void copyByName(
-      const String& nameIn,
-      const String& nameOut,
-      Id versionIn = 0,
-      Id versionOut = 0);
 
     Id getNFacies(void) const;
     Id getNOccurence(const ELoc& locatorType) const;
@@ -624,7 +583,7 @@ namespace gstlrn
     void setCoordinates(Id idim, const VectorDouble& coor, bool useSel = false);
     void setSampleCoordinates(Id iech, const VectorDouble& coor);
 
-    Id getSumNVersions(const VectorInt& iuids) const;
+    Id getSumNVersions(const MultID& multID) const;
 
     double getIncrement1D(Id iech, Id jech, Id idim = 0) const;
     double getDistance1D(Id iech, Id jech, Id idim = 0) const;
@@ -636,13 +595,16 @@ namespace gstlrn
       const Db* db2 = nullptr) const;
 
     void getArrayBySampleInPlace(VectorDouble& vals, Id iech) const;
-    void
-      getArrayVec(const VectorInt& iechs, Id iuid, VectorDouble& values) const;
-    VectorDouble getArrayVecByUID(Id iuid, bool useSel = false) const;
+    void getArrayVec(
+      const ColID& colid,
+      const VectorInt& iechs,
+      VectorDouble& values) const;
 
     void setArrayBySample(Id iech, const VectorDouble& vec);
-    void
-      setArrayVec(const VectorInt& iechs, Id iuid, const VectorDouble& values);
+    void setArrayVec(
+      const ColID& colid,
+      const VectorInt& iechs,
+      const VectorDouble& values);
 
     void getSamplesAsSP(
       std::vector<SpacePoint>& pvec,
@@ -743,9 +705,6 @@ namespace gstlrn
     double
       getCosineToDirection(Id iech1, Id iech2, const VectorDouble& codir) const;
 
-    VectorDouble
-      getAllColumns(bool useSel = false, bool flagCompress = true) const;
-
     VectorVectorDouble getColumnsAsVVD(
       const VectorString& names = VectorString(),
       bool useSel = false,
@@ -755,22 +714,9 @@ namespace gstlrn
       bool useSel = false,
       bool flagCompress = true) const;
 
-    VectorDouble getColumnsByColIdxInterval(
-      Id icol_beg,
-      Id icol_end,
-      bool useSel = false,
-      bool flagCompress = true) const;
     VectorDouble getColumnsActiveAndDefined(
       const ELoc& locatorType,
       const VectorDouble& origins = VectorDouble()) const;
-
-    VectorDouble getColumnsByUIDInterval(
-      Id iuid_beg,
-      Id iuid_end,
-      bool useSel = false,
-      bool flagCompress = true) const;
-
-    void setAllColumns(const VectorVectorDouble& tabs);
 
     /** @addtogroup DB_4 Calculating Spatial characteristics on the Db
      * \ingroup DB
@@ -844,7 +790,6 @@ namespace gstlrn
      *
      *  @{
      */
-    bool isUIDValid(Id iuid) const;
     bool isColIdxValid(Id icol) const;
     bool isSampleIndexValid(Id iech) const;
     bool
@@ -942,25 +887,19 @@ namespace gstlrn
     double& operator()(Id iech, const String& name)
     {
       static double dummy = std::numeric_limits<double>::quiet_NaN();
-      auto iuid = getUID(name);
-      if (iuid < 0) return dummy;
-      auto icol = getColumnIndex(fromUID(iuid));
-      if (icol < 0) return dummy;
-      if (!isColIdxValid(icol)) return dummy;
       if (!isSampleIndexValid(iech)) return dummy;
-      auto& vec = _data.getColumn<VectorDouble>(icol);
+      auto colid = ColID(name);
+      auto& vec = _data.getColumn<VectorDouble>(std::move(colid));
+      if (vec.empty()) return dummy;
       return vec[iech];
     }
 
     double operator()(Id iech, const String& name) const
     {
       static const double dummy = std::numeric_limits<double>::quiet_NaN();
-      auto iuid = getUID(name);
-      auto icol = getColumnIndex(fromUID(iuid));
-      if (icol < 0) return dummy;
-      if (!isColIdxValid(icol)) return dummy;
       if (!isSampleIndexValid(iech)) return dummy;
-      return *_data.getValue<double>(icol, iech);
+      const auto val = _data.getValue<double>(ColID(name), iech);
+      return val ? *val : dummy;
     }
 
     static void setOldStyle(bool status, bool verbose = true);
@@ -1013,23 +952,14 @@ namespace gstlrn
 
     String _summaryVariables(void) const;
     String _summaryExtensions(void) const;
-    String _summaryStats(VectorInt cols, Id mode = 1, Id maxNClass = 50) const;
+    String _summaryStats(const ColIDs& colidsIn, Id mode = 1, Id maxNClass = 50)
+      const;
     String _summaryLocators(void) const;
-    String _summaryArrays(VectorInt cols, bool useSel = true) const;
-
-    void _defineDefaultLocatorsByNames(Id shift, const VectorString& names);
-    VectorInt _getUIDsBasic(const VectorString& names) const;
+    String _summaryArrays(const ColIDs& colidsIn, bool useSel = true) const;
 
     Id _findColumnInLocator(const ELoc& locatorType, Id icol) const;
     Id _findUIDInLocator(const ELoc& locatorType, Id iuid) const;
-    String _getLocatorNameByColIdx(Id icol) const;
-    VectorInt _ids(const String& name, bool flagOne, bool verbose = true) const;
-    VectorInt
-      _ids(const VectorString& names, bool flagOne, bool verbose = true) const;
-    VectorInt
-      _ids(const ELoc& locatorType, bool flagOne, bool verbose = true) const;
-    VectorInt
-      _ids(const VectorInt& iuids, bool flagOne, bool verbose = true) const;
+    String _getLocatorName(const ColID& colid) const;
 
     VectorDouble
       _getItem(const String& exp_name, bool useSel, const VectorInt& rows)
@@ -1051,11 +981,6 @@ namespace gstlrn
       Id ivar = 0,
       bool useSel = true,
       bool checkVariableContents = true) const;
-
-    // Higher level methods
-    bool
-      _isCountValid(const VectorInt& iuids, bool flagOne, bool verbose = true)
-        const;
 
   protected:
     void _defineVariableAndLocators(

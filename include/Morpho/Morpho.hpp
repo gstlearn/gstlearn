@@ -230,7 +230,7 @@ namespace gstlrn
 
   GSTLEARN_EXPORT Id db_morpho_calc(
     DbGrid* dbgrid,
-    Id iptr0,
+    const ColIDs& colids,
     const EMorpho& oper,
     double vmin,
     double vmax,
@@ -238,7 +238,10 @@ namespace gstlrn
     const VectorInt& radius,
     bool flagDistErode,
     bool verbose);
+  GSTLEARN_EXPORT void db_morpho_angle2D(
+    DbGrid* dbgrid,
+    const VectorInt& radius,
+    const ColID& colid);
   GSTLEARN_EXPORT void
-    db_morpho_angle2D(DbGrid* dbgrid, const VectorInt& radius, Id iptr0);
-  GSTLEARN_EXPORT void db_morpho_gradients(DbGrid* dbgrid, Id iptr0);
+    db_morpho_gradients(DbGrid* dbgrid, const ColIDs& colids);
 } // namespace gstlrn

@@ -79,33 +79,26 @@ namespace gstlrn
   }
 
   bool _regressionCheck(
-    Db* db1,
-    Id icol0,
-    const VectorInt& icols,
+    const ColID& colid0,
+    const ColIDs& colids,
     Id mode,
     Db* db2,
     const Model* model)
   {
-    Id ncol = static_cast<Id>(icols.size());
     Id nfex = db2->getNLoc(ELoc::F);
 
     switch (mode)
     {
       case 0:
-        if (db1->getColumnIndex(db1->fromUID(icol0)) < 0)
+        if (colid0.empty())
         {
           messerr("The regression requires a valid target variable");
           return false;
         }
-        for (Id icol = 0; icol < ncol; icol++)
+        if (colids.empty())
         {
-          if (db2->getColumnIndex(db2->fromUID(icols[icol])) < 0)
-          {
-            messerr(
-              "The regression requires a valid auxiliary variable (#%d)",
-              icol + 1);
-            return false;
-          }
+          messerr("The regression requires valid auxiliary variable(s)");
+          return false;
         }
         break;
 
@@ -132,6 +125,7 @@ namespace gstlrn
           return false;
         }
     }
+
     return true;
   }
 
@@ -139,8 +133,8 @@ namespace gstlrn
     Db* db1,
     Db* db2,
     Id iech,
-    Id icol0,
-    const VectorInt& icols,
+    const ColID& colid0,
+    const ColIDs& colids,
     Id mode,
     Id flagCst,
     const Model* model,
@@ -154,10 +148,11 @@ namespace gstlrn
     switch (mode)
     {
       case 0:
-        *value = db1->getValue(db1->fromUID(icol0), iech);
+        *value = db1->getValue(colid0, iech);
         if (flagCst) x[ecr++] = 1.;
-        for (Id icol = 0; icol < static_cast<Id>(icols.size()); icol++)
-          x[ecr++] = db2->getValue(db2->fromUID(icols[icol]), iech);
+        for (Id icol = 0, ncol = static_cast<Id>(colids.size()); icol < ncol;
+             icol++)
+          x[ecr++] = db2->getValue(colids[icol], iech);
         break;
 
       case 1:
@@ -266,12 +261,12 @@ namespace gstlrn
     if (db1 == nullptr) return regr;
     if (db2 == nullptr) db2 = db1;
 
-    Id icol0 = db1->getUID(nameResp);
-    VectorInt icols = db2->getUIDs(nameAux);
+    auto colid0 = db1->resolveColID(nameResp);
+    auto colids = db2->resolveMultID(nameAux);
 
     Id nfex = db2->getNLoc(ELoc::F);
     Id nech = db1->getNSample();
-    Id ncol = static_cast<Id>(icols.size());
+    Id ncol = static_cast<Id>(colids.size());
     Id size = 0;
     switch (mode)
     {
@@ -288,7 +283,7 @@ namespace gstlrn
 
     /* Preliminary checks */
 
-    if (!_regressionCheck(db1, icol0, icols, mode, db2, model)) return regr;
+    if (!_regressionCheck(colid0, colids, mode, db2, model)) return regr;
 
     /* Core allocation */
 
@@ -310,7 +305,7 @@ namespace gstlrn
       /* Get the information for the current sample */
 
       if (_regressionLoad(
-            db1, db2, iech, icol0, icols, mode, flagCst, model, &value, x))
+            db1, db2, iech, colid0, colids, mode, flagCst, model, &value, x))
         continue;
 
       prod += value * value;
@@ -369,7 +364,7 @@ namespace gstlrn
    ** \return  Error return code
    **
    ** \param[in,out]  db1        Db descriptor (for target variable)
-   ** \param[in]  iptr0          Storing address (already allocated)
+   ** \param[in]  colidOut       Storing address (already allocated)
    ** \param[in]  nameResp       Name of the target variable
    ** \param[in]  nameAux        Vector of names of the explanatory variables
    ** \param[in]  mode           Type of calculation
@@ -392,7 +387,7 @@ namespace gstlrn
    *****************************************************************************/
   Id Regression::apply(
     Db* db1,
-    Id iptr0,
+    const ColID& colidOut,
     const String& nameResp,
     const VectorString& nameAux,
     Id mode,
@@ -401,9 +396,9 @@ namespace gstlrn
     const Model* model) const
   {
     if (db2 == nullptr) db2 = db1;
-    Id icol0 = db1->getUID(nameResp);
-    VectorInt icols;
-    if (!nameAux.empty()) icols = db2->getUIDs(nameAux);
+    auto colid0 = db1->resolveColID(nameResp);
+    ColIDs colids;
+    if (!nameAux.empty()) colids = db2->resolveMultID(nameAux);
 
     /* Store the regression error at sample points */
 
@@ -418,7 +413,7 @@ namespace gstlrn
         /* Get the information for the current sample */
 
         if (_regressionLoad(
-              db1, db2, iech, icol0, icols, mode, flagCst, model, &value, x))
+              db1, db2, iech, colid0, colids, mode, flagCst, model, &value, x))
         {
           value = TEST;
         }
@@ -427,7 +422,7 @@ namespace gstlrn
           for (Id i = 0; i < size; i++) value -= x[i] * getCoeff(i);
         }
       }
-      db1->setValue(db1->fromUID(iptr0), iech, value);
+      db1->setValue(colidOut, iech, value);
     }
     return 0;
   }

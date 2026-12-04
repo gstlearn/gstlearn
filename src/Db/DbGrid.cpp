@@ -145,7 +145,8 @@ namespace gstlrn
     {
       Id jcol = 0;
       if (flagAddSampleRank) jcol++;
-      setLocatorsByUIDRange(ndim, jcol, ELoc::X, 0);
+      for (Id idim = 0; idim < ndim; idim++)
+        setLocator(jcol + idim, ELoc::X, idim);
       _defineDefaultLocators(number, locatorNames);
     }
     initThread();
@@ -222,7 +223,8 @@ namespace gstlrn
     // Create the locators
 
     Id jcol = 0;
-    setLocatorsByUIDRange(ndim, jcol, ELoc::X, 0);
+    for (Id idim = 0; idim < ndim; idim++)
+      setLocator(jcol + idim, ELoc::X, idim);
 
     return 0;
   }
@@ -282,7 +284,8 @@ namespace gstlrn
     // Create the locators
     Id jcol = 0;
     if (flagAddSampleRank) jcol++;
-    setLocatorsByUIDRange(ndim, jcol, ELoc::X, 0);
+    for (Id idim = 0; idim < ndim; idim++)
+      setLocator(jcol + idim, ELoc::X, idim);
 
     // Add a selection (optional)
     if (flagAddSelection)
@@ -636,36 +639,35 @@ namespace gstlrn
 
     // Constitute the list of Variables to be migrated
 
-    VectorInt iatts;
+    ColIDs colids;
     for (Id icol = 0; icol < dbin->getNColumn(); icol++)
     {
       // Skip the rank
       if (flagAddSampleRank && icol == 0) continue;
 
       // Skip the coordinates
-      String name = dbin->getName(icol);
       if (dbin->getLocator(icol, &locatorType, &locatorIndex, &mult))
       {
         if (locatorType == ELoc::X) continue;
       }
+
       // icols.push_back(icol);
-      iatts.push_back(dbin->getUID(name));
+      colids.push_back(dbin->resolveColID(icol));
     }
-    Id natts = static_cast<Id>(iatts.size());
+    Id natts = static_cast<Id>(colids.size());
     if (natts <= 0) return true;
 
     // Migrate the variables
     auto icolOut = getNColumn();
-    if (migrateByAttribute(
-          dbin, this, iatts, 2, VectorDouble(), flag_fill, flag_inter,
+    if (migrateMulti(
+          dbin, this, colids, 2, VectorDouble(), flag_fill, flag_inter,
           flag_ball, NamingConvention(String())))
       return false;
 
     // Duplicate the locators
     for (Id iatt = 0; iatt < natts; iatt++)
     {
-      (void)dbin->getLocator(
-        dbin->fromUID(iatts[iatt]), &locatorType, &locatorIndex, &mult);
+      (void)dbin->getLocator(colids[iatt], &locatorType, &locatorIndex, &mult);
       setLocator(icolOut + iatt, locatorType, locatorIndex);
     }
     return true;
@@ -678,15 +680,19 @@ namespace gstlrn
   void DbGrid::_createGridCoordinates(Id icol0)
   {
     auto ndim = getNDim();
+    ColIDs colids;
+    for (Id idim = 0; idim < ndim; idim++)
+      colids.push_back(resolveColID(icol0 + idim));
 
     // Set the Names
 
     for (Id idim = 0; idim < ndim; idim++)
-      getData().setName(icol0 + idim, getLocatorName(ELoc::X, idim));
+      setName(colids[idim], getLocatorName(ELoc::X, idim));
 
     // Set the locators
 
-    setLocatorsByUIDRange(getNDim(), icol0, ELoc::X, 0);
+    for (Id idim = 0; idim < ndim; idim++)
+      setLocator(colids[idim], ELoc::X, idim);
 
     // Generate the vector of coordinates
 
@@ -698,7 +704,7 @@ namespace gstlrn
       _grid.iteratorNext(indices);
       _grid.indicesToCoordinateInPlace(indices, coors);
       for (Id idim = 0; idim < ndim; idim++)
-        setValue(fromUID(icol0 + idim), iech, coors[idim]);
+        setValue(colids[idim], iech, coors[idim]);
     }
   }
 
@@ -924,7 +930,7 @@ namespace gstlrn
   }
 
   void DbGrid::getGridPileInPlace(
-    Id iuid,
+    const ColID& colid,
     const VectorInt& indg,
     Id idim0,
     VectorDouble& vec) const
@@ -941,11 +947,11 @@ namespace gstlrn
       indices[idim0] = iz;
       iechs[iz] = _grid.indiceToRank(indices);
     }
-    getArrayVec(iechs, iuid, vec);
+    getArrayVec(colid, iechs, vec);
   }
 
   void DbGrid::setGridPileInPlace(
-    Id iuid,
+    const ColID& colid,
     const VectorInt& indg,
     Id idim0,
     const VectorDouble& vec)
@@ -962,7 +968,7 @@ namespace gstlrn
       indices[idim0] = iz;
       iechs[iz] = _grid.indiceToRank(indices);
     }
-    setArrayVec(iechs, iuid, vec);
+    setArrayVec(colid, iechs, vec);
   }
 
   void DbGrid::generateCoordinates(const String& radix)
@@ -1035,8 +1041,8 @@ namespace gstlrn
       messerr("The dimension of 'corner' should be equal to 'ndim'");
       return tab;
     }
-    auto iuid = getUID(name);
-    if (iuid < 0)
+    auto colid = resolveColID(name);
+    if (colid.empty())
     {
       messerr("The Variable %s is not found", name.c_str());
       return tab;
@@ -1056,7 +1062,7 @@ namespace gstlrn
         indices[posy] = i2;
         Id iech = indiceToRank(indices);
         if (!useSel || isActive(iech))
-          tab[ecr] = getValue(fromUID(iuid, version), iech);
+          tab[ecr] = getValue(colid.setVersion(version), iech);
         else
           tab[ecr] = TEST;
       }
@@ -1263,8 +1269,8 @@ namespace gstlrn
       return tab;
     }
     if (!checkArg("Argument 'pos'", pos, 3)) return tab;
-    auto iuid = getUID(name);
-    if (iuid < 0)
+    auto colid = resolveColID(name);
+    if (colid.empty())
     {
       messerr("The Variable %s is not found", name.c_str());
       return tab;
@@ -1298,7 +1304,7 @@ namespace gstlrn
           tab[1][ecr] = coor[1];
           tab[2][ecr] = coor[2];
           if (!useSel || isActive(iech))
-            tab[3][ecr] = getValue(fromUID(iuid, version), iech);
+            tab[3][ecr] = getValue(colid.setVersion(version), iech);
           else
             tab[3][ecr] = TEST;
         }
@@ -1327,7 +1333,7 @@ namespace gstlrn
           tab[1][ecr] = coor[1];
           tab[2][ecr] = coor[2];
           if (!useSel || isActive(iech))
-            tab[3][ecr] = getValue(fromUID(iuid, version), iech);
+            tab[3][ecr] = getValue(colid.setVersion(version), iech);
           else
             tab[3][ecr] = TEST;
         }
@@ -1356,7 +1362,7 @@ namespace gstlrn
           tab[1][ecr] = coor[1];
           tab[2][ecr] = coor[2];
           if (!useSel || isActive(iech))
-            tab[3][ecr] = getValue(fromUID(iuid, version), iech);
+            tab[3][ecr] = getValue(colid.setVersion(version), iech);
           else
             tab[3][ecr] = TEST;
         }
@@ -1823,8 +1829,8 @@ namespace gstlrn
 
     // Get the list of variables to be copied (rank and coordinates excluded)
     VectorString names = gridIn->getAllNames(true);
-    VectorInt iuidIn = gridIn->getUIDs(names);
     Id nvar = static_cast<Id>(names.size());
+    ColIDs colids_in = gridIn->resolveMultID(names);
 
     // Create the characteristics of the new grid
     VectorInt NXs = gridIn->getNXs();
@@ -1866,7 +1872,7 @@ namespace gstlrn
       // Loop on the variables
       for (Id ivar = 0; ivar < nvar; ivar++)
       {
-        value = gridIn->getValue(gridIn->fromUID(iuidIn[ivar]), igin);
+        value = gridIn->getValue(colids_in[ivar], igin);
         gridOut->setValue(colids_out[ivar], igout, value);
       }
     }
@@ -1979,8 +1985,8 @@ namespace gstlrn
       colids_out[ivar] = grid3Dout->addOneColumn(names[ivar], TEST);
 
     // Define local variables
-    Id iuidTop = surf2D->getUID(nameTop);
-    Id iuidBot = surf2D->getUID(nameBot);
+    auto colidTop = surf2D->resolveColID(nameTop);
+    auto colidBot = surf2D->resolveColID(nameBot);
     VectorDouble vecin(nzin);
     VectorDouble vecout(nzout);
     VectorInt indg(ndim, 0);
@@ -2002,8 +2008,8 @@ namespace gstlrn
         if (!surf2D->isActive(ig2D)) continue;
 
         // Read the Top and Bottom
-        top = surf2D->getValue(surf2D->fromUID(iuidTop), ig2D);
-        bot = surf2D->getValue(surf2D->fromUID(iuidBot), ig2D);
+        top = surf2D->getValue(colidTop, ig2D);
+        bot = surf2D->getValue(colidBot, ig2D);
         thick = top - bot;
         if (thick < thickmin) continue;
 
@@ -2011,15 +2017,13 @@ namespace gstlrn
         for (Id ivar = 0; ivar < nvar; ivar++)
         {
           // Read the pile from the 3D input grid
-          grid3Din->getGridPileInPlace(
-            getUIDFromColIDs(colids_out, ivar), indg, idim0, vecin);
+          grid3Din->getGridPileInPlace(colids_out[ivar], indg, idim0, vecin);
 
           // Perform the squeeze-and-stretch forward operation
           VH::squeezeAndStretchInPlaceForward(vecin, vecout, z0, dz, top, bot);
 
           // Write the resulting pile in the output 3D grid
-          grid3Dout->setGridPileInPlace(
-            getUIDFromColIDs(colids_out, ivar), indg, idim0, vecout);
+          grid3Dout->setGridPileInPlace(colids_out[ivar], indg, idim0, vecout);
         }
       }
     return grid3Dout;
@@ -2121,8 +2125,8 @@ namespace gstlrn
       colids_out[ivar] = grid3Dout->addOneColumn(names[ivar], TEST);
 
     // Define local variables
-    Id iuidTop = surf2D->getUID(nameTop);
-    Id iuidBot = surf2D->getUID(nameBot);
+    auto colidTop = surf2D->resolveColID(nameTop);
+    auto colidBot = surf2D->resolveColID(nameBot);
     VectorDouble vecin(nzin);
     VectorDouble vecout(nzout);
     VectorInt indg(ndim, 0);
@@ -2143,23 +2147,21 @@ namespace gstlrn
         if (!surf2D->isActive(ig2D)) continue;
 
         // Read the Top and Bottom
-        top = surf2D->getValue(surf2D->fromUID(iuidTop), ig2D);
-        bot = surf2D->getValue(surf2D->fromUID(iuidBot), ig2D);
+        top = surf2D->getValue(colidTop, ig2D);
+        bot = surf2D->getValue(colidBot, ig2D);
 
         // Loop on the variables to be transformed
         for (Id ivar = 0; ivar < nvar; ivar++)
         {
           // Read the pile from the 3D input grid
-          grid3Din->getGridPileInPlace(
-            getUIDFromColIDs(colids_out, ivar), indg, idim0, vecin);
+          grid3Din->getGridPileInPlace(colids_out[ivar], indg, idim0, vecin);
 
           // Perform the squeeze-and-stretch operation backwards
           VH::squeezeAndStretchInPlaceBackward(
             vecin, vecout, z0out, dzout, top, bot);
 
           // Write the resulting pile in the output 3D grid
-          grid3Dout->setGridPileInPlace(
-            getUIDFromColIDs(colids_out, ivar), indg, idim0, vecout);
+          grid3Dout->setGridPileInPlace(colids_out[ivar], indg, idim0, vecout);
         }
       }
     return grid3Dout;
@@ -2197,15 +2199,15 @@ namespace gstlrn
     VectorInt indmin(ndim, 10000000);
     VectorInt indmax(ndim, -10000000);
     VectorInt indg(ndim);
-    Id iuid_top = getUID(nameTop);
-    Id iuid_bot = getUID(nameBot);
+    auto colidTop = resolveColID(nameTop);
+    auto colidBot = resolveColID(nameBot);
 
     for (Id iech = 0; iech < nech; iech++)
     {
       // Discard not relevant pixels
       if (!isActive(iech)) continue;
-      double top = getValue(fromUID(iuid_top), iech);
-      double bot = getValue(fromUID(iuid_bot), iech);
+      double top = getValue(colidTop, iech);
+      double bot = getValue(colidBot, iech);
       if (FFFF(top) || FFFF(bot) || bot > top) continue;
 
       rankToIndice(iech, indg);
@@ -2264,8 +2266,8 @@ namespace gstlrn
 
     // Create the selection new variable
     auto colid_sel = addOneColumn("SelLayer", 1.0);
-    auto colid_top = getColID(nameTop);
-    auto colid_bot = getColID(nameBot);
+    auto colid_top = resolveColID(nameTop);
+    auto colid_bot = resolveColID(nameBot);
 
     // Find the set of Min and Max indices of the subgrid
 
@@ -2341,7 +2343,7 @@ namespace gstlrn
     VectorInt indg(ndim, 0);
     VectorDouble vec(nz);
     VectorDouble vecempty(nz, TEST);
-    VectorInt iuids = getUIDs(names);
+    auto colids = resolveMultID(names);
 
     Id nmodif3D = 0;
     Id nmodif2D = 0;
@@ -2400,13 +2402,13 @@ namespace gstlrn
           for (Id ivar = 0; ivar < nvar; ivar++)
           {
             // Partial update
-            getGridPileInPlace(iuids[ivar], indg, idim0, vec);
+            getGridPileInPlace(colids[ivar], indg, idim0, vec);
 
             // Blank out
             for (Id iz = 0; iz < indzmin; iz++, nmodif3D++) vec[iz] = TEST;
             for (Id iz = indzmax; iz < nz; iz++, nmodif3D++) vec[iz] = TEST;
 
-            setGridPileInPlace(iuids[ivar], indg, idim0, vec);
+            setGridPileInPlace(colids[ivar], indg, idim0, vec);
           }
         }
         else
@@ -2415,7 +2417,7 @@ namespace gstlrn
           nmodif2D++;
           for (Id ivar = 0; ivar < nvar; ivar++, nmodif3D++)
           {
-            setGridPileInPlace(iuids[ivar], indg, idim0, vecempty);
+            setGridPileInPlace(colids[ivar], indg, idim0, vecempty);
           }
         }
       }
@@ -2508,21 +2510,22 @@ namespace gstlrn
 
     auto nech = getNSample();
 
-    VectorString names = db->getNames(0);
-    auto colid = addOneColumn(String());
+    String name = db->getName(0);
+    auto colidIn = db->resolveColID(name);
+    auto colidOut = addOneColumn("SelMorpho", 0.);
     if (dbStatisticsInGridTool(
-          db, this, names, EStatOption::NUM, radius, colid.getUID()))
+          db, this, {colidIn}, {colidOut}, EStatOption::NUM, radius))
       return 1;
-    VectorDouble stats = getColumn(colid, false, false);
+    VectorDouble stats = getColumn(colidOut, false, false);
     for (Id iech = 0; iech < nech; iech++)
       stats[iech] = (stats[iech] <= nmin) ? 0. : 1.;
-    setColumn(colid, stats, false);
-    setLocator(colid, ELoc::Z, 0, true);
+    setColumn(colidOut, stats, false);
+    setLocator(colidOut, ELoc::Z, 0, true);
 
     Id err = morpho(
       EMorpho::DILATION, 0.5, 1.5, option, dilation, false, verbose, namconv);
 
-    deleteColumn(colid);
+    deleteColumn(colidOut);
     return err;
   }
 

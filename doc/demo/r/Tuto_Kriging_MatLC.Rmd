@@ -174,9 +174,9 @@ grd["Z2"] = m[2] * exp(sig[2] * grd["Y2"] - sig[2]**2 / 2)
 data = Db_createFillRandom(ndat = ssp*grd$getNSample(), nvar = 0)
 err  = data$setName("x-1", "x1")
 err  = data$setName("x-2", "x2")
-err  = migrate(dbin = grd, name = "Z1", dbout = data, dmax = c(0.1, 0.1),
+err  = migrate(dbin = grd, "Z1", dbout = data, dmax = c(0.1, 0.1),
                namconv = NamingConvention(""))
-err  = migrate(dbin = grd, name = "Z2", dbout = data, dmax = c(0.1, 0.1),
+err  = migrate(dbin = grd, "Z2", dbout = data, dmax = c(0.1, 0.1),
                namconv = NamingConvention(""))
 
 # plots

@@ -240,12 +240,13 @@ namespace gstlrn
    ** \param[in]  mode   Type of information
    ** \li                 0 : for the height variable
    ** \li                 1 : for the data variable
-   ** \param[in]  iatt   Rank of the attribute
+   ** \param[in]  colid   Column ID of the attribute
    ** \param[in]  defval Default value
    ** \param[in,out] image SPIMG structure to be initialized
    **
    *****************************************************************************/
-  static void st_copy_center(Id mode, Id iatt, SPIMG* image, double defval)
+  static void
+    st_copy_center(Id mode, const ColID& colid, SPIMG* image, double defval)
   {
     DECLARE_UNUSED(mode);
 
@@ -255,7 +256,7 @@ namespace gstlrn
       {
         ind[0] = ix;
         ind[1] = iy;
-        double value = DB->getValue(DB->fromUID(iatt), DB->indiceToRank(ind));
+        double value = DB->getValue(colid, DB->indiceToRank(ind));
         BITMAP(image, ix, iy) = (FFFF(defval)) ? defval : value;
       }
   }
@@ -576,8 +577,8 @@ namespace gstlrn
    ** \return  INSIDE
    **
    ** \param[in]  dbgrid        Grid Db structure
-   ** \param[in]  ind_depth     Rank of the variable containing the depth
-   ** \param[in]  ind_data      Rank of the variable containing the data
+   ** \param[in]  colid_depth   Column ID of the variable containing the depth
+   ** \param[in]  colid_data    Column ID of the variable containing the data
    ** \param[in]  option        0 for 4-connectivity; 1 for 8-connectivity
    ** \param[in]  flag_up       TRUE when working in elevation; 0 in depth
    ** \param[in]  verbose_step  Step for verbose flag
@@ -599,8 +600,8 @@ namespace gstlrn
    *****************************************************************************/
   Id spill_point(
     DbGrid* dbgrid,
-    Id ind_depth,
-    Id ind_data,
+    const ColID& colid_depth,
+    const ColID& colid_data,
     Id option,
     bool flag_up,
     Id verbose_step,
@@ -634,14 +635,6 @@ namespace gstlrn
     if (dbgrid->getNDim() != 2)
     {
       messerr("Spill point is limited to 2-D space");
-      return (1);
-    }
-    if (ind_depth < 0 || ind_depth > dbgrid->getNColumn() || ind_data < 0
-        || ind_data > dbgrid->getNColumn())
-    {
-      messerr(
-        "Error in the ranks of the height (%d) and data (%d) variables",
-        ind_depth, ind_data);
       return (1);
     }
 
@@ -702,8 +695,8 @@ namespace gstlrn
     /* Copying the input arrays into the corresponding images */
 
     STEP = 1;
-    st_copy_center(0, ind_depth, SPIMG_IN, BIGVAL);
-    st_copy_center(1, ind_data, SPIMG_MARK, SURFACE_OUTSIDE);
+    st_copy_center(0, colid_depth, SPIMG_IN, BIGVAL);
+    st_copy_center(1, colid_data, SPIMG_MARK, SURFACE_OUTSIDE);
     st_blank_center(SPIMG_OUT);
     st_dump(true, "Constraints", NULL, SPIMG_MARK);
 

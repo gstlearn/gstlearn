@@ -137,14 +137,14 @@ namespace gstlrn
   GSTLEARN_EXPORT Id correlationIdentify(
     Db* db1,
     Db* db2,
-    Id icol1,
-    Id icol2,
+    const ColID& colid1,
+    const ColID& colid2,
     Polygons* polygon);
   GSTLEARN_EXPORT VectorVectorDouble condexp(
     Db* db1,
     Db* db2,
-    Id icol1,
-    Id icol2,
+    const ColID& colid1,
+    const ColID& colid2,
     double mini,
     double maxi,
     Id nclass,
@@ -163,7 +163,7 @@ namespace gstlrn
    * @param db Input Data Base
    * @param names List of target variables
    * @param opers List of statistical operators
-   * @param iptr0 Starting address for storage
+   * @param colidsOut Starting address for storage
    * @param proba Probability (used for calculations)
    * @param vmin Minimum threshold (or TEST)
    * @param vmax Maximum threshold (or TEST)
@@ -175,7 +175,7 @@ namespace gstlrn
     Db* db,
     const VectorString& names,
     const std::vector<EStatOption>& opers,
-    Id iptr0,
+    const ColIDs& colidsOut,
     double proba = TEST,
     double vmin = TEST,
     double vmax = TEST);
@@ -184,9 +184,9 @@ namespace gstlrn
   GSTLEARN_EXPORT Id dbStatisticsInGridTool(
     Db* db,
     DbGrid* dbgrid,
-    const VectorString& names,
+    const ColIDs& colidsIn,
+    const ColIDs& colidsOut,
     const EStatOption& oper,
-    Id radius,
-    Id iptr0);
+    Id radius);
 
 } // namespace gstlrn

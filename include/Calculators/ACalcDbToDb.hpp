@@ -76,6 +76,13 @@ namespace gstlrn
       Id number = 1,
       Id nversion = 1,
       double valinit = 0.);
+    ColID _addOneVariableDb(
+      Id whichDb,
+      Id status,
+      const ELoc& locatorType,
+      Id locatorIndex = 0,
+      Id nversion = 1,
+      double valinit = 0.);
     void _renameVariable(
       Id whichDb,
       const ColIDs& colids,
@@ -89,7 +96,6 @@ namespace gstlrn
     Id _expandInformation(Id mode, const ELoc& locatorType) const;
     void _cleanVariableDb(Id status);
     Db* _whichDb(Id whichDb);
-    String _identifyVariable(Id iuid) const;
 
   private:
     bool _checkSpaceDimension();

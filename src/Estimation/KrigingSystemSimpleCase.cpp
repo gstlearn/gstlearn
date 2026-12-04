@@ -70,8 +70,8 @@ namespace gstlrn
     , _colidsNeigh()
     , _ndim(0)
     , _nvar(0)
-    , _dbinUidToBeDeleted()
-    , _dboutUidToBeDeleted()
+    , _dbinColIDsToBeDeleted()
+    , _dboutColIDsToBeDeleted()
     , _flagVerr(false)
     , _flagNoStat(false)
   {
@@ -106,9 +106,9 @@ namespace gstlrn
 
     if (_dbin != nullptr)
     {
-      if (!_dbinUidToBeDeleted.empty())
+      if (!_dbinColIDsToBeDeleted.empty())
       {
-        _dbin->deleteColumns(_dbin->fromUIDs(_dbinUidToBeDeleted));
+        _dbin->deleteColumns(_dbinColIDsToBeDeleted);
       }
     }
 
@@ -116,9 +116,9 @@ namespace gstlrn
 
     if (_dbout != nullptr)
     {
-      if (!_dboutUidToBeDeleted.empty())
+      if (!_dboutColIDsToBeDeleted.empty())
       {
-        _dbout->deleteColumns(_dbout->fromUIDs(_dboutUidToBeDeleted));
+        _dbout->deleteColumns(_dboutColIDsToBeDeleted);
       }
     }
   }
@@ -788,9 +788,9 @@ namespace gstlrn
       {
         if (_dbin->getNLoc(ELoc::F) == 0)
         {
-          if (migrateByLocator(_dbout, _dbin, ELoc::F)) return false;
+          if (migrateMulti(_dbout, _dbin, ERole::F)) return false;
           // Store the UID of the newly created variables to be deleted at the end of the process
-          _dbinUidToBeDeleted = _dbin->getUIDs(ERole::F);
+          _dbinColIDsToBeDeleted = _dbin->resolveMultID(ERole::F);
         }
         if (nfex != _dbin->getNLoc(ELoc::F))
         {

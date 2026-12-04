@@ -44,16 +44,16 @@ static Db* createLocalDb(Id nech, Id ndim, Id nvar)
   }
 
   Db* data = Db::createFromSamples(nech, ELoadBy::COLUMN, tab);
-  data->setName(data->fromUID(1), "x1");
-  data->setName(data->fromUID(2), "x2");
+  data->setName(1, "x1");
+  data->setName(2, "x2");
 
-  data->setLocator(data->fromUID(1), ELoc::X, 0);
-  data->setLocator(data->fromUID(2), ELoc::X, 1);
+  data->setLocator(1, ELoc::X, 0);
+  data->setLocator(2, ELoc::X, 1);
 
   for (Id ivar = 0; ivar < nvar; ivar++)
   {
-    data->setName(data->fromUID(3 + ivar), "Var");
-    data->setLocator(data->fromUID(3 + ivar), ELoc::Z, ivar);
+    data->setName(3 + ivar, "Var");
+    data->setLocator(3 + ivar, ELoc::Z, ivar);
   }
   return data;
 }

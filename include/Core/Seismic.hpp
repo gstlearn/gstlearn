@@ -11,6 +11,7 @@
 #pragma once
 
 #include "Basic/VectorNumT.hpp"
+#include "DataBase/ColID.hpp"
 #include "gstlearn_export.hpp"
 
 namespace gstlrn
@@ -40,19 +41,21 @@ namespace gstlrn
   GSTLEARN_EXPORT Id seismic_z2t_grid(
     Id verbose,
     DbGrid* db_z,
-    Id iatt_v,
+    const ColID& colid_v,
     Id* nx,
     double* x0,
     double* dx);
   GSTLEARN_EXPORT Id seismic_t2z_grid(
     Id verbose,
     DbGrid* db_t,
-    Id iatt_v,
+    const ColID& colid_v,
     Id* nx,
     double* x0,
     double* dx);
-  GSTLEARN_EXPORT Id seismic_z2t_convert(DbGrid* db_z, Id iatt_v, DbGrid* db_t);
-  GSTLEARN_EXPORT Id seismic_t2z_convert(DbGrid* db_t, Id iatt_v, DbGrid* db_z);
+  GSTLEARN_EXPORT Id
+    seismic_z2t_convert(DbGrid* db_z, const ColID& colid_v, DbGrid* db_t);
+  GSTLEARN_EXPORT Id
+    seismic_t2z_convert(DbGrid* db_t, const ColID& colid_v, DbGrid* db_z);
   GSTLEARN_EXPORT Id seismic_operate(DbGrid* db, Id oper);
   GSTLEARN_EXPORT Id seismic_convolve(
     DbGrid* db,

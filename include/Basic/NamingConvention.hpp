@@ -117,13 +117,6 @@ namespace gstlrn
 
     void setLocatorOutType(const ELoc& l) { _locatorOutType = l; }
 
-    void setLocators(
-      Db* dbout,
-      Id iattout_start,
-      Id nvar,
-      Id nitems = 1,
-      Id locatorShift = 0) const;
-
     static String getNameEncoded(
       const String& prefix,
       const Db* db = nullptr,
@@ -145,7 +138,7 @@ namespace gstlrn
       const VectorString& names,
       Id nvar,
       Db* dbout,
-      Id iattout_start,
+      const ColIDs& colids,
       const String& qualifier = String(),
       Id nitems = 1,
       bool flagSetLocator = true,
@@ -153,12 +146,19 @@ namespace gstlrn
 
     void _setNames(
       Db* dbout,
-      Id iattout_start,
+      const ColIDs& colids,
       const VectorString& names,
       Id nvar,
       const String& qualifier,
       Id nitems,
       VectorString& outnames) const;
+
+    void _setLocators(
+      Db* dbout,
+      const ColIDs& colids,
+      Id nvar,
+      Id nitems = 1,
+      Id locatorShift = 0) const;
 
     VectorString _createNames(
       const VectorString& names,

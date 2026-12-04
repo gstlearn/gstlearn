@@ -613,8 +613,8 @@ namespace gstlrn
 
   CalcMigrate::CalcMigrate()
     : ACalcDbToDb(false)
+    , _colidsIn()
     , _colidsOut()
-    , _iuids()
     , _nversion(0)
     , _distType(1)
     , _dmax()
@@ -634,24 +634,24 @@ namespace gstlrn
     if (!hasDbin()) return false;
     if (!hasDbout()) return false;
 
-    auto niuid = static_cast<Id>(_iuids.size());
-    if (niuid <= 0)
+    if (_colidsIn.empty())
     {
       messerr("At least one variable should be defined");
       return false;
     }
+    Id nmigrate = _colidsIn.size();
 
     // Set the number of variables to be migrated
-    _setNvar(niuid, true);
+    _setNvar(nmigrate, true);
 
     // Check that if the input variable has multiple versions, it must be alone
     _nversion = 0;
-    for (Id i = 0; i < niuid; i++)
+    for (Id i = 0; i < nmigrate; i++)
     {
-      auto nverLoc = getDbin()->getNVersions(getDbin()->fromUID(_iuids[i]));
+      auto nverLoc = getDbin()->getNVersions(_colidsIn[i]);
       if (_nversion > 0 && nverLoc != _nversion)
       {
-        messerr("Simultaneous Migration concerns %d variables", niuid);
+        messerr("Simultaneous Migration concerns %d variables", nmigrate);
         messerr("They should share the same version number (%d)", _nversion);
         messerr("Variable %d has %d versions", i, nverLoc);
         return false;
@@ -684,7 +684,9 @@ namespace gstlrn
     /* Free the temporary variables */
     _cleanVariableDb(2);
 
-    auto names = getDbin()->getNames(getDbin()->fromUIDs(_iuids));
+    VectorString names;
+    for (Id i = 0, n = _colidsIn.size(); i < n; i++)
+      names.push_back(getDbin()->getName(_colidsIn[i]));
     _renameVariable(2, _colidsOut, names, ELoc::UNDEFINED, String());
 
     if (_flagLocate) getDbout()->setLocators(_colidsOut, _locatorType, 0);
@@ -713,8 +715,8 @@ namespace gstlrn
       for (Id version = 0, nversion = _getNVersions(); version < nversion;
            version++)
       {
-        auto colid_iatt1 = getDbin()->fromUID(_iuids[ivar], version);
-        auto colid_iatt2 = ColID(_colidsOut[ivar]).setVersion(version);
+        auto colid_iatt1 = _colidsIn[ivar].setVersion(version);
+        auto colid_iatt2 = _colidsOut[ivar].setVersion(version);
         if (_migrate(
               getDbin(), getDbout(), colid_iatt1, colid_iatt2, _distType, _dmax,
               _flagFill, _flagInter, _flagBall))
@@ -733,7 +735,7 @@ namespace gstlrn
    **
    ** \param[in]  dbin       Descriptor of the input Db
    ** \param[in]  dbout      Descriptor of the output Db
-   ** \param[in]  name       Name of the attribute to be migrated
+   ** \param[in]  colid      Reference to the attribute to be migrated
    ** \param[in]  dist_type  Type of distance for calculating maximum distance
    **                        1 for L1 and 2 for L2 distance
    ** \param[in]  dmax       Array of maximum distances (optional)
@@ -746,7 +748,7 @@ namespace gstlrn
   Id migrate(
     Db* dbin,
     Db* dbout,
-    const String& name,
+    const ColID& colid,
     Id dist_type,
     const VectorDouble& dmax,
     bool flag_fill,
@@ -759,9 +761,7 @@ namespace gstlrn
     migrate.setDbout(dbout);
     migrate.setNamingConvention(namconv);
 
-    VectorInt iuids(1);
-    iuids[0] = dbin->getUID(name);
-    migrate.setIuids(iuids);
+    migrate.setColIDsIn({dbin->resolveColID(colid)});
     migrate.setDistType(dist_type);
     migrate.setDmax(dmax);
     migrate.setFlagFill(flag_fill);
@@ -782,7 +782,7 @@ namespace gstlrn
    **
    ** \param[in]  dbin       Descriptor of the input Db
    ** \param[in]  dbout      Descriptor of the output Db
-   ** \param[in]  names      Name of the attribute to be migrated
+   ** \param[in]  multid     References of the attributes to be migrated
    ** \param[in]  dist_type  Type of distance for calculating maximum distance
    **                        1 for L1 and 2 for L2 distance
    ** \param[in]  dmax       Array of maximum distances (optional)
@@ -795,7 +795,7 @@ namespace gstlrn
   Id migrateMulti(
     Db* dbin,
     Db* dbout,
-    const VectorString& names,
+    const MultID& multid,
     Id dist_type,
     const VectorDouble& dmax,
     bool flag_fill,
@@ -808,114 +808,12 @@ namespace gstlrn
     migrate.setDbout(dbout);
     migrate.setNamingConvention(namconv);
 
-    VectorInt iuids = dbin->getUIDs(names);
-    migrate.setIuids(iuids);
+    migrate.setColIDsIn(dbin->resolveMultID(multid));
     migrate.setDistType(dist_type);
     migrate.setDmax(dmax);
     migrate.setFlagFill(flag_fill);
     migrate.setFlagInter(flag_inter);
     migrate.setFlagBall(flag_ball);
-
-    // Run the calculator
-    Id error = (migrate.run()) ? 0 : 1;
-    return error;
-  }
-
-  /*****************************************************************************/
-  /*!
-   **  Migrates a variable from one Db to another one
-   **
-   ** \return  Error return code
-   **
-   ** \param[in]  dbin       Descriptor of the input Db
-   ** \param[in]  dbout      Descriptor of the output Db
-   ** \param[in]  atts       Array of attributes to be migrated
-   ** \param[in]  dist_type  Type of distance for calculating maximum distance
-   **                        1 for L1 and 2 for L2 distance
-   ** \param[in]  dmax       Array of maximum distances (optional)
-   ** \param[in]  flag_fill  Filling option
-   ** \param[in]  flag_inter Interpolation
-   ** \param[in]  flag_ball  Use BallTree sorting algorithm when available
-   ** \param[in]  namconv    Naming Convention
-   **
-   *****************************************************************************/
-  Id migrateByAttribute(
-    Db* dbin,
-    Db* dbout,
-    const VectorInt& atts,
-    Id dist_type,
-    const VectorDouble& dmax,
-    bool flag_fill,
-    bool flag_inter,
-    bool flag_ball,
-    const NamingConvention& namconv)
-  {
-    CalcMigrate migrate;
-    migrate.setDbin(dbin);
-    migrate.setDbout(dbout);
-    migrate.setNamingConvention(namconv);
-
-    VectorInt iuids = atts;
-    if (iuids.empty()) iuids = dbin->getUIDsDefined();
-
-    migrate.setIuids(iuids);
-    migrate.setDistType(dist_type);
-    migrate.setDmax(dmax);
-    migrate.setFlagFill(flag_fill);
-    migrate.setFlagInter(flag_inter);
-    migrate.setFlagBall(flag_ball);
-
-    // Run the calculator
-    Id error = (migrate.run()) ? 0 : 1;
-    return error;
-  }
-
-  /*****************************************************************************/
-  /*!
-   **  Migrates all z-locator variables from one Db to another one
-   **
-   ** \return  Error return code
-   **
-   ** \param[in]  dbin        Descriptor of the input Db
-   ** \param[in]  dbout       Descriptor of the output Db
-   ** \param[in]  locatorType Locator Type
-   ** \param[in]  dist_type   Type of distance for calculating maximum distance
-   **                         1 for L1 and 2 for L2 distance
-   ** \param[in]  dmax        Array of maximum distances (optional)
-   ** \param[in]  flag_fill   Filling option
-   ** \param[in]  flag_inter  Interpolation
-   ** \param[in]  flag_ball  Use BallTree sorting algorithm when available
-   ** \param[in]  namconv     Naming convention
-   **
-   ** \remark The output variable receive the same locator as the input variables
-   **
-   *****************************************************************************/
-  Id migrateByLocator(
-    Db* dbin,
-    Db* dbout,
-    const ELoc& locatorType,
-    Id dist_type,
-    const VectorDouble& dmax,
-    bool flag_fill,
-    bool flag_inter,
-    bool flag_ball,
-    const NamingConvention& namconv)
-  {
-    CalcMigrate migrate;
-    migrate.setDbin(dbin);
-    migrate.setDbout(dbout);
-    migrate.setNamingConvention(namconv);
-
-    VectorString names = dbin->getNames(toERole(locatorType));
-    VectorInt iuids = dbin->getUIDs(names);
-    migrate.setIuids(iuids);
-    migrate.setDistType(dist_type);
-    migrate.setDmax(dmax);
-    migrate.setFlagFill(flag_fill);
-    migrate.setFlagInter(flag_inter);
-    migrate.setFlagBall(flag_ball);
-    migrate.setFlagLocate(true);
-    migrate.setLocatorType(locatorType);
 
     // Run the calculator
     Id error = (migrate.run()) ? 0 : 1;
@@ -998,8 +896,7 @@ namespace gstlrn
     }
     for (Id info = 0; info < ninfo; info++)
     {
-      Id jatt = dbin->getUID(RoleID(toERole(locatorType), info));
-      dbin->deleteColumn(dbin->fromUID(jatt));
+      dbin->deleteColumn(RoleID(toERole(locatorType), info));
     }
     return 0;
   }
@@ -1031,14 +928,14 @@ namespace gstlrn
     bool flagCap)
   {
     VectorVectorDouble tab;
-    VectorInt iatts = dbgrid->getUIDs(toERole(ptype));
-    Id nsurf = static_cast<Id>(iatts.size());
+    auto colids_att = dbgrid->resolveMultID(toERole(ptype));
+    Id nsurf = static_cast<Id>(colids_att.size());
     if (nsurf <= 0) return tab;
 
     tab.resize(nsurf);
     for (Id isurf = 0; isurf < nsurf; isurf++)
       if (interpolateVariableToPoint(
-            dbgrid, iatts[isurf], xp, yp, zp, tab[isurf]))
+            dbgrid, colids_att[isurf], xp, yp, zp, tab[isurf]))
         break;
 
     // Check order consistency between surfaces
@@ -1115,8 +1012,8 @@ namespace gstlrn
     const String& name)
   {
     VectorDouble tab;
-    Id iatt = dbgrid->getUID(name);
-    (void)interpolateVariableToPoint(dbgrid, iatt, xp, yp, zp, tab);
+    auto colid_att = dbgrid->resolveColID(name);
+    (void)interpolateVariableToPoint(dbgrid, colid_att, xp, yp, zp, tab);
     return tab;
   }
 
@@ -1125,7 +1022,7 @@ namespace gstlrn
    ** Interpolate a variable from a grid Db on discretization points
    **
    ** \param[in]  dbgrid    Descriptor of the grid parameters
-   ** \param[in]  iatt      Rank of the attribute in db_grid
+   ** \param[in]  colid_att Column ID for the attribute
    ** \param[in]  xp        Array of first coordinates
    ** \param[in]  yp        Array of second coordinates
    ** \param[in]  zp        Array of third coordinates
@@ -1141,7 +1038,7 @@ namespace gstlrn
    *****************************************************************************/
   Id interpolateVariableToPoint(
     DbGrid* dbgrid,
-    Id iatt,
+    const ColID& colid_att,
     const VectorDouble& xp,
     const VectorDouble& yp,
     const VectorDouble& zp,
@@ -1150,7 +1047,6 @@ namespace gstlrn
     VectorDouble coor;
     Id np = static_cast<Id>(xp.size());
     tab.resize(np);
-    auto colid_iatt = dbgrid->getColID(iatt);
 
     /* Initializations */
 
@@ -1177,7 +1073,7 @@ namespace gstlrn
       if (ndim >= 2) coor[1] = yp[ip];
       if (ndim >= 3) coor[2] = zp[ip];
       tab[ip] = st_multilinear_interpolation(
-        dbgrid, colid_iatt, 0, VectorDouble(), coor);
+        dbgrid, colid_att, 0, VectorDouble(), coor);
     }
     return 0;
   }
@@ -1219,7 +1115,7 @@ namespace gstlrn
     /* Initializations */
 
     Id ndim = dbgrid->getNDim();
-    auto colid_iatt = dbgrid->getColID(ERole::Z);
+    auto colid_iatt = dbgrid->resolveColID(ERole::Z);
 
     /* Preliminary checks */
 
@@ -1447,7 +1343,7 @@ namespace gstlrn
    ** \return  Error return code
    **
    ** \param[in]  db1   descriptor of the input parameters
-   ** \param[in]  iatt  rank of the input attribute
+   ** \param[in]  colid   Column ID for the input attribute
    ** \param[in]  coords    Array of coordinates
    **
    ** \param[out]  tab      Output array (Dimension: number of discretized points)
@@ -1455,7 +1351,7 @@ namespace gstlrn
    *****************************************************************************/
   Id expandPointToCoor(
     const Db* db1,
-    Id iatt,
+    const ColID& colid,
     const VectorVectorDouble& coords,
     VectorDouble& tab)
   {
@@ -1504,7 +1400,7 @@ namespace gstlrn
           iechmin = iech1;
         }
       }
-      if (iechmin >= 0) tab[iech2] = db1->getValue(db1->fromUID(iatt), iechmin);
+      if (iechmin >= 0) tab[iech2] = db1->getValue(colid, iechmin);
     }
     return 0;
   }
@@ -1696,7 +1592,7 @@ namespace gstlrn
    ** \return  Error return code
    **
    ** \param[in]  db_grid   descriptor of the grid parameters
-   ** \param[in]  iatt      rank of the grid attribute
+   ** \param[in]  colid     Column ID for the grid attribute
    ** \param[in]  coords    Array of coordinates (dimension: ndim, np)
    **
    ** \param[out]  tab      Output array (Dimension: number of discretized points)
@@ -1704,7 +1600,7 @@ namespace gstlrn
    *****************************************************************************/
   Id migrateGridToCoor(
     const DbGrid* db_grid,
-    Id iatt,
+    const ColID& colid,
     const VectorVectorDouble& coords,
     VectorDouble& tab)
   {
@@ -1727,78 +1623,7 @@ namespace gstlrn
     for (Id iech = 0; iech < np; iech++)
     {
       if (FFFF(tab[iech])) continue;
-      tab[iech] =
-        db_grid->getValue(db_grid->fromUID(iatt), static_cast<Id>(tab[iech]));
-    }
-    return 0;
-  }
-
-  /*****************************************************************************/
-  /*!
-   **  Expands a variable from one point Db
-   **  into a variable at points defined by coordinate vectors (maximum 3D)
-   **
-   ** \return  Error return code
-   **
-   ** \param[in]  db1   descriptor of the input parameters
-   ** \param[in]  iatt  rank of the input attribute
-   ** \param[in]  coords    Array of coordinates
-   **
-   ** \param[out]  tab      Output array (Dimension: number of discretized points)
-   **
-   *****************************************************************************/
-  Id expand_point_to_coor(
-    const Db* db1,
-    Id iatt,
-    const VectorVectorDouble& coords,
-    VectorDouble& tab)
-  {
-    double* tab1 = nullptr;
-    double* tab2 = nullptr;
-
-    /* Preliminary checks */
-
-    Id ndim = db1->getNDim();
-    Id ndimp = static_cast<Id>(coords.size());
-    Id np = static_cast<Id>(coords[0].size());
-    if (ndim != ndimp)
-    {
-      messerr("The Space Dimension of the First Db (%d)", ndim);
-      messerr(
-        "must be equal to the Space Dimension of the coordinate arrays", ndimp);
-      return 1;
-    }
-
-    ut_distance_allocated(ndim, &tab1, &tab2);
-
-    /* Loop on the output structure */
-
-    for (Id iech2 = 0; iech2 < np; iech2++)
-    {
-      /* Store the coordinates */
-
-      if (ndim >= 1) tab2[0] = coords[0][iech2];
-      if (ndim >= 2) tab2[1] = coords[1][iech2];
-      if (ndim >= 3) tab2[2] = coords[2][iech2];
-
-      /* Loop on the input structure */
-
-      double distmin = MAXIMUM_BIG;
-      Id iechmin = -1;
-      for (Id iech1 = 0; iech1 < db1->getNSample(); iech1++)
-      {
-        if (!db1->isActive(iech1)) continue;
-        for (Id idim = 0; idim < ndim; idim++)
-          tab1[idim] = db1->getCoordinate(iech1, idim);
-
-        double dist = ut_distance(ndim, tab1, tab2);
-        if (dist < distmin)
-        {
-          distmin = dist;
-          iechmin = iech1;
-        }
-      }
-      if (iechmin >= 0) tab[iech2] = db1->getValue(db1->fromUID(iatt), iechmin);
+      tab[iech] = db_grid->getValue(colid, static_cast<Id>(tab[iech]));
     }
     return 0;
   }

@@ -240,7 +240,7 @@ namespace gstlrn
     const String& name,
     const NamingConvention& namconv) const
   {
-    auto colid_iatt = db->getColID(name);
+    auto colid_iatt = db->resolveColID(name);
     return _computeCategory(
       db, colid_iatt, getLowerBounds(), getUpperBounds(), getLowerIncluded(),
       getUpperIncluded(), namconv);
@@ -276,7 +276,7 @@ namespace gstlrn
     bool flagAbove,
     const NamingConvention& namconv) const
   {
-    auto colid_iatt = db->getColID(name);
+    auto colid_iatt = db->resolveColID(name);
     return _computeIndicator(
       db, colid_iatt, OptionIndicator, getLowerBounds(), getUpperBounds(),
       getLowerIncluded(), getUpperIncluded(), flagBelow, flagAbove, namconv);
@@ -298,10 +298,10 @@ namespace gstlrn
     bool flagBelow,
     bool flagAbove) const
   {
-    Id iatt = db->getUID(name);
-    if (iatt < 0) return 1;
+    auto colid = db->resolveColID(name);
+    if (colid.empty()) return VectorDouble();
     return _computeLimitStatistics(
-      db, iatt, getLowerBounds(), getUpperBounds(), getLowerIncluded(),
+      db, colid, getLowerBounds(), getUpperBounds(), getLowerIncluded(),
       getUpperIncluded(), optionStat, flagBelow, flagAbove);
   }
 
@@ -628,7 +628,7 @@ namespace gstlrn
    ** \return  Array of statistics
    **
    ** \param[in]  db      Db structure
-   ** \param[in]  iatt    Rank of the target variable
+   ** \param[in]  colid   Column ID of the target variable
    ** \param[in]  mini    Array containing the minima per class
    ** \param[in]  maxi    Array containing the maxima per class
    ** \param[in]  incmini Array containing the inclusive flag for minima per class
@@ -640,7 +640,7 @@ namespace gstlrn
    *****************************************************************************/
   VectorDouble Limits::_computeLimitStatistics(
     Db* db,
-    Id iatt,
+    const ColID& colid,
     const VectorDouble& mini,
     const VectorDouble& maxi,
     const VectorBool& incmini,
@@ -697,7 +697,7 @@ namespace gstlrn
     for (Id iech = 0; iech < db->getNSample(); iech++)
     {
       if (!db->isActive(iech)) continue;
-      double value = db->getValue(db->fromUID(iatt), iech);
+      double value = db->getValue(colid, iech);
       if (FFFF(value)) continue;
 
       /* Loop on the limit classes */

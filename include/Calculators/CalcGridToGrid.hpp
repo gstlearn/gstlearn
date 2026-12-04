@@ -53,11 +53,8 @@ namespace gstlrn
     bool _g2gInter();
     Id _compareInMinusOut() const;
     static void _reduceIndices(const VectorInt& indgIn, VectorInt& indgOut);
-    bool _loadExtrema(
-      Id nvar,
-      Id iech,
-      const VectorInt& iuids,
-      VectorDouble& coor);
+    bool
+      _loadExtrema(Id nvar, Id iech, const ColIDs& colids, VectorDouble& coor);
     double _interpolate(
       Id nvar,
       double valTop,

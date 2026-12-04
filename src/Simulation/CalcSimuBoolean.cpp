@@ -29,9 +29,9 @@ namespace gstlrn
     , _boolparam()
     , _tokens(nullptr)
     , _objlist()
-    , _colidsSimu()
-    , _colidsRank()
-    , _colidsCover()
+    , _colidSimu()
+    , _colidRank()
+    , _colidCover()
   {
   }
 
@@ -62,12 +62,16 @@ namespace gstlrn
     if (!isConditional()) return;
     {
       for (Id iech = 0, nech = getDbin()->getNSample(); iech < nech; iech++)
-        getDbin()->setValue(_colidsCover[0], iech, 0);
+        getDbin()->setValue(_colidCover, iech, 0);
     }
   }
 
   bool CalcSimuBoolean::_simulate(Id isimu)
   {
+    // Set the version for the ColIDs
+    _colidSimu.setVersion(isimu);
+    _colidRank.setVersion(isimu);
+
     // Clear any existing object
     _clearAllObjects();
 
@@ -84,20 +88,20 @@ namespace gstlrn
     // if (getVerbose()) display();
 
     // Project the objects on the output grid
-    _projectToGrid(isimu);
+    _projectToGrid();
 
     return true;
   }
 
-  void CalcSimuBoolean::_projectToGrid(Id isimu)
+  void CalcSimuBoolean::_projectToGrid()
   {
     auto* dbout = dynamic_cast<DbGrid*>(getDbout());
     if (dbout == nullptr) return;
     for (Id iobj = 0, nobj = _getNObjects(); iobj < nobj; iobj++)
     {
       _objlist[iobj].projectToGrid(
-        dbout, getUIDFromColIDs(_colidsSimu), getUIDFromColIDs(_colidsRank),
-        isimu, static_cast<Id>(_boolparam.getFacies()), iobj + 1);
+        dbout, _colidSimu, _colidRank, static_cast<Id>(_boolparam.getFacies()),
+        iobj + 1);
     }
   }
 
@@ -146,7 +150,7 @@ namespace gstlrn
       if (BooleanObject::isPore(db, iech)) continue;
 
       // Check if the grain is already covered
-      if (db->getValue(_colidsCover[0], iech) > 0) continue;
+      if (db->getValue(_colidCover, iech) > 0) continue;
 
       // Return the index of the grain if it is the one we are looking for
       if (number == rank) return iech;
@@ -228,8 +232,7 @@ namespace gstlrn
       _objlist.push_back(*object);
 
       // Update the coverage
-      draw_more =
-        object->coverageUpdate(dbin, getUIDFromColIDs(_colidsCover), 1);
+      draw_more = object->coverageUpdate(dbin, _colidCover, 1);
     }
 
     if (getVerbose())
@@ -284,7 +287,7 @@ namespace gstlrn
         _objlist.push_back(*object);
 
         // Update the coverage
-        object->coverageUpdate(dbin, getUIDFromColIDs(_colidsCover), 1);
+        object->coverageUpdate(dbin, _colidCover, 1);
       }
       else
       {
@@ -346,14 +349,13 @@ namespace gstlrn
     /* Check if the object can be deleted */
 
     BooleanObject& object = _objlist[iref];
-    if (!object.isCompatibleGrainDelete(dbin, getUIDFromColIDs(_colidsCover)))
-      return false;
+    if (!object.isCompatibleGrainDelete(dbin, _colidCover)) return false;
 
     /* Erase the object from the list*/
     _objlist.erase(_objlist.begin() + iref);
 
     // Update the coverage
-    object.coverageUpdate(dbin, getUIDFromColIDs(_colidsCover), -1);
+    object.coverageUpdate(dbin, _colidCover, -1);
 
     return true;
   }
@@ -431,25 +433,25 @@ namespace gstlrn
   {
     if (!ACalcSimulation::_preprocess()) return false;
 
-    _colidsCover.clear();
+    _colidCover.clear();
     if (getDbin() != nullptr)
     {
-      _colidsCover = _addVariableDb(1, 2, ELoc::SIMU, 0, 1, 1, 0.);
-      if (_colidsCover.empty()) return false;
+      _colidCover = _addOneVariableDb(1, 2, ELoc::SIMU);
+      if (_colidCover.empty()) return false;
     }
-    _colidsSimu.clear();
+    _colidSimu.clear();
     if (_flagSimu)
     {
-      _colidsSimu = _addVariableDb(
-        2, 1, ELoc::SIMU, 0, 1, getNbSimu(), _boolparam.getBackground());
-      if (_colidsSimu.empty()) return false;
+      _colidSimu = _addOneVariableDb(
+        2, 1, ELoc::SIMU, 0, getNbSimu(), _boolparam.getBackground());
+      if (_colidSimu.empty()) return false;
     }
-    _colidsRank.clear();
+    _colidRank.clear();
     if (_flagRank)
     {
-      _colidsRank = _addVariableDb(
-        2, 1, ELoc::SIMU, 0, 1, getNbSimu(), _boolparam.getBackground());
-      if (_colidsRank.empty()) return false;
+      _colidRank = _addOneVariableDb(
+        2, 1, ELoc::SIMU, 0, getNbSimu(), _boolparam.getBackground());
+      if (_colidRank.empty()) return false;
     }
     return true;
   }
@@ -474,8 +476,8 @@ namespace gstlrn
     /* Free the temporary variables */
     _cleanVariableDb(2);
 
-    _renameVariable(2, _colidsSimu, VectorString(), ELoc::Z, "Facies");
-    _renameVariable(2, _colidsRank, VectorString(), ELoc::Z, "Rank");
+    _renameVariable(2, {_colidSimu}, VectorString(), ELoc::Z, "Facies");
+    _renameVariable(2, {_colidRank}, VectorString(), ELoc::Z, "Rank");
     return true;
   }
 

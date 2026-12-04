@@ -40,7 +40,7 @@ namespace gstlrn
 
     void setDistType(Id dist_type) { _distType = dist_type; }
 
-    void setIuids(const VectorInt& iuids) { _iuids = iuids; }
+    void setColIDsIn(const ColIDs& colidsIn) { _colidsIn = colidsIn; }
 
     void setFlagLocate(bool flagLocate) { _flagLocate = flagLocate; }
 
@@ -116,8 +116,8 @@ namespace gstlrn
       VectorDouble& tab);
 
   private:
+    ColIDs _colidsIn;
     ColIDs _colidsOut;
-    VectorInt _iuids;
     Id _nversion;
     Id _distType;
     VectorDouble _dmax;
@@ -131,7 +131,7 @@ namespace gstlrn
   GSTLEARN_EXPORT Id migrate(
     Db* dbin,
     Db* dbout,
-    const String& name,
+    const ColID& colid,
     Id dist_type = 1,
     const VectorDouble& dmax = VectorDouble(),
     bool flag_fill = false,
@@ -141,27 +141,7 @@ namespace gstlrn
   GSTLEARN_EXPORT Id migrateMulti(
     Db* dbin,
     Db* dbout,
-    const VectorString& names,
-    Id dist_type = 1,
-    const VectorDouble& dmax = VectorDouble(),
-    bool flag_fill = false,
-    bool flag_inter = false,
-    bool flag_ball = false,
-    const NamingConvention& namconv = NamingConvention("Migrate"));
-  GSTLEARN_EXPORT Id migrateByAttribute(
-    Db* dbin,
-    Db* dbout,
-    const VectorInt& iatts = VectorInt(),
-    Id dist_type = 1,
-    const VectorDouble& dmax = VectorDouble(),
-    bool flag_fill = false,
-    bool flag_inter = false,
-    bool flag_ball = false,
-    const NamingConvention& namconv = NamingConvention("Migrate"));
-  GSTLEARN_EXPORT Id migrateByLocator(
-    Db* dbin,
-    Db* dbout,
-    const ELoc& locatorType,
+    const MultID& multid,
     Id dist_type = 1,
     const VectorDouble& dmax = VectorDouble(),
     bool flag_fill = false,
@@ -176,7 +156,7 @@ namespace gstlrn
     bool* flag_created);
   GSTLEARN_EXPORT Id interpolateVariableToPoint(
     DbGrid* dbgrid,
-    Id iatt,
+    const ColID& colid_att,
     const VectorDouble& xp,
     const VectorDouble& yp,
     const VectorDouble& zp,
@@ -229,12 +209,12 @@ namespace gstlrn
     const ColID& colid_scalew);
   GSTLEARN_EXPORT Id migrateGridToCoor(
     const DbGrid* db_grid,
-    Id iatt,
+    const ColID& colid,
     const VectorVectorDouble& coords,
     VectorDouble& tab);
   GSTLEARN_EXPORT Id expandPointToCoor(
     const Db* db1,
-    Id iatt,
+    const ColID& colid,
     const VectorVectorDouble& coords,
     VectorDouble& tab);
 

@@ -90,7 +90,7 @@ def _getDefaultVariableName(db, name):
         if db.getNLoc(gl.ELoc.Z) > 0:
             name = db.getName(gl.RoleID(gl.ERole.Z, 0))
         else:  # if no Z locator, choose the last field
-            name = db.getLastName()
+            name = db.getLastColumn().getName()
     else:
         if db.getUID(name) < 0:
             return None
@@ -1891,7 +1891,7 @@ def _ax_grid1D(
             name = dbgrid.getName(gl.RoleID(gl.ERole.Z, 0))
         else:
             # if no Z locator, choose the last field
-            name = dbgrid.getLastName()
+            name = dbgrid.getLastColumn().getName()
     x0 = dbgrid.getX0(0)
     nx = dbgrid.getNX(0)
     dx = dbgrid.getDX(0)

@@ -40,7 +40,7 @@ namespace gstlrn
     static Id normalizeVariables(
       Db* db,
       const char* oper,
-      const VectorInt& cols,
+      const ColIDs& colidsIn,
       double center,
       double stdv);
     static Id dbgrid_filling(
@@ -64,10 +64,9 @@ namespace gstlrn
       Id verbose,
       Id mode,
       Id type,
-      Id number,
-      Id* iatt_in,
-      Id* iatt_out,
-      Id* numout);
+      const ColIDs& colids_in,
+      const ColIDs& colids_out,
+      double eps = EPSILON3);
     static Id db_grid1D_fill(
       DbGrid* dbgrid,
       Id mode = 0,

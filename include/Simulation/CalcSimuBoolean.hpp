@@ -84,7 +84,7 @@ namespace gstlrn
     bool _deleteObject(Id mode, Db* dbin);
     bool _generatePrimary();
     bool _generateSecondary();
-    void _projectToGrid(Id isimu);
+    void _projectToGrid();
     bool _simulate(Id isimu);
     void _resetCoverage() const;
 
@@ -94,9 +94,9 @@ namespace gstlrn
     SimuBooleanParam _boolparam;
     const ModelBoolean* _tokens;
     std::vector<BooleanObject> _objlist;
-    ColIDs _colidsSimu;
-    ColIDs _colidsRank;
-    ColIDs _colidsCover;
+    ColID _colidSimu;
+    ColID _colidRank;
+    ColID _colidCover;
   };
 
 } // namespace gstlrn

@@ -118,7 +118,7 @@ namespace gstlrn
       _vmap_rescale(double scale, VectorDouble& tab1, VectorDouble& tab2);
     static void
       _vmap_shift(VectorDouble& tab, VectorDouble& tabm1, VectorDouble& tabm2);
-    void _vmap_store(VectorDouble& tab, Id iptr);
+    void _vmap_store(VectorDouble& tab, const ColID& colid);
     void _vmap_normalize(Id nv2);
     Id _findNeighCell(
       const VectorInt& indg0,
@@ -127,8 +127,7 @@ namespace gstlrn
       VectorInt& indg1);
 
   private:
-    DbGrid*
-      _dbmap; // Pointer to the already existing output DbGrid (not to be deleted)
+    DbGrid* _dbmap; // Already existing output DbGrid (not to be deleted)
     ColIDs _colids_V;
     ColIDs _colids_W;
   };

@@ -12,10 +12,6 @@
   #include "geoslib_f.h"
   #include "geoslib_old_f.h"
 
-  #include "Transform/ATransform.hpp"
-  #include "Transform/ATransformWithAutoDiff.hpp"
-  #include "Transform/TuckeyGH.hpp"
-  #include "Transform/YeoJohnson.hpp"
 
   #include "Enum/AEnum.hpp"
   #include "Enum/EKrigOpt.hpp"
@@ -51,6 +47,10 @@
   #include "Enum/EPostStat.hpp"
   #include "Enum/ESimuType.hpp"
   #include "Enum/ERole.hpp"
+
+  #include "DataBase/ColID.hpp"
+  #include "DataBase/MultID.hpp"
+  #include "DataBase/RoleID.hpp"
 
   #include "Basic/VectorT.hpp"
   #include "Basic/VectorNumT.hpp"
@@ -123,6 +123,26 @@
   #include "Space/SpaceSN.hpp"
   #include "Space/SpaceShape.hpp"
 
+  #include "Transform/ATransform.hpp"
+  #include "Transform/ATransformWithAutoDiff.hpp"
+  #include "Transform/TuckeyGH.hpp"
+  #include "Transform/YeoJohnson.hpp"
+
+  #include "DataBase/DbCol.hpp"
+  #include "DataBase/DbData.hpp"
+  #include "DataBase/Category.hpp"
+  #include "DataBase/Dictionary.hpp"
+  #include "DataBase/VectorCategory.hpp"
+
+  #include "Db/Db.hpp"
+  #include "Db/DbGrid.hpp"
+  #include "Db/DbLine.hpp"
+  #include "Db/DbGraphO.hpp"
+  #include "Db/DbMeshTurbo.hpp"
+  #include "Db/DbMeshStandard.hpp"
+  #include "Db/DbStringFormat.hpp"
+  #include "Db/DbHelper.hpp"
+  #include "Db/RankHandler.hpp"
   #include "Skin/ISkinFunctions.hpp"
   #include "Skin/Skin.hpp"
 
@@ -304,24 +324,7 @@
   #include "API/SPDEParam.hpp"
   #include "API/Potential.hpp"
 
-  #include "Db/Db.hpp"
-  #include "Db/DbGrid.hpp"
-  #include "Db/DbLine.hpp"
-  #include "Db/DbGraphO.hpp"
-  #include "Db/DbMeshTurbo.hpp"
-  #include "Db/DbMeshStandard.hpp"
-  #include "Db/DbStringFormat.hpp"
-  #include "Db/DbHelper.hpp"
-  #include "Db/RankHandler.hpp"
 
-  #include "DataBase/ColID.hpp"
-  #include "DataBase/MultID.hpp"
-  #include "DataBase/RoleID.hpp"
-  #include "DataBase/DbCol.hpp"
-  #include "DataBase/DbData.hpp"
-  #include "DataBase/Category.hpp"
-  #include "DataBase/Dictionary.hpp"
-  #include "DataBase/VectorCategory.hpp"
 
   #include "Anamorphosis/CalcAnamTransform.hpp"
   #include "Anamorphosis/AAnam.hpp"

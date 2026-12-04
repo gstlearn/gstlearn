@@ -136,11 +136,9 @@ namespace gstlrn
     Id getUniqueIndex(ColID&& colid) const;
     RoleID getRoleID(ColID&& colid) const;
     const ERole& getRole(ColID&& colid) const;
-    ColID getColID(const ColID& colid) const;
+    ColID resolveColID(const ColID& colid) const;
     void removeRole(ColID&& colid);
     void removeAllRoles();
-    ColID fromUID(Id iuid, Id version = 0) const;
-    MultID fromUIDs(const VectorInt& iuids) const;
     ColIDs getColIDs(const String& name) const;
     ColIDs getColIDs(const VectorString& name) const;
     ColIDs getColIDs(const ERole& role) const;
@@ -165,7 +163,8 @@ namespace gstlrn
     String summaryRoles(void) const;
 
     bool isValidColumn(Id columnIndex) const;
-    ColIDs getColumnIndices(const MultID& multid) const;
+    ColIDs resolveMultID(const MultID& multid) const;
+    ColID findLastColumn(Id number = 0) const;
 
   private:
     std::optional<std::reference_wrapper<DbCol>> _identifyColumn(ColID&& colid);

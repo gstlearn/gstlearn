@@ -113,9 +113,9 @@ namespace gstlrn
     Id factor2Selectivity(
       Db* db,
       Selectivity* selectivity,
-      const VectorInt& cols_est,
-      const VectorInt& cols_std,
-      Id iptr0);
+      const ColIDs& colidsEst,
+      const ColIDs& colidsStd,
+      const ColIDs& colids0);
 
   protected:
     bool _deserializeAscii(std::istream& is) override;

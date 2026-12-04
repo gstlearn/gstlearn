@@ -43,8 +43,8 @@ namespace gstlrn
   {
     // Identify the attribute in the Db
 
-    Id iatt = _dbNoStat->getUID(_colName);
-    if (iatt < 0)
+    auto colid = _dbNoStat->resolveColID(_colName);
+    if (colid.empty())
     {
       messerr(
         "The Non-stationary attribute  is not defined in _dbNoStat anymore");
@@ -56,11 +56,11 @@ namespace gstlrn
     if (_dbNoStat->isGrid())
     {
       const auto* dbgrid = dynamic_cast<const DbGrid*>(_dbNoStat.get());
-      if (migrateGridToCoor(dbgrid, iatt, coords, tab)) return;
+      if (migrateGridToCoor(dbgrid, colid, coords, tab)) return;
     }
     else
     {
-      if (expandPointToCoor(_dbNoStat.get(), iatt, coords, tab)) return;
+      if (expandPointToCoor(_dbNoStat.get(), colid, coords, tab)) return;
     }
 
     Id ndef = tab.count(-1);

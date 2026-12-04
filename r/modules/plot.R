@@ -334,7 +334,7 @@ plot.init <- function(dims = NA, xlim = NA, ylim = NA, asp = NA) {
     name = db$getName(RoleID(ERole_Z(), 0))
   } else {
     # Use the last defined variable
-    name = db$getLastName()
+    name = db$getLastColumn()$getName()
   }
   return(name)
 

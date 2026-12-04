@@ -97,7 +97,7 @@ namespace gstlrn
       const NamingConvention& namconv);
     static VectorDouble _computeLimitStatistics(
       Db* db,
-      Id iatt,
+      const ColID& colid,
       const VectorDouble& mini,
       const VectorDouble& maxi,
       const VectorBool& incmini,

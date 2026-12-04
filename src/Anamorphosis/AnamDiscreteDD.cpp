@@ -828,22 +828,22 @@ namespace gstlrn
    **
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  selectivity  Selectivity structure
-   ** \param[in]  cols_est     Array of UIDs for factor estimation
-   ** \param[in]  cols_std     Array of UIDs for factor st. dev.
-   ** \param[in]  iptr0        Rank for storing the results
+   ** \param[in]  colidsEst    Array of Column IDs for factor estimation
+   ** \param[in]  colidsStd    Array of Column IDs for factor st. dev.
+   ** \param[in]  colids0      Array of Column IDs for storing the results
    **
    *****************************************************************************/
   Id AnamDiscreteDD::factor2Selectivity(
     Db* db,
     Selectivity* selectivity,
-    const VectorInt& cols_est,
-    const VectorInt& cols_std,
-    Id iptr0)
+    const ColIDs& colidsEst,
+    const ColIDs& colidsStd,
+    const ColIDs& colids0)
   {
     auto nclass = getNClass();
     Id nech = db->getNSample();
-    Id nb_est = static_cast<Id>(cols_est.size());
-    Id nb_std = static_cast<Id>(cols_std.size());
+    Id nb_est = static_cast<Id>(colidsEst.size());
+    Id nb_std = static_cast<Id>(colidsStd.size());
     Id ncleff = MAX(nb_est, nb_std);
     bool cutDefined = (selectivity->getNCuts() > 0);
 
@@ -890,7 +890,7 @@ namespace gstlrn
 
     for (Id iech = 0; iech < nech; iech++)
     {
-      if (_isSampleSkipped(db, iech, cols_est, cols_std)) continue;
+      if (_isSampleSkipped(db, iech, colidsEst, colidsStd)) continue;
 
       /* Tonnage: Estimation */
 
@@ -899,7 +899,7 @@ namespace gstlrn
         double total = ct.getValue(0, iclass);
         for (Id ivar = 0; ivar < nb_est; ivar++)
         {
-          double value = db->getValue(db->fromUID(cols_est[ivar]), iech);
+          double value = db->getValue(colidsEst[ivar], iech);
           total += value * ct.getValue(ivar + 1, iclass);
         }
         selloc->setTest(iclass, total);
@@ -918,9 +918,8 @@ namespace gstlrn
           double total = 0.;
           for (Id ivar = 0; ivar < ncleff - 1; ivar++)
           {
-            double value = (ivar < nb_std)
-                           ? db->getValue(db->fromUID(cols_std[ivar]), iech)
-                           : 1.;
+            double value =
+              (ivar < nb_std) ? db->getValue(colidsStd[ivar], iech) : 1.;
             double prod = value * ct.getValue(ivar + 1, iclass);
             total += prod * prod;
           }
@@ -951,9 +950,8 @@ namespace gstlrn
           double total = 0.;
           for (Id ivar = 0; ivar < ncleff - 1; ivar++)
           {
-            double value = (ivar < nb_std)
-                           ? db->getValue(db->fromUID(cols_std[ivar]), iech)
-                           : 1.;
+            double value =
+              (ivar < nb_std) ? db->getValue(colidsStd[ivar], iech) : 1.;
             double prod = value * cq.getValue(ivar + 1, iclass);
             total += prod * prod;
           }
@@ -980,9 +978,8 @@ namespace gstlrn
         double total = 0;
         for (Id ivar = 0; ivar < ncleff - 1; ivar++)
         {
-          double value = (ivar < nb_std)
-                         ? db->getValue(db->fromUID(cols_std[ivar]), iech)
-                         : 1.;
+          double value =
+            (ivar < nb_std) ? db->getValue(colidsStd[ivar], iech) : 1.;
           double prod = value * getDDStatCnorm(ivar);
           total += prod * prod;
         }
@@ -995,12 +992,12 @@ namespace gstlrn
       {
         selectivity->interpolateSelectivity(selloc);
         selectivity->calculateBenefitAndGrade();
-        selectivity->storeInDb(db, iech, iptr0, zestim, zstdev);
+        selectivity->storeInDb(db, iech, colids0, zestim, zstdev);
       }
       else
       {
         selloc->calculateBenefitAndGrade();
-        selloc->storeInDb(db, iech, iptr0, zestim, zstdev);
+        selloc->storeInDb(db, iech, colids0, zestim, zstdev);
       }
     }
     return 0;
