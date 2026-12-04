@@ -2,10 +2,6 @@
 /*                                                                         */
 /*  Python typemaps for gstlrn::ColID                                      */
 /*                                                                         */
-/*  Dual-binding support for both:                                         */
-/*    1. const gstlrn::ColID&  (Preferred API facade in Db.hpp)            */
-/*    2. const gstlrn::ColID&& (Legacy / Low-level engine in DbData.hpp)   */
-/*                                                                         */
 /*  This typemap transparently converts high-level Python arguments into   */
 /*  a C++ ColID temporary instance.                                        */
 /*                                                                         */
@@ -23,8 +19,7 @@
 /***************************************************************************/
 
 %typemap(typecheck, precedence=SWIG_TYPECHECK_POINTER)
-    const gstlrn::ColID&,
-    gstlrn::ColID&&
+    const gstlrn::ColID&
 {
     PyObject *obj = $input;
 
@@ -76,8 +71,7 @@
 
 
 %typemap(in)
-    const gstlrn::ColID&,
-    gstlrn::ColID&&
+    const gstlrn::ColID&
 {
     PyObject *obj = $input;
     gstlrn::Id version = 0;
@@ -189,8 +183,7 @@
 
 
 %typemap(freearg)
-    const gstlrn::ColID&,
-    gstlrn::ColID&&
+    const gstlrn::ColID&
 {
     delete $1;
 }

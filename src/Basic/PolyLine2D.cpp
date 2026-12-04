@@ -510,9 +510,9 @@ namespace gstlrn
    **
    ** \return  Error return code
    **
-   ** \param[in]  dbin    Input Db structure
-   ** \param[in]  dbout   Output Db structure
-   ** \param[in]  cols    Vector of the target variable ranks
+   ** \param[in]  dbin     Input Db structure
+   ** \param[in]  dbout    Output Db structure
+   ** \param[in]  colidsIn Vector of Column IDs of the target variable
    ** \param[in]  polyline PolyLine2D structure
    ** \param[in]  namconv  Naming convention
    **
@@ -520,7 +520,7 @@ namespace gstlrn
   Id dbFoldPolyline(
     DbGrid* dbin,
     Db* dbout,
-    const VectorInt& cols,
+    const ColIDs& colidsIn,
     const PolyLine2D& polyline,
     const NamingConvention& namconv)
   {
@@ -550,9 +550,9 @@ namespace gstlrn
 
     /* Add the variables */
 
-    Id ncol = static_cast<Id>(cols.size());
-    auto colids = dbout->addEmptyColumns(VectorString(), TEST, 0, ncol);
-    if (colids.empty()) return 1;
+    Id ncol = static_cast<Id>(colidsIn.size());
+    auto colidsOut = dbout->addEmptyColumns(VectorString(), TEST, 0, ncol);
+    if (colidsOut.empty()) return 1;
 
     /* Project the starting point */
 
@@ -582,15 +582,15 @@ namespace gstlrn
 
       for (Id icol = 0; icol < ncol; icol++)
       {
-        double value = dbin->getValue(dbin->fromUID(cols[icol]), iad);
-        dbout->setValue(colids[icol], iech, value);
+        double value = dbin->getValue(colidsIn[icol], iad);
+        dbout->setValue(colidsOut[icol], iech, value);
       }
     }
 
     /* Set the error return code */
 
     auto names = dbin->getNames(ERole::Z);
-    namconv.setMultiColumns(dbout, colids, "", names);
+    namconv.setMultiColumns(dbout, colidsOut, "", names);
 
     return 0;
   }

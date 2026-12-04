@@ -212,15 +212,13 @@ namespace gstlrn
     if (!_flagFFT)
     {
       retcode = conv.ConvolveSparse(
-        getUIDFromColIDs(_colidsOut), ranks, wgt, means,
-        static_cast<Id>(_verbose));
+        _colidsOut, ranks, wgt, means, static_cast<Id>(_verbose));
     }
     else
     {
       DbGrid* marpat =
         _buildMarpat(neighI, ranks, wgt, static_cast<Id>(_verbose));
-      retcode =
-        conv.ConvolveFFT(getUIDFromColIDs(_colidsOut), nvar, marpat, means);
+      retcode = conv.ConvolveFFT(_colidsOut, nvar, marpat, means);
       delete marpat;
     }
     return (retcode == 0);
@@ -314,17 +312,15 @@ namespace gstlrn
     if (_flagMorpho)
     {
       if (db_morpho_calc(
-            dbgrid, getUIDFromColIDs(_colidsOut), _oper, _vmin, _vmax, _option,
-            _radius, _distErode, _verbose))
+            dbgrid, _colidsOut, _oper, _vmin, _vmax, _option, _radius,
+            _distErode, _verbose))
         return false;
     }
 
     if (_flagSmooth)
     {
       const auto* neighI = dynamic_cast<const NeighImage*>(getNeigh());
-      _image_smoother(
-        dbgrid, neighI, _smoothType, _smoothRange,
-        getUIDFromColIDs(_colidsOut));
+      _image_smoother(dbgrid, neighI, _smoothType, _smoothRange, _colidsOut[0]);
     }
 
     return true;
@@ -338,7 +334,7 @@ namespace gstlrn
   ** \param[in]  neigh     Neigh structure
   ** \param[in]  type      1 for Uniform; 2 for Gaussian
   ** \param[in]  range     Range (used for Gaussian only)
-  ** \param[in]  iptr0     Storage address
+  ** \param[in]  colid     Column ID for storage
   **
   ** \remarks Limited to the monovariate case
   **
@@ -348,7 +344,7 @@ namespace gstlrn
     const NeighImage* neigh,
     Id type,
     double range,
-    Id iptr0)
+    const ColID& colid)
   {
     Id ndim = dbgrid->getNDim();
     double r2 = (type == 1) ? 1. : range * range;
@@ -418,7 +414,7 @@ namespace gstlrn
         }
       }
       estim = (total <= 0.) ? TEST : estim / total;
-      dbgrid->setValue(dbgrid->fromUID(iptr0), iech_out, estim);
+      dbgrid->setValue(colid, iech_out, estim);
     }
   }
 

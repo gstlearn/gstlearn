@@ -680,7 +680,6 @@ namespace gstlrn
   {
     Id j1, j2;
     double v1, v2, delta;
-    ColIDs colids;
 
     /* Preliminary check */
 
@@ -689,13 +688,13 @@ namespace gstlrn
     if (!dbgrid->isGrid())
     {
       messerr("The Db should be organized as a Grid");
-      return colids;
+      return ColIDs();
     }
-    if (!dbgrid->isNVarComparedTo(1)) return colids;
+    if (!dbgrid->isNVarComparedTo(1)) return ColIDs();
     if (ndim > 3)
     {
       messerr("This function is limited to Space Dimension <= 3");
-      return colids;
+      return ColIDs();
     }
 
     /* Initializations */
@@ -707,12 +706,10 @@ namespace gstlrn
 
     /* Create the new variable */
 
-    Id iptrz = dbgrid->getColumnIndex(RoleID(ERole::Z, 0));
-    if (iptrz < 0) return colids;
-    colids = dbgrid->addMultiColumns(
+    auto colidIn = dbgrid->resolveColID(RoleID(ERole::Z, 0));
+    auto colidsOut = dbgrid->addMultiColumns(
       VectorString(), TEST, VectorDouble(), ERole::G, 1, false, false, 0, 0,
       ndim);
-    auto iptr = getUIDFromColIDs(colids);
 
     /* Calculate the Gradient components */
 
@@ -729,10 +726,10 @@ namespace gstlrn
             if (idim == 0)
             {
               j1 = (ix + 1 > nmax - 1) ? ix : ix + 1;
-              v1 = get_grid_value(dbgrid, iptrz, indg, j1, iy, iz);
+              v1 = get_grid_value(dbgrid, colidIn, indg, j1, iy, iz);
               if (FFFF(v1)) continue;
               j2 = (ix - 1 < 0) ? ix : ix - 1;
-              v2 = get_grid_value(dbgrid, iptrz, indg, j2, iy, iz);
+              v2 = get_grid_value(dbgrid, colidIn, indg, j2, iy, iz);
               if (FFFF(v2)) continue;
               number = j1 - j2;
             }
@@ -740,10 +737,10 @@ namespace gstlrn
             if (idim == 1)
             {
               j1 = (iy + 1 > nmax - 1) ? iy : iy + 1;
-              v1 = get_grid_value(dbgrid, iptrz, indg, ix, j1, iz);
+              v1 = get_grid_value(dbgrid, colidIn, indg, ix, j1, iz);
               if (FFFF(v1)) continue;
               j2 = (iy - 1 < 0) ? iy : iy - 1;
-              v2 = get_grid_value(dbgrid, iptrz, indg, ix, j2, iz);
+              v2 = get_grid_value(dbgrid, colidIn, indg, ix, j2, iz);
               if (FFFF(v2)) continue;
               number = j1 - j2;
             }
@@ -751,20 +748,20 @@ namespace gstlrn
             if (idim == 2)
             {
               j1 = (iz + 1 > nmax - 1) ? iz : iz + 1;
-              v1 = get_grid_value(dbgrid, iptrz, indg, ix, iy, j1);
+              v1 = get_grid_value(dbgrid, colidIn, indg, ix, iy, j1);
               if (FFFF(v1)) continue;
               j2 = (iz - 1 < 0) ? iz : iz - 1;
-              v2 = get_grid_value(dbgrid, iptrz, indg, ix, iy, j2);
+              v2 = get_grid_value(dbgrid, colidIn, indg, ix, iy, j2);
               if (FFFF(v2)) continue;
               number = j1 - j2;
             }
 
             delta = (v1 - v2) / (number * dinc);
-            set_grid_value(dbgrid, iptr + idim, indg, ix, iy, iz, delta);
+            set_grid_value(dbgrid, colidsOut[idim], indg, ix, iy, iz, delta);
           }
         }
 
-    return colids;
+    return colidsOut;
   }
 
   /****************************************************************************/
@@ -774,19 +771,18 @@ namespace gstlrn
    ** \return  1 If one component (at least) is undefined
    **
    ** \param[in]  dbgrid    Db structure (grid organized)
-   ** \param[in]  iptr_grad Rank of the first gradient component
+   ** \param[in]  colids_grad  Column IDs of the gradient components
    ** \param[in]  iech      Sample rank
    **
    *****************************************************************************/
-  static Id st_is_undefined(Db* dbgrid, Id iptr_grad, Id iech)
+  static Id st_is_undefined(Db* dbgrid, const ColIDs& colids_grad, Id iech)
   {
     Id ndim;
 
     ndim = dbgrid->getNDim();
     for (Id idim = 0; idim < ndim; idim++)
     {
-      if (FFFF(dbgrid->getValue(dbgrid->fromUID(iptr_grad + idim), iech)))
-        return (1);
+      if (FFFF(dbgrid->getValue(colids_grad[idim], iech))) return (1);
     }
     return (0);
   }
@@ -798,11 +794,11 @@ namespace gstlrn
    ** \return  1 If gradient is null
    **
    ** \param[in]  dbgrid    Db structure (grid organized)
-   ** \param[in]  iptr_grad Rank of the first gradient component
+   ** \param[in]  colids_grad  Column IDs of the gradient components
    ** \param[in]  iech      Sample rank
    **
    *****************************************************************************/
-  static Id st_is_zero(Db* dbgrid, Id iptr_grad, Id iech)
+  static Id st_is_zero(Db* dbgrid, const ColIDs& colids_grad, Id iech)
   {
     double grad, delta;
     Id ndim;
@@ -811,7 +807,7 @@ namespace gstlrn
     ndim = dbgrid->getNDim();
     for (Id idim = 0; idim < ndim; idim++)
     {
-      delta = dbgrid->getValue(dbgrid->fromUID(iptr_grad + idim), iech);
+      delta = dbgrid->getValue(colids_grad[idim], iech);
       grad += delta * delta;
     }
     return (grad < 1.e-5);
@@ -824,7 +820,7 @@ namespace gstlrn
    ** \return  1 Error return code
    **
    ** \param[in]  dbgrid    Db structure (grid organized)
-   ** \param[in]  iptr_grad Rank of the first gradient component
+   ** \param[in]  colids_grad  Column IDs of the gradient components
    ** \param[in]  coor      Array of coordinates
    **
    ** \param[out] knd       Absolute index
@@ -833,7 +829,7 @@ namespace gstlrn
    *****************************************************************************/
   static Id st_get_next(
     DbGrid* dbgrid,
-    Id iptr_grad,
+    const ColIDs& colids_grad,
     VectorDouble& coor,
     Id* knd,
     double* surf)
@@ -845,9 +841,9 @@ namespace gstlrn
     if (knd_loc < 0) return 1;
     if (!dbgrid->isActive(knd_loc)) return 1;
     surf_loc = dbgrid->getValue(RoleID(ERole::Z, 0), knd_loc);
-    if (FFFF(surf_loc) || st_is_undefined(dbgrid, iptr_grad, knd_loc))
+    if (FFFF(surf_loc) || st_is_undefined(dbgrid, colids_grad, knd_loc))
       return (1);
-    if (st_is_zero(dbgrid, iptr_grad, knd_loc)) return (1);
+    if (st_is_zero(dbgrid, colids_grad, knd_loc)) return (1);
     *knd = knd_loc;
     *surf = surf_loc;
     return 0;
@@ -890,7 +886,7 @@ namespace gstlrn
     VectorDouble& line)
   {
     Id error, npline, idim, ecr;
-    Id iptr_grad, nbline, knd, nquant, nbyech, ndim;
+    Id nbline, knd, nquant, nbyech, ndim;
     double surf, date;
     static Id quant = 1000;
     VectorDouble coor;
@@ -902,7 +898,7 @@ namespace gstlrn
     nbline = nquant = 0;
     ColID colid_time(-1);
     ColID colid_accu(-1);
-    iptr_grad = -1;
+    ColIDs colids_grad;
     if (dbpoint == nullptr) dbpoint = dbgrid;
     nbyech = static_cast<Id>(get_keypone("Streamline_Skip", 1.));
 
@@ -937,14 +933,13 @@ namespace gstlrn
           dbgrid->getNLoc(ELoc::G));
         goto label_end;
       }
-      iptr_grad = dbgrid->getColumnIndex(RoleID(ERole::G, 0));
+      colids_grad = dbgrid->getColIDs(ERole::G);
     }
     else
     {
-      auto colid_grad = db_gradient_components(dbgrid);
-      iptr_grad = getUIDFromColIDs(colid_grad);
+      colids_grad = db_gradient_components(dbgrid);
     }
-    if (iptr_grad < 0) goto label_end;
+    if (colids_grad.empty()) goto label_end;
 
     /* Normalize the gradient (optional) */
 
@@ -957,7 +952,7 @@ namespace gstlrn
       if (!dbpoint->isActive(iech)) continue;
       if (iech % nbyech != 0) continue;
       dbpoint->getCoordinatesInPlace(coor, iech);
-      if (st_get_next(dbgrid, iptr_grad, coor, &knd, &surf)) break;
+      if (st_get_next(dbgrid, colids_grad, coor, &knd, &surf)) break;
 
       /* Store the new point in the Streamline */
 
@@ -976,9 +971,8 @@ namespace gstlrn
       for (Id i = 0; i < niter; i++)
       {
         for (idim = 0; idim < ndim; idim++)
-          coor[idim] -=
-            step * dbgrid->getValue(dbgrid->fromUID(iptr_grad + idim), knd);
-        if (st_get_next(dbgrid, iptr_grad, coor, &knd, &surf)) break;
+          coor[idim] -= step * dbgrid->getValue(colids_grad[idim], knd);
+        if (st_get_next(dbgrid, colids_grad, coor, &knd, &surf)) break;
 
         /* Store the new point in the Streamline */
 
@@ -1026,8 +1020,8 @@ namespace gstlrn
     error = 0;
 
   label_end:
-    if (!use_grad && !save_grad && iptr_grad >= 0)
-      dbgrid->deleteColumnsByUIDRange(iptr_grad, ndim);
+    if (!use_grad && !save_grad && !colids_grad.empty())
+      dbgrid->deleteColumns(colids_grad);
     return (error);
   }
 
@@ -1281,18 +1275,22 @@ namespace gstlrn
 
     dbnew = Db::createFromSamples(
       nech, ELoadBy::SAMPLE, wecr, VectorString(), VectorString(), 0);
-    if (dbnew == nullptr) goto label_end;
+    if (dbnew == nullptr) return dbnew;
 
-    ecr = 0;
-    dbnew->setLocatorsByUIDRange(ndim, ecr, ELoc::X, 0);
-    ecr += ndim;
-    dbnew->setLocator(dbnew->fromUID(ecr), ELoc::C, 0);
-    ecr += 1;
-    dbnew->setLocatorsByUIDRange(nvar, ecr, ELoc::Z, 0);
-    ecr += nvar;
-    DECLARE_UNUSED(ecr);
+    ColID colid;
+    for (Id idim = 0; idim < ndim; idim++)
+    {
+      colid = dbnew->resolveColID(ecr++);
+      dbnew->setLocator(colid, ELoc::X, idim);
+    }
+    colid = dbnew->resolveColID(ecr++);
+    dbnew->setLocator(colid, ELoc::C, 0);
+    for (Id ivar = 0; ivar < nvar; ivar++)
+    {
+      colid = dbnew->resolveColID(ecr++);
+      dbnew->setLocator(colid, ELoc::Z, ivar);
+    }
 
-  label_end:
     return dbnew;
   }
 
@@ -1304,7 +1302,7 @@ namespace gstlrn
    **
    ** \param[in]  dbgrid      reference Grid
    ** \param[in]  nvar        Number of variables
-   ** \param[in]  vars        Array of variable ranks
+   ** \param[in]  colids      Array of variable column IDs
    ** \param[in]  npacks      Vector of packing factors
    ** \param[in]  npcell      Number of samples per cell
    ** \param[in]  nmini       Minimum number of nodes before drawing
@@ -1320,8 +1318,8 @@ namespace gstlrn
   Id db_grid2point_sampling(
     DbGrid* dbgrid,
     Id nvar,
-    const Id* vars,
-    const Id* npacks,
+    const ColIDs& colids,
+    const VectorInt& npacks,
     Id npcell,
     Id nmini,
     Id* nech_ret,
@@ -1458,7 +1456,7 @@ namespace gstlrn
       for (Id idim = 0; idim < ndim; idim++)
         coor[ecrc++] = dbgrid->getCoordinate(iech, idim);
       for (Id ivar = 0; ivar < nvar; ivar++)
-        data[ecrd++] = dbgrid->getValue(dbgrid->fromUID(vars[ivar]), iech);
+        data[ecrd++] = dbgrid->getValue(colids[ivar], iech);
     }
 
     // Set the error return code
@@ -1566,8 +1564,9 @@ namespace gstlrn
     for (Id idim = 0; idim < ndim; idim++)
     {
       Id jdim = (flagAddSampleRank) ? idim + 1 : idim;
-      db->setName(db->fromUID(jdim), names[idim]);
-      db->setLocator(db->fromUID(jdim), ELoc::X, idim);
+      auto colid = db->resolveColID(jdim);
+      db->setName(colid, names[idim]);
+      db->setLocator(colid, ELoc::X, idim);
     }
     return (db);
   }

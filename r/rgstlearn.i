@@ -902,11 +902,9 @@ function (x, i, j, ..., drop = TRUE)
   namcols <- NA
 
   if (nargs == 2) {
-    # Case of both arguments are defined
     rows = DbIdentifyRows(db, unlist(args[1]))
     namcols = DbIdentifyCols(db, unlist(args[2]))
   } else if (nargs == 1) {
-    # Case where only one argument is defined: it is the column identification
     namcols = DbIdentifyCols(db, unlist(args[1]))
   }
 
@@ -917,24 +915,33 @@ function (x, i, j, ..., drop = TRUE)
   if (isColUndefined) namcols = db$getAllNames()
 
   row_names = rows
-  ncol = length(namcols)
   nrow = length(rows)
 
-  if (ncol <= 0)
+  if (length(namcols) <= 0)
   {
     messerr("The variable does not exist")
     messerr("This is not authorized in this function")
     stop()
   } else {
-    # Fetch values from the database using the unified C++ engine
     res <- db$getValues(namcols, rows)
 
-    # Convert to data.frame only if there are multiple rows AND multiple columns
-    if (nrow > 1 && ncol > 1)
-    {
-      res <- as.data.frame(matrix(res, nrow = nrow, ncol = ncol, byrow = FALSE))
-      names(res) = namcols
-      row.names(res) = row_names
+    if (length(res) > 0 && nrow > 0 && (length(res) %% nrow) == 0) {
+      actual_ncol = as.integer(length(res) / nrow)
+      if (nrow > 1 && actual_ncol > 1) {
+        res <- as.data.frame(matrix(res, nrow = nrow, ncol = actual_ncol, byrow = FALSE))
+        if (length(namcols) == actual_ncol) {
+          names(res) = namcols
+        } else {
+          col_labels = unlist(lapply(namcols, function(nm) {
+            nv = max(1L, as.integer(db$getNVersions(nm)))
+            if (nv > 1L) paste0(nm, ".", seq_len(nv) - 1L) else nm
+          }))
+          if (length(col_labels) == actual_ncol) {
+            names(res) = col_labels
+          }
+        }
+        row.names(res) = row_names
+      }
     }
   }
   res
@@ -953,46 +960,61 @@ function (x, i, j, ..., drop = TRUE)
 
   nech_abs = db$getNSample()
   ncol_abs = db$getNColumn()
-  value = as.numeric(unlist(value))
 
   rows <- NA
   namcols <- NA
   new_names = "New"
   if (nargs == 2) {
-
-    # Both arguments are defined
     rows = DbIdentifyRows(db, unlist(args[1]))
     namcols = DbIdentifyCols(db, unlist(args[2]))
     new_names = j
-
   } else if (nargs == 1) {
-
-    # Only one argument is defined: it corresponds to the column
     namcols = DbIdentifyCols(db, unlist(args[1]))
     new_names = unlist(args[1])
   }
 
   isRowUndefined = is.undef(rows)
   if (isRowUndefined) rows = seq(0, nech_abs - 1)
-
-  # Next line is commented in order to allow having no existing column
-  # This corresponds to the creation of the NEW variable
-
-  row_names = rows
-  ncol = length(namcols)
   nrow = length(rows)
 
-  if (ncol <= 0)
-  {
-    # Case of a new variable
+  is_mat = is.matrix(value) || is.data.frame(value)
+  mat_val = if (is_mat) as.matrix(value) else NULL
+  vec_val = as.numeric(unlist(value))
 
-    colids_new = db$addMultiColumns(new_names, 0., value)
+  if (length(namcols) <= 0)
+  {
+    colids_new = db$addMultiColumns(new_names, 0., vec_val)
+  }
+  else if (length(namcols) == 1)
+  {
+    nm = namcols[1]
+    nvers = max(1L, as.integer(db$getNVersions(nm)))
+    if (nvers > 1 && exists("ColID"))
+    {
+      for (iv in seq_len(nvers))
+      {
+        colid = ColID(nm, iv - 1L)
+        if (!is.null(mat_val) && ncol(mat_val) == nvers) {
+          v_iv = as.numeric(mat_val[, iv])
+        } else if (!is.null(mat_val) && ncol(mat_val) == 1) {
+          v_iv = as.numeric(mat_val[, 1])
+        } else if (length(vec_val) == nrow * nvers) {
+          start_idx = (iv - 1L) * nrow + 1L
+          v_iv = vec_val[start_idx:(start_idx + nrow - 1L)]
+        } else {
+          v_iv = vec_val
+        }
+        db$setColumn(colid, v_iv)
+      }
+    }
+    else
+    {
+      db$setValues(namcols, rows, vec_val)
+    }
   }
   else
   {
-    # Case of already an existing variable: replacement
-
-    db$setValues(namcols, rows, value)
+    db$setValues(namcols, rows, vec_val)
   }
   db
 }

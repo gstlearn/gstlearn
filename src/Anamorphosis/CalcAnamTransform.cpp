@@ -31,9 +31,9 @@ namespace gstlrn
 
   CalcAnamTransform::CalcAnamTransform(AAnam* anam)
     : ACalcDbVarCreator()
-    , _colids_Var()
-    , _colids_Fac()
-    , _colids_Sel()
+    , _colidsVar()
+    , _colidsFac()
+    , _colidsSel()
     , _flagVars(false)
     , _flagToFactors(false)
     , _flagDisjKrig(false)
@@ -42,8 +42,8 @@ namespace gstlrn
     , _flagZToY(true)
     , _flagNormalScore(false)
     , _ifacs()
-    , _iptrEst()
-    , _iptrStd()
+    , _colidsEst()
+    , _colidsStd()
     , _nbsimu(0)
     , _flagOK(false)
     , _proba(TEST)
@@ -73,22 +73,22 @@ namespace gstlrn
   bool CalcAnamTransform::_hasInputVarDefined(Id mode) const
   {
     // Check that the vector is not empty
-    if (_iptrEst.empty())
+    if (_colidsEst.empty())
     {
       messerr("'db' should contain an Estimate variable");
       return false;
     }
 
     // Check that the UID are valid
-    for (Id i = 0; i < static_cast<Id>(_iptrEst.size()); i++)
-      if (_iptrEst[i] < 0)
+    for (Id i = 0; i < static_cast<Id>(_colidsEst.size()); i++)
+      if (_colidsEst[i].empty())
       {
         messerr("An estimation variable is not correctly defined");
         return false;
       }
 
     // Check that the vector is not empty
-    if (_iptrStd.empty())
+    if (_colidsStd.empty())
     {
       if (mode == 0)
         messerr("'db' should contain an St.Dev of Estimation Error variable");
@@ -98,8 +98,8 @@ namespace gstlrn
     }
 
     // Check that the UID are valid
-    for (Id i = 0; i < static_cast<Id>(_iptrStd.size()); i++)
-      if (_iptrStd[i] < 0)
+    for (Id i = 0; i < static_cast<Id>(_colidsStd.size()); i++)
+      if (_colidsStd[i].empty())
       {
         if (mode == 0)
           messerr("A St. Dev. variable is not correctly defined");
@@ -227,37 +227,37 @@ namespace gstlrn
       auto nvar = _getNVar();
       // Add the output variable(s) (with the same number of 'versions' as the first input variable(s))
       Id nversion = getDb()->getNVersions(RoleID(ERole::Z, 0));
-      _colids_Var =
+      _colidsVar =
         getDb()->addEmptyColumns(VectorString(), 0., 0, nvar, nversion);
-      return (!_colids_Var.empty());
+      return (!_colidsVar.empty());
     }
 
     if (_flagToFactors)
     {
       auto nfact = _getNfact();
-      _colids_Fac = getDb()->addEmptyColumns(VectorString(), 0., 0, nfact);
-      return (!_colids_Fac.empty());
+      _colidsFac = getDb()->addEmptyColumns(VectorString(), 0., 0, nfact);
+      return (!_colidsFac.empty());
     }
 
     if (_flagDisjKrig)
     {
       auto nvarout = _getNSel();
-      _colids_Sel = getDb()->addEmptyColumns(VectorString(), TEST, 0, nvarout);
-      return (!_colids_Sel.empty());
+      _colidsSel = getDb()->addEmptyColumns(VectorString(), TEST, 0, nvarout);
+      return (!_colidsSel.empty());
     }
 
     if (_flagCondExp)
     {
       auto nvarout = _getNSel();
-      _colids_Sel = getDb()->addEmptyColumns(VectorString(), TEST, 0, nvarout);
-      return (!_colids_Sel.empty());
+      _colidsSel = getDb()->addEmptyColumns(VectorString(), TEST, 0, nvarout);
+      return (!_colidsSel.empty());
     }
 
     if (_flagUniCond)
     {
       auto nvarout = _getNSel();
-      _colids_Sel = getDb()->addEmptyColumns(VectorString(), TEST, 0, nvarout);
-      return (!_colids_Sel.empty());
+      _colidsSel = getDb()->addEmptyColumns(VectorString(), TEST, 0, nvarout);
+      return (!_colidsSel.empty());
     }
 
     return false;
@@ -270,14 +270,14 @@ namespace gstlrn
 
     if (_flagVars)
     {
-      _renameVariable(_colids_Var, ELoc::Z, String(), 1);
+      _renameVariable(_colidsVar, ELoc::Z, String(), 1);
       return true;
     }
 
     if (_flagToFactors)
     {
       auto nfact = _getNfact();
-      _renameVariable(_colids_Fac, ELoc::Z, String(), nfact);
+      _renameVariable(_colidsFac, ELoc::Z, String(), nfact);
       return true;
     }
 
@@ -286,7 +286,7 @@ namespace gstlrn
       auto nsel = _getNSel();
       for (Id i = 0; i < nsel; i++)
         _renameVariable(
-          {_colids_Sel[i]}, ELoc::UNDEFINED, _selectivity->getVariableName(i));
+          {_colidsSel[i]}, ELoc::UNDEFINED, _selectivity->getVariableName(i));
       return true;
     }
 
@@ -295,7 +295,7 @@ namespace gstlrn
       auto nsel = _getNSel();
       for (Id i = 0; i < nsel; i++)
         _renameVariable(
-          {_colids_Sel[i]}, ELoc::Z, _selectivity->getVariableName(i), 1);
+          {_colidsSel[i]}, ELoc::Z, _selectivity->getVariableName(i), 1);
       return true;
     }
 
@@ -304,7 +304,7 @@ namespace gstlrn
       auto nsel = _getNSel();
       for (Id i = 0; i < nsel; i++)
         _renameVariable(
-          {_colids_Sel[i]}, ELoc::Z, _selectivity->getVariableName(i), 1);
+          {_colidsSel[i]}, ELoc::Z, _selectivity->getVariableName(i), 1);
       return true;
     }
 
@@ -358,16 +358,16 @@ namespace gstlrn
     if (_flagCondExp)
     {
       return (!_conditionalExpectation(
-        getDb(), _anam, _selectivity, getUIDFromColIDs(_colids_Sel),
-        _iptrEst[0], _iptrStd[0], _flagOK, _proba, _nbsimu));
+        getDb(), _anam, _selectivity, _colidsSel, _colidsEst[0], _colidsStd[0],
+        _flagOK, _proba, _nbsimu));
     }
 
     if (_flagUniCond)
     {
       auto* anam_hermite = dynamic_cast<AnamHermite*>(_anam);
       return (!_uniformConditioning(
-        getDb(), anam_hermite, _selectivity, getUIDFromColIDs(_colids_Sel),
-        _iptrEst[0], _iptrStd[0]));
+        getDb(), anam_hermite, _selectivity, _colidsSel, _colidsEst[0],
+        _colidsStd[0]));
     }
 
     return false;
@@ -399,7 +399,7 @@ namespace gstlrn
         VectorDouble vec = VH::normalScore(data, wt);
         if (!vec.empty())
         {
-          getDb()->setColumn(_colids_Var[ivar].setVersion(ivers), vec, false);
+          getDb()->setColumn(_colidsVar[ivar].setVersion(ivers), vec, false);
         }
       }
     }
@@ -420,7 +420,7 @@ namespace gstlrn
         VectorDouble z = getDb()->getColumn(ColID(roleid, ivers), true, true);
         if (z.size() <= 0) continue;
         VectorDouble y = anamC->rawToGaussianVector(z);
-        getDb()->setColumn(_colids_Var[ivar].setVersion(ivers), y, true);
+        getDb()->setColumn(_colidsVar[ivar].setVersion(ivers), y, true);
       }
     }
     return true;
@@ -440,8 +440,7 @@ namespace gstlrn
         VectorDouble y = getDb()->getColumn(ColID(roleid, ivers), true, true);
         if (y.size() <= 0) continue;
         VectorDouble z = anamC->gaussianToRawVector(y);
-        _colids_Var[ivar].setVersion(ivers);
-        getDb()->setColumn(_colids_Var[ivar], z, true);
+        getDb()->setColumn(_colidsVar[ivar].setVersion(ivers), z, true);
       }
     }
     return true;
@@ -459,7 +458,7 @@ namespace gstlrn
       VectorDouble factors = _anam->z2factor(zval, _ifacs);
       if (factors.empty()) continue;
       for (Id ifac = 0; ifac < nfact; ifac++)
-        getDb()->setValue(_colids_Fac[ifac], iech, factors[ifac]);
+        getDb()->setValue(_colidsFac[ifac], iech, factors[ifac]);
     }
     return true;
   }
@@ -476,20 +475,17 @@ namespace gstlrn
     {
       case EAnam::E_HERMITIAN:
         anam_hermite->factor2Selectivity(
-          getDb(), _selectivity, _iptrEst, _iptrStd,
-          getUIDFromColIDs(_colids_Sel));
+          getDb(), _selectivity, _colidsEst, _colidsStd, _colidsSel);
         return true;
 
       case EAnam::E_DISCRETE_DD:
         anam_discrete_DD->factor2Selectivity(
-          getDb(), _selectivity, _iptrEst, _iptrStd,
-          getUIDFromColIDs(_colids_Sel));
+          getDb(), _selectivity, _colidsEst, _colidsStd, _colidsSel);
         return true;
 
       case EAnam::E_DISCRETE_IR:
         anam_discrete_IR->factor2Selectivity(
-          getDb(), _selectivity, _iptrEst, _iptrStd,
-          getUIDFromColIDs(_colids_Sel));
+          getDb(), _selectivity, _colidsEst, _colidsStd, _colidsSel);
         return true;
 
       default:
@@ -523,8 +519,8 @@ namespace gstlrn
     CalcAnamTransform transfo(anam);
     transfo.setDb(db);
     transfo.setSelectivity(selectivity);
-    transfo.setIptrEst(db->getUIDs(name_est));
-    transfo.setIptrStd(db->getUIDs(name_std));
+    transfo.setColIDsEst(db->getColIDs(name_est));
+    transfo.setColIDsStd(db->getColIDs(name_std));
     transfo.setFlagDisjKrig(true);
     transfo.setNamingConvention(namconv);
 
@@ -564,8 +560,8 @@ namespace gstlrn
     CalcAnamTransform transfo(anam);
     transfo.setDb(db);
     transfo.setSelectivity(selectivity);
-    transfo.setIptrEst({db->getUID(name_est)});
-    transfo.setIptrStd({db->getUID(name_std)});
+    transfo.setColIDsEst(db->getColIDs(name_est));
+    transfo.setColIDsStd(db->getColIDs(name_std));
     transfo.setFlagCondExp(true);
     transfo.setFlagOk(flag_OK);
     transfo.setNbsimu(nbsimu);
@@ -605,8 +601,8 @@ namespace gstlrn
     CalcAnamTransform transfo(anam);
     transfo.setDb(db);
     transfo.setSelectivity(selectivity);
-    transfo.setIptrEst({db->getUID(name_est)});
-    transfo.setIptrStd({db->getUID(name_varz)});
+    transfo.setColIDsEst(db->getColIDs(name_est));
+    transfo.setColIDsStd(db->getColIDs(name_varz));
     transfo.setFlagUniCond(true);
     transfo.setNamingConvention(namconv);
 
@@ -624,9 +620,9 @@ namespace gstlrn
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  anam         Anamorphosis structure
    ** \param[in]  selectivity  Selectivity structure
-   ** \param[in]  iptr0        Rank of the pointer for storage
-   ** \param[in]  col_est      Rank of variable containing Kriging estimate
-   ** \param[in]  col_std      Rank of Variable containing Kriging St. deviation
+   ** \param[in]  colids0      Column identifier of the pointer for storage
+   ** \param[in]  colidEst     Column identifier of the Kriging estimate
+   ** \param[in]  colidStd     Column identifier of the Kriging St. deviation
    ** \param[in]  flag_OK      1 if kriging has ben performed in Ordinary Kriging
    ** \param[in]  proba        Probability
    ** \param[in]  nbsimu       Number of Simulation outcomes
@@ -636,14 +632,14 @@ namespace gstlrn
     Db* db,
     AAnam* anam,
     const Selectivity* selectivity,
-    Id iptr0,
-    Id col_est,
-    Id col_std,
+    const ColIDs& colids0,
+    const ColID& colidEst,
+    const ColID& colidStd,
     bool flag_OK,
     double proba,
     Id nbsimu)
   {
-    AnamHermite* anam_hermite = dynamic_cast<AnamHermite*>(anam);
+    auto* anam_hermite = dynamic_cast<AnamHermite*>(anam);
 
     /* Analyzing the codes */
 
@@ -655,7 +651,7 @@ namespace gstlrn
     if (selectivity->isUsed(ESelectivity::Z))
     {
       if (_ceZ(
-            db, anam_hermite, selectivity, iptr0, col_est, col_std, nbsimu,
+            db, anam_hermite, selectivity, colids0, colidEst, colidStd, nbsimu,
             flag_OK))
         return 1;
     }
@@ -665,7 +661,7 @@ namespace gstlrn
     if (selectivity->isUsed(ESelectivity::T))
     {
       if (_ceT(
-            1, db, selectivity, iptr0, col_est, col_std, ycuts, nbsimu,
+            1, db, selectivity, colids0, colidEst, colidStd, ycuts, nbsimu,
             flag_OK))
         return 1;
     }
@@ -675,7 +671,7 @@ namespace gstlrn
     if (selectivity->isUsed(ESelectivity::Q))
     {
       if (_ceQ(
-            db, anam_hermite, selectivity, iptr0, col_est, col_std, ycuts,
+            db, anam_hermite, selectivity, colids0, colidEst, colidStd, ycuts,
             nbsimu, flag_OK))
         return 1;
     }
@@ -684,14 +680,14 @@ namespace gstlrn
 
     if (selectivity->isUsed(ESelectivity::B))
     {
-      if (_ceB(db, selectivity, iptr0, ycuts)) return 1;
+      if (_ceB(db, selectivity, colids0, ycuts)) return 1;
     }
 
     /* Compute Conditional Expectation for Average recoveable grade */
 
     if (selectivity->isUsed(ESelectivity::M))
     {
-      if (_ceM(db, selectivity, iptr0)) return 1;
+      if (_ceM(db, selectivity, colids0)) return 1;
     }
 
     /* Compute Conditional Expectation for Tonnage */
@@ -699,7 +695,7 @@ namespace gstlrn
     if (selectivity->isUsed(ESelectivity::PROP) && need_T)
     {
       if (_ceT(
-            2, db, selectivity, iptr0, col_est, col_std, ycuts, nbsimu,
+            2, db, selectivity, colids0, colidEst, colidStd, ycuts, nbsimu,
             flag_OK))
         return 1;
     }
@@ -709,19 +705,25 @@ namespace gstlrn
     if (selectivity->isUsed(ESelectivity::QUANT))
     {
       if (_ceQuant(
-            db, anam_hermite, selectivity, iptr0, col_est, col_std, proba,
+            db, anam_hermite, selectivity, colids0, colidEst, colidStd, proba,
             flag_OK))
         return 1;
     }
 
     if (!selectivity->isUsed(ESelectivity::T))
-      db->deleteColumnsByUIDRange(
-        selectivity->getAddressQTEst(ESelectivity::T, iptr0),
-        selectivity->getNQTEst(ESelectivity::T));
+    {
+      for (Id i = 0, n = selectivity->getNQTEst(ESelectivity::T); i < n; i++)
+      {
+        db->deleteColumn(selectivity->getAddressQTEst(ESelectivity::T, i));
+      }
+    }
     if (!selectivity->isUsed(ESelectivity::Q))
-      db->deleteColumnsByUIDRange(
-        selectivity->getAddressQTEst(ESelectivity::Q, iptr0),
-        selectivity->getNQTEst(ESelectivity::Q));
+    {
+      for (Id i = 0, n = selectivity->getNQTEst(ESelectivity::Q); i < n; i++)
+      {
+        db->deleteColumn(selectivity->getAddressQTEst(ESelectivity::Q, i));
+      }
+    }
     return 0;
   }
 
@@ -734,9 +736,9 @@ namespace gstlrn
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  anam         Block Hermite anamorphosis
    ** \param[in]  selectivity  Selectivity structure
-   ** \param[in]  iptr0        Pointer for storage
-   ** \param[in]  col_est      Rank of variable containing Kriging estimate
-   ** \param[in]  col_var      Rank of Variable containing Variance of Kriging
+   ** \param[in]  colids0      Column IDs for storage
+   ** \param[in]  colidEst     Column ID of the variable containing Kriging estimate
+   ** \param[in]  colidStd     Column ID of the variable containing Variance of Kriging
    *estimate
    **
    *****************************************************************************/
@@ -744,9 +746,9 @@ namespace gstlrn
     Db* db,
     AnamHermite* anam,
     Selectivity* selectivity,
-    Id iptr0,
-    Id col_est,
-    Id col_var)
+    const ColIDs& colids0,
+    const ColID& colidEst,
+    const ColID& colidStd)
   {
     //  anam->setFlagBound(1);
     Id nbpoly = anam->getNbPoly();
@@ -799,8 +801,8 @@ namespace gstlrn
       if (!db->isActive(iech)) continue;
       anam->setPsiHns(psi_hn);
       anam->calculateMeanAndVariance();
-      double zvstar = db->getValue(db->fromUID(col_est), iech);
-      double varv = db->getValue(db->fromUID(col_var), iech);
+      double zvstar = db->getValue(colidEst, iech);
+      double varv = db->getValue(colidStd, iech);
       if (anamPointToBlock(anam, 0, varv, TEST, TEST)) continue;
       db->setValue(colid_sV, iech, anam->getRCoef());
       db->setValue(colid_yV, iech, anam->rawToTransformValue(zvstar));
@@ -844,7 +846,7 @@ namespace gstlrn
         selectivity->setQest(icut, metal);
       }
       selectivity->calculateBenefitAndGrade();
-      selectivity->storeInDb(db, iech, iptr0, TEST, TEST);
+      selectivity->storeInDb(db, iech, colids0, TEST, TEST);
     }
 
     db->deleteColumn(colid_sV);
@@ -858,8 +860,8 @@ namespace gstlrn
    **
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  iech         Rank of the sample
-   ** \param[in]  col_est      Rank of the Kriging estimate
-   ** \param[in]  col_std      Rank of the St, Deviation of Kriging estimate
+   ** \param[in]  colidEst     Column identifier of the Kriging estimate
+   ** \param[in]  colidStd     Column identifier of the St, Deviation of Kriging estimate
    ** \param[in]  flag_OK      true when used in Ordinary Kriging
    **
    ** \param[out] krigest      Kriging estimation
@@ -874,15 +876,15 @@ namespace gstlrn
   void CalcAnamTransform::_correctForOK(
     Db* db,
     Id iech,
-    Id col_est,
-    Id col_std,
+    const ColID& colidEst,
+    const ColID& colidStd,
     bool flag_OK,
     double* krigest,
     double* krigstd)
   {
     DECLARE_UNUSED(flag_OK);
-    *krigest = db->getValue(db->fromUID(col_est), iech);
-    *krigstd = db->getValue(db->fromUID(col_std), iech);
+    *krigest = db->getValue(colidEst, iech);
+    *krigstd = db->getValue(colidStd, iech);
 
     //  if (flag_OK)
     //  {
@@ -897,8 +899,8 @@ namespace gstlrn
    **  Prepare the vectors of estimation and st. dev.
    **
    ** \param[in]  db           Db structure containing the factors (Z-locators)
-   ** \param[in]  col_est      Rank of the Kriging estimate
-   ** \param[in]  col_std      Rank of the St, Deviation of Kriging estimate
+   ** \param[in]  colidEst     Column identifier of the Kriging estimate
+   ** \param[in]  colidStd     Column identifier of the St, Deviation of Kriging estimate
    ** \param[in]  flag_OK      1 if kriging is performed with OK
    **
    ** \param[out] krigest      Vector of estamations
@@ -907,8 +909,8 @@ namespace gstlrn
    *****************************************************************************/
   void CalcAnamTransform::_getVectorsForCE(
     Db* db,
-    Id col_est,
-    Id col_std,
+    const ColID& colidEst,
+    const ColID& colidStd,
     bool flag_OK,
     VectorDouble& krigest,
     VectorDouble& krigstd)
@@ -920,7 +922,7 @@ namespace gstlrn
     {
       if (!db->isActive(iech)) continue;
       _correctForOK(
-        db, iech, col_est, col_std, flag_OK, &krigest[iech], &krigstd[iech]);
+        db, iech, colidEst, colidStd, flag_OK, &krigest[iech], &krigstd[iech]);
     }
   }
 
@@ -933,9 +935,9 @@ namespace gstlrn
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  anam         Anamorphosis Hermite
    ** \param[in]  selectivity  Selectivity structure
-   ** \param[in]  iptr0        Starting storage address
-   ** \param[in]  col_est      Rank of the Kriging estimate
-   ** \param[in]  col_std      Rank of the St, Deviation of Kriging estimate
+   ** \param[in]  colids0      Column IDs for the selectivity
+   ** \param[in]  colidEst     Column identifier of the Kriging estimate
+   ** \param[in]  colidStd     Column identifier of the St, Deviation of Kriging estimate
    ** \param[in]  nbsimu       Number of Monte Carlo simulations (0: Hermite)
    ** \param[in]  flag_OK      1 if kriging is performed with OK
    **
@@ -944,15 +946,15 @@ namespace gstlrn
     Db* db,
     const AnamHermite* anam,
     const Selectivity* selectivity,
-    Id iptr0,
-    Id col_est,
-    Id col_std,
+    const ColIDs& colids0,
+    const ColID& colidEst,
+    const ColID& colidStd,
     Id nbsimu,
     bool flag_OK)
   {
     VectorDouble krigest, krigstd, valest, valstd;
 
-    _getVectorsForCE(db, col_est, col_std, flag_OK, krigest, krigstd);
+    _getVectorsForCE(db, colidEst, colidStd, flag_OK, krigest, krigstd);
 
     if (nbsimu <= 0)
     {
@@ -965,15 +967,15 @@ namespace gstlrn
       valstd = MCCondStd(krigest, krigstd, anam->getPsiHns(), nbsimu);
     }
 
-    Id iptrEst = selectivity->getAddressQTEst(ESelectivity::Z, iptr0);
-    Id iptrStd = selectivity->getAddressQTStd(ESelectivity::Z, iptr0);
+    Id iptrEst = selectivity->getAddressQTEst(ESelectivity::Z);
+    Id iptrStd = selectivity->getAddressQTStd(ESelectivity::Z);
     for (Id iech = 0; iech < db->getNSample(); iech++)
     {
       if (!db->isActive(iech)) continue;
       if (selectivity->isUsedEst(ESelectivity::Z))
-        db->setValue(db->fromUID(iptrEst), iech, valest[iech]);
+        db->setValue(colids0[iptrEst], iech, valest[iech]);
       if (selectivity->isUsedStD(ESelectivity::Z))
-        db->setValue(db->fromUID(iptrStd), iech, valstd[iech]);
+        db->setValue(colids0[iptrStd], iech, valstd[iech]);
     }
     return (0);
   }
@@ -987,9 +989,9 @@ namespace gstlrn
    ** \param[in]  mode         1 for T (Proba. above); 2 for Proba. below
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  selectivity  Selectivity structure
-   ** \param[in]  iptr0        Starting storage address
-   ** \param[in]  col_est      Rank of the Kriging estimate
-   ** \param[in]  col_std      Rank of the St, Deviation of Kriging estimate
+   ** \param[in]  colids0      Column IDs for the selectivity
+   ** \param[in]  colidEst     Rank of the Kriging estimate
+   ** \param[in]  colidStd     Rank of the St, Deviation of Kriging estimate
    ** \param[in]  ycuts        Vector of Gaussian cutoffs
    ** \param[in]  nbsimu       Number of Monte Carlo simulations (0: Hermite)
    ** \param[in]  flag_OK      1 if kriging is performed with OK
@@ -999,9 +1001,9 @@ namespace gstlrn
     Id mode,
     Db* db,
     const Selectivity* selectivity,
-    Id iptr0,
-    Id col_est,
-    Id col_std,
+    const ColIDs& colids0,
+    const ColID& colidEst,
+    const ColID& colidStd,
     const VectorDouble& ycuts,
     Id nbsimu,
     bool flag_OK)
@@ -1012,7 +1014,7 @@ namespace gstlrn
 
     for (Id icut = 0; icut < selectivity->getNCuts(); icut++)
     {
-      _getVectorsForCE(db, col_est, col_std, flag_OK, krigest, krigstd);
+      _getVectorsForCE(db, colidEst, colidStd, flag_OK, krigest, krigstd);
 
       if (nbsimu <= 0)
       {
@@ -1025,24 +1027,23 @@ namespace gstlrn
         valstd = MCIndicatorStd(ycuts[icut], krigest, krigstd, nbsimu);
       }
 
-      Id iptrEst = selectivity->getAddressQTEst(ESelectivity::T, iptr0, icut);
-      Id iptrStd = selectivity->getAddressQTStd(ESelectivity::T, iptr0, icut);
-      Id iptrProba =
-        selectivity->getAddressQTEst(ESelectivity::PROP, iptr0, icut);
+      Id iptrEst = selectivity->getAddressQTEst(ESelectivity::T, icut);
+      Id iptrStd = selectivity->getAddressQTStd(ESelectivity::T, icut);
+      Id iptrProba = selectivity->getAddressQTEst(ESelectivity::PROP, icut);
       for (Id iech = 0; iech < db->getNSample(); iech++)
       {
         if (!db->isActive(iech)) continue;
         if (mode == 1)
         {
           if (selectivity->isUsedEst(ESelectivity::T))
-            db->setValue(db->fromUID(iptrEst), iech, valest[iech]);
+            db->setValue(colids0[iptrEst], iech, valest[iech]);
           if (selectivity->isUsedStD(ESelectivity::T))
-            db->setValue(db->fromUID(iptrStd), iech, valstd[iech]);
+            db->setValue(colids0[iptrStd], iech, valstd[iech]);
         }
         else
         {
           if (selectivity->isUsedEst(ESelectivity::PROP))
-            db->setValue(db->fromUID(iptrProba), iech, 1. - valest[iech]);
+            db->setValue(colids0[iptrProba], iech, 1. - valest[iech]);
         }
       }
     }
@@ -1058,9 +1059,9 @@ namespace gstlrn
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  anam         Hermite anamorphosis
    ** \param[in]  selectivity  Selectivity structure
-   ** \param[in]  iptr0        Staring storage address
-   ** \param[in]  col_est      Rank of the Kriging estimate
-   ** \param[in]  col_std      Rank of the Kriging St, Deviation
+   ** \param[in]  colids0      Column identifiers of the storage columns
+   ** \param[in]  colidEst     Column identifier of the Kriging estimate
+   ** \param[in]  colidStd     Column identifier of the Kriging St, Deviation
    ** \param[in]  proba        Probability threshold
    ** \param[in]  flag_OK      1 if kriging is performed with OK
    **
@@ -1069,22 +1070,22 @@ namespace gstlrn
     Db* db,
     const AnamHermite* anam,
     const Selectivity* selectivity,
-    Id iptr0,
-    Id col_est,
-    Id col_std,
+    const ColIDs& colids0,
+    const ColID& colidEst,
+    const ColID& colidStd,
     double proba,
     bool flag_OK)
   {
     double krigest, krigstd;
 
-    Id iptrQuant = selectivity->getAddressQTEst(ESelectivity::QUANT, iptr0);
+    Id iptrQuant = selectivity->getAddressQTEst(ESelectivity::QUANT);
 
     for (Id iech = 0; iech < db->getNSample(); iech++)
     {
       if (!db->isActive(iech)) continue;
-      _correctForOK(db, iech, col_est, col_std, flag_OK, &krigest, &krigstd);
+      _correctForOK(db, iech, colidEst, colidStd, flag_OK, &krigest, &krigstd);
       double y = krigest + krigstd * law_invcdf_gaussian(proba);
-      db->setValue(db->fromUID(iptrQuant), iech, anam->transformToRawValue(y));
+      db->setValue(colids0[iptrQuant], iech, anam->transformToRawValue(y));
     }
     return (0);
   }
@@ -1098,9 +1099,9 @@ namespace gstlrn
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  anam         Hermite anamorphosis
    ** \param[in]  selectivity  Selectivity structure
-   ** \param[in]  iptr0        Starting storage address
-   ** \param[in]  col_est      Rank of the Kriging estimate
-   ** \param[in]  col_std      Rank of the St, Deviation of Kriging estimate
+   ** \param[in]  colids0      Starting storage address
+   ** \param[in]  colidEst     Rank of the Kriging estimate
+   ** \param[in]  colidStd     Rank of the St, Deviation of Kriging estimate
    ** \param[in]  ycuts        Array of the requested cutoffs (gaussian scale)
    ** \param[in]  nbsimu       Number of Monte Carlo simulations (0: Hermite)
    ** \param[in]  flag_OK      1 if kriging is performed with OK
@@ -1110,9 +1111,9 @@ namespace gstlrn
     Db* db,
     const AnamHermite* anam,
     const Selectivity* selectivity,
-    Id iptr0,
-    Id col_est,
-    Id col_std,
+    const ColIDs& colids0,
+    const ColID& colidEst,
+    const ColID& colidStd,
     const VectorDouble& ycuts,
     Id nbsimu,
     bool flag_OK)
@@ -1123,7 +1124,7 @@ namespace gstlrn
 
     for (Id icut = 0; icut < selectivity->getNCuts(); icut++)
     {
-      _getVectorsForCE(db, col_est, col_std, flag_OK, krigest, krigstd);
+      _getVectorsForCE(db, colidEst, colidStd, flag_OK, krigest, krigstd);
 
       if (nbsimu <= 0)
       {
@@ -1139,15 +1140,15 @@ namespace gstlrn
           MCMetalStd(ycuts[icut], krigest, krigstd, anam->getPsiHns(), nbsimu);
       }
 
-      Id iptrEst = selectivity->getAddressQTEst(ESelectivity::Q, iptr0, icut);
-      Id iptrStd = selectivity->getAddressQTStd(ESelectivity::Q, iptr0, icut);
+      Id iptrEst = selectivity->getAddressQTEst(ESelectivity::Q, icut);
+      Id iptrStd = selectivity->getAddressQTStd(ESelectivity::Q, icut);
       for (Id iech = 0; iech < db->getNSample(); iech++)
       {
         if (!db->isActive(iech)) continue;
         if (selectivity->isUsedEst(ESelectivity::Q))
-          db->setValue(db->fromUID(iptrEst), iech, valest[iech]);
+          db->setValue(colids0[iptrEst], iech, valest[iech]);
         if (selectivity->isUsedStD(ESelectivity::Q))
-          db->setValue(db->fromUID(iptrStd), iech, valstd[iech]);
+          db->setValue(colids0[iptrStd], iech, valstd[iech]);
       }
     }
     return (0);
@@ -1161,14 +1162,14 @@ namespace gstlrn
    **
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  selectivity  Selectivity structure
-   ** \param[in]  iptr0        Starting storage address
+   ** \param[in]  colids0      Column IDs for storage
    ** \param[in]  ycuts        Array of the requested cutoffs
    **
    *****************************************************************************/
   Id CalcAnamTransform::_ceB(
     Db* db,
     const Selectivity* selectivity,
-    Id iptr0,
+    const ColIDs& colids0,
     const VectorDouble& ycuts)
   {
     double t, q;
@@ -1177,9 +1178,9 @@ namespace gstlrn
 
     for (Id icut = 0; icut < selectivity->getNCuts(); icut++)
     {
-      Id iptrT = selectivity->getAddressQTEst(ESelectivity::T, iptr0, icut);
-      Id iptrQ = selectivity->getAddressQTEst(ESelectivity::Q, iptr0, icut);
-      Id iptrB = selectivity->getAddressQTEst(ESelectivity::B, iptr0, icut);
+      Id iptrT = selectivity->getAddressQTEst(ESelectivity::T, icut);
+      Id iptrQ = selectivity->getAddressQTEst(ESelectivity::Q, icut);
+      Id iptrB = selectivity->getAddressQTEst(ESelectivity::B, icut);
 
       /* Loop on the samples */
 
@@ -1187,9 +1188,9 @@ namespace gstlrn
       {
         if (!db->isActive(iech)) continue;
 
-        t = db->getValue(db->fromUID(iptrT), iech);
-        q = db->getValue(db->fromUID(iptrQ), iech);
-        db->setValue(db->fromUID(iptrB), iech, q - t * ycuts[icut]);
+        t = db->getValue(colids0[iptrT], iech);
+        q = db->getValue(colids0[iptrQ], iech);
+        db->setValue(colids0[iptrB], iech, q - t * ycuts[icut]);
       }
     }
     return (0);
@@ -1203,10 +1204,13 @@ namespace gstlrn
    **
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  selectivity  Selectivity structure
-   ** \param[in]  iptr0        Starting storage address
+   ** \param[in]  colids0      Column IDs for storage
    **
    *****************************************************************************/
-  Id CalcAnamTransform::_ceM(Db* db, const Selectivity* selectivity, Id iptr0)
+  Id CalcAnamTransform::_ceM(
+    Db* db,
+    const Selectivity* selectivity,
+    const ColIDs& colids0)
   {
     double t, q;
 
@@ -1214,9 +1218,9 @@ namespace gstlrn
 
     for (Id icut = 0; icut < selectivity->getNCuts(); icut++)
     {
-      Id iptrT = selectivity->getAddressQTEst(ESelectivity::T, iptr0, icut);
-      Id iptrQ = selectivity->getAddressQTEst(ESelectivity::Q, iptr0, icut);
-      Id iptrM = selectivity->getAddressQTEst(ESelectivity::M, iptr0, icut);
+      Id iptrT = selectivity->getAddressQTEst(ESelectivity::T, icut);
+      Id iptrQ = selectivity->getAddressQTEst(ESelectivity::Q, icut);
+      Id iptrM = selectivity->getAddressQTEst(ESelectivity::M, icut);
 
       /* Loop on the samples */
 
@@ -1224,9 +1228,9 @@ namespace gstlrn
       {
         if (!db->isActive(iech)) continue;
 
-        t = db->getValue(db->fromUID(iptrT), iech);
-        q = db->getValue(db->fromUID(iptrQ), iech);
-        db->setValue(db->fromUID(iptrM), iech, (t > EPSILON3) ? q / t : TEST);
+        t = db->getValue(colids0[iptrT], iech);
+        q = db->getValue(colids0[iptrQ], iech);
+        db->setValue(colids0[iptrM], iech, (t > EPSILON3) ? q / t : TEST);
       }
     }
     return (0);

@@ -224,9 +224,9 @@ namespace gstlrn
     bool _flagZ; /* True if output must be converted into depth */
     bool _flagBayes; /* Use Bayesian drift estimate */
     bool _flagStd; /* Ask for calculation of Std. Error of Estimation */
-    Id _colrefD; /* Reference depth map (if >= 0) */
-    Id _colrefT; /* Reference time map (if >= 0) */
-    Id _colrefB; /* Bottom map (if >= 0) */
+    ColID _colidrefD; /* Reference depth map (if >= 0) */
+    ColID _colidrefT; /* Reference time map (if >= 0) */
+    ColID _colidrefB; /* Bottom map (if >= 0) */
     Id _matchTime; /* True if Time provided through External Drift */
     ELoc _ptime; /* Pointer to the Time variables */
     Id _nlayers; /* Number of layers */

@@ -344,10 +344,8 @@ namespace gstlrn
     VectorDouble coorTop(nvar);
     VectorDouble coorBot(nvar);
     VectorDouble coorOut(ndim_out);
-
-    // Identify the coordinate variables
-    VectorInt iuidTop = getDbin()->getUIDs(_nameTops);
-    VectorInt iuidBot = getDbin()->getUIDs(_nameBots);
+    ColIDs colidsTop = getDbin()->resolveMultID(_nameTops);
+    ColIDs colidsBot = getDbin()->resolveMultID(_nameBots);
 
     // Loop on the output file
     for (Id iech_out = 0, nech_out = getDbout()->getNSample();
@@ -360,8 +358,8 @@ namespace gstlrn
 
       bool ret = true;
       ret = ret && getDbin()->isActive(iech_in);
-      ret = ret && _loadExtrema(nvar, iech_in, iuidTop, coorTop);
-      ret = ret && _loadExtrema(nvar, iech_in, iuidBot, coorBot);
+      ret = ret && _loadExtrema(nvar, iech_in, colidsTop, coorTop);
+      ret = ret && _loadExtrema(nvar, iech_in, colidsBot, coorBot);
       double value = TEST;
       if (ret)
       {
@@ -425,12 +423,12 @@ namespace gstlrn
   bool CalcGridToGrid::_loadExtrema(
     Id nvar,
     Id iech,
-    const VectorInt& iuids,
+    const ColIDs& colids,
     VectorDouble& coor)
   {
     for (Id ivar = 0; ivar < nvar; ivar++)
     {
-      coor[ivar] = getDbin()->getValue(getDbin()->fromUID(iuids[ivar]), iech);
+      coor[ivar] = getDbin()->getValue(colids[ivar], iech);
       if (FFFF(coor[ivar])) return false;
     }
     return true;

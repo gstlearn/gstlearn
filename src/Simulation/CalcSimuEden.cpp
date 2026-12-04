@@ -49,11 +49,11 @@ namespace gstlrn
     , _speeds()
     , _numberMax(TEST)
     , _volumeMax(TEST)
-    , _indFacies(-1)
-    , _indFluid(-1)
-    , _indPerm(-1)
-    , _indPoro(-1)
-    , _indDate(-1)
+    , _colidFacies()
+    , _colidFluid()
+    , _colidPerm()
+    , _colidPoro()
+    , _colidDate()
     , _nxyz(0)
     , _ncork(0)
     , _numbers()
@@ -388,8 +388,7 @@ namespace gstlrn
   Id CalcSimuEden::_getFACIES(Id iech) const
   {
     auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
-    Id ifacies =
-      static_cast<Id>(dbgrid->getValue(dbgrid->fromUID(_indFacies), iech));
+    Id ifacies = static_cast<Id>(dbgrid->getValue(_colidFacies, iech));
     if (ifacies < 0 || ifacies > _nfacies || isNA(ifacies)) ifacies = SHALE;
     return (ifacies);
   }
@@ -405,9 +404,9 @@ namespace gstlrn
    *****************************************************************************/
   Id CalcSimuEden::_getPERM(Id iech) const
   {
-    if (_indPerm <= 0) return (1);
+    if (_colidPerm.empty()) return (1);
     auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
-    double perm = dbgrid->getValue(dbgrid->fromUID(_indPerm), iech);
+    double perm = dbgrid->getValue(_colidPerm, iech);
     if (FFFF(perm) || perm < 0.) perm = 0.;
     return (static_cast<Id>(perm));
   }
@@ -425,9 +424,9 @@ namespace gstlrn
   {
     double date;
 
-    if (_indDate <= 0) return (0);
+    if (_colidDate.empty()) return (0);
     auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
-    date = dbgrid->getValue(dbgrid->fromUID(_indDate), iech);
+    date = dbgrid->getValue(_colidDate, iech);
     if (FFFF(date)) return (0);
     date = MAX(1., date);
     return (date);
@@ -445,8 +444,7 @@ namespace gstlrn
   Id CalcSimuEden::_getFLUID(Id iech) const
   {
     auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
-    Id ifluid =
-      static_cast<Id>(dbgrid->getValue(dbgrid->fromUID(_indFluid), iech));
+    Id ifluid = static_cast<Id>(dbgrid->getValue(_colidFluid, iech));
     if (ifluid < 0 || ifluid > _nfluids || isNA(ifluid)) ifluid = UNDEF_FLUID;
     return (ifluid);
   }
@@ -464,7 +462,7 @@ namespace gstlrn
   Id CalcSimuEden::_getFLUID_OLD(Id iech) const
   {
     auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
-    double ifluid = dbgrid->getValue(dbgrid->fromUID(_indFluid), iech);
+    double ifluid = dbgrid->getValue(_colidFluid, iech);
     if (ifluid < 0 || ifluid > _nfluids) ifluid = UNDEF_FLUID;
     return (static_cast<Id>(ifluid));
   }
@@ -480,9 +478,9 @@ namespace gstlrn
    *****************************************************************************/
   double CalcSimuEden::_getPORO(Id iech) const
   {
-    if (_indPoro <= 0) return (1);
+    if (_colidPoro.empty()) return 1;
     auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
-    double poro = dbgrid->getValue(dbgrid->fromUID(_indPoro), iech);
+    double poro = dbgrid->getValue(_colidPoro, iech);
     if (FFFF(poro)) return (0);
     poro = MIN(1., MAX(0., poro));
     return (poro);
@@ -620,7 +618,7 @@ namespace gstlrn
   void CalcSimuEden::_setFLUID(Id iech, Id ifluid)
   {
     auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
-    dbgrid->setValue(dbgrid->fromUID(_indFluid), iech, ifluid);
+    dbgrid->setValue(_colidFluid, iech, ifluid);
   }
 
   /****************************************************************************/
@@ -634,7 +632,7 @@ namespace gstlrn
   void CalcSimuEden::_setFACIES(Id iech, Id ifacies)
   {
     auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
-    dbgrid->setValue(dbgrid->fromUID(_indFacies), iech, ifacies);
+    dbgrid->setValue(_colidFacies, iech, ifacies);
   }
 
   /****************************************************************************/
@@ -648,9 +646,8 @@ namespace gstlrn
   {
     auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
     if (dbgrid == nullptr) return;
-    Id ifacies =
-      static_cast<Id>(dbgrid->getValue(dbgrid->fromUID(_indFacies), iech));
-    dbgrid->setValue(dbgrid->fromUID(_indFacies), iech, -ifacies);
+    Id ifacies = static_cast<Id>(dbgrid->getValue(_colidFacies, iech));
+    dbgrid->setValue(_colidFacies, iech, -ifacies);
   }
 
   /****************************************************************************/
@@ -881,8 +878,7 @@ namespace gstlrn
 
       /* Update the Cork statistics */
 
-      Id ifacies =
-        static_cast<Id>(dbgrid->getValue(dbgrid->fromUID(_indFacies), iech));
+      Id ifacies = static_cast<Id>(dbgrid->getValue(_colidFacies, iech));
       if (ifacies < 0)
         dbgrid->updValue(_colidsStatCork[0], iech, EOperator::ADD, 1);
     }
@@ -911,8 +907,7 @@ namespace gstlrn
     {
       auto ifluid = _getFLUID_OLD(iech);
       if (dbgrid == nullptr) continue;
-      Id ifacies =
-        static_cast<Id>(dbgrid->getValue(dbgrid->fromUID(_indFacies), iech));
+      Id ifacies = static_cast<Id>(dbgrid->getValue(_colidFacies, iech));
 
       /* Update the Facies information */
 
@@ -1003,12 +998,12 @@ namespace gstlrn
       return false;
     }
 
-    if (_indFacies < 0)
+    if (_colidFacies.empty())
     {
       messerr("Variable 'Facies' must be provided");
       return false;
     }
-    if (_indFluid < 0)
+    if (_colidFluid.empty())
     {
       messerr("Variable 'Fluid' must be provided");
       return false;

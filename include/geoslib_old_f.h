@@ -89,8 +89,8 @@ namespace gstlrn
 
   GSTLEARN_EXPORT Id spill_point(
     DbGrid* dbgrid,
-    Id ind_depth,
-    Id ind_data,
+    const ColID& colid_depth,
+    const ColID& colid_data,
     Id option,
     bool flag_up,
     Id verbose_step,
@@ -172,14 +172,14 @@ namespace gstlrn
   GSTLEARN_EXPORT Id compat_NDIM(Db* db1, Db* db2);
   GSTLEARN_EXPORT double get_grid_value(
     DbGrid* dbgrid,
-    Id iptr,
+    const ColID& colid,
     VectorInt& indg,
     Id ix,
     Id iy,
     Id iz);
   GSTLEARN_EXPORT void set_grid_value(
     DbGrid* dbgrid,
-    Id iptr,
+    const ColID& colid,
     VectorInt& indg,
     Id ix,
     Id iy,
@@ -189,7 +189,7 @@ namespace gstlrn
   GSTLEARN_EXPORT Id is_grid_multiple(DbGrid* db1, DbGrid* db2);
   GSTLEARN_EXPORT DbGrid* db_grid_reduce(
     DbGrid* db_grid,
-    Id iptr,
+    const ColID& colid,
     const Id* margin,
     const Id* limmin,
     Id flag_sel,
@@ -241,7 +241,7 @@ namespace gstlrn
     VectorDouble& line);
   GSTLEARN_EXPORT void db_monostat(
     Db* db,
-    Id iatt,
+    const ColID& colid,
     double* wtot,
     double* mean,
     double* var,
@@ -293,8 +293,8 @@ namespace gstlrn
   GSTLEARN_EXPORT Id db_grid2point_sampling(
     DbGrid* dbgrid,
     Id nvar,
-    const Id* vars,
-    const Id* npacks,
+    const ColIDs& colids,
+    const VectorInt& npacks,
     Id npcell,
     Id nmini,
     Id* nech,
@@ -303,9 +303,9 @@ namespace gstlrn
   GSTLEARN_EXPORT Id db_grid_patch(
     DbGrid* ss_grid,
     DbGrid* db_grid,
-    Id iptr_ss,
-    Id iptr_db,
-    Id iptr_rank,
+    const ColID& colid_ss,
+    const ColID& colid_db,
+    const ColID& colid_rank,
     Id new_rank,
     Id oper,
     Id verbose);
@@ -460,27 +460,6 @@ namespace gstlrn
     Id seed,
     Id nbtuba,
     Id verbose);
-  GSTLEARN_EXPORT Id simtub_constraints(
-    Db* dbin,
-    Db* dbout,
-    Model* model,
-    ANeigh* neigh,
-    Id seed,
-    Id nbtuba,
-    Id nbsimu_min,
-    Id nbsimu_quant,
-    Id niter_max,
-    VectorInt& cols,
-    Id (*func_valid)(
-      Id flag_grid,
-      Id nDim,
-      Id nech,
-      Id* nx,
-      double* dx,
-      double* x0,
-      double nonval,
-      double percent,
-      VectorDouble& tab));
   GSTLEARN_EXPORT Id db_simulations_to_ce(
     Db* db,
     const ELoc& locatorType,

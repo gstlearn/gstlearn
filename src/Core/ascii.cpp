@@ -480,7 +480,8 @@ namespace gstlrn
     for (Id i = 0; i < ncol; i++)
     {
       Id j = (flagAddSampleRank) ? i + 1 : i;
-      db->setName(db->fromUID(j), names[i]);
+      auto colid = db->resolveColID(j);
+      db->setName(colid, names[i]);
     }
 
     /* Core deallocation */

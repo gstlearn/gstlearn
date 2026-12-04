@@ -58,19 +58,19 @@ namespace gstlrn
    ** \return  Error return code
    **
    *****************************************************************************/
-  Id db_grid_write_XYZ(const char* filename, DbGrid* db, Id icol)
+  Id db_grid_write_XYZ(const char* filename, DbGrid* db, const ColID& colid)
   {
     GridXYZ aof(filename, db);
-    aof.setCol(icol);
+    aof.setColID(colid);
     if (!aof.isAuthorized()) return 1;
     if (aof.writeInFile()) return 1;
     return 0;
   }
 
-  Id db_grid_write_zycor(const char* filename, DbGrid* db, Id icol)
+  Id db_grid_write_zycor(const char* filename, DbGrid* db, const ColID& colid)
   {
     GridZycor aof(filename, db);
-    aof.setCol(icol);
+    aof.setColID(colid);
     if (!aof.isAuthorized()) return 1;
     if (aof.writeInFile()) return 1;
     return 0;
@@ -83,10 +83,10 @@ namespace gstlrn
     return dbgrid;
   }
 
-  Id db_grid_write_arcgis(const char* filename, DbGrid* db, Id icol)
+  Id db_grid_write_arcgis(const char* filename, DbGrid* db, const ColID& colid)
   {
     GridArcGis aof(filename, db);
-    aof.setCol(icol);
+    aof.setColID(colid);
     if (!aof.isAuthorized()) return 1;
     if (aof.writeInFile()) return 1;
     return 0;
@@ -95,7 +95,7 @@ namespace gstlrn
   Id db_grid_write_bmp(
     const char* filename,
     DbGrid* db,
-    Id icol,
+    const ColID& colid,
     Id nsamplex,
     Id nsampley,
     Id nmult,
@@ -125,7 +125,7 @@ namespace gstlrn
     VectorInt blues = VH::initVInt(blue, ncolor);
 
     GridBmp aof(filename, db);
-    aof.setCol(icol);
+    aof.setColID(colid);
     aof.setNsamplex(nsamplex);
     aof.setNsampley(nsampley);
     aof.setNmult(nmult);
@@ -154,12 +154,12 @@ namespace gstlrn
   Id db_grid_write_irap(
     const char* filename,
     DbGrid* db,
-    Id icol,
+    const ColID& colid,
     Id nsamplex,
     Id nsampley)
   {
     GridIrap aof(filename, db);
-    aof.setCol(icol);
+    aof.setColID(colid);
     aof.setNsamplex(nsamplex);
     aof.setNsampley(nsampley);
     if (!aof.isAuthorized()) return 1;
@@ -167,10 +167,10 @@ namespace gstlrn
     return 0;
   }
 
-  Id db_grid_write_ifpen(const char* filename, DbGrid* db, Id ncol, Id* icols)
+  Id db_grid_write_ifpen(const char* filename, DbGrid* db, const ColIDs& colids)
   {
     GridIfpEn aof(filename, db);
-    aof.setCols(ncol, icols);
+    aof.setColIDs(colids);
     if (!aof.isAuthorized()) return 1;
     if (aof.writeInFile()) return 1;
     return 0;
@@ -183,19 +183,19 @@ namespace gstlrn
     return dbgrid;
   }
 
-  Id db_grid_write_eclipse(const char* filename, DbGrid* db, Id icol)
+  Id db_grid_write_eclipse(const char* filename, DbGrid* db, const ColID& colid)
   {
     GridEclipse aof(filename, db);
-    aof.setCol(icol);
+    aof.setColID(colid);
     if (!aof.isAuthorized()) return 1;
     if (aof.writeInFile()) return 1;
     return 0;
   }
 
-  Id db_write_vtk(const char* filename, DbGrid* db, const VectorInt& cols)
+  Id db_write_vtk(const char* filename, DbGrid* db, const ColIDs& colids)
   {
     FileVTK aof(filename, db);
-    aof.setCols(cols);
+    aof.setColIDs(colids);
     if (!aof.isAuthorized()) return 1;
     if (aof.writeInFile()) return 1;
     return 0;
@@ -443,7 +443,8 @@ namespace gstlrn
       {
         for (Id rank = 0; rank < ncol; rank++)
         {
-          st_csv_print_string(db->getName(db->fromUID(rank)).c_str());
+          auto colid = db->resolveColID(rank);
+          st_csv_print_string(colid.getName().c_str());
         }
       }
       else
@@ -451,13 +452,13 @@ namespace gstlrn
         if (flag_coor)
           for (Id idim = 0; idim < ndim; idim++)
           {
-            Id iatt = db->getUID(RoleID(ERole::X, idim));
-            st_csv_print_string(db->getName(db->fromUID(iatt)).c_str());
+            auto colid = db->resolveColID(RoleID(ERole::X, idim));
+            st_csv_print_string(colid.getName().c_str());
           }
         for (Id ivar = 0; ivar < nvar; ivar++)
         {
-          Id iatt = db->getUID(RoleID(ERole::Z, ivar));
-          st_csv_print_string(db->getName(db->fromUID(iatt)).c_str());
+          auto colid = db->resolveColID(RoleID(ERole::Z, ivar));
+          st_csv_print_string(colid.getName().c_str());
         }
       }
     }

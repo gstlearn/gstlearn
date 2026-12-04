@@ -61,7 +61,7 @@ namespace gstlrn
     /* Preliminary checks */
 
     Id ndim = _db->getNDim();
-    Id ncol = static_cast<Id>(_cols.size());
+    Id ncol = static_cast<Id>(_colids.size());
     Id nech = _db->getNSample();
     Id nactive = _db->getNSample(true);
     bool flag_grid = _db->isGrid();
@@ -153,8 +153,8 @@ namespace gstlrn
         for (Id iech = 0; iech < nech; iech++)
           if (_db->isActive(iech))
           {
-            double value = static_cast<float>(
-              _db->getValue(_db->fromUID(_cols[icol]), iech));
+            double value =
+              static_cast<float>(_db->getValue(_colids[icol], iech));
             if (FFFF(value))
               tab[icol][ecr] = static_cast<float>(TEST);
             else
@@ -173,7 +173,7 @@ namespace gstlrn
               if (_dbgrid->isActive(iad))
               {
                 double value =
-                  static_cast<float>(_dbgrid->getValue(_cols[icol], iad));
+                  static_cast<float>(_dbgrid->getValue(_colids[icol], iad));
                 if (FFFF(value))
                   tab[icol][ecr] = static_cast<float>(TEST);
                 else
@@ -186,11 +186,11 @@ namespace gstlrn
       }
     }
 
-    VectorString names = _db->getNames(_cols);
-    std::vector<const char*> vc(names.size(), nullptr);
+    VectorString names = _db->getNames(_colids.size());
+    std::vector<const char*> vc(_colids.size(), nullptr);
     for (Id i = 0; i < static_cast<Id>(names.size()); i++)
     {
-      vc[i] = names[i].c_str();
+      vc[i] = _colids[i].getName().c_str();
     }
 
     /* Write the file */

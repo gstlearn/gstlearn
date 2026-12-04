@@ -127,9 +127,6 @@ grid.getColumn("first.1")[0:4]
 
 grid.getColumn(5)[0:4]
 
-### By Attribute Index
-
-grid.getColumn(grid.fromUID(5))[0:4]
 
 ### By Locator
 
@@ -197,15 +194,6 @@ grid.getColumn("first.1")[0:4]
 # rank 5)
 
 grid.getColumn(4)[0:4]
-
-# The magic of the *attribute* notion is that it can still be used **unchanged**
-
-grid.getColumn(grid.fromUID(5))[0:4]
-
-# Obviously, trying to read the field which corresponds to the field *x1*
-# (that has just been deleted) returns an empty vector.
-
-grid.getColumn(grid.fromUID(1))
 
 ## Remark on Space Dimension
 gl.mestitle(0, "Remark on Space Dimension")

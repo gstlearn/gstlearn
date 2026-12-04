@@ -34,9 +34,9 @@ namespace gstlrn
     , _flagZ(true)
     , _flagBayes(false)
     , _flagStd(false)
-    , _colrefD(-1)
-    , _colrefT(-1)
-    , _colrefB(-1)
+    , _colidrefD()
+    , _colidrefT()
+    , _colidrefB()
     , _matchTime(false)
     , _ptime(ELoc::Z)
     , _nlayers(0)
@@ -59,9 +59,9 @@ namespace gstlrn
     , _flagZ(m._flagZ)
     , _flagBayes(m._flagBayes)
     , _flagStd(m._flagStd)
-    , _colrefD(m._colrefD)
-    , _colrefT(m._colrefT)
-    , _colrefB(m._colrefB)
+    , _colidrefD(m._colidrefD)
+    , _colidrefT(m._colidrefT)
+    , _colidrefB(m._colidrefB)
     , _matchTime(m._matchTime)
     , _ptime(m._ptime)
     , _nlayers(m._nlayers)
@@ -87,9 +87,9 @@ namespace gstlrn
       _flagZ = m._flagZ;
       _flagBayes = m._flagBayes;
       _flagStd = m._flagStd;
-      _colrefD = m._colrefD;
-      _colrefT = m._colrefT;
-      _colrefB = m._colrefB;
+      _colidrefD = m._colidrefD;
+      _colidrefT = m._colidrefT;
+      _colidrefB = m._colidrefB;
       _matchTime = m._matchTime;
       _ptime = m._ptime;
       _nlayers = m._nlayers;
@@ -130,12 +130,15 @@ namespace gstlrn
     sstr << "Using External Drift functions: " << NOK[_flagExt] << std::endl;
     sstr << "Is Time used as External Drift: %s" << NOK[_matchTime]
          << std::endl;
-    if (_colrefD >= 0)
-      sstr << "Rank of the Reference Depth Map = " << _colrefD << std::endl;
-    if (_colrefT >= 0)
-      sstr << "Rank of the Reference Time Map = " << _colrefT << std::endl;
-    if (_colrefB >= 0)
-      sstr << "Rank of the Bottom Depth Map = " << _colrefB << std::endl;
+    if (!_colidrefD.empty())
+      sstr << "Rank of the Reference Depth Map = " << _colidrefD.getICol()
+           << std::endl;
+    if (!_colidrefT.empty())
+      sstr << "Rank of the Reference Time Map = " << _colidrefT.getICol()
+           << std::endl;
+    if (!_colidrefB.empty())
+      sstr << "Rank of the Bottom Depth Map = " << _colidrefB.getICol()
+           << std::endl;
 
     sstr << "Number of layers = " << _nlayers << std::endl;
     sstr << "Number of drift functions (per layer) = " << _nbfl << std::endl;
@@ -197,9 +200,9 @@ namespace gstlrn
     _dbin = dbin;
     _dbout = dbout;
     _model = model;
-    Id colrefd = (namerefd.empty()) ? -1 : _dbout->getColumnIndex(namerefd);
-    Id colreft = (namereft.empty()) ? -1 : _dbout->getColumnIndex(namereft);
-    Id colrefb = (namerefb.empty()) ? -1 : _dbout->getColumnIndex(namerefb);
+    if (!namerefd.empty()) _colidrefD = _dbout->resolveColID(namerefd);
+    if (!namereft.empty()) _colidrefT = _dbout->resolveColID(namereft);
+    if (!namerefb.empty()) _colidrefB = _dbout->resolveColID(namerefb);
     _flagStd = flag_std;
     _irfRank = irf_rank;
     _nlayers = _model->getNVar();
@@ -209,9 +212,6 @@ namespace gstlrn
     _flagExt = flag_ext;
     _flagZ = flag_Z;
     _flagBayes = flag_bayes;
-    _colrefD = colrefd;
-    _colrefT = colreft;
-    _colrefB = colrefb;
     _matchTime = match_time;
     _ptime = (match_time) ? ELoc::F : ELoc::TIME;
     _nbfl = _getNDrift();
@@ -294,9 +294,8 @@ namespace gstlrn
 
       /* Working in velocities */
 
-      double t0 = (_colrefT >= 0)
-                  ? _dbout->getValue(_dbout->fromUID(_colrefT), iech)
-                  : 0.;
+      double t0 =
+        (!_colidrefT.empty()) ? _dbout->getValue(_colidrefT, iech) : 0.;
       if (FFFF(t0)) return (1);
       double t1 = _dbout->getValue(RoleID(toERole(_ptime), ilayer0 - 1), iech);
       if (FFFF(t1)) return (1);
@@ -818,7 +817,8 @@ namespace gstlrn
 
       /* Calculate the grid node index (optional) */
 
-      if (_colrefD >= 0 || _colrefT >= 0 || _colrefB >= 0 || _flagVel)
+      if (!_colidrefD.empty() || !_colidrefT.empty() || !_colidrefB.empty()
+          || _flagVel)
         igrid = _locateSampleInDbout(iech);
 
       for (Id ifois = 0; ifois < seltab[iech]; ifois++, iiech++)
@@ -839,12 +839,11 @@ namespace gstlrn
 
           /* Depth of the collocated bottom sample */
 
-          value = _dbout->getValue(_dbout->fromUID(_colrefB), igrid);
+          value = _dbout->getValue(_colidrefB, igrid);
         }
 
         /* Centering to the reference Depth surface */
-        if (_colrefD >= 0)
-          value -= _dbout->getValue(_dbout->fromUID(_colrefD), igrid);
+        if (!_colidrefD.empty()) value -= _dbout->getValue(_colidrefD, igrid);
 
         /* Converting into velocities */
 
@@ -852,8 +851,7 @@ namespace gstlrn
         {
           double dtime =
             _dbout->getValue(RoleID(toERole(_ptime), ilayer - 1), igrid);
-          if (_colrefT >= 0)
-            dtime -= _dbout->getValue(_dbout->fromUID(_colrefT), igrid);
+          if (!_colidrefT.empty()) dtime -= _dbout->getValue(_colidrefT, igrid);
           value /= dtime;
         }
         zval[iiech] = value;
@@ -1072,9 +1070,8 @@ namespace gstlrn
   {
     (*ratio) = 0.;
 
-    double botval = _dbout->getValue(_dbout->fromUID(_colrefB), iechout);
-    if (_colrefD >= 0)
-      botval -= _dbout->getValue(_dbout->fromUID(_colrefD), iechout);
+    double botval = _dbout->getValue(_colidrefB, iechout);
+    if (!_colidrefD.empty()) botval -= _dbout->getValue(_colidrefD, iechout);
 
     if (_getPropsResult(iechout, _nlayers, prop1)) return 1;
     double c0 =
@@ -1276,7 +1273,7 @@ namespace gstlrn
       /* Correction in the case of collocation of the bottom surface */
 
       Id flag_correc = 0;
-      if (_colrefB >= 0)
+      if (!_colidrefB.empty())
       {
         flag_correc = _getCloseSample(-1, coor);
         if (flag_correc)
@@ -1383,17 +1380,17 @@ namespace gstlrn
       }
 
       // Case of a Depth Reference variable
-      if (_colrefD >= 0)
+      if (!_colidrefD.empty())
       {
-        double value = _dbout->getValue(_dbout->fromUID(_colrefD), igrid);
+        double value = _dbout->getValue(_colidrefD, igrid);
         if (FFFF(value)) goto label_suppress;
       }
 
       // Case of a Bottom Depth Reference variable
       newval = 1;
-      if (_colrefB >= 0)
+      if (!_colidrefB.empty())
       {
-        double value = _dbout->getValue(_dbout->fromUID(_colrefB), igrid);
+        double value = _dbout->getValue(_colidrefB, igrid);
         if (FFFF(value)) goto label_suppress;
 
         // Check if a duplicate sample must be added:       //
@@ -1443,15 +1440,13 @@ namespace gstlrn
 
       /* Identify the reference surface */
 
-      double depth0 = (_colrefD >= 0)
-                      ? _dbout->getValue(_dbout->fromUID(_colrefD), iechout)
-                      : 0.;
+      double depth0 =
+        (!_colidrefD.empty()) ? _dbout->getValue(_colidrefD, iechout) : 0.;
 
       /* Identify the reference time (for velocity) */
 
-      double time0 = (_colrefT >= 0)
-                     ? _dbout->getValue(_dbout->fromUID(_colrefT), iechout)
-                     : 0.;
+      double time0 =
+        (!_colidrefT.empty()) ? _dbout->getValue(_colidrefT, iechout) : 0.;
 
       double depth_prev = depth0;
       double time_prev = time0;
@@ -1997,19 +1992,19 @@ namespace gstlrn
         "must be equal to %d (nlayers) x %d (nbfl)", _nlayers, _getNDrift());
       return false;
     }
-    if (_flagStd && _colrefB >= 0)
+    if (_flagStd && !_colidrefB.empty())
     {
       messerr("Calculation of the standard deviation of the estimation error");
       messerr("has not been programmed yet in collocation case");
       return false;
     }
-    if (_flagBayes && _colrefB >= 0)
+    if (_flagBayes && !_colidrefB.empty())
     {
       messerr("Use of Bayesian hypothesis has not been programmed yet");
       messerr("in collocation case");
       return false;
     }
-    if (_flagCumul && _colrefB >= 0)
+    if (_flagCumul && !_colidrefB.empty())
     {
       messerr("Collocation option is not coded when the results are expected");
       messerr("directly expressed in Depth (rather than Thickness)");

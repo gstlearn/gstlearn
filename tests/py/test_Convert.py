@@ -12,7 +12,7 @@ grid = gl.DbGrid.create([60, 40], [10, 10])
 # Write the contents of the file into an external file using ArcGis format
 
 aof = gl.GridArcGis("ArcGis.dat", grid)
-aof.setCol(0)
+aof.setColID(0)
 if aof.isAuthorized():
     aof.writeInFile()
 

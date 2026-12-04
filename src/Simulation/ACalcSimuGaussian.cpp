@@ -152,11 +152,12 @@ namespace gstlrn
 
     // If the simulation is conditional and can only be performed on the grid,
     // we need to migrate from dbout to dbin and to establish simulated errors
+    // The migrated values must be assigned a locator SIMU
     if (_isConditional() && _flagOnGridOnly)
     {
-      if (migrateByLocator(
-            getDbout(), getDbin(), ELoc::SIMU, 1, VectorDouble(), false, false,
-            true, NamingConvention("", true, true, false)))
+      if (migrateMulti(
+            getDbout(), getDbin(), ERole::SIMU, 1, VectorDouble(), false, false,
+            true, NamingConvention("", true, true, true, ELoc::SIMU)))
         return false;
       _convertToDifferencesForGrid();
     }

@@ -104,8 +104,8 @@ namespace gstlrn
     static bool _isSampleSkipped(
       Db* db,
       Id iech,
-      const VectorInt& cols_est,
-      const VectorInt& cols_std);
+      const ColIDs& colidsEst,
+      const ColIDs& colidsStd);
 
     bool _isFitted() const { return _flagFitted; }
 

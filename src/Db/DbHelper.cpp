@@ -10,7 +10,6 @@
 /******************************************************************************/
 #include "Db/DbHelper.hpp"
 #include "Basic/Law.hpp"
-#include "Core/Keypair.hpp"
 #include "Db/Db.hpp"
 #include "Db/DbGrid.hpp"
 #include "Skin/Skin.hpp"
@@ -294,17 +293,19 @@ namespace gstlrn
    ** \param[in]  db        Db characteristics
    ** \param[in]  iech      Rank of the sample
    ** \param[in]  nvar      Number of attributes
-   ** \param[in]  iatt      Array of the output attribute
+   ** \param[in]  colids    Array of the output attribute
    ** \param[in]  tab       Array of values
    **
    *****************************************************************************/
-  static void
-    st_write_active_sample(Db* db, Id iech, Id nvar, Id* iatt, double* tab)
+  static void st_write_active_sample(
+    Db* db,
+    Id iech,
+    Id nvar,
+    const ColIDs& colids,
+    VectorDouble& tab)
   {
-    Id ivar;
-
-    for (ivar = 0; ivar < nvar; ivar++)
-      db->setValue(db->fromUID(iatt[ivar]), iech, tab[ivar]);
+    for (Id ivar = 0; ivar < nvar; ivar++)
+      db->setValue(colids[ivar], iech, tab[ivar]);
   }
 
   /*****************************************************************************/
@@ -316,8 +317,7 @@ namespace gstlrn
    ** \param[in]  db        Db characteristics
    ** \param[in]  flag_zero 1 to forbid zero values
    ** \param[in]  iech      Rank of the sample
-   ** \param[in]  nvar      Number of attributes
-   ** \param[in]  iatt      Array of the input attribute
+   ** \param[in]  colids    Array of the input attribute
    ** \param[in]  eps       Minimum value assigned to a zero
    **
    ** \param[out] tab       Array of values
@@ -327,37 +327,36 @@ namespace gstlrn
     Db* db,
     Id flag_zero,
     Id iech,
-    Id nvar,
-    const Id* iatt,
-    double eps,
-    double* tab)
+    const ColIDs& colids,
+    VectorDouble& tab,
+    double eps)
   {
-    Id ivar, number;
+    Id nvar = colids.size();
 
     /* Initialize the output array */
 
-    for (ivar = 0; ivar < nvar; ivar++) tab[ivar] = TEST;
+    for (Id ivar = 0; ivar < nvar; ivar++) tab[ivar] = TEST;
 
     /* Check for the presence of a Test value */
 
-    for (ivar = 0; ivar < nvar; ivar++)
+    for (Id ivar = 0; ivar < nvar; ivar++)
     {
-      tab[ivar] = db->getValue(db->fromUID(iatt[ivar]), iech);
+      tab[ivar] = db->getValue(colids[ivar], iech);
       if (FFFF(tab[ivar])) return (0);
     }
 
     /* Count the number of zeroes */
 
     if (!flag_zero) return (1);
-    number = 0;
-    for (ivar = 0; ivar < nvar; ivar++)
+    Id number = 0;
+    for (Id ivar = 0; ivar < nvar; ivar++)
       if (tab[ivar] <= 0.) number++;
 
     /* If zeroes have been found, correct values */
 
     if (number > 0)
     {
-      for (ivar = 0; ivar < nvar; ivar++)
+      for (Id ivar = 0; ivar < nvar; ivar++)
       {
         if (tab[ivar] <= 0.)
           tab[ivar] = eps;
@@ -692,7 +691,7 @@ namespace gstlrn
    ** \li                "stdv"  : Normalize the st. dev. to the input value
    ** \li                "scal"  : Normalize the mean and st. dev.
    ** \li                "prop"  : Normalize the variables to proportions
-   ** \param[in]  cols   Ranks of the variables
+   ** \param[in]  colidsIn Column IDs of the variables
    ** \param[in]  center Theoretical Mean value
    ** \param[in]  stdv   Theoretical Standard Deviation value
    **
@@ -700,42 +699,22 @@ namespace gstlrn
   Id DbHelper::normalizeVariables(
     Db* db,
     const char* oper,
-    const VectorInt& cols,
+    const ColIDs& colidsIn,
     double center,
     double stdv)
   {
-    Id jcol, ndef;
-    double proptot, value;
-    VectorDouble num;
-    VectorDouble mm;
-    VectorDouble vv;
+    double value;
 
     /* Initializations */
 
     Id nech = db->getNSample();
-    Id ncol = static_cast<Id>(cols.size());
-
-    /* Check that all variables are defined */
-
-    for (Id icol = 0; icol < ncol; icol++)
-    {
-      jcol = cols[icol];
-      if (!db->isColIdxValid(jcol))
-      {
-        messerr("Column %d is not defined", cols[icol]);
-        return (1);
-      }
-    }
+    Id ncol = static_cast<Id>(colidsIn.size());
 
     /* Core allocation */
 
-    num.resize(ncol);
-    mm.resize(ncol);
-    vv.resize(ncol);
-
-    /* Initializations */
-
-    for (Id icol = 0; icol < ncol; icol++) num[icol] = mm[icol] = vv[icol] = 0.;
+    VectorDouble num(ncol, 0.);
+    VectorDouble mm(ncol, 0.);
+    VectorDouble vv(ncol, 0.);
 
     /* Printout */
 
@@ -769,8 +748,8 @@ namespace gstlrn
 
     /* Creation of the new attributes */
 
-    auto colids = db->addEmptyColumns(VectorString(), TEST, 0, ncol);
-    if (colids.empty()) return 1;
+    auto colidsOut = db->addEmptyColumns(VectorString(), TEST, 0, ncol);
+    if (colidsOut.empty()) return 1;
 
     /* Loop on the samples */
 
@@ -780,11 +759,11 @@ namespace gstlrn
 
       /* Loop on the variables */
 
-      ndef = 0;
-      proptot = 0.;
+      Id ndef = 0;
+      double proptot = 0.;
       for (Id icol = 0; icol < ncol; icol++)
       {
-        value = db->getValue(db->fromUID(cols[icol]), iech);
+        value = db->getValue(colidsIn[icol], iech);
         if (FFFF(value)) continue;
         if (!strcmp(oper, "prop")) value = MIN(1., MAX(0., value));
 
@@ -803,10 +782,10 @@ namespace gstlrn
       {
         for (Id icol = 0; icol < ncol; icol++)
         {
-          value = db->getValue(db->fromUID(cols[icol]), iech);
+          value = db->getValue(colidsIn[icol], iech);
           value = MIN(1., MAX(0., value));
           if (ndef == ncol && proptot > 0.)
-            db->setValue(colids[icol], iech, value / proptot);
+            db->setValue(colidsOut[icol], iech, value / proptot);
         }
       }
     }
@@ -836,23 +815,23 @@ namespace gstlrn
       {
         for (Id icol = 0; icol < ncol; icol++)
         {
-          jcol = cols[icol];
-          value = db->getValue(db->fromUID(jcol), iech);
+          value = db->getValue(colidsIn[icol], iech);
           if (!strcmp(oper, "mean"))
           {
             if (!FFFF(mm[icol]))
-              db->setValue(colids[icol], iech, value - mm[icol] + center);
+              db->setValue(colidsOut[icol], iech, value - mm[icol] + center);
           }
           else if (!strcmp(oper, "stdv"))
           {
             if (!FFFF(vv[icol]) && vv[icol] > 0.)
-              db->setValue(colids[icol], iech, value * stdv / sqrt(vv[icol]));
+              db->setValue(
+                colidsOut[icol], iech, value * stdv / sqrt(vv[icol]));
           }
           else if (!strcmp(oper, "scal"))
           {
             if (!FFFF(vv[icol]) && vv[icol] > 0. && !FFFF(mm[icol]))
               db->setValue(
-                colids[icol], iech,
+                colidsOut[icol], iech,
                 center + (value - mm[icol]) * stdv / sqrt(vv[icol]));
           }
         }
@@ -924,10 +903,10 @@ namespace gstlrn
 
     // Create the new variable and duplicate the Z-locator variable
 
-    auto colid_in = dbgrid->getColID(ERole::Z);
-    ColID colid_out = dbgrid->addOneColumn();
-    dbgrid->duplicateColumnByUID(colid_in.getUID(), colid_out.getUID());
-    dbgrid->setLocator(colid_out, ELoc::Z, 0);
+    auto colidIn = dbgrid->resolveColID(ERole::Z);
+    ColID colidOut = dbgrid->addOneColumn();
+    dbgrid->copyColumn(colidIn, colidOut);
+    dbgrid->setLocator(colidOut, ELoc::Z, 0);
 
     /* Global variables */
 
@@ -983,7 +962,7 @@ namespace gstlrn
 
     error = 0;
 
-    namconv.setOneColumn(dbgrid, colid_out, "", colid_in.getName());
+    namconv.setOneColumn(dbgrid, colidOut, "", colidIn.getName());
 
   label_end:
     delete skin;
@@ -1054,11 +1033,9 @@ namespace gstlrn
    ** \li                  1 : Additive logratio
    ** \li                  2 : Centered logratio
    ** \li                  3 : Isometric logratio
-   ** \param[in]  number   Number of input attributes
-   ** \param[in]  iatt_in  Array of the input attribute
-   ** \param[in]  iatt_out Array of the output attribute
-   **
-   ** \param[out] numout   Number of variables in output
+   ** \param[in]  colids_in  Array of the input attribute
+   ** \param[in]  colids_out Array of the output attribute
+   ** \param[in]  eps        Minimum value assigned to a zero
    **
    ** \remarks  The additive and the isometric logratio transformations
    ** \remarks  transform N+1 compositional variables into N elements (Forward)
@@ -1080,26 +1057,16 @@ namespace gstlrn
     Id verbose,
     Id mode,
     Id type,
-    Id number,
-    Id* iatt_in,
-    Id* iatt_out,
-    Id* numout)
+    const ColIDs& colids_in,
+    const ColIDs& colids_out,
+    double eps)
   {
-    Id nech, number1, iech, ivar, jvar;
-    double sum, eps;
-    VectorDouble tabin;
-    VectorDouble tabout;
-
-    /* Initializations */
-
-    nech = db->getNSample();
-    eps = get_keypone("CompositionalEps", EPSILON3);
-
-    /* Core allocation (may be one more than needed, but general) */
-
-    number1 = number + 1;
-    tabin.resize(number1);
-    tabout.resize(number1);
+    Id nech = db->getNSample();
+    Id number = colids_in.size();
+    Id number1 = number + 1;
+    Id numout;
+    VectorDouble tabin(number1);
+    VectorDouble tabout(number1);
 
     /* Verbose output */
 
@@ -1117,17 +1084,16 @@ namespace gstlrn
           else
             message("- Scaling to Proportions (Backwards)\n");
         }
-        (*numout) = number;
-        for (iech = 0; iech < nech; iech++)
+        numout = number;
+        for (Id iech = 0; iech < nech; iech++)
         {
           if (!db->isActive(iech)) continue;
-          (void)st_read_active_sample(
-            db, 1, iech, number, iatt_in, eps, tabin.data());
-          sum = 0.;
-          for (ivar = 0; ivar < (*numout); ivar++) sum += tabin[ivar];
-          for (ivar = 0; ivar < (*numout); ivar++)
+          (void)st_read_active_sample(db, 1, iech, colids_in, tabin, eps);
+          double sum = 0.;
+          for (Id ivar = 0; ivar < numout; ivar++) sum += tabin[ivar];
+          for (Id ivar = 0; ivar < numout; ivar++)
             tabout[ivar] = (sum > 0) ? tabin[ivar] / sum : TEST;
-          st_write_active_sample(db, iech, *numout, iatt_out, tabout.data());
+          st_write_active_sample(db, iech, numout, colids_out, tabout);
         }
         break;
 
@@ -1137,17 +1103,16 @@ namespace gstlrn
           /* Forward transformation */
 
           if (verbose) message("- using Additive Log-Ratio (Forwards)\n");
-          (*numout) = number - 1;
-          for (iech = 0; iech < nech; iech++)
+          numout = number - 1;
+          for (Id iech = 0; iech < nech; iech++)
           {
             if (!db->isActive(iech)) continue;
-            if (st_read_active_sample(
-                  db, 1, iech, number, iatt_in, eps, tabin.data()))
+            if (st_read_active_sample(db, 1, iech, colids_in, tabin, eps))
             {
-              for (ivar = 0; ivar < (*numout); ivar++)
-                tabout[ivar] = log(tabin[ivar] / tabin[(*numout)]);
+              for (Id ivar = 0; ivar < numout; ivar++)
+                tabout[ivar] = log(tabin[ivar] / tabin[numout]);
             }
-            st_write_active_sample(db, iech, *numout, iatt_out, tabout.data());
+            st_write_active_sample(db, iech, numout, colids_out, tabout);
           }
         }
         else
@@ -1155,23 +1120,22 @@ namespace gstlrn
           /* Backward transformation */
 
           message("- using Additive Log-Ratio (Backwards)\n");
-          (*numout) = number + 1;
-          for (iech = 0; iech < nech; iech++)
+          numout = number + 1;
+          for (Id iech = 0; iech < nech; iech++)
           {
             if (!db->isActive(iech)) continue;
-            if (st_read_active_sample(
-                  db, 0, iech, number, iatt_in, eps, tabin.data()))
+            if (st_read_active_sample(db, 0, iech, colids_in, tabin, eps))
             {
-              sum = 1.;
-              for (ivar = 0; ivar < number; ivar++)
+              double sum = 1.;
+              for (Id ivar = 0; ivar < number; ivar++)
               {
                 tabout[ivar] = exp(tabin[ivar]);
                 sum += tabout[ivar];
               }
-              for (ivar = 0; ivar < number; ivar++) tabout[ivar] /= sum;
+              for (Id ivar = 0; ivar < number; ivar++) tabout[ivar] /= sum;
               tabout[number] = 1 / sum;
             }
-            st_write_active_sample(db, iech, *numout, iatt_out, tabout.data());
+            st_write_active_sample(db, iech, numout, colids_out, tabout);
           }
         }
         break;
@@ -1182,23 +1146,22 @@ namespace gstlrn
           /* Forward transformation */
 
           if (verbose) message("- using Centered Log-Ratio (Forwards)\n");
-          (*numout) = number;
-          for (iech = 0; iech < nech; iech++)
+          numout = number;
+          for (Id iech = 0; iech < nech; iech++)
           {
             if (!db->isActive(iech)) continue;
-            if (st_read_active_sample(
-                  db, 1, iech, number, iatt_in, eps, tabin.data()))
+            if (st_read_active_sample(db, 1, iech, colids_in, tabin, eps))
             {
-              sum = 0.;
-              for (ivar = 0; ivar < number; ivar++)
+              double sum = 0.;
+              for (Id ivar = 0; ivar < number; ivar++)
               {
                 tabout[ivar] = log(tabin[ivar]);
                 sum += tabout[ivar];
               }
-              for (ivar = 0; ivar < number; ivar++)
+              for (Id ivar = 0; ivar < number; ivar++)
                 tabout[ivar] = tabout[ivar] - 0.5 * sum;
             }
-            st_write_active_sample(db, iech, *numout, iatt_out, tabout.data());
+            st_write_active_sample(db, iech, numout, colids_out, tabout);
           }
         }
         else
@@ -1206,22 +1169,21 @@ namespace gstlrn
           /* Backward transformation */
 
           if (verbose) message("- using Centered Log-Ratio (Backwards)\n");
-          (*numout) = number;
-          for (iech = 0; iech < nech; iech++)
+          numout = number;
+          for (Id iech = 0; iech < nech; iech++)
           {
             if (!db->isActive(iech)) continue;
-            if (st_read_active_sample(
-                  db, 0, iech, number, iatt_in, eps, tabin.data()))
+            if (st_read_active_sample(db, 0, iech, colids_in, tabin, eps))
             {
-              sum = 0.;
-              for (ivar = 0; ivar < number; ivar++)
+              double sum = 0.;
+              for (Id ivar = 0; ivar < number; ivar++)
               {
                 tabout[ivar] = exp(tabin[ivar]);
                 sum += tabout[ivar];
               }
-              for (ivar = 0; ivar < number; ivar++) tabout[ivar] /= sum;
+              for (Id ivar = 0; ivar < number; ivar++) tabout[ivar] /= sum;
             }
-            st_write_active_sample(db, iech, *numout, iatt_out, tabout.data());
+            st_write_active_sample(db, iech, numout, colids_out, tabout);
           }
         }
         break;
@@ -1231,24 +1193,24 @@ namespace gstlrn
           /* Forward transformation */
 
           if (verbose) message("- using Isometric Log-Ratio (Forwards)\n");
-          (*numout) = number - 1;
-          for (iech = 0; iech < nech; iech++)
+          numout = number - 1;
+          for (Id iech = 0; iech < nech; iech++)
           {
             if (!db->isActive(iech)) continue;
-            if (st_read_active_sample(
-                  db, 1, iech, number, iatt_in, eps, tabin.data()))
+            if (st_read_active_sample(db, 1, iech, colids_in, tabin, eps))
             {
-              for (ivar = 0; ivar < number; ivar++)
+              double sum;
+              for (Id ivar = 0; ivar < number; ivar++)
                 tabin[ivar] = log(tabin[ivar]);
               sum = 0.;
-              for (ivar = 0; ivar < (*numout); ivar++)
+              for (Id ivar = 0; ivar < numout; ivar++)
               {
                 sum += tabin[ivar];
                 tabout[ivar] = (sum / (ivar + 1.) - tabin[ivar + 1])
                              * sqrt((ivar + 1.) / (ivar + 2.));
               }
             }
-            st_write_active_sample(db, iech, *numout, iatt_out, tabout.data());
+            st_write_active_sample(db, iech, numout, colids_out, tabout);
           }
         }
         else
@@ -1256,33 +1218,32 @@ namespace gstlrn
           /* Backward transformation */
 
           if (verbose) message("- using Isometric Log-Ratio (Backwards)\n");
-          (*numout) = number + 1;
-          for (iech = 0; iech < nech; iech++)
+          numout = number + 1;
+          for (Id iech = 0; iech < nech; iech++)
           {
             if (!db->isActive(iech)) continue;
-            if (st_read_active_sample(
-                  db, 0, iech, number, iatt_in, eps, tabin.data()))
+            if (st_read_active_sample(db, 0, iech, colids_in, tabin, eps))
             {
               tabin[number] = 0.;
-              for (ivar = 0; ivar < (*numout); ivar++)
+              for (Id ivar = 0; ivar < numout; ivar++)
               {
-                sum = 0.;
-                for (jvar = ivar; jvar < (*numout); jvar++)
+                double sum = 0.;
+                for (Id jvar = ivar; jvar < numout; jvar++)
                   sum += tabin[jvar] / sqrt((jvar + 1.) * (jvar + 2.));
                 tabout[ivar] = sum;
                 if (ivar > 0)
                   tabout[ivar] -= tabin[ivar - 1] * sqrt(ivar / (ivar + 1.));
               }
 
-              sum = 0.;
-              for (jvar = 0; jvar < (*numout); jvar++)
+              double sum = 0.;
+              for (Id jvar = 0; jvar < numout; jvar++)
               {
                 tabout[jvar] = exp(tabout[jvar]);
                 sum += tabout[jvar];
               }
-              for (ivar = 0; ivar < (*numout); ivar++) tabout[ivar] /= sum;
+              for (Id ivar = 0; ivar < numout; ivar++) tabout[ivar] /= sum;
             }
-            st_write_active_sample(db, iech, *numout, iatt_out, tabout.data());
+            st_write_active_sample(db, iech, numout, colids_out, tabout);
           }
         }
         break;
@@ -1338,12 +1299,12 @@ namespace gstlrn
 
     // Add the variables (they must be defined as ELoc::Z) for following functions
 
-    auto colids = dbgrid->addEmptyColumns(VectorString(), 0., 0, nvar);
-    if (colids.empty()) return 1;
+    auto colidsOut = dbgrid->addEmptyColumns(VectorString(), 0., 0, nvar);
+    if (colidsOut.empty()) return 1;
     for (Id ivar = 0; ivar < nvar; ivar++)
     {
-      Id iatt_in = dbgrid->getUID(RoleID(ERole::Z, ivar));
-      dbgrid->duplicateColumnByUID(iatt_in, getUIDFromColIDs(colids, ivar));
+      auto colidIn = ColID(RoleID(ERole::Z, ivar));
+      dbgrid->copyColumn(colidIn, colidsOut[ivar]);
     }
 
     Id nech = dbgrid->getNSample();
@@ -1388,7 +1349,7 @@ namespace gstlrn
     /* Set the error return code */
 
     auto names = dbgrid->getNames(ERole::Z);
-    namconv.setMultiColumns(dbgrid, colids, "", names);
+    namconv.setMultiColumns(dbgrid, colidsOut, "", names);
     return 0;
   }
 

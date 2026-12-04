@@ -254,14 +254,14 @@ namespace gstlrn
 
   Id ACalcInterpolator::_centerDataToGrid(DbGrid* dbgrid)
   {
-    auto colids_out =
+    auto colidsOut =
       _addVariableDb(1, 2, ELoc::UNDEFINED, 0, _getNDim(), 1, TEST);
-    Id iuid_out = getUIDFromColIDs(colids_out);
+
     for (Id idim = 0; idim < _getNDim(); idim++)
     {
-      Id iuid_in = getDbin()->getUID(RoleID(ERole::X, idim));
-      getDbin()->duplicateColumnByUID(iuid_in, iuid_out + idim);
-      getDbin()->setLocator(getDbin()->fromUID(iuid_out + idim), ELoc::X, idim);
+      auto colidIn = ColID(RoleID(ERole::X, idim));
+      getDbin()->copyColumn(colidIn, colidsOut[idim]);
+      getDbin()->setLocator(colidsOut[idim], ELoc::X, idim);
     }
     return DbH::centerPointToGrid(getDbin(), dbgrid, 0.);
   }

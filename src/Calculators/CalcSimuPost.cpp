@@ -31,12 +31,11 @@ namespace gstlrn
     , _stats()
     , _names()
     , _iechout(0)
-    , _iter(-1)
     , _colidsOut()
     , _niter(0)
     , _nvarOut(0)
     , _nfact()
-    , _iuids()
+    , _vecColIDs()
   {
   }
 
@@ -199,8 +198,7 @@ namespace gstlrn
   {
     auto nvar = _getNVar();
     for (Id ivar = 0; ivar < nvar; ivar++)
-      tabin[ivar] = getDbin()->getValue(
-        getDbin()->fromUID(_iuids[ivar][indices[ivar]]), iech);
+      tabin[ivar] = getDbin()->getValue(_vecColIDs[ivar][indices[ivar]], iech);
 
     if (_mustBeChecked(1))
     {
@@ -360,12 +358,14 @@ namespace gstlrn
     }
   }
 
-  void CalcSimuPost::_printIndices(const VectorVectorInt& indices) const
+  void
+    CalcSimuPost::_printIndices(const VectorVectorInt& indices, Id iter) const
   {
     auto nvar = _getNVar();
-    message("  Iteration (1-based) %3d/%3d -> Indices:", _iter + 1, _niter);
+    auto niter = _getNiter();
+    message("  Iteration (1-based) %3d/%3d -> Indices:", iter + 1, niter);
     for (Id ivar = 0; ivar < nvar; ivar++)
-      message(" %d/%d", indices[_iter][ivar] + 1, _nfact[ivar]);
+      message(" %d/%d", indices[iter][ivar] + 1, _nfact[ivar]);
     message("\n");
   }
 
@@ -401,6 +401,7 @@ namespace gstlrn
         }
       }
     }
+
     return indices;
   }
 
@@ -437,39 +438,21 @@ namespace gstlrn
 
     _nfact.clear();
     _nfact.resize(nvar, 0);
-    _iuids.clear();
-    _iuids.resize(nvar, 0);
+    _vecColIDs.clear();
+    _vecColIDs.resize(nvar);
     for (Id ivar = 0; ivar < nvar; ivar++)
     {
-      // Expand each filename
-      VectorString subnames = getDbin()->expandNameList(_names[ivar]);
-
-      // Get the multiplicity factor
-      Id nfois = static_cast<Id>(subnames.size());
-      if (nfois <= 0)
+      _vecColIDs[ivar] = getDbin()->resolveMultID(_names[ivar]);
+      if (_vecColIDs[ivar].empty())
       {
         messerr(
           "The variable (%s) does not seem to exist in the input Db",
           _names[ivar].c_str());
         return 1;
       }
-      _nfact[ivar] = nfois;
-
-      // Identify the UID for each one of the expanded variable
-      _iuids[ivar].resize(nfois);
-
-      for (Id ifois = 0; ifois < nfois; ifois++)
-      {
-        _iuids[ivar][ifois] = getDbin()->getUID(subnames[ifois]);
-        if (_iuids[ivar][ifois] < 0)
-        {
-          messerr(
-            "The variable (%s) does not have a propoer UID",
-            subnames[ifois].c_str());
-          return 1;
-        }
-      }
+      _nfact[ivar] = static_cast<Id>(_vecColIDs[ivar].size());
     }
+
     return 0;
   }
 
@@ -567,6 +550,7 @@ namespace gstlrn
       else
         local = _samplesInCellDifferentSpaceDimension();
       if (local.empty()) continue;
+      Id nlocal = static_cast<Id>(local.size());
 
       if (_mustBeChecked(0))
       {
@@ -579,19 +563,18 @@ namespace gstlrn
       }
 
       // Loop on the iterations
-      for (_iter = 0; _iter < niter; _iter++)
+      for (Id iter = 0; iter < niter; iter++)
       {
-        if (_mustBeChecked(2)) _printIndices(indices);
+        if (_mustBeChecked(2)) _printIndices(indices, iter);
 
         // Loop on the samples contained in the target cell
         VectorVectorDouble Z_n_k_s;
-        for (Id is = 0, nlocal = static_cast<Id>(local.size()); is < nlocal;
-             is++)
+        for (Id is = 0; is < nlocal; is++)
         {
           Id iechin = local[is];
 
           // Reading the variables for the current input sample rank and current iteration
-          _readIn(iechin, indices[_iter], sampleIn);
+          _readIn(iechin, indices[iter], sampleIn);
 
           // Transformation (optional)
           if (_getTransfoNvar() <= 0)

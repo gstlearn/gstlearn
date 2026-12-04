@@ -410,8 +410,8 @@ namespace gstlrn
         }
 
         /* Store the results */
-        _vmap_store(res_nn, getUIDFromColIDs(_colids_W, ijvar));
-        _vmap_store(res_gg, getUIDFromColIDs(_colids_V, ijvar));
+        _vmap_store(res_nn, _colids_W[ijvar]);
+        _vmap_store(res_gg, _colids_V[ijvar]);
       }
 
     return 0;
@@ -1048,10 +1048,10 @@ namespace gstlrn
    **  Load the resulting array in the output VMAP grid
    **
    ** \param[in]  tab       Array to be stored (in FFT space)
-   ** \param[in]  iptr      Pointer for storage
+   ** \param[in]  colid     Pointer for storage
    **
    *****************************************************************************/
-  void VMap::_vmap_store(VectorDouble& tab, Id iptr)
+  void VMap::_vmap_store(VectorDouble& tab, const ColID& colid)
   {
     Id ndim = _dbmap->getNDim();
     VectorInt indice(3, 0);
@@ -1076,7 +1076,7 @@ namespace gstlrn
           indice[1] = iy;
           indice[2] = iz;
           Id iech = _dbmap->indiceToRank(indice);
-          _dbmap->setValue(_dbmap->fromUID(iptr), iech, tab[ecr]);
+          _dbmap->setValue(colid, iech, tab[ecr]);
         }
   }
 

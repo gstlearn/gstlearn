@@ -40,8 +40,8 @@ namespace gstlrn
     VectorDouble& tab,
     bool onMeshes)
   {
-    Id iatt = _dbNoStat->getUID(_colName);
-    if (iatt < 0)
+    auto colid = _dbNoStat->resolveColID(_colName);
+    if (colid.empty())
     {
       messerr(
         "The Non-stationary attribute  is not defined in _dbNoStat anymore");
@@ -53,11 +53,8 @@ namespace gstlrn
     Id nech = onMeshes ? amesh->getNMeshes() : amesh->getNApices();
 
     tab.resize(nech);
-
     for (Id iech = 0; iech < nech; iech++)
-    {
-      tab[iech] = _dbNoStat->getValue(_dbNoStat->fromUID(iatt), iech);
-    }
+      tab[iech] = _dbNoStat->getValue(colid, iech);
   }
 
 } // namespace gstlrn

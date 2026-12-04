@@ -88,7 +88,8 @@ namespace gstlrn
     /* Create the Point Data Base */
 
     Db* dbpoint = Db::createFromSamples(nbpoints, ELoadBy::SAMPLE, coor);
-    dbpoint->setLocatorsByUIDRange(ndim, 0, ELoc::X, 0);
+    for (Id idim = 0; idim < ndim; idim++)
+      dbpoint->setLocator(idim, ELoc::X, idim);
     VectorDouble simpoint(dbpoint->getNSample());
 
     /* Perform the simulation at the seed points */
@@ -100,7 +101,7 @@ namespace gstlrn
     /* Expand the data values over the grid nodes */
 
     Id iattp = dbpoint->getNColumn() - 1;
-    auto colid_iattp = dbpoint->getColID(iattp);
+    auto colid_iattp = dbpoint->resolveColID(iattp);
     if (expandPointToGrid(
           dbpoint, dbgrid, colid_iattp, ColID(), ColID(), ColID(), ColID(),
           ColID(), 0, 0, VectorDouble(), simgrid))
@@ -130,7 +131,6 @@ namespace gstlrn
 
     law_set_random_seed(getSeed());
     Id np = 0;
-    Id iattg = -1;
 
     /* Preliminary checks */
 
@@ -143,7 +143,7 @@ namespace gstlrn
     if (simtub(
           NULL, dbgrid, _modelLocal, NULL, 1, getSeed(), _parparam.getNbtuba()))
       return false;
-    iattg = dbgrid->getNColumn() - 1;
+    auto colid = dbgrid->getLastColumn();
 
     /***********************/
     /* Information process */
@@ -209,7 +209,7 @@ namespace gstlrn
 
         /* Not in the stack: read the value from the Gaussian field */
 
-        valsim = dbgrid->getValue(dbgrid->fromUID(iattg), iech);
+        valsim = dbgrid->getValue(colid, iech);
 
         /* Add this new value to the stack */
 
@@ -221,12 +221,12 @@ namespace gstlrn
 
       /* Substitute the values in the Gaussian field */
 
-      dbgrid->setValue(dbgrid->fromUID(iattg), iech, valsim);
+      dbgrid->setValue(colid, iech, valsim);
     }
 
     // Delete the internal Simulation
 
-    dbgrid->deleteColumn(dbgrid->fromUID(iattg));
+    dbgrid->deleteColumn(colid);
 
     return true;
   }

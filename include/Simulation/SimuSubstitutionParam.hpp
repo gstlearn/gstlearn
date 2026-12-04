@@ -10,6 +10,7 @@
 /******************************************************************************/
 #pragma once
 
+#include "DataBase/ColID.hpp"
 #include "gstlearn_export.hpp"
 
 #include "Basic/AStringable.hpp"
@@ -33,13 +34,13 @@ namespace gstlrn
     /// Interface to AStringable
     String toString(const AStringFormat* strfmt = nullptr) const override;
 
-    const VectorInt& getColang() const { return _colang; }
+    const ColIDs& getColIDsAng() const { return _colidsAng; }
 
-    void setColang(const VectorInt& colang) { _colang = colang; }
+    void setColIDsAng(const ColIDs& colIDsAng) { _colidsAng = colIDsAng; }
 
-    Id getColfac() const { return _colfac; }
+    const ColID& getColIDFac() const { return _colidFac; }
 
-    void setColfac(Id colfac) { _colfac = colfac; }
+    void setColIDFac(const ColID& colIDFac) { _colidFac = colIDFac; }
 
     double getFactor() const { return _factor; }
 
@@ -81,7 +82,7 @@ namespace gstlrn
 
     void setVector(const VectorDouble& vector) { _vector = vector; }
 
-    Id getColang(Id idim) const;
+    const ColID& getColIDAng(Id idim) const { return _colidsAng[idim]; }
 
     double getVector(Id idim) const { return _vector[idim]; }
 
@@ -99,14 +100,14 @@ namespace gstlrn
   private:
     Id _nfacies;
     Id _nstates;
-    Id _colfac;
     bool _flagDirect;
     bool _flagCoding;
     bool _flagOrient;
     bool _flagAuto;
     double _intensity;
     double _factor;
-    VectorInt _colang;
+    ColID _colidFac;
+    ColIDs _colidsAng;
     VectorDouble _vector;
     VectorDouble _trans;
   };

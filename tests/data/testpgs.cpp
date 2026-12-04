@@ -46,9 +46,10 @@ int main(int argc, char* argv[])
   DbStringFormat dbfmt;
   double total;
   Id i, j, lec, nbsimu, seed, nbtuba, npgs, ntot, nfac[2];
-  Id flag_vario, flag_grid, iatt_z, iatt_ind, ifac, nclass;
+  Id flag_vario, flag_grid, nclass;
   VectorDouble props;
   RuleProp* ruleprop;
+  ColID colid_z;
   static int niter = 100;
   static int nboot = 10;
   static bool verbose = false;
@@ -94,7 +95,7 @@ int main(int argc, char* argv[])
   ascii_filename("Data", 0, 0, filename);
   dbin = Db::createFromNF(filename, verbose);
   if (dbin == nullptr) goto label_end;
-  iatt_z = dbin->getUID(RoleID(ERole::Z, 0));
+  colid_z = dbin->resolveColID(ERole::Z);
   dbfmt.setFlags(true, false, true, true, true);
   dbin->display(&dbfmt);
 
@@ -146,10 +147,10 @@ int main(int argc, char* argv[])
       /* Define the indicators */
 
       nclass = nfac[i];
-      iatt_ind = dbin->getNColumn();
       Limits limits(nclass);
-      limits.toIndicator(dbin);
-      dbin->setLocatorsByUIDRange(nclass, iatt_ind, ELoc::Z, 0);
+      limits.toIndicator(
+        dbin, "", 1, false, false,
+        NamingConvention("Indicator", true, true, true, ELoc::Z));
 
       /* Calculate the experimental variograms */
 
@@ -161,10 +162,8 @@ int main(int argc, char* argv[])
 
       /* Delete the indicator variables */
 
-      dbin->clearLocators(ELoc::Z);
-      for (ifac = 0; ifac < nclass; ifac++)
-        dbin->deleteColumn(dbin->fromUID(iatt_ind + ifac));
-      dbin->setLocator(dbin->fromUID(iatt_z), ELoc::Z, 0);
+      dbin->deleteColumns(ERole::Z);
+      dbin->setLocator(colid_z, ELoc::Z, 0);
     }
   }
 

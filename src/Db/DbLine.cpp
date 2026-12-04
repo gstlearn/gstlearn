@@ -157,7 +157,7 @@ namespace gstlrn
     const VectorString& locatorNames,
     bool flagAddSampleRank)
   {
-    DbLine* dbline = new DbLine;
+    auto* dbline = new DbLine;
     if (dbline->resetFromSamples(
           nech, order, tab, lineCounts, names, locatorNames, flagAddSampleRank))
     {

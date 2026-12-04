@@ -15,6 +15,7 @@
 #include "Basic/SerializeHDF5.hpp"
 #include "Basic/Utilities.hpp"
 #include "Basic/VectorHelper.hpp"
+#include "DataBase/ColID.hpp"
 #include "Db/Db.hpp"
 #include "Model/Model.hpp"
 #include "Polynomials/Hermite.hpp"
@@ -710,25 +711,25 @@ namespace gstlrn
    **
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  selectivity  Selectivity structure
-   ** \param[in]  cols_est     Array of UIDs for factor estimation
-   ** \param[in]  cols_std     Array of UIDs for factor St. Dev.
-   ** \param[in]  iptr0        Rank for storing the results
+   ** \param[in]  colidsEst    Array of Column IDs for factor estimation
+   ** \param[in]  colidsStd    Array of Column IDs for factor St. Dev.
+   ** \param[in]  colids0      Array of Column IDs for storing the results
    **
    *****************************************************************************/
   Id AnamHermite::factor2Selectivity(
     Db* db,
     Selectivity* selectivity,
-    const VectorInt& cols_est,
-    const VectorInt& cols_std,
-    Id iptr0)
+    const ColIDs& colidsEst,
+    const ColIDs& colidsStd,
+    const ColIDs& colids0)
   {
     setFlagBound(1);
     auto nbpoly = getNbPoly();
     bool need_T = selectivity->isNeededT();
     bool need_Q = selectivity->isNeededQ();
     Id ncut = selectivity->getNCuts();
-    Id nb_est = static_cast<Id>(cols_est.size());
-    Id nb_std = static_cast<Id>(cols_std.size());
+    Id nb_est = static_cast<Id>(colidsEst.size());
+    Id nb_std = static_cast<Id>(colidsStd.size());
 
     /* Preliminary checks */
 
@@ -758,7 +759,7 @@ namespace gstlrn
 
     for (Id iech = 0; iech < db->getNSample(); iech++)
     {
-      if (_isSampleSkipped(db, iech, cols_est, cols_std)) continue;
+      if (_isSampleSkipped(db, iech, colidsEst, colidsStd)) continue;
 
       /* Z: Estimation */
 
@@ -768,7 +769,7 @@ namespace gstlrn
         double total = coeffs[0];
         for (Id ivar = 0; ivar < nb_est; ivar++)
         {
-          double value = db->getValue(db->fromUID(cols_est[ivar]), iech);
+          double value = db->getValue(colidsEst[ivar], iech);
           total += coeffs[ivar + 1] * value;
         }
         zestim = total;
@@ -789,7 +790,7 @@ namespace gstlrn
           double value = 1.0;
           if (ivar < nb_std)
           {
-            value = db->getValue(db->fromUID(cols_std[ivar]), iech);
+            value = db->getValue(colidsStd[ivar], iech);
           }
           total += coeffs[ivar + 1] * coeffs[ivar + 1] * value * value;
         }
@@ -812,7 +813,7 @@ namespace gstlrn
             double total = s_cc[0];
             for (Id ivar = 0; ivar < nb_est; ivar++)
             {
-              double value = db->getValue(db->fromUID(cols_est[ivar]), iech);
+              double value = db->getValue(colidsEst[ivar], iech);
               total += s_cc[ivar + 1] * value;
             }
             selectivity->setTest(icut, total);
@@ -828,7 +829,7 @@ namespace gstlrn
               double value = 1.0;
               if (ivar < nb_std)
               {
-                value = db->getValue(db->fromUID(cols_std[ivar]), iech);
+                value = db->getValue(colidsStd[ivar], iech);
               }
               total += s_cc[ivar + 1] * s_cc[ivar + 1] * value * value;
             }
@@ -847,7 +848,7 @@ namespace gstlrn
             double total = s_cc[0];
             for (Id ivar = 0; ivar < nb_est; ivar++)
             {
-              double value = db->getValue(db->fromUID(cols_est[ivar]), iech);
+              double value = db->getValue(colidsEst[ivar], iech);
               total += s_cc[ivar + 1] * value;
             }
             selectivity->setQest(icut, total);
@@ -863,7 +864,7 @@ namespace gstlrn
               double value = 1.0;
               if (ivar < nb_std)
               {
-                value = db->getValue(db->fromUID(cols_std[ivar]), iech);
+                value = db->getValue(colidsStd[ivar], iech);
               }
               total += s_cc[ivar + 1] * s_cc[ivar + 1] * value * value;
             }
@@ -875,7 +876,7 @@ namespace gstlrn
       /* Storage */
 
       selectivity->calculateBenefitAndGrade();
-      selectivity->storeInDb(db, iech, iptr0, zestim, zstdev);
+      selectivity->storeInDb(db, iech, colids0, zestim, zstdev);
     }
     return (0);
   }

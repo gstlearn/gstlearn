@@ -58,7 +58,7 @@ if filetype == "Db":
     if len(ranks) > 0:
         varnames = getVariableNames(db, ranks)
     if len(ranks) == 0:
-        name = db.getLastName()
+        name = db.getLastColumn().getName()
         flagDb = True
     elif len(ranks) == 1:
         name = varnames[0]
@@ -84,7 +84,7 @@ elif filetype == "DbGrid":
     if len(ranks) > 0:
         varnames = getVariableNames(dbgrid, ranks)
     if len(ranks) == 0:
-        name = dbgrid.getLastName()
+        name = dbgrid.getLastColumn().getName()
         flagDb = True
     elif len(ranks) == 1:
         name = varnames[0]
