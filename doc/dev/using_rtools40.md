@@ -16,10 +16,10 @@
 
 ```sh
 #pacman -Syu
-#pacman -S mingw-w64-x86_64-toolchain
-pacman -S mingw-w64-x86_64-cmake
-pacman -S mingw-w64-x86_64-hdf5
-pacman -S mingw-w64-x86_64-boost
+#pacman -S mingw-w64-ucrt-x86_64-toolchain
+pacman -S mingw-w64-ucrt-x86_64-cmake
+pacman -S mingw-w64-ucrt-x86_64-hdf5
+pacman -S mingw-w64-ucrt-x86_64-boost
 ```
 
 ### Then compile HDF5 (obsolete)
