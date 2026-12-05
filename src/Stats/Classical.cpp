@@ -372,7 +372,7 @@ namespace gstlrn
     Db* db,
     const VectorString& names,
     const std::vector<EStatOption>& opers,
-    Id iptr0,
+    const ColIDs& colids,
     double proba,
     double vmin,
     double vmax)
@@ -471,7 +471,7 @@ namespace gstlrn
           else
             return;
         }
-        db->setValue(db->fromUID(iptr0 + i), iech, tab);
+        db->setValue(colids[i], iech, tab);
       }
     }
   }

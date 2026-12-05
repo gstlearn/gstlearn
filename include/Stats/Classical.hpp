@@ -163,7 +163,7 @@ namespace gstlrn
    * @param db Input Data Base
    * @param names List of target variables
    * @param opers List of statistical operators
-   * @param iptr0 Starting address for storage
+   * @param colids Starting address for storage
    * @param proba Probability (used for calculations)
    * @param vmin Minimum threshold (or TEST)
    * @param vmax Maximum threshold (or TEST)
@@ -175,7 +175,7 @@ namespace gstlrn
     Db* db,
     const VectorString& names,
     const std::vector<EStatOption>& opers,
-    Id iptr0,
+    const ColIDs& colids,
     double proba = TEST,
     double vmin = TEST,
     double vmax = TEST);

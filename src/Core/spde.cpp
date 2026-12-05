@@ -3738,7 +3738,7 @@ namespace gstlrn
 
       auto colid_iptr = st_m2d_migrate_pinch_to_point(dbout, dbc, colid_pinch);
       if (colid_iptr.empty()) return 1;
-      st_m2d_set_M(m2denv, nlayer, colid_iptr.getUID(), dbc, m2denv->colids_fd);
+      st_m2d_set_M(m2denv, nlayer, colid_iptr, dbc, m2denv->colids_fd);
       dbc->deleteColumn(colid_iptr);
 
       /* Check validity of drift at data points */

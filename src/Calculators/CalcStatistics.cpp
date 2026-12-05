@@ -118,7 +118,7 @@ namespace gstlrn
     if (_flagStats)
     {
       auto* dbgrid = dynamic_cast<DbGrid*>(getDbout());
-      auto colidsIn = MultID(ERole::Z).getColIDs();
+      auto colidsIn = getDbin()->getColIDs(ERole::Z);
       if (dbStatisticsInGridTool(
             getDbin(), dbgrid, colidsIn, _colidsOut, _oper, _radius))
         return false;

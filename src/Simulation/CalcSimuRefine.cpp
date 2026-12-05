@@ -477,7 +477,6 @@ namespace gstlrn
    **  Simulate the missing nodes
    **
    ** \param[in]  db     Grid Db structure
-   ** \param[in]  iatt   Rank of the column
    ** \param[in]  colid  Column descriptor of the attribute to be read
    **
    *****************************************************************************/

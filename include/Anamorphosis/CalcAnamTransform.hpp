@@ -50,9 +50,9 @@ namespace gstlrn
 
     void setIfacs(const VectorInt& ifacs) { _ifacs = ifacs; }
 
-    void setIptrEst(const VectorInt& iptrEst) { _iptrEst = iptrEst; }
+    void setColidsEst(const ColIDs& colidsEst) { _colidsEst = colidsEst; }
 
-    void setIptrStd(const VectorInt& iptrStd) { _iptrStd = iptrStd; }
+    void setColidsStd(const ColIDs& colidsStd) { _colidsStd = colidsStd; }
 
     void setSelectivity(Selectivity* selectivity)
     {
@@ -97,15 +97,15 @@ namespace gstlrn
     static void _correctForOK(
       Db* db,
       Id iech,
-      Id col_est,
-      Id col_std,
+      const ColID& colidEst,
+      const ColID& colidStd,
       bool flag_OK,
       double* krigest,
       double* krigstd);
     static void _getVectorsForCE(
       Db* db,
-      Id col_est,
-      Id col_std,
+      const ColID& colidEst,
+      const ColID& colidStd,
       bool flag_OK,
       VectorDouble& krigest,
       VectorDouble& krigstd);
@@ -113,9 +113,9 @@ namespace gstlrn
       Db* db,
       AAnam* anam,
       const Selectivity* selectivity,
-      Id iptr0,
-      Id col_est,
-      Id col_std,
+      const ColIDs& colids0,
+      const ColID& colidEst,
+      const ColID& colidStd,
       bool flag_OK,
       double proba,
       Id nbsimu);
@@ -123,25 +123,25 @@ namespace gstlrn
       Db* db,
       AnamHermite* anam,
       Selectivity* selectivity,
-      Id iptr0,
-      Id col_est,
-      Id col_var);
+      const ColIDs& colids0,
+      const ColID& colidEst,
+      const ColID& colidStd);
     static Id _ceZ(
       Db* db,
       const AnamHermite* anam,
       const Selectivity* selectivity,
-      Id iptr0,
-      Id col_est,
-      Id col_std,
+      const ColIDs& colids0,
+      const ColID& colidEst,
+      const ColID& colidStd,
       Id nbsimu,
       bool flag_OK);
     static Id _ceT(
       Id mode,
       Db* db,
       const Selectivity* selectivity,
-      Id iptr0,
-      Id col_est,
-      Id col_std,
+      const ColIDs& colids0,
+      const ColID& colidEst,
+      const ColID& colidStd,
       const VectorDouble& ycuts,
       Id nbsimu,
       bool flag_OK);
@@ -149,32 +149,33 @@ namespace gstlrn
       Db* db,
       const AnamHermite* anam,
       const Selectivity* selectivity,
-      Id iptr0,
-      Id col_est,
-      Id col_std,
+      const ColIDs& colids0,
+      const ColID& colidEst,
+      const ColID& colidStd,
       const VectorDouble& ycuts,
       Id nbsimu,
       bool flag_OK);
     static Id _ceB(
       Db* db,
       const Selectivity* selectivity,
-      Id iptr0,
+      const ColIDs& colids0,
       const VectorDouble& ycuts);
-    static Id _ceM(Db* db, const Selectivity* selectivity, Id iptr0);
+    static Id
+      _ceM(Db* db, const Selectivity* selectivity, const ColIDs& colids0);
     static Id _ceQuant(
       Db* db,
       const AnamHermite* anam,
       const Selectivity* selectivity,
-      Id iptr0,
-      Id col_est,
-      Id col_std,
+      const ColIDs& colids0,
+      const ColID& colidEst,
+      const ColID& colidStd,
       double proba,
       bool flag_OK);
 
   private:
-    ColIDs _colids_Var;
-    ColIDs _colids_Fac;
-    ColIDs _colids_Sel;
+    ColIDs _colidsVar;
+    ColIDs _colidsFac;
+    ColIDs _colidsSel;
     bool _flagVars;
     bool _flagToFactors;
     bool _flagDisjKrig;
@@ -183,8 +184,8 @@ namespace gstlrn
     bool _flagZToY;
     bool _flagNormalScore;
     VectorInt _ifacs;
-    VectorInt _iptrEst;
-    VectorInt _iptrStd;
+    ColIDs _colidsEst;
+    ColIDs _colidsStd;
     Id _nbsimu;
     bool _flagOK;
     double _proba;

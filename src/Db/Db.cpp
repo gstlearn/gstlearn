@@ -4409,8 +4409,7 @@ namespace gstlrn
     if (colids.empty()) return;
 
     VectorString nameloc = getNames(fromUIDs(iuids));
-    dbStatisticsVariables(
-      this, nameloc, opers, getUIDFromColIDs(colids), proba, vmin, vmax);
+    dbStatisticsVariables(this, nameloc, opers, colids, proba, vmin, vmax);
 
     namconv.setMultiColumns(this, colids);
     for (Id i = 0; i < noper; i++)
