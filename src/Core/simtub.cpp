@@ -1380,7 +1380,7 @@ namespace gstlrn
     auto colid = db->addOneColumn("Simu");
 
     SimuSpherical simsphe(1, seed);
-    if (simsphe.simulate(db, model, sphepar, colid.getUID(), verbose)) return 1;
+    if (simsphe.simulate(db, model, colid, sphepar, verbose)) return 1;
 
     namconv.setOneColumn(db, colid, "", "Simu");
     return 0;

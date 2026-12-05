@@ -372,7 +372,7 @@ namespace gstlrn
     Db* db,
     const VectorString& names,
     const std::vector<EStatOption>& opers,
-    Id iptr0,
+    const ColIDs& colids,
     double proba,
     double vmin,
     double vmax)
@@ -471,7 +471,7 @@ namespace gstlrn
           else
             return;
         }
-        db->setValue(db->fromUID(iptr0 + i), iech, tab);
+        db->setValue(colids[i], iech, tab);
       }
     }
   }
@@ -1854,26 +1854,25 @@ namespace gstlrn
    **
    ** \param[in]  db     Db for the points
    ** \param[in]  dbgrid Db for the grid
-   ** \param[in]  names  Vector of target variable names
+   ** \param[in]  colidsIn  Vector of target variable Columns
+   ** \param[in]  colidsOut Vector of target variable Columns
    ** \param[in]  oper   A EStatOption item
    ** \param[in]  radius Neighborhood radius
-   ** \param[in]  iptr0  Storage address (first variable)
    **
    *****************************************************************************/
   Id dbStatisticsInGridTool(
     Db* db,
     DbGrid* dbgrid,
-    const VectorString& names,
+    const ColIDs& colidsIn,
+    const ColIDs& colidsOut,
     const EStatOption& oper,
-    Id radius,
-    Id iptr0)
+    Id radius)
   {
     ColID colid_iptm(-1);
     ColID colid_iptn(-1);
     Id nxyz = dbgrid->getNSample();
     Id ndim = dbgrid->getNDim();
-    VectorInt iuids = db->getUIDs(names);
-    Id nuid = static_cast<Id>(iuids.size());
+    Id nuid = static_cast<Id>(colidsIn.size());
     Id count =
       static_cast<Id>(pow(2. * radius + 1., static_cast<double>(ndim)));
 
@@ -1901,12 +1900,6 @@ namespace gstlrn
 
     for (Id iuid = 0; iuid < nuid; iuid++)
     {
-
-      /* Create the output attribute */
-
-      Id juid = iuids[iuid];
-      Id iptr = iptr0 + iuid;
-
       /* Loop on the samples */
 
       Id nmed = 0;
@@ -1919,7 +1912,7 @@ namespace gstlrn
         db->getCoordinatesInPlace(coor, iech);
         if (dbgrid->getGrid().coordinateToIndicesInPlace(coor, indg0, true))
           continue;
-        double value = db->getValue(db->fromUID(juid), iech);
+        double value = db->getValue(colidsIn[iuid], iech);
         if (FFFF(value)) continue;
 
         /* Loop on the neighboring cells */
@@ -1932,29 +1925,29 @@ namespace gstlrn
 
           if (oper == EStatOption::NUM)
           {
-            dbgrid->updValue(dbgrid->fromUID(iptr), iad, EOperator::ADD, 1.);
+            dbgrid->updValue(colidsOut[iuid], iad, EOperator::ADD, 1.);
           }
           else if (oper == EStatOption::MEAN)
           {
             dbgrid->updValue(colid_iptn, iad, EOperator::ADD, 1.);
-            dbgrid->updValue(dbgrid->fromUID(iptr), iad, EOperator::ADD, value);
+            dbgrid->updValue(colidsOut[iuid], iad, EOperator::ADD, value);
           }
           else if (oper == EStatOption::VAR || oper == EStatOption::STDV)
           {
             dbgrid->updValue(colid_iptn, iad, EOperator::ADD, 1.);
             dbgrid->updValue(colid_iptm, iad, EOperator::ADD, value);
             dbgrid->updValue(
-              dbgrid->fromUID(iptr), iad, EOperator::ADD, value * value);
+              colidsOut[iuid], iad, EOperator::ADD, value * value);
           }
           else if (oper == EStatOption::MINI)
           {
-            if (value < dbgrid->getValue(dbgrid->fromUID(iptr), iad))
-              dbgrid->setValue(dbgrid->fromUID(iptr), iad, value);
+            if (value < dbgrid->getValue(colidsOut[iuid], iad))
+              dbgrid->setValue(colidsOut[iuid], iad, value);
           }
           else if (oper == EStatOption::MAXI)
           {
-            if (value > dbgrid->getValue(dbgrid->fromUID(iptr), iad))
-              dbgrid->setValue(dbgrid->fromUID(iptr), iad, value);
+            if (value > dbgrid->getValue(colidsOut[iuid], iad))
+              dbgrid->setValue(colidsOut[iuid], iad, value);
           }
           else if (oper == EStatOption::MEDIAN)
           {
@@ -1963,17 +1956,17 @@ namespace gstlrn
           else if (oper == EStatOption::PLUS)
           {
             if (value > 0.)
-              dbgrid->updValue(dbgrid->fromUID(iptr), iad, EOperator::ADD, 1.);
+              dbgrid->updValue(colidsOut[iuid], iad, EOperator::ADD, 1.);
           }
           else if (oper == EStatOption::MOINS)
           {
             if (value < 0.)
-              dbgrid->updValue(dbgrid->fromUID(iptr), iad, EOperator::ADD, 1.);
+              dbgrid->updValue(colidsOut[iuid], iad, EOperator::ADD, 1.);
           }
           else if (oper == EStatOption::ZERO)
           {
             if (value == 0.)
-              dbgrid->updValue(dbgrid->fromUID(iptr), iad, EOperator::ADD, 1.);
+              dbgrid->updValue(colidsOut[iuid], iad, EOperator::ADD, 1.);
           }
           else
           {
@@ -1990,10 +1983,9 @@ namespace gstlrn
         {
           double ratio = dbgrid->getValue(colid_iptn, i);
           if (ratio <= 0.)
-            dbgrid->setValue(dbgrid->fromUID(iptr), i, TEST);
+            dbgrid->setValue(colidsOut[iuid], i, TEST);
           else
-            dbgrid->updValue(
-              dbgrid->fromUID(iptr), i, EOperator::DIVIDE, ratio);
+            dbgrid->updValue(colidsOut[iuid], i, EOperator::DIVIDE, ratio);
         }
       }
       else if (oper == EStatOption::VAR || oper == EStatOption::STDV)
@@ -2002,17 +1994,17 @@ namespace gstlrn
         {
           double ratio = dbgrid->getValue(colid_iptn, i);
           if (ratio <= 0.)
-            dbgrid->setValue(dbgrid->fromUID(iptr), i, TEST);
+            dbgrid->setValue(colidsOut[iuid], i, TEST);
           else
           {
             double mean = dbgrid->getValue(colid_iptm, i) / ratio;
             double value =
-              dbgrid->getValue(dbgrid->fromUID(iptr), i) / ratio - mean * mean;
+              dbgrid->getValue(colidsOut[iuid], i) / ratio - mean * mean;
             if (value < 0) value = 0.;
             if (oper == EStatOption::VAR)
-              dbgrid->setValue(dbgrid->fromUID(iptr), i, value);
+              dbgrid->setValue(colidsOut[iuid], i, value);
             else
-              dbgrid->setValue(dbgrid->fromUID(iptr), i, sqrt(value));
+              dbgrid->setValue(colidsOut[iuid], i, sqrt(value));
           }
         }
       }
@@ -2021,25 +2013,23 @@ namespace gstlrn
         for (Id i = 0; i < nxyz; i++)
         {
           double value = (nmed > 0) ? medtab[nmed / 2] : TEST;
-          dbgrid->setValue(dbgrid->fromUID(iptr), i, value);
+          dbgrid->setValue(colidsOut[iuid], i, value);
         }
       }
       else if (oper == EStatOption::MINI)
       {
         for (Id i = 0; i < nxyz; i++)
         {
-          double value = dbgrid->getValue(dbgrid->fromUID(iptr), i);
-          if (value == MAXIMUM_BIG)
-            dbgrid->setValue(dbgrid->fromUID(iptr), i, TEST);
+          double value = dbgrid->getValue(colidsOut[iuid], i);
+          if (value == MAXIMUM_BIG) dbgrid->setValue(colidsOut[iuid], i, TEST);
         }
       }
       else if (oper == EStatOption::MAXI)
       {
         for (Id i = 0; i < nxyz; i++)
         {
-          double value = dbgrid->getValue(dbgrid->fromUID(iptr), i);
-          if (value == MINIMUM_BIG)
-            dbgrid->setValue(dbgrid->fromUID(iptr), i, TEST);
+          double value = dbgrid->getValue(colidsOut[iuid], i);
+          if (value == MINIMUM_BIG) dbgrid->setValue(colidsOut[iuid], i, TEST);
         }
       }
     }

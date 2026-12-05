@@ -570,11 +570,7 @@ namespace gstlrn
       Id locatorIndex = 0,
       bool cleanSameLocator = false);
 
-    void duplicateColumnByUID(
-      Id iuid_in,
-      Id iuid_out,
-      Id versionIn = 0,
-      Id versionOut = 0);
+    void copyColumn(const ColID& colidIn, const ColID& colidOut);
     void extractAllVersions(
       const String& name,
       const ELoc& locatorType = ELoc::fromKey("UNDEFINED"),
@@ -586,14 +582,6 @@ namespace gstlrn
       const ELoc& locatorType = ELoc::fromKey("UNDEFINED")) const;
 
     VectorInt getUIDsDefined() const;
-
-    void copyByUID(Id iuidIn, Id iuidOut, Id versionIn = 0, Id versionOut = 0);
-    void copyByCol(Id icolIn, Id icolOut, Id versionIn = 0, Id versionOut = 0);
-    void copyByName(
-      const String& nameIn,
-      const String& nameOut,
-      Id versionIn = 0,
-      Id versionOut = 0);
 
     Id getNFacies(void) const;
     Id getNOccurence(const ELoc& locatorType) const;

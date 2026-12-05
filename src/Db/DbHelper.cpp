@@ -924,10 +924,10 @@ namespace gstlrn
 
     // Create the new variable and duplicate the Z-locator variable
 
-    auto colid_in = dbgrid->getColID(ERole::Z);
-    ColID colid_out = dbgrid->addOneColumn();
-    dbgrid->duplicateColumnByUID(colid_in.getUID(), colid_out.getUID());
-    dbgrid->setLocator(colid_out, ELoc::Z, 0);
+    auto colidIn = dbgrid->getColID(ERole::Z);
+    ColID colidOut = dbgrid->addOneColumn();
+    dbgrid->copyColumn(colidIn, colidOut);
+    dbgrid->setLocator(colidOut, ELoc::Z, 0);
 
     /* Global variables */
 
@@ -983,7 +983,7 @@ namespace gstlrn
 
     error = 0;
 
-    namconv.setOneColumn(dbgrid, colid_out, "", colid_in.getName());
+    namconv.setOneColumn(dbgrid, colidOut, "", colidIn.getName());
 
   label_end:
     delete skin;
@@ -1338,12 +1338,12 @@ namespace gstlrn
 
     // Add the variables (they must be defined as ELoc::Z) for following functions
 
-    auto colids = dbgrid->addEmptyColumns(VectorString(), 0., 0, nvar);
-    if (colids.empty()) return 1;
+    auto colidsOut = dbgrid->addEmptyColumns(VectorString(), 0., 0, nvar);
+    if (colidsOut.empty()) return 1;
     for (Id ivar = 0; ivar < nvar; ivar++)
     {
-      Id iatt_in = dbgrid->getUID(RoleID(ERole::Z, ivar));
-      dbgrid->duplicateColumnByUID(iatt_in, getUIDFromColIDs(colids, ivar));
+      auto colidIn = ColID(RoleID(ERole::Z, ivar));
+      dbgrid->copyColumn(colidIn, colidsOut[ivar]);
     }
 
     Id nech = dbgrid->getNSample();
@@ -1388,7 +1388,7 @@ namespace gstlrn
     /* Set the error return code */
 
     auto names = dbgrid->getNames(ERole::Z);
-    namconv.setMultiColumns(dbgrid, colids, "", names);
+    namconv.setMultiColumns(dbgrid, colidsOut, "", names);
     return 0;
   }
 

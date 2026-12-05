@@ -2508,21 +2508,22 @@ namespace gstlrn
 
     auto nech = getNSample();
 
-    VectorString names = db->getNames(0);
-    auto colid = addOneColumn(String());
+    String name = db->getName(0);
+    auto colidIn = db->getColID(name);
+    auto colidOut = addOneColumn("SelMorpho", 0.);
     if (dbStatisticsInGridTool(
-          db, this, names, EStatOption::NUM, radius, colid.getUID()))
+          db, this, {colidIn}, {colidOut}, EStatOption::NUM, radius))
       return 1;
-    VectorDouble stats = getColumn(colid, false, false);
+    VectorDouble stats = getColumn(colidOut, false, false);
     for (Id iech = 0; iech < nech; iech++)
       stats[iech] = (stats[iech] <= nmin) ? 0. : 1.;
-    setColumn(colid, stats, false);
-    setLocator(colid, ELoc::Z, 0, true);
+    setColumn(colidOut, stats, false);
+    setLocator(colidOut, ELoc::Z, 0, true);
 
     Id err = morpho(
       EMorpho::DILATION, 0.5, 1.5, option, dilation, false, verbose, namconv);
 
-    deleteColumn(colid);
+    deleteColumn(colidOut);
     return err;
   }
 

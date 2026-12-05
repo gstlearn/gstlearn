@@ -1227,7 +1227,7 @@ namespace gstlrn
       {
         double cote = _getMemLayer(ilayer);
         _plungeSegment(
-          dbgrid, colid_iptr.getUID(), delta, perm_bench, 0., cote, xmax, cote);
+          dbgrid, colid_iptr, delta, perm_bench, 0., cote, xmax, cote);
       }
     }
 
@@ -1255,8 +1255,8 @@ namespace gstlrn
       {
         Id jp = ip + 1;
         _plungeSegment(
-          dbgrid, colid_iptr.getUID(), delta, permval, desc.getXXF(ip),
-          desc.getYYF(ip), desc.getXXF(jp), desc.getYYF(jp));
+          dbgrid, colid_iptr, delta, permval, desc.getXXF(ip), desc.getYYF(ip),
+          desc.getXXF(jp), desc.getYYF(jp));
       }
     }
 
@@ -1269,7 +1269,7 @@ namespace gstlrn
    **  Plunge a segment in a block Db
    **
    ** \param[in]  dbgrid    Db structure
-   ** \param[in]  iptr      Pointer to the Perm variable
+   ** \param[in]  colid     Column descriptor
    ** \param[in]  delta     Increment
    ** \param[in]  value     Value assigned to the fracture segment
    ** \param[in]  x1        First coordinate of the first point
@@ -1280,7 +1280,7 @@ namespace gstlrn
    *****************************************************************************/
   void FracList::_plungeSegment(
     DbGrid* dbgrid,
-    Id iptr,
+    const ColID& colid,
     double delta,
     double value,
     double x1,
@@ -1302,8 +1302,7 @@ namespace gstlrn
       coor[1] = y1 + deltay * i / number;
 
       Id iech = dbgrid->coordinateToRank(coor);
-      if (iech >= 0)
-        dbgrid->updValue(dbgrid->fromUID(iptr), iech, EOperator::MAX, value);
+      if (iech >= 0) dbgrid->updValue(colid, iech, EOperator::MAX, value);
     }
   }
 
@@ -1602,13 +1601,15 @@ namespace gstlrn
 
     /* Allocate the new variable */
 
+    auto colinput_perm = ColID(col_perm);
     colid_perm = dbgrid->addOneColumn("perm");
-    if (!isNA(col_perm)) dbgrid->copyByUID(col_perm, colid_perm.getUID());
+    if (!isNA(col_perm)) dbgrid->copyColumn(colinput_perm, colid_perm);
 
     if (flag_fluid)
     {
+      auto colinput_fluid = ColID(col_fluid);
       colid_fluid = dbgrid->addOneColumn("fluid");
-      if (!isNA(col_fluid)) dbgrid->copyByUID(col_fluid, colid_fluid.getUID());
+      if (!isNA(col_fluid)) dbgrid->copyColumn(colinput_fluid, colid_fluid);
     }
 
     /* Verbose option */
@@ -1625,8 +1626,7 @@ namespace gstlrn
         double y1 = WELLOUT(iw, 1);
         double x2 = WELLOUT(iw + 1, 0);
         double y2 = WELLOUT(iw + 1, 1);
-        _plungeSegment(
-          dbgrid, colid_fluid.getUID(), delta, val_fluid, x1, y1, x2, y2);
+        _plungeSegment(dbgrid, colid_fluid, delta, val_fluid, x1, y1, x2, y2);
       }
     }
 
@@ -1667,8 +1667,8 @@ namespace gstlrn
 
       for (Id i = 0; i < npoint - 1; i++)
         _plungeSegment(
-          dbgrid, colid_perm.getUID(), delta, perm2, desc.getXXF(i),
-          desc.getYYF(i), desc.getXXF(i + 1), desc.getYYF(i + 1));
+          dbgrid, colid_perm, delta, perm2, desc.getXXF(i), desc.getYYF(i),
+          desc.getXXF(i + 1), desc.getYYF(i + 1));
 
       /* Allocate the trajectory */
 
@@ -1680,7 +1680,7 @@ namespace gstlrn
       for (Id i = ip; i >= 0; i--)
         _trajAdd(traj, desc.getXXF(ip), desc.getYYF(ip));
       _plungeSegmentGradual(
-        dbgrid, colid_perm.getUID(), delta, traj, perm1, perm2, range);
+        dbgrid, colid_perm, delta, traj, perm1, perm2, range);
 
       /* Trajectory downwards */
 
@@ -1688,7 +1688,7 @@ namespace gstlrn
       for (Id i = ip; i < npoint; i++)
         _trajAdd(traj, desc.getXXF(ip), desc.getYYF(ip));
       _plungeSegmentGradual(
-        dbgrid, colid_perm.getUID(), delta, traj, perm1, perm2, range);
+        dbgrid, colid_perm, delta, traj, perm1, perm2, range);
     }
     return 0;
   }
@@ -1715,7 +1715,7 @@ namespace gstlrn
    **  Plunge a segment painted with gradually changing permeability in a block Db
    **
    ** \param[in]  dbgrid    Db structure
-   ** \param[in]  iptr      Pointer to the Perm variable
+   ** \param[in]  colid     Column descriptor
    ** \param[in]  delta     Increment
    ** \param[in]  traj      Vector describing the trajectory
    ** \param[in]  perm1     Permeability at origin of curvilinear distance
@@ -1725,7 +1725,7 @@ namespace gstlrn
    *****************************************************************************/
   void FracList::_plungeSegmentGradual(
     DbGrid* dbgrid,
-    Id iptr,
+    const ColID& colid,
     double delta,
     VectorDouble& traj,
     double perm1,
@@ -1770,7 +1770,7 @@ namespace gstlrn
           double red = _cubic(h);
           perm = perm2 + (perm1 - perm2) * red;
         }
-        dbgrid->setValue(dbgrid->fromUID(iptr), iech, perm);
+        dbgrid->setValue(colid, iech, perm);
       }
     }
   }

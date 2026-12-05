@@ -1600,28 +1600,17 @@ namespace gstlrn
     }
   }
 
-  /**
-   * @brief Duplicate a column from the input variable specified by 'iuid_in'
-   * and a possible version index 'versionIn'
-   * to the output variable specified by 'iuid_out' and a possible version index 'versionOut'.
-   *
-   * @param iuid_in
-   * @param iuid_out
-   * @param versionIn
-   * @param versionOut
-   */
-  void Db::duplicateColumnByUID(
-    Id iuid_in,
-    Id iuid_out,
-    Id versionIn,
-    Id versionOut)
+  void Db::copyColumn(const ColID& colidIn, const ColID& colidOut)
   {
-    if (!isUIDValid(iuid_in)) return;
-    if (!isUIDValid(iuid_out)) return;
-    auto colidIn = ColID(fromUID(iuid_in, versionIn));
-    auto colidOut = ColID(fromUID(iuid_out, versionOut));
-    for (Id iech = 0; iech < getNSample(); iech++)
-      setValue(colidOut, iech, getValue(colidIn, iech));
+    const Id nech = getNSample();
+    if (nech <= 0) return;
+
+    for (Id iech = 0; iech < nech; iech++)
+    {
+      const std::optional<double> val =
+        _data.getValue<double>(ColID(colidIn), iech);
+      _data.setValue<double>(ColID(colidOut), iech, val ? *val : TEST);
+    }
   }
 
   void Db::extractAllVersions(
@@ -1663,8 +1652,7 @@ namespace gstlrn
     if (colid_out.empty()) return;
 
     if (cleanSameLocator) clearLocators(locatorType);
-    duplicateColumnByUID(colid_in.getUID(), colid_out.getUID(), versionIn);
-
+    copyColumn(colid_in.setVersion(versionIn), colid_out);
     setLocator(colid_out, locatorType, locatorIndex);
   }
 
@@ -4421,8 +4409,7 @@ namespace gstlrn
     if (colids.empty()) return;
 
     VectorString nameloc = getNames(fromUIDs(iuids));
-    dbStatisticsVariables(
-      this, nameloc, opers, getUIDFromColIDs(colids), proba, vmin, vmax);
+    dbStatisticsVariables(this, nameloc, opers, colids, proba, vmin, vmax);
 
     namconv.setMultiColumns(this, colids);
     for (Id i = 0; i < noper; i++)
@@ -5790,36 +5777,6 @@ namespace gstlrn
       table.setValue(ivar, 0, getValue(localNames[ivar], iech));
     }
     return table;
-  }
-
-  void Db::copyByUID(Id iuidIn, Id iuidOut, Id versionIn, Id versionOut)
-  {
-    auto icolIn = getColumnIndex(fromUID(iuidIn));
-    auto icolOut = getColumnIndex(fromUID(iuidOut));
-    copyByCol(icolIn, icolOut, versionIn, versionOut);
-  }
-
-  void Db::copyByCol(Id icolIn, Id icolOut, Id versionIn, Id versionOut)
-  {
-    if (!isColIdxValid(icolIn)) return;
-    if (!isColIdxValid(icolOut)) return;
-
-    auto colIDOut = ColID(icolOut, versionOut);
-    for (Id iech = 0, nech = getNSample(); iech < nech; iech++)
-      _data.setValue(
-        std::move(colIDOut), iech,
-        *_data.getValue<double>({icolIn, versionIn}, iech));
-  }
-
-  void Db::copyByName(
-    const String& nameIn,
-    const String& nameOut,
-    Id versionIn,
-    Id versionOut)
-  {
-    auto icolIn = getColumnIndex(nameIn);
-    auto icolOut = getColumnIndex(nameOut);
-    copyByCol(icolIn, icolOut, versionIn, versionOut);
   }
 
   void Db::dumpGeometry(Id iech, Id jech) const

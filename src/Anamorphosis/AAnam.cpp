@@ -140,36 +140,36 @@ namespace gstlrn
    **
    ** \param[in]  db           Db structure containing the factors (Z-locators)
    ** \param[in]  iech         Rank of the target sample
-   ** \param[in]  cols_est     Array of columns for factor estimation
-   ** \param[in]  cols_std     Array of columns for factor st. dev.
+   ** \param[in]  colidsEst    Array of columns for factor estimation
+   ** \param[in]  colidsStd    Array of columns for factor st. dev.
    **
    *****************************************************************************/
   bool AAnam::_isSampleSkipped(
     Db* db,
     Id iech,
-    const VectorInt& cols_est,
-    const VectorInt& cols_std)
+    const ColIDs& colidsEst,
+    const ColIDs& colidsStd)
   {
     double value;
 
     if (!db->isActive(iech)) return true;
 
-    Id nb_est = static_cast<Id>(cols_est.size());
-    if (!cols_est.empty())
+    Id nb_est = static_cast<Id>(colidsEst.size());
+    if (!colidsEst.empty())
     {
       for (Id ivar = 0; ivar < nb_est; ivar++)
       {
-        value = db->getValue(db->fromUID(cols_est[ivar]), iech);
+        value = db->getValue(colidsEst[ivar], iech);
         if (FFFF(value)) return true;
       }
     }
 
-    Id nb_std = static_cast<Id>(cols_std.size());
-    if (!cols_std.empty())
+    Id nb_std = static_cast<Id>(colidsStd.size());
+    if (!colidsStd.empty())
     {
       for (Id ivar = 0; ivar < nb_std; ivar++)
       {
-        value = db->getValue(db->fromUID(cols_std[ivar]), iech);
+        value = db->getValue(colidsStd[ivar], iech);
         if (FFFF(value)) return true;
       }
     }

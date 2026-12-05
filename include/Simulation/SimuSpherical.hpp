@@ -34,8 +34,8 @@ namespace gstlrn
     Id simulate(
       DbGrid* db,
       Model* model,
+      const ColID& colid,
       const SimuSphericalParam& sphepar,
-      Id iptr,
       bool verbose = false);
 
     VectorDouble simulate_mesh(
