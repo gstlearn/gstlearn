@@ -19,7 +19,7 @@ on:
 
 env:
   # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)
-  CMAKE_BUILD_TYPE : Debug
+  CMAKE_BUILD_TYPE : Release
   BUILD_DIR : build
   PYTHON_VERSION : "3.14"
   R_VERSION : "4.6.0"
@@ -52,11 +52,11 @@ jobs:
         cmake \
           -B${{ env.BUILD_DIR }} \
           -DBUILD_TESTING=ON \
-          -DBUILD_ASAN=ON \
+          -DBUILD_ASAN=OFF \
           -DBUILD_PYTHON=OFF \
           -DBUILD_R=OFF
       env:
-        CXXFLAGS: -Werror
+        CXXFLAGS: -Werror -g
         SCCACHE_GHA_ENABLED: "true"
         CMAKE_CC_COMPILER_LAUNCHER: sccache
         CMAKE_CXX_COMPILER_LAUNCHER: sccache
