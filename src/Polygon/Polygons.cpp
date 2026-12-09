@@ -842,12 +842,13 @@ namespace gstlrn
         y3 = y[index[np - 2]];
         if (ABS((x2 - x3) * (y1 - y3) - (x1 - x3) * (y2 - y3)) < EPSILON6) np--;
       }
-      index[np] = rank;
+      // index[np] = rank;
+      index.at(np) = rank;
       np++;
     }
 
   label_cont:
-    index[np++] = index[0];
+    index.at(np++) = index[0];
     index.resize(np);
 
     return index;
