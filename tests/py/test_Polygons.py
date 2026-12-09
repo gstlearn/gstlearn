@@ -3,6 +3,11 @@
 import gstlearn as gl
 
 gl.defineDefaultSpace(gl.ESpaceType.RN, 2)
-mydb = gl.Db.createFillRandom(ndat=30, nvar=3)
-mypoly = gl.Polygons.createFromDb(mydb, dilate=0.05)
-mypoly.display()
+nx = [70, 25]
+dx = [1, 2]
+x0 = [-40, 20]
+mygridr = gl.DbGrid.create(nx, dx, x0, [20, 0])
+mypointr = gl.Db()
+mypointr.resetSamplingDb(mygridr, 0.01)
+mypolyr = gl.Polygons.createFromDb(mypointr)
+mypolyr.display()
