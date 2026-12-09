@@ -33,6 +33,11 @@ jobs:
     steps:
     - uses: actions/checkout@v6
 
+    - name: Setup Python
+      uses: ./.github/actions/setup_python
+      with:
+        python-version: ${{env.PYTHON_VERSION}}
+
     - name: Install dependencies
       run: |
         sudo rm /etc/apt/sources.list.d/microsoft-prod.list
@@ -47,14 +52,22 @@ jobs:
     - name: Run sccache-cache
       uses: mozilla-actions/sccache-action@v0.0.10
 
+    - name: Install the customized SWIG from source
+      uses: fabien-ors/install-swig-unix-action@v1
+      with:
+        swig-root: ${{env.SWIG_ROOT}}
+        generator: "Unix Makefiles"
+
     - name: Configure build directory
       run: |
         cmake \
           -B${{ env.BUILD_DIR }} \
           -DBUILD_TESTING=ON \
           -DBUILD_ASAN=OFF \
-          -DBUILD_PYTHON=OFF \
-          -DBUILD_R=OFF
+          -DBUILD_PYTHON=ON \
+          -DBUILD_R=OFF \
+          -DSWIG_EXECUTABLE=${{env.SWIG_ROOT}}/bin/swig
+
       env:
         CXXFLAGS: -Werror -g
         SCCACHE_GHA_ENABLED: "true"
