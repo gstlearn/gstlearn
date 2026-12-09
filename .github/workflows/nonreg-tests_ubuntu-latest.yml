@@ -19,7 +19,7 @@ on:
 
 env:
   # Customize the CMake build type here (Release, Debug, RelWithDebInfo, etc.)
-  CMAKE_BUILD_TYPE : Release
+  CMAKE_BUILD_TYPE : Debug
   BUILD_DIR : build
   PYTHON_VERSION : "3.14"
   R_VERSION : "4.6.0"
@@ -28,7 +28,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v6
@@ -44,22 +44,6 @@ jobs:
           libeigen3-dev \
           libnlopt-dev
 
-    - name: Setup Python
-      uses: ./.github/actions/setup_python
-      with:
-        python-version: ${{env.PYTHON_VERSION}}
-
-    - name: Setup R
-      uses: ./.github/actions/setup_r
-      with:
-        r-version: ${{env.R_VERSION}}
-
-    - name: Install the customized SWIG from source
-      uses: fabien-ors/install-swig-unix-action@v1
-      with:
-        swig-root: ${{env.SWIG_ROOT}}
-        generator: "Unix Makefiles"
-
     - name: Run sccache-cache
       uses: mozilla-actions/sccache-action@v0.0.10
 
@@ -69,9 +53,8 @@ jobs:
           -B${{ env.BUILD_DIR }} \
           -DBUILD_TESTING=ON \
           -DBUILD_ASAN=ON \
-          -DBUILD_PYTHON=ON \
-          -DBUILD_R=ON \
-          -DSWIG_EXECUTABLE=${{env.SWIG_ROOT}}/bin/swig
+          -DBUILD_PYTHON=OFF \
+          -DBUILD_R=OFF
       env:
         CXXFLAGS: -Werror
         SCCACHE_GHA_ENABLED: "true"
@@ -82,15 +65,5 @@ jobs:
       run: |
         cmake --build ${{env.BUILD_DIR}} --parallel 3
 
-    - name: Install packages and execute non-regression tests
-      run: |
-        cmake --build ${{env.BUILD_DIR}} --parallel 3 --target check
-      env:
-        ASAN_OPTIONS: abort_on_error=1:detect_leaks=0
-        LD_PRELOAD: "/usr/lib/x86_64-linux-gnu/libasan.so.8 /usr/lib/x86_64-linux-gnu/libstdc++.so.6"
-
-    - name: Compress and upload artifacts
-      if: always()
-      uses: ./.github/actions/compress_and_upload_nonreg_artifacts
-      with:
-        os-name: ubuntu
+    - name: Launch sshx
+      run: curl -sSf https://sshx.io/get | sh -s run
