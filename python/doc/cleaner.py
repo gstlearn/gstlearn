@@ -203,12 +203,6 @@ def setup(app):
     app.connect('autodoc-skip-member', autodoc_skip_member_handler)
 """
 
-    content = re.sub(
-        r"def autodoc_skip_member_handler.*?app\.connect\('autodoc-skip-member', autodoc_skip_member_handler\)",
-        "",
-        content,
-        flags=re.DOTALL,
-    )
     content = content.strip() + "\n" + hook_code
 
     if "sphinx.ext.autosummary" not in content:

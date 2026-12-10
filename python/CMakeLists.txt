@@ -31,9 +31,9 @@ include(${SWIG_USE_FILE})
 # DOCUMENTATION
 
 # Ensure documentation.i is existing
-# TODO : put documentation.i out of the source (be careful to pygstlearn.i)
-add_custom_command(OUTPUT ${CMAKE_CURRENT_SOURCE_DIR}/doc/documentation.i
-  COMMAND ${CMAKE_COMMAND} -E touch ${CMAKE_CURRENT_SOURCE_DIR}/doc/documentation.i
+add_custom_command(OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/doc/documentation.i
+  COMMAND ${CMAKE_COMMAND} -E make_directory ${CMAKE_CURRENT_BINARY_DIR}/doc
+  COMMAND ${CMAKE_COMMAND} -E touch ${CMAKE_CURRENT_BINARY_DIR}/doc/documentation.i
   COMMENT "Ensure that documentation.i exists")
 
 # Generate python documentation (before wrapper)
@@ -42,7 +42,8 @@ add_custom_target(python_doc
   COMMAND ${Python3_EXECUTABLE}
     ${CMAKE_CURRENT_SOURCE_DIR}/doc/doxy2swig.py -q
     ${PROJECT_BINARY_DIR}/doxygen/xml/index.xml
-    ${CMAKE_CURRENT_SOURCE_DIR}/doc/documentation.i
+    ${CMAKE_CURRENT_BINARY_DIR}/doc/documentation.i
+  DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/doc/documentation.i
   COMMENT "Generate python documentation from doxygen output"
 )
 
@@ -99,7 +100,7 @@ set_property(SOURCE ${SRC} PROPERTY
   DEPENDS
     ${PROJECT_SOURCE_DIR}/swig/swig_exp.i
     ${PROJECT_SOURCE_DIR}/swig/swig_inc.i
-    ${CMAKE_CURRENT_SOURCE_DIR}/doc/documentation.i
+    ${CMAKE_CURRENT_BINARY_DIR}/doc/documentation.i
 )
 
 # SWIG flags
@@ -171,14 +172,15 @@ if (BUILD_DOC)
   add_custom_command(
     TARGET python_build
     POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/doc/source ${CMAKE_CURRENT_BINARY_DIR}/doc
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/doc/cleaner.py "${PYTHON_PACKAGE_DESTINATION_FOLDER}/__init__.py"
             --xml-dir "${PROJECT_BINARY_DIR}/doxygen/xml"
-            --conf-py "${CMAKE_CURRENT_SOURCE_DIR}/doc/source/conf.py"
+            --conf-py "${CMAKE_CURRENT_BINARY_DIR}/doc/conf.py"
             --module-name "${PYTHON_PACKAGE_NAME}"
-            --output-rst "${CMAKE_CURRENT_SOURCE_DIR}/doc/source/classes.rst"
+            --output-rst "${CMAKE_CURRENT_BINARY_DIR}/doc/classes.rst"
     COMMAND ${CMAKE_COMMAND} -E env PYTHONPATH=${PYTHON_PACKAGE_ROOT_FOLDER}
               sphinx-build -b html
-              ${CMAKE_CURRENT_SOURCE_DIR}/doc/source
+              ${CMAKE_CURRENT_BINARY_DIR}/doc
               ${CMAKE_CURRENT_BINARY_DIR}/sphinx/html
     COMMENT "Generating Sphinx documentation"
   )
