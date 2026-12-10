@@ -822,7 +822,7 @@ namespace gstlrn
 
       for (Id i = 0; i < number; i++)
       {
-        if ((x[i] - x1) * y21 - (y[i] - y1) * x21 <= 0.) continue;
+        if ((x[i] - x1) * y21 - (y[i] - y1) * x21 < EPSILON6) continue;
         x21 = x[i] - x1;
         y21 = y[i] - y1;
         rank = i;
