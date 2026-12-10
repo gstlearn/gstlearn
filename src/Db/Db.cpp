@@ -2380,14 +2380,14 @@ namespace gstlrn
         }
         else
         {
-          auto colid = resolveColID(ERole::DOM);
+          auto colid_dom = resolveColID(ERole::DOM);
           for (Id iech = 0; iech < nech; iech++)
           {
-            value = getValue(colid, iech);
+            value = getValue(colid_dom, iech);
             if (GlobalEnvironment::getEnv()->matchDomainReference(value))
-              _data.setValue(std::move(colid), iech, value);
+              _data.setValue(std::move(colid_dom), iech, value);
             else
-              _data.setValue(std::move(colid), iech, TEST);
+              _data.setValue(std::move(colid_dom), iech, TEST);
           }
         }
       }
