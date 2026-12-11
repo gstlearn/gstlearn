@@ -940,6 +940,26 @@ function (x, i, j, ..., drop = TRUE)
   res
 }
 
+"DbCheckNrows" <- function(db, nrows)
+{
+  ns_active = db$getNSampleActive()
+  ns_total  = db$getNSample(FALSE)
+  has_sel   = db$hasLocator(ELoc_SEL())
+
+  if (has_sel && ns_active > 0 && (nrows %% ns_active) == 0) {
+    mult = as.integer(nrows %/% ns_active)
+    return(list(use_sel = TRUE, multiplicity = mult))
+  }
+  if (ns_total > 0 && (nrows %% ns_total) == 0) {
+    mult = as.integer(nrows %/% ns_total)
+    return(list(use_sel = FALSE, multiplicity = mult))
+  }
+  stop(paste0(
+    "Invalid number of rows (", nrows, "): must be a multiple of active samples (",
+    ns_active, ") or total samples (", ns_total, ")."
+  ))
+}
+
 "setDbitem" <-
   function (x,i,j,...,value)
 {
@@ -953,7 +973,16 @@ function (x, i, j, ..., drop = TRUE)
 
   nech_abs = db$getNSample()
   ncol_abs = db$getNColumn()
-  value = as.numeric(unlist(value))
+
+  is_mat = is.matrix(value)
+  if (is_mat) {
+    nrows_val = nrow(value)
+    ncols_val = ncol(value)
+  } else {
+    vec_val = as.numeric(unlist(value))
+    nrows_val = length(vec_val)
+    ncols_val = 1L
+  }
 
   rows <- NA
   namcols <- NA
@@ -975,23 +1004,62 @@ function (x, i, j, ..., drop = TRUE)
   isRowUndefined = is.undef(rows)
   if (isRowUndefined) rows = seq(0, nech_abs - 1)
 
-  # Next line is commented in order to allow having no existing column
-  # This corresponds to the creation of the NEW variable
-
-  row_names = rows
   ncol = length(namcols)
   nrow = length(rows)
+
+  # Single-name creation with multiple versions (either via row multiplicity or matrix columns)
+  if (nargs == 1 && is.character(new_names) && length(new_names) == 1 && ncol <= 0) {
+    chk = DbCheckNrows(db, nrows_val)
+    mult = chk$multiplicity
+    use_sel = chk$use_sel
+
+    if (mult > 1 && ncols_val > 1) {
+      stop(paste0(
+        "Multi-variable (ncols=", ncols_val, ") with row multiplicity (", mult,
+        ") is not supported yet."
+      ))
+    }
+
+    if (mult > 1) {
+      nversion = mult
+      base_len = nrows_val %/% mult
+      # Reshape (base_len * mult) into (base_len, mult) with sample varying first, then version
+      mat_ver = matrix(as.numeric(unlist(value)), nrow = base_len, ncol = mult, byrow = FALSE)
+      vec_tab = as.vector(mat_ver)
+    } else if (ncols_val > 1) {
+      nversion = ncols_val
+      # Matrix (nsamples, nversions) in R is already column-major: sample varies first, then version
+      vec_tab = as.vector(as.matrix(value))
+      storage.mode(vec_tab) = "double"
+    } else {
+      nversion = 1L
+      vec_tab = as.numeric(unlist(value))
+    }
+
+    if (nversion > 1) {
+      db$addOneColumn(
+        new_names[1],
+        0.,
+        vec_tab,
+        ERole_fromKey("UNDEFINED"),
+        0L,
+        as.integer(nversion),
+        use_sel
+      )
+      return(db)
+    }
+  }
+
+  value = as.numeric(unlist(value))
 
   if (ncol <= 0)
   {
     # Case of a new variable
-
     colids_new = db$addMultiColumns(new_names, 0., value)
   }
   else
   {
     # Case of already an existing variable: replacement
-
     db$setValues(namcols, rows, value)
   }
   db
