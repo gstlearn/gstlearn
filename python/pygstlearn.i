@@ -1147,21 +1147,27 @@ def is_list_type(mylist, types):
     return all_type
 
 def check_nrows(db, nrows):
-    """Check if a number of rows matches with the number of samples of a Db,
-    and returns the flag for use_sel (whether it matches the number of active
-    samples or the total number of samples)"""
-    if nrows == db.getNSampleActive() :
-        use_sel = True
-    elif nrows == db.getNSample() or db.getNSample()==0:
-        use_sel = False
-    else:
-        if db.getNSampleActive() != db.getNSample():
-            raise ValueError("Error of dimension. Your number of lines ("+str(nrows)+") has to be equal to " +
-                str(db.getNSampleActive()) + " or " + str(db.getNSample()))
-        else :
-            raise ValueError("Error of dimension. Your number of lines ("+str(nrows)+") has to be equal to " +
-                  str(db.getNSampleActive()))
-    return use_sel
+    """Check whether nrows is a multiple of active samples (NS) or total samples (N),
+    and return (use_sel, multiplicity)."""
+    n_active = db.getNSampleActive()
+    n_total = db.getNSample()
+
+    if nrows <= 0:
+        raise ValueError("Input table must have at least one row.")
+
+    if n_active > 0 and nrows % n_active == 0:
+        return True, nrows // n_active
+
+    if n_total > 0 and nrows % n_total == 0:
+        return False, nrows // n_total
+
+    if n_total == 0:
+        return False, 1
+
+    raise ValueError(
+        f"Dimension error: number of rows ({nrows}) must be a multiple of "
+        f"active samples ({n_active}) or total samples ({n_total})."
+    )
 
 def find_column_names(self, columns):
     """Extract names of columns from Db, given different possible types of arguments:
@@ -1262,13 +1268,15 @@ def getdbitem(self,arg):
 
     return temp
 
-# This function will add a set of vectors (as a numpy array) to a db.
+# This function will add a set of columns to a db.
 # If some of the names exist, the corresponding variables will be replaced
 # and not added.
+# If the dimension of 'tab' is a multiple of the number of (active) samples in db,
+# several versions are created.
 
-def setdbitem(self,name,tab):
+def setdbitem(self, name, tab):
 
-    # analyze input arguments
+    # Analyze input arguments
     n_sel_rows = get_n_selected_rows(self, name)
     if n_sel_rows >= 0:
         rows = name[0]
@@ -1276,17 +1284,17 @@ def setdbitem(self,name,tab):
     else:
         columns = name
 
-    # find existing column names
+    # Find existing column names
     arr_columns = np.atleast_1d(columns)
-    col_names = find_column_names(self, columns) #existing names
+    col_names = find_column_names(self, columns)  # Existing names
 
-    # analyze input table
+    # Analyze input table
     if isinstance(tab, (float, np.floating, int, np.integer, bool, np.bool_)):
         nrows = get_n_rows(self)
-        nvars = len(col_names) # this means we will only modify existing columns, not create ones
-        tab = np.ones((nrows, nvars))*tab
+        nvars = len(col_names)  # Only modify existing columns when given a scalar
+        tab = np.ones((nrows, nvars)) * tab
         if n_sel_rows > 0:
-            tab = np.atleast_2d(tab[rows,:])
+            tab = np.atleast_2d(tab[rows, :])
     else:
         tab = np.copy(np.float64(tab))
         if len(tab.shape) == 1:
@@ -1295,56 +1303,111 @@ def setdbitem(self,name,tab):
                 tab = tab.T
         nrows, nvars = tab.shape
 
-    if (n_sel_rows == 1):
+    if n_sel_rows == 1:
         tab = np.squeeze(tab, axis=0)
 
-    # create list of column names to modify and/or create
-    if len(col_names) == nvars: # modify existing variables only
+    multiplicity = 1
+    nversion = 1
+    create_multi_version = False
+
+    # Case 1: Modify existing variables when counts match
+    if len(col_names) == nvars and n_sel_rows <= 0:
+        use_sel, multiplicity = check_nrows(self, nrows)
         new_names = col_names
 
-    elif len(arr_columns) == nvars and is_list_type(arr_columns, (str,np.str_)):
-        new_names = arr_columns
+    # Case 2: Explicit list/array of names matching nvars
+    elif len(arr_columns) == nvars and is_list_type(arr_columns, (str, np.str_)):
+        use_sel, multiplicity = (
+            check_nrows(self, nrows) if n_sel_rows <= 0 else (self.useSel, 1)
+        )
+        new_names = list(arr_columns)
 
-    elif isinstance(columns, (str,np.str_)) and nvars > 1 and len(col_names)==0: # create new variables from a unique name
-        new_names = gl.generateMultipleNames(columns, nvars)
+    # Case 3: Single name ("data") -> either (nrows, nvars) = (samples, versions)
+    # or (multiplicity * samples, 1) with multiplicity > 1
+    elif isinstance(columns, (str, np.str_)) and n_sel_rows <= 0:
+        use_sel, multiplicity = check_nrows(self, nrows)
+        new_names = [str(columns)]
+        if multiplicity > 1 and nvars > 1:
+            raise NotImplementedError(
+                f"Multi-variable (nvars={nvars}) with row multiplicity ({multiplicity}) "
+                "is not supported yet."
+            )
+        if multiplicity > 1:
+            nversion = multiplicity
+            create_multi_version = True
+        elif nvars > 1:
+            nversion = nvars
+            create_multi_version = True
 
     else:
-        raise ValueError("Wrong type or length of input ({0}): the input should correspond"
-                         " either to a number of existing variables ({1}) equal to the"
-                         " number of columns of the table (nvar={2}), or should be a name or "
-                         "list of names of length nvar={2} in order to create new variables.".format(columns, len(col_names), nvars))
+        raise ValueError(
+            "Wrong type or length of input ({0}): the input should correspond "
+            "either to a number of existing variables ({1}) equal to the "
+            "number of columns of the table (nvar={2}), or should be a name or "
+            "list of names in order to create/update variables.".format(
+                columns, len(col_names), nvars
+            )
+        )
 
-    # loop on the column names to modify/create each column
-    for i,name in enumerate(new_names):
-        # check if existing name
-        existing_names = find_column_names(self, name)
+    # Create a single variable with `nversion` versions via addOneColumn
+    # Sample index varies first, then version index (see Db::addOneColumn)
+    if create_multi_version:
+        col_name = new_names[0]
+        if multiplicity > 1:
+            # tab has shape (multiplicity * base_len, 1) -> reshape to (base_len, multiplicity)
+            base_len = nrows // multiplicity
+            tab_versions = tab[:, 0].reshape((base_len, multiplicity), order="F")
+        else:
+            # tab already has shape (nrows, nversion) -> (samples, versions)
+            tab_versions = tab
+
+        vec_tab = np.double(tab_versions).ravel(order="F").tolist()
+        self.addOneColumn(
+            col_name,
+            0.0,
+            vec_tab,
+            gl.ERole.fromKey("UNDEFINED"),
+            0,
+            nversion,
+            use_sel,
+        )
+        return
+
+    # Loop over target variable names to modify/create each column
+    for i, col_name in enumerate(new_names):
+        existing_names = find_column_names(self, col_name)
         if len(existing_names) > 1:
-            raise ValueError("There is more than one variable name corresponding to '{}' "
-                             "in the Db: {}".format(name, existing_names))
+            raise ValueError(
+                "There is more than one variable name corresponding to '{}' "
+                "in the Db: {}".format(col_name, existing_names)
+            )
 
         if n_sel_rows > 0:
             use_sel = self.useSel
-            if len(existing_names) == 0: # create new variable
+            if len(existing_names) == 0:
                 nrows_tot = get_n_rows(self, use_sel)
                 tab_i = np.empty(nrows_tot)
-                tab_i.fill(np.nan) # NaNs outside of target rows
-            elif len(existing_names) == 1: # modify existing variable
-                tab_i = self[name]
+                tab_i.fill(np.nan)
+            elif len(existing_names) == 1:
+                tab_i = self[col_name]
 
             tab_i = np.squeeze(tab_i)
-            if (n_sel_rows == 1):
-                tab_i[rows,] = tab[i]
+            if n_sel_rows == 1:
+                tab_i[rows, ] = tab[i]
             else:
-                tab_i[rows,] = tab[:,i]
+                tab_i[rows, ] = tab[:, i]
+
+            tab_i[np.isnan(tab_i)] = np.nan
+            vect_double = np.double(tab_i)
+            self.setColumn(col_name, vect_double.tolist(), use_sel)
 
         else:
-            use_sel = check_nrows(self, nrows)
+            # Standard single-version column case
             tab_i = np.empty(nrows)
-            tab_i[:] = tab[:,i]
-
-        tab_i[np.isnan(tab_i)] = np.nan
-        vect_double = np.double(tab_i)
-        self.setColumn(name, vect_double.tolist(), use_sel)
+            tab_i[:] = tab[:, i]
+            tab_i[np.isnan(tab_i)] = np.nan
+            vect_double = np.double(tab_i)
+            self.setColumn(col_name, vect_double.tolist(), use_sel)
 
     return
 
