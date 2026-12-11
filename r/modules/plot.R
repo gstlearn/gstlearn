@@ -1381,7 +1381,7 @@ plot.literal <- function(db, name=NULL, digit=2, useSel=TRUE, posX=0, posY=1,
   labels <- sapply(ind0, rule$getFaciesName)
   colors <- sapply(ind0, function(i) .faciesColor(rule$getFaciesColor(i)))
 
-  out <- rep(-1L, length(data))
+  out <- rep(-1, length(data))
 
   for (i in seq_len(nfac)) {
     sel <- !is.na(data) & data == values[i]

@@ -86,7 +86,7 @@ Data Base Summary
 -----------------
 File is organized as a regular grid
 Space dimension              = 2
-Number of Columns            = 8
+Number of Columns            = 6
 Total number of samples      = 4
 
 Grid characteristics:
@@ -102,18 +102,16 @@ Column = 1 - Name = x1 - Locator = x1
 Column = 2 - Name = x2 - Locator = x2
 Column = 3 - Name = var1 - Locator = NA
 Column = 4 - Name = var2 - Locator = NA
-Column = 5 - Name = newvar-1 - Locator = NA
-Column = 6 - Name = newvar-2 - Locator = NA
-Column = 7 - Name = newvar-3 - Locator = NA
+Column = 5 - Name = newvar - Locator = NA - Versions = 3
 [[ 0.3080074  -0.071606   -1.13548051]
  [-0.1022454   0.80818623  0.23199239]
  [-1.40035848  0.71590778 -2.12456763]
  [ 1.24141343  0.23631196 -1.08889182]]
-[[        nan -0.071606   -1.13548051]
+[[ 0.3080074  -0.071606   -1.13548051]
  [-0.1022454   0.80818623  0.23199239]
  [-1.40035848  0.71590778 -2.12456763]
  [ 1.24141343  0.23631196 -1.08889182]]
-[[ 1.          0.                 nan -0.071606   -1.13548051]
+[[ 1.          0.          0.3080074  -0.071606   -1.13548051]
  [ 0.          0.         -0.1022454   0.80818623  0.23199239]
  [ 0.          1.         -1.40035848  0.71590778 -2.12456763]
  [ 1.          1.          1.24141343  0.23631196 -1.08889182]]
@@ -240,7 +238,6 @@ Case of a Sparse Matrix
       [  1,]      0.608      0.000      0.787      0.289      0.621
       [  2,]      0.885      0.034      0.610      0.347      0.162
       [  3,]      0.903      0.577      0.016      0.458      0.058
-
 <class 'gstlearn.MatrixDense'>
 <class 'numpy.ndarray'>
 (4, 5)
