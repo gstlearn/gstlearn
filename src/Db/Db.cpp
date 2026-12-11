@@ -4572,7 +4572,8 @@ namespace gstlrn
       for (Id version = 0; version < static_cast<Id>(nversions); ++version)
       {
         // Use a clean version key inside the column group so original names stay intact
-        const String vName = "v" + std::to_string(version);
+        const auto vStr = std::to_string(version);
+        const auto vName = String{"v"} + vStr;
         auto dataV = colG.createDataSet(vName, H5::PredType::NATIVE_DOUBLE, ds);
 
         const VectorDouble values =
