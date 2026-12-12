@@ -285,13 +285,13 @@ namespace gstlrn
 
     /* Calculating basic statistics */
 
-    auto iatt = getDbin()->getUID(RoleID(ERole::Z, _ivar0));
+    auto colid = getDbin()->resolveColID(RoleID(ERole::Z, _ivar0));
     double wtot;
     double ave;
     double var;
     double mini;
     double maxi;
-    db_monostat(getDbin(), iatt, &wtot, &ave, &var, &mini, &maxi);
+    db_monostat(getDbin(), colid, &wtot, &ave, &var, &mini, &maxi);
 
     /* Filling the resulting structure */
 

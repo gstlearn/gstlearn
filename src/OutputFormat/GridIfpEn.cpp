@@ -49,7 +49,7 @@ namespace gstlrn
     if (_fileWriteOpen()) return 1;
 
     // Preliminary calculations
-    Id ncol = static_cast<Id>(_cols.size());
+    Id ncol = static_cast<Id>(_colids.size());
     VectorInt nx = _dbgrid->getNXsExt(3);
     VectorDouble angles = _dbgrid->getAngles();
     Id ntot = 1;
@@ -89,7 +89,7 @@ namespace gstlrn
     for (Id j = 0; j < ncol; j++)
       for (Id i = 0; i < ntot; i++)
       {
-        double value = _dbgrid->getValue(_dbgrid->fromUID(_cols[j]), i);
+        double value = _dbgrid->getValue(_colids[j], i);
         _writeLine(2, NULL, 0, value, NULL);
       }
 

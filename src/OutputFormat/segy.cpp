@@ -479,10 +479,10 @@ namespace gstlrn
    ** \param[in]  aux_top   Name of the Auxiliary Top variable (optional)
    ** \param[in]  aux_bot   Name of the Auxiliary Bottom variable (optional)
    **
-   ** \param[out] iatt_top  Attribute index for the Top surface (or -1)
-   ** \param[out] iatt_bot  Attribute index for the Bottom surface (or -1)
-   ** \param[out] iaux_top  Attribute index for the Top Auxiliary variable (or -1)
-   ** \param[out] iaux_bot  Attribute index for the Bottom Auxiliary variable (or -1)
+   ** \param[out] colid_top  Attribute index for the Top surface (or -1)
+   ** \param[out] colid_bot  Attribute index for the Bottom surface (or -1)
+   ** \param[out] colid_aux_top  Attribute index for the Top Auxiliary variable (or -1)
+   ** \param[out] colid_aux_bot  Attribute index for the Bottom Auxiliary variable (or -1)
    **
    *****************************************************************************/
   static Id st_surface_identify(
@@ -490,16 +490,16 @@ namespace gstlrn
     Db* surfaces,
     const String& name_bot,
     bool flag_bot,
-    Id* iatt_bot,
+    ColID& colid_bot,
     const String& name_top,
     bool flag_top,
-    Id* iatt_top,
+    ColID& colid_top,
     const String& aux_top,
-    Id* iaux_top,
+    ColID& colid_aux_top,
     const String& aux_bot,
-    Id* iaux_bot)
+    ColID& colid_aux_bot)
   {
-    *iatt_bot = -1;
+    colid_bot.clear();
     if (surfaces == nullptr) return 1;
 
     if (flag_bot)
@@ -510,11 +510,11 @@ namespace gstlrn
         messerr("you must provide a Surface file and a valid Bottom variable");
         return 1;
       }
-      *iatt_bot = surfaces->getUID(name_bot);
-      if (*iatt_bot < 0) return 1;
+      colid_bot = surfaces->resolveColID(name_bot);
+      if (colid_bot.empty()) return 1;
     }
 
-    *iatt_top = -1;
+    colid_top.clear();
     if (flag_top)
     {
       if (name_top.empty())
@@ -523,22 +523,22 @@ namespace gstlrn
         messerr("you must provide a Surface file and a valid Top variable");
         return 1;
       }
-      *iatt_top = surfaces->getUID(name_top);
-      if (*iatt_top < 0) return 1;
+      colid_top = surfaces->resolveColID(name_top);
+      if (colid_top.empty()) return 1;
     }
 
-    *iaux_top = -1;
+    colid_aux_top.clear();
     if (!aux_top.empty())
     {
-      *iaux_top = surfaces->getUID(aux_top);
-      if (*iaux_top < 0) return 1;
+      colid_aux_top = surfaces->resolveColID(aux_top);
+      if (colid_aux_top.empty()) return 1;
     }
 
-    *iaux_bot = -1;
+    colid_aux_bot.clear();
     if (!aux_bot.empty())
     {
-      *iaux_bot = surfaces->getUID(aux_bot);
-      if (*iaux_bot < 0) return 1;
+      colid_aux_bot = surfaces->resolveColID(aux_bot);
+      if (colid_aux_bot.empty()) return 1;
     }
 
     if (verbOption && (flag_bot || flag_top))
@@ -559,8 +559,8 @@ namespace gstlrn
    ** \param[in]  surfaces  Db containing the top, Bottom and Reference surfaces
    **                       This file is optional
    ** \param[in]  rank      Rank of the trace within 'surfaces'
-   ** \param[in]  iatt_top  Rank of attribute containing the Top Surface (or 0)
-   ** \param[in]  iatt_bot  Arnk of the attribute containing the Bottom Surface (or 0)
+   ** \param[in]  colid_top  Rank of attribute containing the Top Surface (or 0)
+   ** \param[in]  colid_bot  Rank of the attribute containing the Bottom Surface (or 0)
    ** \param[in]  thickmin  Minimum thickness (if defined)
    **
    ** \param[out] cztop     Coordinate for the Top along Z (or TEST)
@@ -570,8 +570,8 @@ namespace gstlrn
   static Id st_get_cuts(
     Db* surfaces,
     Id rank,
-    Id iatt_top,
-    Id iatt_bot,
+    const ColID& colid_top,
+    const ColID& colid_bot,
     double /*xtrace*/,
     double /*ytrace*/,
     double thickmin,
@@ -586,18 +586,14 @@ namespace gstlrn
     // Check if the surface file has been defined
 
     if (surfaces == nullptr) return (0);
-    if (iatt_bot < 0 && iatt_top < 0) return (0);
+    if (colid_bot.empty() && colid_top.empty()) return (0);
     if (rank < 0) return (1);
 
     // Check if the top has been defined
+    if (!colid_top.empty()) *cztop = surfaces->getValue(colid_top, rank);
 
-    if (iatt_top >= 0)
-      *cztop = surfaces->getValue(surfaces->fromUID(iatt_top), rank);
-
-    // Check if the top has been defined
-
-    if (iatt_bot >= 0)
-      *czbot = surfaces->getValue(surfaces->fromUID(iatt_bot), rank);
+    // Check if the bottom has been defined
+    if (!colid_bot.empty()) *czbot = surfaces->getValue(colid_bot, rank);
 
     if (FFFF(*cztop) && FFFF(*czbot)) return (1);
     if (!FFFF(*cztop) && !FFFF(*czbot) && (*cztop) < (*czbot)) return (1);
@@ -1082,8 +1078,8 @@ namespace gstlrn
    * @param delta    Vertical mesh
    * @param czbot    Bottom bound
    * @param cztop    Top bound
-   * @param iaux_bot Attribute index of the Auxiliary Bottom variable (or -1)
-   * @param iaux_top Attribute index of the Auxiliary Top variable (or -1)
+   * @param colid_aux_bot Column ID of the Auxiliary Bottom variable (or -1)
+   * @param colid_aux_top Column ID of the Auxiliary Top variable (or -1)
    * @param refstats RefStats structure
    */
   static void st_auxiliary(
@@ -1095,8 +1091,8 @@ namespace gstlrn
     double delta,
     double czbot,
     double cztop,
-    Id iaux_bot,
-    Id iaux_top,
+    const ColID& colid_aux_bot,
+    const ColID& colid_aux_top,
     RefStats& refstats)
   {
     Id iz1, iz2;
@@ -1105,9 +1101,9 @@ namespace gstlrn
 
     // Project optional Auxiliary Top surface
 
-    if (iaux_top >= 0)
+    if (!colid_aux_top.empty())
     {
-      double cote = surfaces->getValue(surfaces->fromUID(iaux_top), rank);
+      double cote = surfaces->getValue(colid_aux_top, rank);
       refstats.auxtop = TEST;
       (void)st_within_layer(
         z0, delta, cztop, czbot, cote, option, nz, &iz1, &iz2,
@@ -1116,9 +1112,9 @@ namespace gstlrn
 
     // Project optional Auxiliary Bottom surface
 
-    if (iaux_bot >= 0)
+    if (!colid_aux_bot.empty())
     {
-      double cote = surfaces->getValue(surfaces->fromUID(iaux_bot), rank);
+      double cote = surfaces->getValue(colid_aux_bot, rank);
       refstats.auxbot = TEST;
       (void)st_within_layer(
         z0, delta, cztop, czbot, cote, option, nz, &iz1, &iz2,
@@ -1547,12 +1543,15 @@ namespace gstlrn
     Id codefmt)
   {
     double xtrace, ytrace;
-    Id nPerTrace, iatt_bot, iatt_top, iaux_top, iaux_bot;
-    Id iline, xline, nbvalues;
+    Id nPerTrace, iline, xline, nbvalues;
     RefPt refpt[3];
     RefStats refstats;
     VectorDouble values, cotes, writes;
     SegYArg segyarg;
+    ColID colid_top;
+    ColID colid_bot;
+    ColID colid_aux_top;
+    ColID colid_aux_bot;
 
     // Initializations
 
@@ -1573,8 +1572,8 @@ namespace gstlrn
     bool flag_top = flag_surf && (option == 1 || option == -2);
     bool flag_bot = flag_surf && (option == -1 || option == -2);
     if (st_surface_identify(
-          verbOption, surf2D, bot_name, flag_bot, &iatt_bot, top_name, flag_top,
-          &iatt_top, top_aux, &iaux_top, bot_aux, &iaux_bot))
+          verbOption, surf2D, bot_name, flag_bot, colid_bot, top_name, flag_top,
+          colid_top, top_aux, colid_aux_top, bot_aux, colid_aux_bot))
       return segyarg;
 
     // Open Input SEGY file
@@ -1633,8 +1632,8 @@ namespace gstlrn
       // If 'surfaces' is not provided, bounds are set to TEST.
 
       if (st_get_cuts(
-            surf2D, rank, iatt_top, iatt_bot, xtrace, ytrace, thickmin, &cztop,
-            &czbot))
+            surf2D, rank, colid_top, colid_bot, xtrace, ytrace, thickmin,
+            &cztop, &czbot))
         continue;
 
       // Update statistics
@@ -1651,8 +1650,8 @@ namespace gstlrn
       // Project the auxiliary surface variables (optional)
 
       st_auxiliary(
-        surf2D, rank, nz, option, z0, delta, czbot, cztop, iaux_bot, iaux_top,
-        refstats);
+        surf2D, rank, nz, option, z0, delta, czbot, cztop, colid_aux_bot,
+        colid_aux_top, refstats);
 
       // Particular case of squeeze and stretch
 
@@ -1755,12 +1754,15 @@ namespace gstlrn
     Id codefmt)
   {
     double xtrace, ytrace;
-    Id iline, xline, nbvalues;
-    Id nPerTrace, iatt_top = 0, iatt_bot = 0, iaux_top = 0, iaux_bot = 0;
+    Id nPerTrace, iline, xline, nbvalues;
     RefPt refpt[3];
     RefStats refstats;
     Grid def_grid;
     VectorDouble values, cotes, writes;
+    ColID colid_top;
+    ColID colid_bot;
+    ColID colid_aux_top;
+    ColID colid_aux_bot;
 
     // Initializations
 
@@ -1780,8 +1782,8 @@ namespace gstlrn
     bool flag_top = flag_surf && (option == 1 || option == -2);
     bool flag_bot = flag_surf && (option == -1 || option == -2);
     if (st_surface_identify(
-          verbOption, surf2D, name_bot, flag_bot, &iatt_bot, name_top, flag_top,
-          &iatt_top, String(), &iaux_top, String(), &iaux_bot))
+          verbOption, surf2D, name_bot, flag_bot, colid_bot, name_top, flag_top,
+          colid_top, String(), colid_aux_top, String(), colid_aux_bot))
       return def_grid;
 
     // Open Input SEGY file
@@ -1844,8 +1846,8 @@ namespace gstlrn
       // If 'surfaces' is not provided, bounds are set to TEST.
 
       if (st_get_cuts(
-            surf2D, rank, iatt_top, iatt_bot, xtrace, ytrace, thickmin, &cztop,
-            &czbot))
+            surf2D, rank, colid_top, colid_bot, xtrace, ytrace, thickmin,
+            &cztop, &czbot))
         continue;
 
       // Update statistics
@@ -1947,12 +1949,15 @@ namespace gstlrn
   {
     DECLARE_UNUSED(nz_ss);
     double xtrace, ytrace, coor[3];
-    Id iline, xline, nbvalues;
-    Id rank, iatt_top = 0, iatt_bot = 0, iaux_top = 0, iaux_bot = 0;
+    Id iline, xline, nbvalues, rank;
     RefPt refpt[3];
     RefStats refstats;
     VectorDouble values, cotes, writes;
     ColID colid_iatt;
+    ColID colid_top;
+    ColID colid_bot;
+    ColID colid_aux_top;
+    ColID colid_aux_bot;
 
     // Initializations
 
@@ -1975,8 +1980,8 @@ namespace gstlrn
     bool flag_top = flag_surf && (option == 1 || option == -2);
     bool flag_bot = flag_surf && (option == -1 || option == -2);
     if (st_surface_identify(
-          verbOption, surf2D, name_bot, flag_bot, &iatt_bot, name_top, flag_top,
-          &iatt_top, String(), &iaux_top, String(), &iaux_bot))
+          verbOption, surf2D, name_bot, flag_bot, colid_bot, name_top, flag_top,
+          colid_top, String(), colid_aux_top, String(), colid_aux_bot))
       return 1;
     z0 = grid3D->getX0(2);
     nz = grid3D->getNX(2);
@@ -2050,8 +2055,8 @@ namespace gstlrn
       // If 'surfaces' is not provided, bounds are set to TEST.
 
       if (st_get_cuts(
-            surf2D, rank, iatt_top, iatt_bot, xtrace, ytrace, thickmin, &cztop,
-            &czbot))
+            surf2D, rank, colid_top, colid_bot, xtrace, ytrace, thickmin,
+            &cztop, &czbot))
         continue;
 
       // Update statistics

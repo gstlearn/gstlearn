@@ -93,7 +93,7 @@ namespace gstlrn
 
     bool _flagStat;
     bool _flagCond;
-    VectorInt _iattZ{2, -1};
+    ColIDs _colidsZ;
     ColIDs _colidsRP;
     ColIDs _colidsRF;
     ColIDs _colidsDF;

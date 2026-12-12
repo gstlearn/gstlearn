@@ -244,8 +244,8 @@ namespace gstlrn
 
     /// Working arrays
     mutable VectorInt _nbgh;
-    mutable VectorInt _dbinUidToBeDeleted;
-    mutable VectorInt _dboutUidToBeDeleted;
+    ColIDs _dbinColIDsToBeDeleted;
+    ColIDs _dboutColIDsToBeDeleted;
 
     /// Some Space Point allocated once for all
     mutable ASpaceSharedPtr _space;

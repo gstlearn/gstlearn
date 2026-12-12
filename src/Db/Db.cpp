@@ -9,7 +9,6 @@
 /*                                                                            */
 /******************************************************************************/
 #include "Db/Db.hpp"
-#include "Basic/AException.hpp"
 #include "Basic/AStringable.hpp"
 #include "Basic/CSVformat.hpp"
 #include "Basic/GlobalEnvironment.hpp"
@@ -23,6 +22,7 @@
 #include "Basic/VectorHelper.hpp"
 #include "Basic/VectorNumT.hpp"
 #include "Core/CSV.hpp"
+#include "DataBase/ColID.hpp"
 #include "DataBase/RoleID.hpp"
 #include "Db/DbGrid.hpp"
 #include "Db/DbStringFormat.hpp"
@@ -154,7 +154,7 @@ namespace gstlrn
     _defineDefaultNames(shift, names);
 
     // Locators: Try to guess them from the Names
-    _defineDefaultLocatorsByNames(shift, names);
+    _defineDefaultLocators(shift, names);
 
     return 0;
   }
@@ -212,9 +212,7 @@ namespace gstlrn
     if (flagAddSampleRank) _createRank(0);
     _loadData(tab, names, VectorString(), ELoadBy::COLUMN, shift);
 
-    Id jcol = 0;
-    if (flagAddSampleRank) jcol++;
-    setLocatorsByUIDRange(ndim, jcol, ELoc::X);
+    setLocators(names, ELoc::X);
 
     return 0;
   }
@@ -245,7 +243,8 @@ namespace gstlrn
 
     Id jcol = 0;
     if (flagAddSampleRank) jcol++;
-    setLocatorsByUIDRange(ndim, jcol, ELoc::X);
+    for (Id idim = 0; idim < ndim; idim++)
+      setLocator(jcol + idim, ELoc::X, idim);
 
     return 0;
   }
@@ -256,15 +255,6 @@ namespace gstlrn
   bool Db::isDimensionIndexValid(Id idim) const
   {
     return checkArg("Space Dimension", idim, getNDim());
-  }
-
-  /**
-   * Check if the argument 'iuid' is a valid Unique Column Identifier Index
-   */
-  bool Db::isUIDValid(Id iuid) const
-  {
-    Id icol = _data.getColumnIndex(_data.fromUID(iuid));
-    return icol >= 0;
   }
 
   /**
@@ -362,14 +352,12 @@ namespace gstlrn
     const ELoc& locatorType,
     Id locatorIndex) const
   {
-    VectorInt iuids = _ids(name, true);
-    if (iuids.empty()) return false;
-    auto icol = getColumnIndex(fromUID(iuids[0]));
-    if (icol < 0) return false;
+    ColID colid = resolveColID(name);
+    if (colid.empty()) return false;
     ELoc ret_locatorType;
     Id ret_locatorIndex;
     Id ret_mult;
-    getLocator(icol, &ret_locatorType, &ret_locatorIndex, &ret_mult);
+    getLocator(colid, &ret_locatorType, &ret_locatorIndex, &ret_mult);
     if (ret_locatorType != locatorType) return false;
     if (locatorIndex >= 0 && ret_locatorIndex != locatorIndex) return false;
     return true;
@@ -389,7 +377,7 @@ namespace gstlrn
         (void)getLocator(icol, &type, &item, &mult);
         if (type != locatorType) continue;
       }
-      String string = _getLocatorNameByColIdx(icol);
+      String string = _getLocatorName(icol);
       retval.push_back(string);
     }
     return retval;
@@ -403,37 +391,6 @@ namespace gstlrn
   VectorString Db::expandNameList(const String& names) const
   {
     return expandList(_data.getNames(), names);
-  }
-
-  VectorInt Db::_ids(const String& name, bool flagOne, bool verbose) const
-  {
-    VectorString exp_names = expandNameList(name);
-    VectorInt iuids = _getUIDsBasic(exp_names);
-    if (!_isCountValid(iuids, flagOne, verbose)) return VectorInt();
-    return iuids;
-  }
-
-  VectorInt
-    Db::_ids(const VectorString& names, bool flagOne, bool verbose) const
-  {
-    VectorString exp_names = expandNameList(names);
-    VectorInt iuids = _getUIDsBasic(exp_names);
-    if (!_isCountValid(iuids, flagOne, verbose)) return VectorInt();
-    return iuids;
-  }
-
-  VectorInt Db::_ids(const ELoc& locatorType, bool flagOne, bool verbose) const
-  {
-    VectorString exp_names = getNames(toERole(locatorType));
-    VectorInt iuids = _getUIDsBasic(exp_names);
-    if (!_isCountValid(iuids, flagOne, verbose)) return VectorInt();
-    return iuids;
-  }
-
-  VectorInt Db::_ids(const VectorInt& iuids, bool flagOne, bool verbose) const
-  {
-    if (!_isCountValid(iuids, flagOne, verbose)) return VectorInt();
-    return iuids;
   }
 
   /**
@@ -475,18 +432,18 @@ namespace gstlrn
 
   /**
    * Set the values of a series of samples
+   * @param colid Column Reference
    * @param iechs List of sample indices
-   * @param iuid Index of the UID
    * @param values List of values to be written
    * @remarks: for efficiency purpose, no check is performed on the sample ranks
    */
-  void
-    Db::setArrayVec(const VectorInt& iechs, Id iuid, const VectorDouble& values)
+  void Db::setArrayVec(
+    const ColID& colid,
+    const VectorInt& iechs,
+    const VectorDouble& values)
   {
-    auto icol = getColumnIndex(fromUID(iuid));
-    if (!isColIdxValid(icol)) return;
     for (Id i = 0, n = static_cast<Id>(iechs.size()); i < n; i++)
-      _data.setValue(icol, iechs[i], values[i]);
+      _data.setValue(colid, iechs[i], values[i]);
   }
 
   /**
@@ -527,13 +484,13 @@ namespace gstlrn
     _data.setValue(std::move(colid_copy), iech, newval);
   }
 
-  Id Db::getSumNVersions(const VectorInt& iuids) const
+  Id Db::getSumNVersions(const MultID& multID) const
   {
-    Id niuid = static_cast<Id>(iuids.size());
+    auto colids = resolveMultID(multID);
     auto ncol = 0;
-    for (Id iuid = 0; iuid < niuid; iuid++)
+    for (Id i = 0, n = static_cast<Id>(colids.size()); i < n; i++)
     {
-      auto nversion = getNVersions(fromUID(iuids[iuid]));
+      auto nversion = getNVersions(colids[i]);
       ncol += nversion;
     }
     return ncol;
@@ -547,62 +504,40 @@ namespace gstlrn
 
   /**
    * Get the values of a series of samples
+   * @param colid Index of the column
    * @param iechs List of sample indices
-   * @param iuid Index of the UID
    * @param values List of values to be written
    * @remarks: for efficiency purpose, no check is performed on the sample ranks
    */
-  void
-    Db::getArrayVec(const VectorInt& iechs, Id iuid, VectorDouble& values) const
+  void Db::getArrayVec(
+    const ColID& colid,
+    const VectorInt& iechs,
+    VectorDouble& values) const
   {
-    auto icol = getColumnIndex(fromUID(iuid));
-    if (!isColIdxValid(icol)) return;
     for (Id i = 0, n = static_cast<Id>(iechs.size()); i < n; i++)
-    {
-      values[i] = *_data.getValue<double>(icol, iechs[i]);
-    }
-  }
-
-  VectorDouble Db::getArrayVecByUID(Id iuid, bool useSel) const
-  {
-    auto nech = getNSample();
-    VectorDouble sel, tab;
-    if (!isUIDValid(iuid)) return tab;
-
-    tab.resize(nech);
-    if (useSel) sel = getSelections();
-
-    Id ecr = 0;
-    for (Id iech = 0; iech < nech; iech++)
-    {
-      if (useSel && !sel.empty() && isZero(sel[iech])) continue;
-      tab[ecr] = getValue(iuid, iech);
-      ecr++;
-    }
-    tab.resize(ecr);
-    return tab;
+      values[i] = *_data.getValue<double>(colid, iechs[i]);
   }
 
   void Db::getArrayBySampleInPlace(VectorDouble& vals, Id iech) const
   {
-    VectorInt uids = getUIDsDefined();
-    vals.resize(uids.size());
-    for (Id iuid = 0; iuid < static_cast<Id>(uids.size()); iuid++)
-      vals[iuid] = getValue(fromUID(uids[iuid]), iech);
+    auto colids = getAllColIDs();
+    vals.resize(colids.size());
+    for (Id i = 0, n = static_cast<Id>(colids.size()); i < n; i++)
+      vals[i] = getValue(colids[i], iech);
   }
 
   void Db::setArrayBySample(Id iech, const VectorDouble& vec)
   {
-    VectorInt uids = getUIDsDefined();
-    if (static_cast<Id>(uids.size()) != static_cast<Id>(vec.size()))
+    auto colids = getAllColIDs();
+    if (static_cast<Id>(colids.size()) != static_cast<Id>(vec.size()))
     {
       messerr(
         "Dimension of 'vec'(%d) does not match number of columns(%)",
-        static_cast<Id>(vec.size()), static_cast<Id>(uids.size()));
+        static_cast<Id>(vec.size()), static_cast<Id>(colids.size()));
       return;
     }
-    for (Id iuid = 0; iuid < static_cast<Id>(uids.size()); iuid++)
-      setValue(fromUID(uids[iuid]), iech, vec[iuid]);
+    for (Id i = 0, n = static_cast<Id>(colids.size()); i < n; i++)
+      setValue(colids[i], iech, vec[i]);
   }
 
   VectorDouble Db::getSampleCoordinates(Id iech) const
@@ -1061,7 +996,7 @@ namespace gstlrn
     Id locatorIndex,
     bool cleanSameLocator)
   {
-    auto colids = _data.getColumnIndices(multid);
+    auto colids = _data.resolveMultID(multid);
     auto ncol = static_cast<Id>(colids.size());
 
     if (cleanSameLocator) clearLocators(locatorType);
@@ -1074,11 +1009,11 @@ namespace gstlrn
 
   void Db::clearLocator(const String& name)
   {
-    VectorInt iuids = _ids(name, false);
-    if (iuids.empty()) return;
+    auto colids = _data.resolveMultID(name);
+    if (colids.empty()) return;
 
-    for (Id i = 0; i < static_cast<Id>(iuids.size()); i++)
-      setLocator(fromUID(iuids[i]), ELoc::UNDEFINED, -1);
+    for (Id i = 0, n = static_cast<Id>(colids.size()); i < n; i++)
+      setLocator(colids[i], ELoc::UNDEFINED, -1);
   }
 
   /**
@@ -1107,36 +1042,13 @@ namespace gstlrn
     _data.setRoleID(std::move(colid_copy), RoleID(role, locatorIndex));
   }
 
-  String Db::_getLocatorNameByColIdx(Id icol) const
+  String Db::_getLocatorName(const ColID& colid) const
   {
     ELoc locatorType;
     Id locatorIndex;
     Id mult;
-    (void)getLocator(icol, &locatorType, &locatorIndex, &mult);
+    (void)getLocator(colid, &locatorType, &locatorIndex, &mult);
     return getLocatorName(locatorType, locatorIndex);
-  }
-
-  /**
-   * Set the Locators for a set of variables identified by their UID
-   * @param number        Number of variables to be set
-   * @param iuid          Index of the first UID
-   * @param locatorType   Type of the Locator
-   * @param locatorIndex  Index of the first Locator
-   * @param cleanSameLocator When TRUE, clean variables with same locator beforehand
-   */
-  void Db::setLocatorsByUIDRange(
-    Id number,
-    Id iuid,
-    const ELoc& locatorType,
-    Id locatorIndex,
-    bool cleanSameLocator)
-  {
-    if (cleanSameLocator) clearLocators(locatorType);
-
-    if (locatorIndex < 0) locatorIndex = _getNextLocator(locatorType);
-
-    for (Id i = 0; i < number; i++)
-      setLocator(fromUID(iuid + i), locatorType, locatorIndex + i);
   }
 
   VectorDouble Db::_expandUseSel(
@@ -1576,7 +1488,7 @@ namespace gstlrn
   void
     Db::setColumns(const MultID& multid, const VectorDouble& tabs, bool useSel)
   {
-    auto colids = _data.getColumnIndices(multid);
+    auto colids = _data.resolveMultID(multid);
     Id ncol = static_cast<Id>(colids.size());
     if (ncol <= 0) return;
 
@@ -1600,28 +1512,17 @@ namespace gstlrn
     }
   }
 
-  /**
-   * @brief Duplicate a column from the input variable specified by 'iuid_in'
-   * and a possible version index 'versionIn'
-   * to the output variable specified by 'iuid_out' and a possible version index 'versionOut'.
-   *
-   * @param iuid_in
-   * @param iuid_out
-   * @param versionIn
-   * @param versionOut
-   */
-  void Db::duplicateColumnByUID(
-    Id iuid_in,
-    Id iuid_out,
-    Id versionIn,
-    Id versionOut)
+  void Db::copyColumn(const ColID& colidIn, const ColID& colidOut)
   {
-    if (!isUIDValid(iuid_in)) return;
-    if (!isUIDValid(iuid_out)) return;
-    auto colidIn = ColID(fromUID(iuid_in, versionIn));
-    auto colidOut = ColID(fromUID(iuid_out, versionOut));
-    for (Id iech = 0; iech < getNSample(); iech++)
-      setValue(colidOut, iech, getValue(colidIn, iech));
+    const Id nech = getNSample();
+    if (nech <= 0) return;
+
+    for (Id iech = 0; iech < nech; iech++)
+    {
+      const std::optional<double> val =
+        _data.getValue<double>(ColID(colidIn), iech);
+      _data.setValue<double>(ColID(colidOut), iech, val ? *val : TEST);
+    }
   }
 
   void Db::extractAllVersions(
@@ -1657,14 +1558,13 @@ namespace gstlrn
     Id locatorIndex,
     bool cleanSameLocator)
   {
-    auto colid_in = getColID(nameIn);
+    auto colid_in = resolveColID(nameIn);
     if (colid_in.empty()) return;
     auto colid_out = addOneColumn(nameOut);
     if (colid_out.empty()) return;
 
     if (cleanSameLocator) clearLocators(locatorType);
-    duplicateColumnByUID(colid_in.getUID(), colid_out.getUID(), versionIn);
-
+    copyColumn(colid_in.setVersion(versionIn), colid_out);
     setLocator(colid_out, locatorType, locatorIndex);
   }
 
@@ -1677,7 +1577,7 @@ namespace gstlrn
 
   void Db::deleteColumns(const MultID& multid)
   {
-    auto colids = _data.getColumnIndices(multid);
+    auto colids = _data.resolveMultID(multid);
     auto ncol = static_cast<Id>(colids.size());
 
     // Columns MUST be deleted in reverse order:
@@ -1689,10 +1589,10 @@ namespace gstlrn
     }
   }
 
-  void Db::deleteColumnsByUIDRange(Id i_del, Id n_del)
+  VectorDouble Db::getAllColumns(bool useSel, bool flagCompress) const
   {
-    if (i_del <= 0) return;
-    for (Id i = n_del - 1; i >= 0; i--) deleteColumn(_data.fromUID(i_del + i));
+    auto colids = getAllColIDs();
+    return getColumns(colids, useSel, flagCompress);
   }
 
   /**
@@ -2214,9 +2114,9 @@ namespace gstlrn
    */
   double Db::getMinimum(const String& name, bool useSel) const
   {
-    VectorInt iuids = _ids(name, true);
-    if (iuids.empty()) return TEST;
-    VectorDouble tab = getColumn(fromUID(iuids[0]), useSel);
+    auto colid = resolveColID(name);
+    if (colid.empty()) return TEST;
+    VectorDouble tab = getColumn(colid, useSel);
     return tab.minimum();
   }
 
@@ -2225,9 +2125,9 @@ namespace gstlrn
    */
   double Db::getMaximum(const String& name, bool useSel) const
   {
-    VectorInt iuids = _ids(name, true);
-    if (iuids.empty()) return TEST;
-    VectorDouble tab = getColumn(fromUID(iuids[0]), useSel);
+    auto colid = resolveColID(name);
+    if (colid.empty()) return TEST;
+    VectorDouble tab = getColumn(colid, useSel);
     return tab.maximum();
   }
 
@@ -2247,9 +2147,9 @@ namespace gstlrn
    */
   double Db::getMean(const String& name, bool useSel) const
   {
-    VectorInt iuids = _ids(name, true);
-    if (iuids.empty()) return TEST;
-    VectorDouble tab = getColumn(fromUID(iuids[0]), useSel);
+    auto colid = resolveColID(name);
+    if (colid.empty()) return TEST;
+    VectorDouble tab = getColumn(colid, useSel);
     return tab.mean();
   }
 
@@ -2258,9 +2158,9 @@ namespace gstlrn
    */
   double Db::getVariance(const String& name, bool useSel) const
   {
-    VectorInt iuids = _ids(name, true);
-    if (iuids.empty()) return TEST;
-    VectorDouble tab = getColumn(fromUID(iuids[0]), useSel);
+    auto colid = resolveColID(name);
+    if (colid.empty()) return TEST;
+    VectorDouble tab = getColumn(colid, useSel);
     return tab.variance();
   }
 
@@ -2269,9 +2169,9 @@ namespace gstlrn
    */
   double Db::getStdv(const String& name, bool useSel) const
   {
-    VectorInt iuids = _ids(name, true);
-    if (iuids.empty()) return TEST;
-    VectorDouble tab = getColumn(fromUID(iuids[0]), useSel);
+    auto colid = resolveColID(name);
+    if (colid.empty()) return TEST;
+    VectorDouble tab = getColumn(colid, useSel);
     return tab.stdv();
   }
 
@@ -2282,13 +2182,12 @@ namespace gstlrn
     Db::getCorrelation(const String& name1, const String& name2, bool useSel)
       const
   {
-    VectorInt iuids;
-    iuids = _ids(name1, true);
-    if (iuids.empty()) return TEST;
-    VectorDouble tab1 = getColumn(fromUID(iuids[0]), useSel);
-    iuids = _ids(name2, true);
-    if (iuids.empty()) return TEST;
-    VectorDouble tab2 = getColumn(fromUID(iuids[0]), useSel);
+    auto colid1 = resolveColID(name1);
+    if (colid1.empty()) return TEST;
+    auto colid2 = resolveColID(name2);
+    if (colid2.empty()) return TEST;
+    VectorDouble tab1 = getColumn(colid1, useSel);
+    VectorDouble tab2 = getColumn(colid2, useSel);
     return tab1.correlation(tab2);
   }
 
@@ -2481,13 +2380,14 @@ namespace gstlrn
         }
         else
         {
+          auto colid_dom = resolveColID(ERole::DOM);
           for (Id iech = 0; iech < nech; iech++)
           {
-            value = getValue(ERole::DOM, iech);
+            value = getValue(colid_dom, iech);
             if (GlobalEnvironment::getEnv()->matchDomainReference(value))
-              _data.setValue(std::move(colid), iech, value);
+              _data.setValue(std::move(colid_dom), iech, value);
             else
-              _data.setValue(std::move(colid), iech, TEST);
+              _data.setValue(std::move(colid_dom), iech, TEST);
           }
         }
       }
@@ -2521,7 +2421,7 @@ namespace gstlrn
   {
     VectorDouble vec;
 
-    auto colids = _data.getColumnIndices(multid);
+    auto colids = _data.resolveMultID(multid);
     if (colids.empty()) return vec;
     auto ncol = static_cast<Id>(colids.size());
     if (ncol <= 0) return vec;
@@ -2561,7 +2461,7 @@ namespace gstlrn
   {
     VectorDouble vec;
 
-    auto colids = _data.getColumnIndices(multid);
+    auto colids = _data.resolveMultID(multid);
     if (colids.empty()) return;
     auto ncol = static_cast<Id>(colids.size());
     auto nech = static_cast<Id>(iechs.size());
@@ -2798,10 +2698,11 @@ namespace gstlrn
     if (!hasLocator(ELoc::G)) return VectorDouble();
     VectorDouble tab;
 
+    auto colid = resolveColID(RoleID(ERole::G, item));
     for (Id iech = 0; iech < getNSample(); iech++)
     {
       if (useSel && !isActive(iech)) continue;
-      tab.push_back(getValue(RoleID(ERole::G, item), iech));
+      tab.push_back(getValue(colid, iech));
     }
     return tab;
   }
@@ -2811,10 +2712,11 @@ namespace gstlrn
     if (!hasLocator(ELoc::TGT)) return VectorDouble();
     VectorDouble tab;
 
+    auto colid = resolveColID(RoleID(ERole::TGT, item));
     for (Id iech = 0; iech < getNSample(); iech++)
     {
       if (useSel && !isActive(iech)) continue;
-      tab.push_back(getValue(RoleID(ERole::TGT, item), iech));
+      tab.push_back(getValue(colid, iech));
     }
     return tab;
   }
@@ -2850,9 +2752,10 @@ namespace gstlrn
     /* Case when a selection is present */
 
     Id count = 0;
+    auto colid = resolveColID(ERole::SEL);
     for (Id iech = 0; iech < getNSample(); iech++)
     {
-      if (!isZero(getValue(ERole::SEL, iech))) count++;
+      if (!isZero(getValue(colid, iech))) count++;
     }
     return count;
   }
@@ -2910,9 +2813,10 @@ namespace gstlrn
     Id nech = getNSample(true);
     VectorInt vec(nech);
     Id count = 0;
+    auto colid = resolveColID(ERole::SEL);
     for (Id iech = 0; iech < nechtot; iech++)
     {
-      if (isZero(getValue(ERole::SEL, iech))) continue;
+      if (isZero(getValue(colid, iech))) continue;
       vec[count++] = iech;
     }
     return vec;
@@ -2929,10 +2833,11 @@ namespace gstlrn
 
     // When a selection is defined
     VectorInt vec(nechtot);
+    auto colid = resolveColID(ERole::SEL);
     Id count = 0;
     for (Id iech = 0; iech < nechtot; iech++)
     {
-      if (isZero(getValue(ERole::SEL, iech)))
+      if (isZero(getValue(colid, iech)))
         vec[iech] = ITEST;
       else
         vec[iech] = count++;
@@ -2953,9 +2858,10 @@ namespace gstlrn
 
     Id count = 0;
     Id nech = getNSamples();
+    auto colid = resolveColID(ERole::SEL);
     for (Id iech = 0; iech < nech; iech++)
     {
-      if (!isZero(getValue(ERole::SEL, iech))) count++;
+      if (!isZero(getValue(colid, iech))) count++;
     }
     return count;
   }
@@ -3008,9 +2914,10 @@ namespace gstlrn
     /* Load all the codes */
 
     Id number = 0;
+    auto colid = resolveColID(ERole::C);
     for (Id iech = 0; iech < nech; iech++)
     {
-      if (isActive(iech)) work[number++] = getValue(ERole::C, iech);
+      if (isActive(iech)) work[number++] = getValue(colid, iech);
     }
 
     /* Get the Unique occurrence */
@@ -3052,9 +2959,25 @@ namespace gstlrn
     return ColID(roleid, isimu);
   }
 
-  ColID Db::getColID(const ColID& colid) const
+  ColID Db::resolveColID(const ColID& colid) const
   {
-    return _data.getColID(colid);
+    return _data.resolveColID(colid);
+  }
+
+  ColIDs Db::resolveMultID(const MultID& multid) const
+  {
+    return _data.resolveMultID(multid);
+  }
+
+  ColIDs Db::getAllColIDs() const
+  {
+    ColIDs colids;
+    for (Id icol = 0, ncol = getNColumn(); icol < ncol; icol++)
+    {
+      auto colid = resolveColID(icol);
+      colids.push_back(colid);
+    }
+    return colids;
   }
 
   bool Db::isActive(Id iech) const
@@ -3089,23 +3012,12 @@ namespace gstlrn
   }
 
   /**
-   * Returns the Index of the lastly added UID in the Db
+   * Returns the Column ID of the lastly added UID in the Db
    * @return
    */
-  Id Db::getLastUID() const
+  ColID Db::getLastColumn(Id number) const
   {
-    return getColumnIndex(fromUID(_getNUIDMax() - 1));
-  }
-
-  String Db::getLastName(Id number) const
-  {
-    return _data.getName(getNColumn() - number - 1);
-  }
-
-  Id Db::getLastColumn(Id number) const
-  {
-    if (number > getNColumn()) return -1;
-    return (getNColumn() - number - 1);
+    return _data.findLastColumn(number);
   }
 
   bool Db::hasColumn(const ColID& colid) const
@@ -3128,7 +3040,7 @@ namespace gstlrn
 
   ColIDs Db::getColIDs(const MultID& multid) const
   {
-    return _data.getColumnIndices(multid);
+    return _data.resolveMultID(multid);
   }
 
   /**
@@ -3141,7 +3053,7 @@ namespace gstlrn
    */
   VectorString Db::getNames(const MultID& multid) const
   {
-    auto colids = _data.getColumnIndices(multid);
+    auto colids = _data.resolveMultID(multid);
     VectorString names;
     for (Id i = 0; i < static_cast<Id>(colids.size()); i++)
     {
@@ -3200,7 +3112,7 @@ namespace gstlrn
    */
   void Db::setNames(const MultID& multid, const String& name)
   {
-    auto colids = _data.getColumnIndices(multid);
+    auto colids = _data.resolveMultID(multid);
     auto ncol = static_cast<Id>(colids.size());
     if (ncol <= 0) return;
 
@@ -3271,7 +3183,7 @@ namespace gstlrn
       auto nversion = getNVersions(icol);
       sstr << "Column = " << icol;
       sstr << " - Name = " << getName(icol);
-      sstr << " - Locator = " << _getLocatorNameByColIdx(icol);
+      sstr << " - Locator = " << _getLocatorName(icol);
       if (nversion > 1) sstr << " - Versions = " << nversion;
       sstr << std::endl;
     }
@@ -3280,16 +3192,18 @@ namespace gstlrn
 
   /**
    * Print statistics on the variable
-   * @param cols List of Columns of target variable (all if empty)
+   * @param colidsIn List of Columns of target variable (all if empty)
    * @param mode 1 for basic statistics; 2 for class statistics
    * @param maxNClass Maximum number of printed classes
    * @return
    */
-  String Db::_summaryStats(VectorInt cols, Id mode, Id maxNClass) const
+  String Db::_summaryStats(const ColIDs& colidsIn, Id mode, Id maxNClass) const
   {
     std::stringstream sstr;
 
-    Id ncol = (cols.empty()) ? getNColumn() : static_cast<Id>(cols.size());
+    ColIDs colids = colidsIn;
+    if (colids.empty()) colids = getAllColIDs();
+    Id ncol = static_cast<Id>(colids.size());
     if (ncol <= 0) return sstr.str();
 
     sstr << toStrTitle(1, "Data Base Statistics");
@@ -3301,15 +3215,12 @@ namespace gstlrn
     // Loop on the columns
 
     auto ecr = 0;
-    for (Id jcol = 0; jcol < ncol; jcol++)
+    for (Id icol = 0; icol < ncol; icol++)
     {
-      Id icol = (cols.empty()) ? jcol : cols[jcol];
-      if (!isColIdxValid(icol)) continue;
-
-      auto nversion = getNVersions(icol);
+      auto nversion = getNVersions(colids[icol]);
       for (Id version = 0; version < nversion; version++, ecr++)
       {
-        tab = getColumn({icol, version}, true, true);
+        tab = getColumn(colids[icol].setVersion(version), true, true);
         wgt = getWeights(true);
         StatResults stats = ut_statistics(
           static_cast<Id>(tab.size()), tab.data(), NULL, wgt.data());
@@ -3317,8 +3228,8 @@ namespace gstlrn
         // Note: the Locator is no longer printed here
         // as it does not make sense for multi-version variables
         // where the locator is repeated for each version.
-        sstr << ecr + 1 << " - Name " << getName({icol, version}, true)
-             << std::endl;
+        sstr << ecr + 1 << " - Name "
+             << getName(colids[icol].setVersion(version), true) << std::endl;
         sstr << " Nb of data          = " << toStr(nech) << std::endl;
         sstr << " Nb of active values = " << toStr(stats.nvalid) << std::endl;
         if (stats.nvalid <= 0) continue;
@@ -3366,11 +3277,13 @@ namespace gstlrn
     return sstr.str();
   }
 
-  String Db::_summaryArrays(VectorInt cols, bool useSel) const
+  String Db::_summaryArrays(const ColIDs& colidsIn, bool useSel) const
   {
     std::stringstream sstr;
 
-    Id ncol = (cols.empty()) ? getNColumn() : static_cast<Id>(cols.size());
+    ColIDs colids = colidsIn;
+    if (colids.empty()) colids = getAllColIDs();
+    Id ncol = static_cast<Id>(colids.size());
     if (ncol <= 0) return sstr.str();
 
     sstr << toStrTitle(1, "Data Base Contents");
@@ -3380,17 +3293,15 @@ namespace gstlrn
     VectorDouble tab;
     VectorString colnames;
     auto necr = 0;
-    for (Id jcol = 0; jcol < ncol; jcol++)
+    for (Id icol = 0; icol < ncol; icol++)
     {
-      Id icol = (cols.empty()) ? jcol : cols[jcol];
-      if (!isColIdxValid(icol)) continue;
-
-      auto nversion = getNVersions(icol);
+      auto nversion = getNVersions(colids[icol]);
       for (Id version = 0; version < nversion; version++, necr++)
       {
-        VectorDouble local = getColumn({icol, version}, useSel, true);
+        VectorDouble local =
+          getColumn(colids[icol].setVersion(version), useSel, true);
         tab.insert(tab.end(), local.begin(), local.end());
-        colnames.push_back(getName({icol, version}, true));
+        colnames.push_back(getName(colids[icol].setVersion(version), true));
       }
     }
 
@@ -3411,12 +3322,9 @@ namespace gstlrn
 
     // Possibly convert 'names' into 'cols'
 
-    VectorInt cols = dsf.getCols();
-    if (cols.empty())
-    {
-      VectorInt iuids = _ids(dsf.getNames(), false);
-      if (!iuids.empty()) cols = getColumnIndices(fromUIDs(iuids));
-    }
+    ColIDs colids;
+    colids = resolveMultID(dsf.getCols());
+    if (colids.empty()) colids = resolveMultID(dsf.getNames());
 
     /* Print the Extension */
 
@@ -3425,11 +3333,11 @@ namespace gstlrn
     /* Print the statistics */
 
     if (dsf.matchStats())
-      sstr << _summaryStats(cols, dsf.getMode(), MAX_NCLASS);
+      sstr << _summaryStats(colids, dsf.getMode(), MAX_NCLASS);
 
     /* Print the contents of the Data Base */
 
-    if (dsf.matchArray()) sstr << _summaryArrays(cols, dsf.getUseSel());
+    if (dsf.matchArray()) sstr << _summaryArrays(colids, dsf.getUseSel());
 
     /* Print the list of variables */
 
@@ -3506,10 +3414,10 @@ namespace gstlrn
       Id jvar = jvars[ivar];
       double meanlocal = (!means.empty() && subtractMean) ? means[jvar] : 0.;
       const VectorInt& local = sampleRanks[ivar];
-      for (Id iech = 0, nech = static_cast<Id>(local.size()); iech < nech;
-           iech++)
-        values->push_back(
-          getValue(RoleID(ERole::Z, jvar), local[iech]) - meanlocal);
+      auto colid = resolveColID(RoleID(ERole::Z, jvar));
+      auto nech = static_cast<Id>(local.size());
+      for (Id iech = 0; iech < nech; iech++)
+        values->push_back(getValue(colid, local[iech]) - meanlocal);
     }
   }
 
@@ -3599,12 +3507,13 @@ namespace gstlrn
     ranks.resize(nech);
 
     Id count = 0;
+    auto colid = resolveColID(RoleID(ERole::Z, ivar));
     for (Id iech = 0; iech < nech; iech++)
     {
       if (useSel && !isActive(iech)) continue;
       if (checkVariableContents && ivar >= 0 && ivar < nvar)
       {
-        double value = getValue(RoleID(ERole::Z, ivar), iech);
+        double value = getValue(colid, iech);
         if (FFFF(value) && nvar > 0) continue;
       }
 
@@ -3783,6 +3692,8 @@ namespace gstlrn
     }
 
     // Constitute the resulting vector of selected sample ranks
+    auto colid_Z = resolveColID(RoleID(ERole::Z, ivar));
+    auto colid_V = (useV) ? resolveColID(RoleID(ERole::V, ivar)) : ColID();
     ranks.clear();
     ranks.reserve(nech_init);
     for (Id irel = 0; irel < nech_init; irel++)
@@ -3799,14 +3710,14 @@ namespace gstlrn
       // Check against the existence of a target variable
       if (useZ && ivar >= 0)
       {
-        value = getValue(RoleID(ERole::Z, ivar), iabs);
+        value = getValue(colid_Z, iabs);
         if (FFFF(value)) continue;
       }
 
       // Check against validity of the Variance of Measurement Error variable
       if (useV)
       {
-        value = getValue(RoleID(ERole::V, ivar), iabs);
+        value = getValue(colid_V, iabs);
         if (FFFF(value) || value < 0) continue;
       }
 
@@ -3928,7 +3839,7 @@ namespace gstlrn
   {
     VectorDouble retval;
 
-    auto colids = _data.getColumnIndices(multid);
+    auto colids = _data.resolveMultID(multid);
     Id ncol = static_cast<Id>(colids.size());
     if (ncol <= 0) return retval;
 
@@ -3943,36 +3854,6 @@ namespace gstlrn
         retval.push_back(local[iech] - origin);
     }
     return retval;
-  }
-
-  /**
-   * Returns the contents of a set of columns referred to by their index interval
-   */
-  VectorDouble Db::getColumnsByColIdxInterval(
-    Id icol_beg,
-    Id icol_end,
-    bool useSel,
-    bool flagCompress) const
-  {
-    VectorInt icols;
-    for (Id icol = icol_beg; icol < icol_end; icol++) icols.push_back(icol);
-    return getColumns(icols, useSel, flagCompress);
-  }
-
-  /**
-   * Returns the contents of a set of columns specified by the interval of
-   * their user-identification ranks
-   *
-   */
-  VectorDouble Db::getColumnsByUIDInterval(
-    Id iuid_beg,
-    Id iuid_end,
-    bool useSel,
-    bool flagCompress) const
-  {
-    VectorInt iuids;
-    for (Id iuid = iuid_beg; iuid < iuid_end; iuid++) iuids.push_back(iuid);
-    return getColumns(fromUIDs(iuids), useSel, flagCompress);
   }
 
   VectorDouble
@@ -3996,8 +3877,7 @@ namespace gstlrn
     const VectorInt& rows,
     const VectorDouble& values)
   {
-    auto icol = getUID(name);
-    auto colid = ColID(fromUID(icol));
+    auto colid = resolveColID(name);
     for (Id jjrow = 0; jjrow < static_cast<Id>(rows.size()); jjrow++)
     {
       setValue(colid, rows[jjrow], values[jjrow]);
@@ -4006,10 +3886,9 @@ namespace gstlrn
 
   void Db::_setItem(const String& name, bool useSel, const VectorDouble& values)
   {
-    auto icol = getUID(name);
+    auto colid = resolveColID(name);
     auto nrows = getNSample();
     Id jjrow = 0;
-    auto colid = ColID(fromUID(icol));
     for (Id jrow = 0; jrow < nrows; jrow++)
     {
       if (useSel && !isActive(jrow)) continue;
@@ -4099,28 +3978,6 @@ namespace gstlrn
   }
 
   /**
-   * Returns all the Columns contained in a Db
-   *
-   */
-  VectorDouble Db::getAllColumns(bool useSel, bool flagCompress) const
-  {
-    VectorInt iuids = getUIDsDefined();
-    return getColumns(fromUIDs(iuids), useSel, flagCompress);
-  }
-
-  /**
-   * Setting the contents of all the Columns of a Db
-   *
-   * @param tabs Vector of vectors containing the values to be assigned
-   */
-  void Db::setAllColumns(const VectorVectorDouble& tabs)
-  {
-    VectorInt uids = getUIDsDefined();
-    for (Id i = 0; i < static_cast<Id>(uids.size()); i++)
-      setColumn(fromUID(uids[i]), tabs[i], false);
-  }
-
-  /**
    * Returns the contents of the Columns specified by their names (one
    * variable per column)
    *
@@ -4132,10 +3989,10 @@ namespace gstlrn
   {
     VectorVectorDouble vec;
     if (names.empty()) return vec;
-    VectorInt iuids = _ids(names, false);
+    auto colids = resolveMultID(names);
 
-    for (Id i = 0; i < static_cast<Id>(iuids.size()); i++)
-      vec.push_back(getColumn(fromUID(iuids[i]), useSel, flagCompress));
+    for (Id i = 0, n = static_cast<Id>(colids.size()); i < n; i++)
+      vec.push_back(getColumn(colids[i], useSel, flagCompress));
     return vec;
   }
 
@@ -4148,14 +4005,14 @@ namespace gstlrn
     bool flagCompress) const
   {
     if (names.empty()) return MatrixDense();
-    VectorInt iuids = _ids(names, false);
-    Id nvar = static_cast<Id>(iuids.size());
+    auto colids = resolveMultID(names);
+    Id nvar = static_cast<Id>(colids.size());
     auto nech = getNSample(useSel && flagCompress);
 
     MatrixDense mat(nech, nvar);
     for (Id ivar = 0; ivar < nvar; ivar++)
     {
-      VectorDouble X = getColumn(fromUID(iuids[ivar]), useSel, flagCompress);
+      VectorDouble X = getColumn(colids[ivar], useSel, flagCompress);
       mat.setColumn(ivar, X);
     }
     return mat;
@@ -4203,63 +4060,10 @@ namespace gstlrn
     return _data.getColumnIndex(std::move(colid_copy));
   }
 
-  VectorInt Db::getColumnIndices(const MultID& multid) const
-  {
-    auto colids = _data.getColumnIndices(multid);
-    VectorInt icols;
-    for (Id i = 0; i < static_cast<Id>(colids.size()); i++)
-    {
-      icols.push_back(colids[i].getICol());
-    }
-    return icols;
-  }
-
   Id Db::getUID(const ColID& colid) const
   {
     ColID colid_copy = colid;
     return _data.getUniqueIndex(std::move(colid_copy));
-  }
-
-  /**
-   * This is a BASIC function returning the vector of ranks of the UID
-   * which corresponds to a set of existing names
-   */
-  VectorInt Db::_getUIDsBasic(const VectorString& names) const
-  {
-    if (names.empty()) return VectorInt();
-
-    VectorInt iuids;
-    auto colids = _data.getColIDs(names);
-    for (size_t i = 0; i < colids.size(); i++)
-    {
-      auto icol = colids[i].getICol();
-      if (icol < 0) continue;
-      auto iuid = getUID(icol);
-      if (iuid < 0) continue;
-      iuids.push_back(iuid);
-    }
-    return iuids;
-  }
-
-  VectorInt Db::getUIDs(const MultID& multid) const
-  {
-    auto colids = _data.getColumnIndices(multid);
-    VectorInt iuids;
-    for (Id i = 0; i < static_cast<Id>(colids.size()); i++)
-    {
-      iuids.push_back(_data.getUniqueIndex(colids[i].getICol()));
-    }
-    return iuids;
-  }
-
-  VectorInt Db::getUIDsDefined() const
-  {
-    VectorInt iuids;
-    for (Id icol = 0; icol < getNColumn(); icol++)
-    {
-      iuids.push_back(_data.getUniqueIndex(icol));
-    }
-    return iuids;
   }
 
   void Db::_loadData(
@@ -4318,7 +4122,7 @@ namespace gstlrn
   void Db::_createRank(Id icol)
   {
     auto nech = getNSample();
-    auto colid = ColID(fromUID(icol));
+    auto colid = ColID(icol);
     for (Id iech = 0; iech < nech; iech++) setValue(colid, iech, iech + 1);
 
     _data.setName(icol, "rank");
@@ -4370,7 +4174,12 @@ namespace gstlrn
 
     auto ncol = getNColumn() - shift;
     if (static_cast<Id>(locatorNames.size()) != ncol)
-      my_throw("Error in the dimension of 'locatorNames'");
+    {
+      messerr(
+        "Argument 'locatorNames'(%d) must match the variables in 'tab'(%d)",
+        static_cast<Id>(locatorNames.size()), ncol);
+      messerr("Variables are not set to their default locators");
+    }
 
     ELoc locatorType;
     Id locatorIndex, mult;
@@ -4379,24 +4188,7 @@ namespace gstlrn
       if (locatorIdentify(
             locatorNames[icol], &locatorType, &locatorIndex, &mult)
           == 0)
-        setLocator(fromUID(icol + shift), locatorType, locatorIndex);
-    }
-  }
-
-  void Db::_defineDefaultLocatorsByNames(Id shift, const VectorString& names)
-  {
-    if (names.empty()) return;
-
-    auto ncol = getNColumn() - shift;
-    if (static_cast<Id>(names.size()) != ncol)
-      my_throw("Error in the dimension of 'names'");
-
-    ELoc locatorType;
-    Id locatorIndex, mult;
-    for (Id icol = 0; icol < ncol; icol++)
-    {
-      if (locatorIdentify(names[icol], &locatorType, &locatorIndex, &mult) == 0)
-        setLocator(fromUID(icol + shift), locatorType, locatorIndex);
+        setLocator(icol + shift, locatorType, locatorIndex);
     }
   }
 
@@ -4412,23 +4204,25 @@ namespace gstlrn
     DECLARE_UNUSED(flagIso);
     if (names.empty()) return;
     if (opers.empty()) return;
-
-    VectorInt iuids = getUIDs(names);
     Id noper = static_cast<Id>(opers.size());
 
+    ColIDs colidsIn = resolveMultID(names);
+    if (colidsIn.empty()) return;
+    VectorString nameloc;
+    for (Id i = 0, n = static_cast<Id>(colidsIn.size()); i < n; i++)
+      nameloc.push_back(colidsIn[i].getName());
+
     // Add the variables for PointWise statistics
-    auto colids = addEmptyColumns(VectorString(), 0., 0, noper);
-    if (colids.empty()) return;
+    auto colidsOut = addEmptyColumns(VectorString(), 0., 0, noper);
+    if (colidsOut.empty()) return;
 
-    VectorString nameloc = getNames(fromUIDs(iuids));
-    dbStatisticsVariables(
-      this, nameloc, opers, getUIDFromColIDs(colids), proba, vmin, vmax);
+    dbStatisticsVariables(this, nameloc, opers, colidsOut, proba, vmin, vmax);
 
-    namconv.setMultiColumns(this, colids);
+    namconv.setMultiColumns(this, colidsOut);
     for (Id i = 0; i < noper; i++)
     {
       const EStatOption& oper = opers[i];
-      namconv.setMultiColumns(this, {colids[i]}, String{oper.getKey()});
+      namconv.setMultiColumns(this, {colidsOut[i]}, String{oper.getKey()});
     }
   }
 
@@ -4711,8 +4505,8 @@ namespace gstlrn
     for (Id icol = 0; icol < ncol; ++icol)
     {
       const auto idx = static_cast<size_t>(icol);
-      setName(fromUID(icol), names[idx]);
-      setLocator(fromUID(icol), tabloc[idx], tabnum[idx]);
+      setName(icol, names[idx]);
+      setLocator(icol, tabloc[idx], tabnum[idx]);
     }
 
     return true;
@@ -4734,7 +4528,7 @@ namespace gstlrn
     {
       for (Id iech = 0; iech < getNSample(); iech++)
         setValue(jcol, iech, iech + 1);
-      setName(fromUID(jcol), "rank");
+      setName(jcol, "rank");
       jcol++;
     }
 
@@ -4758,28 +4552,6 @@ namespace gstlrn
     }
   }
 
-  bool
-    Db::_isCountValid(const VectorInt& iuids, bool flagOne, bool verbose) const
-  {
-    if (iuids.empty() && flagOne)
-    {
-      if (verbose) messerr("No variable name corresponding to your criterion");
-      return false;
-    }
-    if (iuids.size() > 1 && flagOne)
-    {
-      if (verbose)
-      {
-        messerr("You wanted to designate a SINGLE variable.");
-        messerr("There are several variables matching your criterion:");
-        for (size_t i = 0; i < iuids.size(); i++)
-          messerr("- %s", getName(fromUID(iuids[i])).c_str());
-      }
-      return false;
-    }
-    return true;
-  }
-
   /**
    * Returns the Number of different facies (labelling starts at 1)
    * The facies variable must be locatorized as ELoc::Z and be unique
@@ -4799,10 +4571,11 @@ namespace gstlrn
     // Find the number of Facies (labelled starting from 1)
 
     Id nfac = 0;
+    auto colid = resolveColID(RoleID(ERole::Z, 0));
     for (Id iech = 0; iech < nech; iech++)
     {
       if (!isActiveAndDefined(iech, 0)) continue;
-      Id ifac = static_cast<Id>(getValue(RoleID(ERole::Z, 0), iech));
+      Id ifac = static_cast<Id>(getValue(colid, iech));
       if (ifac <= 0) continue;
       if (ifac > nfac) nfac = ifac;
     }
@@ -4827,11 +4600,11 @@ namespace gstlrn
     // Find the number of Occurrences
 
     Id noccurence = 0;
+    auto colid = resolveColID(RoleID(toERole(locatorType), 0));
     for (Id iech = 0; iech < nech; iech++)
     {
       if (!isActive(iech)) continue;
-      Id ioccurence =
-        static_cast<Id>(getValue(RoleID(toERole(locatorType), 0), iech));
+      Id ioccurence = static_cast<Id>(getValue(colid, iech));
       if (ioccurence > noccurence) noccurence = ioccurence;
     }
     return noccurence;
@@ -5008,7 +4781,7 @@ namespace gstlrn
     Id mult;
     for (Id icol = 0, ncol = static_cast<Id>(names.size()); icol < ncol; icol++)
     {
-      setName(fromUID(icol + shift), names[icol]);
+      setName(icol + shift, names[icol]);
       if (dbin->getLocator(names[icol], &locatorType, &locatorIndex, &mult))
         setLocator(names[icol], locatorType, locatorIndex);
     }
@@ -5792,36 +5565,6 @@ namespace gstlrn
     return table;
   }
 
-  void Db::copyByUID(Id iuidIn, Id iuidOut, Id versionIn, Id versionOut)
-  {
-    auto icolIn = getColumnIndex(fromUID(iuidIn));
-    auto icolOut = getColumnIndex(fromUID(iuidOut));
-    copyByCol(icolIn, icolOut, versionIn, versionOut);
-  }
-
-  void Db::copyByCol(Id icolIn, Id icolOut, Id versionIn, Id versionOut)
-  {
-    if (!isColIdxValid(icolIn)) return;
-    if (!isColIdxValid(icolOut)) return;
-
-    auto colIDOut = ColID(icolOut, versionOut);
-    for (Id iech = 0, nech = getNSample(); iech < nech; iech++)
-      _data.setValue(
-        std::move(colIDOut), iech,
-        *_data.getValue<double>({icolIn, versionIn}, iech));
-  }
-
-  void Db::copyByName(
-    const String& nameIn,
-    const String& nameOut,
-    Id versionIn,
-    Id versionOut)
-  {
-    auto icolIn = getColumnIndex(nameIn);
-    auto icolOut = getColumnIndex(nameOut);
-    copyByCol(icolIn, icolOut, versionIn, versionOut);
-  }
-
   void Db::dumpGeometry(Id iech, Id jech) const
   {
     auto ndim = getNDim();
@@ -5950,7 +5693,7 @@ namespace gstlrn
       auto nversion = getNVersions(icol);
       for (Id version = 0; version < nversion; version++, ecr++)
       {
-        auto colid = ColID(namesLoc[icol], version);
+        auto colid = resolveColID(namesLoc[icol]).setVersion(version);
         table.setColumnName(ecr, getName(colid, true));
         VectorDouble tabloc = getColumn(colid, true, useSel);
         table.setColumn(ecr, tabloc);

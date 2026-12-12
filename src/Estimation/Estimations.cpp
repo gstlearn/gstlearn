@@ -591,7 +591,7 @@ namespace gstlrn
     krige.setKrigopt(krigopt);
     krige.setNamingConvention(namconv);
 
-    krige.setIuidFactors(dbin->getUIDs(ERole::Z));
+    krige.setColIDsFactors(dbin->resolveMultID(ERole::Z));
 
     Id error = (krige.run()) ? 0 : 1;
     return error;

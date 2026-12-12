@@ -88,7 +88,7 @@ namespace gstlrn
   }
 #endif
 
-  void ColID::free()
+  void ColID::clear()
   {
     _icol = -1;
     _name.clear();

@@ -44,22 +44,41 @@ namespace gstlrn
     void _dim_2_to_1(DbGrid* db);
     Id _kriging_define();
     void _neigh_simfine(Id type, Id rank, Id idx, Id idy, Id idz);
-    void _merge_data(DbGrid* db1, Id iatt1, DbGrid* db2, Id iatt2);
+    void _merge_data(
+      DbGrid* db1,
+      const ColID& colid1,
+      DbGrid* db2,
+      const ColID& colid2);
     double _read(
       DbGrid* db,
-      Id iatt,
+      const ColID& colid,
       Id ix0,
       Id iy0,
       Id iz0,
       Id idx,
       Id idy,
       Id idz);
-    static void
-      _write(DbGrid* db, Id iatt, Id ix0, Id iy0, Id iz0, double value);
-    void _truncate_result(DbGrid* db2, Id iatt2, DbGrid* db1, Id iatt1);
+    static void _write(
+      DbGrid* db,
+      const ColID& colid,
+      Id ix0,
+      Id iy0,
+      Id iz0,
+      double value);
+    void _truncate_result(
+      DbGrid* db2,
+      const ColID& colid2,
+      DbGrid* db1,
+      const ColID& colid1);
     Id _kriging_solve(Id type, Id rank, Id nb, bool verbose = false);
-    void _simulate_nodes(DbGrid* db, Id iatt);
-    void _simulate_target(DbGrid* db, Id type, Id iatt, Id ix0, Id iy0, Id iz0);
+    void _simulate_nodes(DbGrid* db, const ColID& colid);
+    void _simulate_target(
+      DbGrid* db,
+      Id type,
+      const ColID& colid,
+      Id ix0,
+      Id iy0,
+      Id iz0);
     Id _simulateCalculate();
 
   private:

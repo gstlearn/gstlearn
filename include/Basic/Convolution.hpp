@@ -13,6 +13,7 @@
 #include "gstlearn_export.hpp"
 
 #include "Basic/VectorNumT.hpp"
+#include "DataBase/ColID.hpp"
 
 namespace gstlrn
 {
@@ -28,13 +29,13 @@ namespace gstlrn
     virtual ~Convolution();
 
     Id ConvolveSparse(
-      Id iatt,
+      const ColIDs& colids,
       const VectorVectorInt& ranks,
       const MatrixDense& wgt,
       const VectorDouble& means = VectorDouble(),
       Id optionVerbose = 0);
     Id ConvolveFFT(
-      Id iatt,
+      const ColIDs& colids,
       Id nvar,
       const DbGrid* marpat,
       const VectorDouble& means = VectorDouble());

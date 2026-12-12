@@ -171,8 +171,8 @@ namespace gstlrn
     Id _nfeq;
 
     /// Working arrays
-    VectorInt _dbinUidToBeDeleted;
-    VectorInt _dboutUidToBeDeleted;
+    ColIDs _dbinColIDsToBeDeleted;
+    ColIDs _dboutColIDsToBeDeleted;
 
     /// Some local flags defined in order to speed up the process
     bool _flagVerr;

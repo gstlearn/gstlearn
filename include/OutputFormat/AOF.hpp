@@ -10,9 +10,8 @@
 /******************************************************************************/
 #pragma once
 
+#include "DataBase/ColID.hpp"
 #include "gstlearn_export.hpp"
-
-#include "Basic/VectorNumT.hpp"
 #include <cstdio>
 
 namespace gstlrn
@@ -49,10 +48,9 @@ namespace gstlrn
     bool isValidForNDim() const;
     bool isValidForRotation() const;
 
-    void setCols(const VectorInt& cols) { _cols = cols; }
+    void setColIDs(const ColIDs& colids) { _colids = colids; }
 
-    void setCols(Id ncol, const Id* icols);
-    void setCol(Id icol);
+    void setColID(const ColID& colid);
 
     const String& getFilename() const { return _filename; }
 
@@ -65,26 +63,26 @@ namespace gstlrn
     String _filename;
     const Db* _db;
     const DbGrid* _dbgrid;
-    VectorInt _cols;
+    ColIDs _colids;
     FILE* _file;
   };
 
   GSTLEARN_EXPORT DbGrid*
     db_grid_read_f2g(const char* filename, Id verbose = 0);
   GSTLEARN_EXPORT Id
-    db_grid_write_zycor(const char* filename, DbGrid* db, Id icol);
+    db_grid_write_zycor(const char* filename, DbGrid* db, const ColID& colid);
   GSTLEARN_EXPORT DbGrid*
     db_grid_read_zycor(const char* filename, Id verbose = 0);
   GSTLEARN_EXPORT Id
-    db_grid_write_arcgis(const char* filename, DbGrid* db, Id icol);
+    db_grid_write_arcgis(const char* filename, DbGrid* db, const ColID& colid);
   GSTLEARN_EXPORT Id
-    db_grid_write_XYZ(const char* filename, DbGrid* db, Id icol);
+    db_grid_write_XYZ(const char* filename, DbGrid* db, const ColID& colid);
   GSTLEARN_EXPORT Id
-    db_write_vtk(const char* filename, DbGrid* db, const VectorInt& cols);
+    db_write_vtk(const char* filename, DbGrid* db, const ColIDs& colids);
   GSTLEARN_EXPORT Id db_grid_write_bmp(
     const char* filename,
     DbGrid* db,
-    Id icol,
+    const ColID& colid,
     Id nsamplex = 1,
     Id nsampley = 1,
     Id nmult = 1,
@@ -113,15 +111,15 @@ namespace gstlrn
   GSTLEARN_EXPORT Id db_grid_write_irap(
     const char* filename,
     DbGrid* db,
-    Id icol,
+    const ColID& colid,
     Id nsamplex = 1,
     Id nsampley = 1);
   GSTLEARN_EXPORT Id
-    db_grid_write_ifpen(const char* filename, DbGrid* db, Id ncol, Id* icols);
+    db_grid_write_ifpen(const char* filename, DbGrid* db, const ColIDs& colids);
   GSTLEARN_EXPORT DbGrid*
     db_grid_read_ifpen(const char* filename, Id verbose = 0);
   GSTLEARN_EXPORT Id
-    db_grid_write_eclipse(const char* filename, DbGrid* db, Id icol);
+    db_grid_write_eclipse(const char* filename, DbGrid* db, const ColID& colid);
   GSTLEARN_EXPORT Db* db_well_read_las(
     const char* filename,
     double xwell,

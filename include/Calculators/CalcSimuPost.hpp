@@ -98,7 +98,7 @@ namespace gstlrn
     void _statisticsFunction(
       const VectorVectorDouble& Y_p,
       VectorDouble& tabout) const;
-    void _printIndices(const VectorVectorInt& indices) const;
+    void _printIndices(const VectorVectorInt& indices, Id iter = 0) const;
     Id _defineVaroutNumber();
     void _writeOut(Id iech, const VectorDouble& tabout) const;
     void _environPrint() const;
@@ -116,12 +116,11 @@ namespace gstlrn
     VectorString _names;
 
     Id _iechout;
-    Id _iter;
     ColIDs _colidsOut;
     Id _niter;
     Id _nvarOut;
     VectorInt _nfact;
-    VectorVectorInt _iuids;
+    std::vector<ColIDs> _vecColIDs;
   };
 
   GSTLEARN_EXPORT Id simuPost(

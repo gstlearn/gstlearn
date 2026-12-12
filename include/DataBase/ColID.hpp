@@ -92,7 +92,7 @@ namespace gstlrn
 
     bool empty() const;
 
-    void free();
+    void clear();
 
     /**
      * @brief Set the Version object

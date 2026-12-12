@@ -49,7 +49,7 @@ namespace gstlrn
   }
 
   Id Convolution::ConvolveSparse(
-    Id iatt,
+    const ColIDs& colids,
     const VectorVectorInt& ranks,
     const MatrixDense& wgt,
     const VectorDouble& means,
@@ -179,14 +179,14 @@ namespace gstlrn
           value = result[ivar];
           if (!means.empty()) value += means[ivar];
         }
-        _dbgrid->setValue(_dbgrid->fromUID(iatt + ivar), iech, value);
+        _dbgrid->setValue(colids[ivar], iech, value);
       }
     }
     return 0;
   }
 
   Id Convolution::ConvolveFFT(
-    Id iatt,
+    const ColIDs& colids,
     Id nvar,
     const DbGrid* marpat,
     const VectorDouble& means)
@@ -285,7 +285,7 @@ namespace gstlrn
 
       // Store the results in the Db
       if (!means.empty()) result += means[ivar];
-      _dbgrid->setColumn(_dbgrid->fromUID(iatt + ivar), result);
+      _dbgrid->setColumn(colids[ivar], result);
     }
     return 0;
   }

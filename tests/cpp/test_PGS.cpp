@@ -95,7 +95,7 @@ int main(int argc, char* argv[])
 
   // Perform a non-conditional simulation on the Db
   error = simpgs(nullptr, db, ruleprop, model1, model2, neighU);
-  db->setLocator(db->getLastName(), ELoc::Z, 0);
+  db->setLocator(db->getLastColumn(), ELoc::Z, 0);
   (void)db->dumpToNF("simupgs.NF");
   db->display(&dbfmt);
 

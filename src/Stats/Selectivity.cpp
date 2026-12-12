@@ -859,23 +859,21 @@ namespace gstlrn
     return false;
   }
 
-  Id Selectivity::getAddressQTEst(const ESelectivity& code, Id iptr0, Id rank)
-    const
+  Id Selectivity::getAddressQTEst(const ESelectivity& code, Id rank) const
   {
     if (code == ESelectivity::UNDEFINED) return -1;
     auto key = code.getValue();
     if (rank < 0 || rank >= _numberQT.getValue(key, 0)) return -1;
-    return (iptr0 + _rankQT.getValue(key, 0) + rank);
+    return (_rankQT.getValue(key, 0) + rank);
   }
 
-  Id Selectivity::getAddressQTStd(const ESelectivity& code, Id iptr0, Id rank)
-    const
+  Id Selectivity::getAddressQTStd(const ESelectivity& code, Id rank) const
   {
     if (code == ESelectivity::UNDEFINED) return -1;
     if (!_isRecoveryDefined()) return -1;
     auto key = code.getValue();
     if (rank < 0 || rank >= _numberQT.getValue(key, 1)) return -1;
-    return (iptr0 + _rankQT.getValue(key, 1) + rank);
+    return (_rankQT.getValue(key, 1) + rank);
   }
 
   /****************************************************************************/
@@ -1010,7 +1008,7 @@ namespace gstlrn
    **
    ** \param[in]  db          Db structure containing the factors (Z-locators)
    ** \param[in]  iech0       Rank of the target sample
-   ** \param[in]  iptr        Rank for storing the results
+   ** \param[in]  colids      Column IDs for storing the results
    ** \param[in]  zestim      Estimated grade
    ** \param[in]  zstdev      St. dev.
    **
@@ -1018,7 +1016,7 @@ namespace gstlrn
   void Selectivity::storeInDb(
     Db* db,
     Id iech0,
-    Id iptr,
+    const ColIDs& colids,
     double zestim,
     double zstdev) const
   {
@@ -1027,11 +1025,9 @@ namespace gstlrn
     /* Store the recovered grade */
 
     if (isUsedEst(ESelectivity::Z))
-      db->setValue(
-        db->fromUID(getAddressQTEst(ESelectivity::Z, iptr)), iech0, zestim);
+      db->setValue(colids[getAddressQTEst(ESelectivity::Z)], iech0, zestim);
     if (isUsedStD(ESelectivity::Z))
-      db->setValue(
-        db->fromUID(getAddressQTStd(ESelectivity::Z, iptr)), iech0, zstdev);
+      db->setValue(colids[getAddressQTStd(ESelectivity::Z)], iech0, zstdev);
 
     /* Loop on the cutoff classes */
 
@@ -1048,35 +1044,29 @@ namespace gstlrn
 
       if (isUsedEst(ESelectivity::T))
         db->setValue(
-          db->fromUID(getAddressQTEst(ESelectivity::T, iptr, icut)), iech0,
-          tval);
+          colids[getAddressQTEst(ESelectivity::T, icut)], iech0, tval);
       if (isUsedStD(ESelectivity::T))
         db->setValue(
-          db->fromUID(getAddressQTStd(ESelectivity::T, iptr, icut)), iech0,
-          tstd);
+          colids[getAddressQTStd(ESelectivity::T, icut)], iech0, tstd);
 
       // Metal Quantity
 
       if (isUsedEst(ESelectivity::Q))
         db->setValue(
-          db->fromUID(getAddressQTEst(ESelectivity::Q, iptr, icut)), iech0,
-          qval);
+          colids[getAddressQTEst(ESelectivity::Q, icut)], iech0, qval);
       if (isUsedStD(ESelectivity::Q))
         db->setValue(
-          db->fromUID(getAddressQTStd(ESelectivity::Q, iptr, icut)), iech0,
-          qstd);
+          colids[getAddressQTStd(ESelectivity::Q, icut)], iech0, qstd);
 
       // Conventional Benefit
       if (isUsedEst(ESelectivity::B))
         db->setValue(
-          db->fromUID(getAddressQTEst(ESelectivity::B, iptr, icut)), iech0,
-          bval);
+          colids[getAddressQTEst(ESelectivity::B, icut)], iech0, bval);
 
       // Average recovered Grade
       if (isUsedEst(ESelectivity::M))
         db->setValue(
-          db->fromUID(getAddressQTEst(ESelectivity::M, iptr, icut)), iech0,
-          mval);
+          colids[getAddressQTEst(ESelectivity::M, icut)], iech0, mval);
     }
   }
 
@@ -1221,7 +1211,7 @@ namespace gstlrn
       messerr("argument 'zcuts' must have some cutoffs defined");
       return 1;
     }
-    auto colid = db->getColID(name);
+    auto colid = db->resolveColID(name);
     if (colid.empty())
     {
       messerr("The variable does not seem to exist");

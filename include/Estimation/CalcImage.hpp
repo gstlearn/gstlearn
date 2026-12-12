@@ -77,7 +77,7 @@ namespace gstlrn
       const NeighImage* neigh,
       Id type,
       double range,
-      Id iptr0);
+      const ColID& colid);
     static DbGrid* _buildMarpat(
       const NeighImage* neigh,
       const VectorVectorInt& ranks,

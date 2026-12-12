@@ -259,7 +259,7 @@ static Id st_gibbs(
 int main(int argc, char* argv[])
 
 {
-  bool flag_print = false;
+  bool flag_print = true;
   bool flag_save = true;
 
   std::stringstream sfn;
@@ -330,16 +330,15 @@ int main(int argc, char* argv[])
   Id nsimu = 2;
   Id useCholesky = 1;
   (void)simulateSPDE(nullptr, dbgrid, model2, nsimu, useCholesky);
+  dbgrid->display();
 
-  auto rank = dbgrid->getUID("SimuSPDE");
+  auto colid = dbgrid->resolveColID("SimuSPDE");
   for (Id i = 0; i < nvertex; i++)
   {
-    consmin[i] = MIN(
-      dbgrid->getValue(dbgrid->fromUID(rank, 0), i),
-      dbgrid->getValue(dbgrid->fromUID(rank, 1), i));
-    consmax[i] = MAX(
-      dbgrid->getValue(dbgrid->fromUID(rank, 0), i),
-      dbgrid->getValue(dbgrid->fromUID(rank, 1), i));
+    double val1 = dbgrid->getValue(colid.setVersion(0), i);
+    double val2 = dbgrid->getValue(colid.setVersion(1), i);
+    consmin[i] = MIN(val1, val2);
+    consmax[i] = MAX(val1, val2);
     z[i] = (consmin[i] + consmax[i]) / 2.;
   }
 

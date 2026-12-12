@@ -48,15 +48,13 @@ namespace gstlrn
     bool flag_stat,
     Id nfacies)
   {
-    Id iptr, error, nbsimu, igrf, ngrf;
+    Id igrf;
     PropDef propdef;
     ColIDs colids;
 
     /* Initializations */
 
-    error = 1;
-    nbsimu = 1;
-    iptr = -1;
+    Id nbsimu = 1;
 
     /* Preliminary checks */
 
@@ -65,11 +63,11 @@ namespace gstlrn
       messerr("The Rule is not defined");
       return 1;
     }
-    ngrf = rule->getNGRF();
+    Id ngrf = rule->getNGRF();
     VectorBool flagUsed = rule->whichGRFUsed();
     if (propdef.define(
           true, flag_stat, {ngrf, 0}, {nfacies, 0}, db, dbprop, props))
-      goto label_end;
+      return 1;
 
     /* General setting for lithotype */
 
@@ -82,41 +80,35 @@ namespace gstlrn
 
     /* Storage of the simulations in the output file */
     colids = db->addEmptyColumns(VectorString(), 0., 0, nbsimu);
-    if (colids.empty()) goto label_end;
-    db->setLocatorsByUIDRange(
-      nbsimu, getUIDFromColIDs(colids), ELoc::FACIES, 0);
+    if (colids.empty()) return 1;
+    db->setLocators(colids, ELoc::FACIES, 0);
 
     /* Identify the Non conditional simulations at target points */
     for (igrf = 0; igrf < 2; igrf++)
     {
       if (!flagUsed[igrf]) continue;
-      iptr = db->getUID(RoleID(ERole::SIMU, igrf));
-      if (iptr < 0)
+      auto colid = db->resolveColID(RoleID(ERole::SIMU, igrf));
+      if (colid.empty())
       {
-        iptr = db->getUID(RoleID(ERole::Z, igrf));
-        if (iptr < 0)
+        colid = db->resolveColID(RoleID(ERole::Z, igrf));
+        if (colid.empty())
         {
           messerr(
             "The variable containing the simulation of the GRF %d is missing "
             "in the Db",
             igrf + 1);
-          goto label_end;
+          return 1;
         }
-        db->setLocator(db->fromUID(iptr), ELoc::SIMU, igrf);
+        db->setLocator(colid, ELoc::SIMU, igrf);
       }
     }
 
     /* Combine the conditional simulation for each GRF */
 
     for (Id isimu = 0; isimu < nbsimu; isimu++)
-      if (rule->gaus2facResult(propdef, db, flagUsed, 0, isimu)) goto label_end;
+      if (rule->gaus2facResult(propdef, db, flagUsed, 0, isimu)) return 1;
 
-    /* Set the error return flag */
-
-    error = 0;
-
-  label_end:
-    return (error);
+    return 0;
   }
 
   /****************************************************************************/

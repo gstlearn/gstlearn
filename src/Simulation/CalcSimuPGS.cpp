@@ -63,7 +63,7 @@ namespace gstlrn
     , _models{{nullptr, nullptr}, {nullptr, nullptr}}
     , _flagStat(false)
     , _flagCond(false)
-    , _iattZ(2, -1)
+    , _colidsZ()
     , _colidsRP()
     , _colidsRF()
     , _colidsDF()
@@ -126,8 +126,9 @@ namespace gstlrn
     {
       _nechInitial = getDbin()->getNSample();
       if (!getDbin()->isNVarComparedTo(_numberPGS)) return false;
+      _colidsZ.resize(2);
       for (Id ipgs = 0; ipgs < _numberPGS; ++ipgs)
-        _iattZ[ipgs] = getDbin()->getUID(RoleID(ERole::Z, ipgs));
+        _colidsZ[ipgs] = getDbin()->resolveColID(RoleID(ERole::Z, ipgs));
     }
 
     /* Output Db */
@@ -197,7 +198,7 @@ namespace gstlrn
       if (_flagCond)
       {
         getDbin()->clearLocators(ELoc::Z);
-        getDbin()->setLocator(getDbin()->fromUID(_iattZ[ipgs]), ELoc::Z, 0);
+        getDbin()->setLocator(_colidsZ[ipgs], ELoc::Z, 0);
       }
       if (!_isEnvironmentValid(ipgs)) return false;
     }
@@ -424,7 +425,7 @@ namespace gstlrn
       if (_flagCond)
       {
         getDbin()->clearLocators(ELoc::Z);
-        getDbin()->setLocator(getDbin()->fromUID(_iattZ[ipgs]), ELoc::Z, 0);
+        getDbin()->setLocator(_colidsZ[ipgs], ELoc::Z, 0);
       }
 
       if (_numberPGS == 1)

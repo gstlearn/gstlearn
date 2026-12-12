@@ -512,12 +512,12 @@ namespace gstlrn
       Id seed = 132433) const;
 
     void getGridPileInPlace(
-      Id iuid,
+      const ColID& colid,
       const VectorInt& indg,
       Id idim0,
       VectorDouble& vec) const;
     void setGridPileInPlace(
-      Id iuid,
+      const ColID& colid,
       const VectorInt& indg,
       Id idim0,
       const VectorDouble& vec);

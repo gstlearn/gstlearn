@@ -37,8 +37,8 @@ namespace gstlrn
   Id SimuSpherical::simulate(
     DbGrid* db,
     Model* model,
+    const ColID& colid,
     const SimuSphericalParam& sphepar,
-    Id iptr,
     bool verbose)
   {
     auto special = sphepar.getSpecial();
@@ -147,7 +147,7 @@ namespace gstlrn
           double phi =
             ut_deg2rad(db->getCoordinate(jech, 0)); // Longitude [0,360]
           double t2 = cos(phi * order_loc + phase_loc);
-          db->updValue(db->fromUID(iptr), jech, EOperator::ADD, t1 * t2);
+          db->updValue(colid, jech, EOperator::ADD, t1 * t2);
         }
       }
     }
@@ -157,8 +157,7 @@ namespace gstlrn
     double val = 2. / sqrt(static_cast<double>(nbf));
     for (Id iech = 0; iech < nech; iech++)
     {
-      if (db->isActive(iech))
-        db->updValue(db->fromUID(iptr), iech, EOperator::DIVIDE, val);
+      if (db->isActive(iech)) db->updValue(colid, iech, EOperator::DIVIDE, val);
     }
     return 0;
   }

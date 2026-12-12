@@ -56,7 +56,7 @@ namespace gstlrn
 
     /* Store information from the input grid */
 
-    auto colid_in = dbin->getColID(ERole::Z);
+    auto colid_in = dbin->resolveColID(ERole::Z);
     if (colid_in.empty()) return 1;
 
     /* Loop on the refinement factors */
@@ -85,11 +85,11 @@ namespace gstlrn
 
       /* Copy the initial data */
 
-      _merge_data(db1, colid_in.getUID(), db2, colid_iatt2.getUID());
+      _merge_data(db1, colid_in, db2, colid_iatt2);
 
       /* Perform the simulation */
 
-      _simulate_nodes(db2, colid_iatt2.getUID());
+      _simulate_nodes(db2, colid_iatt2);
 
       /* Create the new input file (for next step) */
 
@@ -109,7 +109,7 @@ namespace gstlrn
 
       /* Truncate the output grid for next step */
 
-      _truncate_result(db2, colid_iatt2.getUID(), db1, colid_iatt1.getUID());
+      _truncate_result(db2, colid_iatt2, db1, colid_iatt1);
 
       /* Delete the output file */
 
@@ -257,12 +257,16 @@ namespace gstlrn
    **  Copy the initial information from db1 into db2
    **
    ** \param[in]  db1     Input grid Db structure
-   ** \param[in]  iatt1   Rank of the attribute to be read from db1
+   ** \param[in]  colid1  Column descriptor of the attribute to be read from db1
    ** \param[in]  db2     Output grid Db structure
-   ** \param[in]  iatt2   Rank of the attribute to be written into db2
+   ** \param[in]  colid2  Column descriptor of the attribute to be written into db2
    **
    *****************************************************************************/
-  void CalcSimuRefine::_merge_data(DbGrid* db1, Id iatt1, DbGrid* db2, Id iatt2)
+  void CalcSimuRefine::_merge_data(
+    DbGrid* db1,
+    const ColID& colid1,
+    DbGrid* db2,
+    const ColID& colid2)
   {
     for (Id ix1 = 0; ix1 < _nx1[0]; ix1++)
       for (Id iy1 = 0; iy1 < _nx1[1]; iy1++)
@@ -271,8 +275,8 @@ namespace gstlrn
           Id ix2 = 1 + 2 * ix1;
           Id iy2 = 1 + 2 * iy1;
           Id iz2 = iz1;
-          double value = _read(db1, iatt1, ix1, iy1, iz1, 0, 0, 0);
-          _write(db2, iatt2, ix2, iy2, iz2, value);
+          double value = _read(db1, colid1, ix1, iy1, iz1, 0, 0, 0);
+          _write(db2, colid2, ix2, iy2, iz2, value);
         }
   }
 
@@ -283,7 +287,7 @@ namespace gstlrn
    ** \return  The value read
    **
    ** \param[in]  db     Grid Db structure
-   ** \param[in]  iatt   Rank of the attribute to be read
+   ** \param[in]  colid  Column descriptor
    ** \param[in]  ix0    Index of the target along X
    ** \param[in]  iy0    Index of the target along Y
    ** \param[in]  iz0    Index of the target along Z
@@ -294,7 +298,7 @@ namespace gstlrn
    *****************************************************************************/
   double CalcSimuRefine::_read(
     DbGrid* db,
-    Id iatt,
+    const ColID& colid,
     Id ix0,
     Id iy0,
     Id iz0,
@@ -323,7 +327,7 @@ namespace gstlrn
       ind[2] = iz;
     }
     Id iad = db->indiceToRank(ind);
-    return db->getValue(db->fromUID(iatt), iad);
+    return db->getValue(colid, iad);
   }
 
   /****************************************************************************/
@@ -331,7 +335,7 @@ namespace gstlrn
    **  Write a value in a Db
    **
    ** \param[in]  db     Grid Db structure
-   ** \param[in]  iatt   Rank of the attribute to be written
+   ** \param[in]  colid  Column descriptor
    ** \param[in]  ix0    Index of the target along X
    ** \param[in]  iy0    Index of the target along Y
    ** \param[in]  iz0    Index of the target along Z
@@ -340,7 +344,7 @@ namespace gstlrn
    *****************************************************************************/
   void CalcSimuRefine::_write(
     DbGrid* db,
-    Id iatt,
+    const ColID& colid,
     Id ix0,
     Id iy0,
     Id iz0,
@@ -351,7 +355,7 @@ namespace gstlrn
     ind[1] = iy0;
     ind[2] = iz0;
     Id iad = db->indiceToRank(ind);
-    db->setValue(db->fromUID(iatt), iad, value);
+    db->setValue(colid, iad, value);
   }
 
   /****************************************************************************/
@@ -359,23 +363,23 @@ namespace gstlrn
    **  Truncate the resulting information from db2 into db1
    **
    ** \param[in]  db2     Input grid Db structure
-   ** \param[in]  iatt2   Rank of the attribute to be read from db2
+   ** \param[in]  colid2  Column descriptor of the attribute to be read from db2
    ** \param[in]  db1     Output grid Db structure
-   ** \param[in]  iatt1   Rank of the attribute to be written into db1
+   ** \param[in]  colid1  Column descriptor of the attribute to be written into db1
    **
    *****************************************************************************/
   void CalcSimuRefine::_truncate_result(
     DbGrid* db2,
-    Id iatt2,
+    const ColID& colid2,
     DbGrid* db1,
-    Id iatt1)
+    const ColID& colid1)
   {
     for (Id ix = 0; ix < _nx1[0]; ix++)
       for (Id iy = 0; iy < _nx1[1]; iy++)
         for (Id iz = 0; iz < _nx1[2]; iz++)
         {
-          double value = _read(db2, iatt2, ix, iy, iz, 1, 1, 0);
-          _write(db1, iatt1, ix, iy, iz, value);
+          double value = _read(db2, colid2, ix, iy, iz, 1, 1, 0);
+          _write(db1, colid1, ix, iy, iz, value);
         }
   }
 
@@ -473,16 +477,16 @@ namespace gstlrn
    **  Simulate the missing nodes
    **
    ** \param[in]  db     Grid Db structure
-   ** \param[in]  iatt   Rank of the column
+   ** \param[in]  colid  Column descriptor of the attribute to be read
    **
    *****************************************************************************/
-  void CalcSimuRefine::_simulate_nodes(DbGrid* db, Id iatt)
+  void CalcSimuRefine::_simulate_nodes(DbGrid* db, const ColID& colid)
   {
     for (Id iz = 0; iz < _nx2[2]; iz++)
       for (Id ix = 0; ix < _nx2[0]; ix++)
         for (Id iy = 0; iy < _nx2[1]; iy++)
           if ((ix % 2 == 0) && (iy % 2 == 0))
-            _simulate_target(db, 0, iatt, ix, iy, iz);
+            _simulate_target(db, 0, colid, ix, iy, iz);
 
     /* Perform the cell mid-vertices */
 
@@ -491,7 +495,7 @@ namespace gstlrn
         for (Id iy = 0; iy < _nx2[1]; iy++)
           if (((ix % 2 == 0) && (iy % 2 == 1))
               || ((ix % 2 == 1) && (iy % 2 == 0)))
-            _simulate_target(db, 1, iatt, ix, iy, iz);
+            _simulate_target(db, 1, colid, ix, iy, iz);
   }
 
   /****************************************************************************/
@@ -500,7 +504,7 @@ namespace gstlrn
    **
    ** \param[in]  db     Grid Db structure
    ** \param[in]  type   Type of kriging
-   ** \param[in]  iatt   Rank of the attribute to be read
+   ** \param[in]  colid  Column descriptor of the attribute to be read
    ** \param[in]  ix0    Index of the target along X
    ** \param[in]  iy0    Index of the target along Y
    ** \param[in]  iz0    Index of the target along Z
@@ -509,7 +513,7 @@ namespace gstlrn
   void CalcSimuRefine::_simulate_target(
     DbGrid* db,
     Id type,
-    Id iatt,
+    const ColID& colid,
     Id ix0,
     Id iy0,
     Id iz0)
@@ -524,7 +528,7 @@ namespace gstlrn
         value +=
           (_WGT[type][0][i]
            * _read(
-             db, iatt, ix0, iy0, iz0, _IXYZ[0][type][i], _IXYZ[1][type][i],
+             db, colid, ix0, iy0, iz0, _IXYZ[0][type][i], _IXYZ[1][type][i],
              _IXYZ[2][type][i]));
       value += _STDV[type][0] * law_gaussian();
     }
@@ -537,12 +541,12 @@ namespace gstlrn
         value +=
           (_WGT[type][1][i]
            * _read(
-             db, iatt, ix0, iy0, iz0, _IXYZ[0][type][i], _IXYZ[1][type][i],
+             db, colid, ix0, iy0, iz0, _IXYZ[0][type][i], _IXYZ[1][type][i],
              _IXYZ[2][type][i]));
       value += _STDV[type][1] * law_gaussian();
     }
 
-    _write(db, iatt, ix0, iy0, iz0, value);
+    _write(db, colid, ix0, iy0, iz0, value);
   }
 
   bool CalcSimuRefine::_check()

@@ -12,10 +12,6 @@
   #include "geoslib_f.h"
   #include "geoslib_old_f.h"
 
-  #include "Transform/ATransform.hpp"
-  #include "Transform/ATransformWithAutoDiff.hpp"
-  #include "Transform/TuckeyGH.hpp"
-  #include "Transform/YeoJohnson.hpp"
 
   #include "Enum/AEnum.hpp"
   #include "Enum/EKrigOpt.hpp"
@@ -51,6 +47,10 @@
   #include "Enum/EPostStat.hpp"
   #include "Enum/ESimuType.hpp"
   #include "Enum/ERole.hpp"
+
+  #include "DataBase/ColID.hpp"
+  #include "DataBase/MultID.hpp"
+  #include "DataBase/RoleID.hpp"
 
   #include "Basic/VectorT.hpp"
   #include "Basic/VectorNumT.hpp"
@@ -123,6 +123,26 @@
   #include "Space/SpaceSN.hpp"
   #include "Space/SpaceShape.hpp"
 
+  #include "Transform/ATransform.hpp"
+  #include "Transform/ATransformWithAutoDiff.hpp"
+  #include "Transform/TuckeyGH.hpp"
+  #include "Transform/YeoJohnson.hpp"
+
+  #include "DataBase/DbCol.hpp"
+  #include "DataBase/DbData.hpp"
+  #include "DataBase/Category.hpp"
+  #include "DataBase/Dictionary.hpp"
+  #include "DataBase/VectorCategory.hpp"
+
+  #include "Db/Db.hpp"
+  #include "Db/DbGrid.hpp"
+  #include "Db/DbLine.hpp"
+  #include "Db/DbGraphO.hpp"
+  #include "Db/DbMeshTurbo.hpp"
+  #include "Db/DbMeshStandard.hpp"
+  #include "Db/DbStringFormat.hpp"
+  #include "Db/DbHelper.hpp"
+  #include "Db/RankHandler.hpp"
   #include "Skin/ISkinFunctions.hpp"
   #include "Skin/Skin.hpp"
 
@@ -304,24 +324,7 @@
   #include "API/SPDEParam.hpp"
   #include "API/Potential.hpp"
 
-  #include "Db/Db.hpp"
-  #include "Db/DbGrid.hpp"
-  #include "Db/DbLine.hpp"
-  #include "Db/DbGraphO.hpp"
-  #include "Db/DbMeshTurbo.hpp"
-  #include "Db/DbMeshStandard.hpp"
-  #include "Db/DbStringFormat.hpp"
-  #include "Db/DbHelper.hpp"
-  #include "Db/RankHandler.hpp"
 
-  #include "DataBase/ColID.hpp"
-  #include "DataBase/MultID.hpp"
-  #include "DataBase/RoleID.hpp"
-  #include "DataBase/DbCol.hpp"
-  #include "DataBase/DbData.hpp"
-  #include "DataBase/Category.hpp"
-  #include "DataBase/Dictionary.hpp"
-  #include "DataBase/VectorCategory.hpp"
 
   #include "Anamorphosis/CalcAnamTransform.hpp"
   #include "Anamorphosis/AAnam.hpp"
@@ -1369,115 +1372,115 @@ VectorT<String> (VectorT<String> vec)
 
 //----> In DbData: getValue()
 
-double getValueD(ColID&& colid, Id isample, double def = -1.)
+double getValueD(const ColID& colid, Id isample, double def = -1.)
 {
-  return $self->getValue<double>(std::move(colid), isample).value_or(def);
+  return $self->getValue<double>(colid, isample).value_or(def);
 }
 
-float getValueF(ColID&& colid, Id isample, float def = -1.)
+float getValueF(const ColID& colid, Id isample, float def = -1.)
 {
-  return $self->getValue<float>(std::move(colid), isample).value_or(def);
+  return $self->getValue<float>(colid, isample).value_or(def);
 }
 
-Id getValueI(ColID&& colid, Id isample, Id def = -1)
+Id getValueI(const ColID& colid, Id isample, Id def = -1)
 {
-  return $self->getValue<Id>(std::move(colid), isample).value_or(def);
+  return $self->getValue<Id>(colid, isample).value_or(def);
 }
 
-UChar getValueU(ColID&& colid, Id isample, UChar def = 0)
+UChar getValueU(const ColID& colid, Id isample, UChar def = 0)
 {
-  return $self->getValue<UChar>(std::move(colid), isample).value_or(def);
+  return $self->getValue<UChar>(colid, isample).value_or(def);
 }
 
-String getValueS(ColID&& colid, Id isample)
+String getValueS(const ColID& colid, Id isample)
 {
   return $self->getValue<String>(
-    std::move(colid), isample).value_or(String("failed"));
+    colid, isample).value_or(String("failed"));
 }
 
-bool getValueB(ColID&& colid, Id isample, bool def = false)
+bool getValueB(const ColID& colid, Id isample, bool def = false)
 {
-  return $self->getValue<bool>(std::move(colid), isample).value_or(def);
+  return $self->getValue<bool>(colid, isample).value_or(def);
 }
 
-Category getValueC(ColID&& colid, Id isample,
+Category getValueC(const ColID& colid, Id isample,
           const Category& def = Category())
 {
-    return $self->getValue<Category>(std::move(colid), isample).value_or(def);
+    return $self->getValue<Category>(colid, isample).value_or(def);
 }
 
 //----> In DbData: setValue()
 
-void setValueD(ColID&& colid, Id isample, double value)
+void setValueD(const ColID& colid, Id isample, double value)
 {
-  $self->setValue<double>(std::move(colid), isample, value);
+  $self->setValue<double>(colid, isample, value);
 }
 
-void setValueF(ColID&& colid, Id isample, float value)
+void setValueF(const ColID& colid, Id isample, float value)
 {
-  $self->setValue<float>(std::move(colid), isample, value);
+  $self->setValue<float>(colid, isample, value);
 }
 
-void setValueI(ColID&& colid, Id isample, Id value)
+void setValueI(const ColID& colid, Id isample, Id value)
 {
-  $self->setValue<Id>(std::move(colid), isample, value);
+  $self->setValue<Id>(colid, isample, value);
 }
 
-void setValueU(ColID&& colid, Id isample, UChar value)
+void setValueU(const ColID& colid, Id isample, UChar value)
 {
-  $self->setValue<UChar>(std::move(colid), isample, value);
+  $self->setValue<UChar>(colid, isample, value);
 }
 
-void setValueS(ColID&& colid, Id isample, const String& value)
+void setValueS(const ColID& colid, Id isample, const String& value)
 {
-  $self->setValue<String>(std::move(colid), isample, value);
+  $self->setValue<String>(colid, isample, value);
 }
 
-void setValueB(ColID&& colid, Id isample, bool value)
+void setValueB(const ColID& colid, Id isample, bool value)
 {
-  $self->setValue<bool>(std::move(colid), isample, value);
+  $self->setValue<bool>(colid, isample, value);
 }
 
-void setValueC(ColID&& colid, Id isample, const Category& value)
+void setValueC(const ColID& colid, Id isample, const Category& value)
 {
-    $self->setValue<Category>(std::move(colid), isample, value);
+    $self->setValue<Category>(colid, isample, value);
 }
 
 //----> In DbData: getColumn()
 
-VectorDouble getColumnD(ColID&& colid)
+VectorDouble getColumnD(const ColID& colid)
 {
-  return $self->getColumn<VectorDouble>(std::move(colid));
+  return $self->getColumn<VectorDouble>(colid);
 }
 
-VectorFloat getColumnF(ColID&& colid)
+VectorFloat getColumnF(const ColID& colid)
 {
-  return $self->getColumn<VectorFloat>(std::move(colid));
+  return $self->getColumn<VectorFloat>(colid);
 }
 
-VectorInt getColumnI(ColID&& colid)
+VectorInt getColumnI(const ColID& colid)
 {
-  return $self->getColumn<VectorInt>(std::move(colid));
+  return $self->getColumn<VectorInt>(colid);
 }
 
-VectorUChar getColumnU(ColID&& colid)
+VectorUChar getColumnU(const ColID& colid)
 {
-  return $self->getColumn<VectorUChar>(std::move(colid));
+  return $self->getColumn<VectorUChar>(colid);
 }
 
-VectorString getColumnS(ColID&& colid)
+VectorString getColumnS(const ColID& colid)
 {
-  return $self->getColumn<VectorString>(std::move(colid));
+  return $self->getColumn<VectorString>(colid);
 }
 
-VectorBool getColumnB(ColID&& colid)
+VectorBool getColumnB(const ColID& colid)
 {
-  return $self->getColumn<VectorBool>(std::move(colid));
+  return $self->getColumn<VectorBool>(colid);
 }
 
-VectorCategory getColumnC(ColID&& colid)
+VectorCategory getColumnC(const ColID& colid)
 {
-  return $self->getColumn<VectorCategory>(std::move(colid));
+  return $self->getColumn<VectorCategory>(colid);
 }
 
 }
