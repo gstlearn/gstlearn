@@ -84,7 +84,7 @@ namespace gstlrn
   }
 #endif
 
-  bool DbData::renameColumn(ColID&& colid, const String& newName)
+  bool DbData::renameColumn(const ColID& colid, const String& newName)
   {
     const auto icol = _getColumnIndex(colid);
     if (!icol) return false;
@@ -92,7 +92,7 @@ namespace gstlrn
     return true;
   }
 
-  void DbData::deleteColumn(ColID&& colid)
+  void DbData::deleteColumn(const ColID& colid)
   {
     const auto icol = _getColumnIndex(colid);
     if (!icol) return;
@@ -126,7 +126,7 @@ namespace gstlrn
    * @return std::optional<std::reference_wrapper<DbCol>>
    */
   std::optional<std::reference_wrapper<DbCol>>
-    DbData::_identifyColumn(ColID&& colid)
+    DbData::_identifyColumn(const ColID& colid)
   {
     const auto icol = _getColumnIndex(colid);
     if (!icol) return std::nullopt;
@@ -134,20 +134,20 @@ namespace gstlrn
   }
 
   std::optional<std::reference_wrapper<const DbCol>>
-    DbData::_identifyColumn(ColID&& colid, bool verbose) const
+    DbData::_identifyColumn(const ColID& colid, bool verbose) const
   {
     const auto icol = _getColumnIndex(colid, verbose);
     if (!icol) return std::nullopt;
     return {this->_cols[*icol]};
   }
 
-  bool DbData::hasColumn(ColID&& colid) const
+  bool DbData::hasColumn(const ColID& colid) const
   {
     const auto icol = _getColumnIndex(colid, false);
     return static_cast<bool>(icol >= 0);
   }
 
-  bool DbData::hasValidVersion(ColID&& colid) const
+  bool DbData::hasValidVersion(const ColID& colid) const
   {
     const auto icol = _getColumnIndex(colid, false);
     if (!icol) return false;
@@ -169,12 +169,12 @@ namespace gstlrn
    * @param withVersion Whether to include the version in the name
    * @return String
    */
-  String DbData::getName(ColID&& colid, bool withVersion) const
+  String DbData::getName(const ColID& colid, bool withVersion) const
   {
     const auto icol = _getColumnIndex(colid);
     if (!icol) return String();
 
-    if (!hasValidVersion(std::move(colid))) return String();
+    if (!hasValidVersion(colid)) return String();
 
     auto name = _cols[*icol].getName();
 
@@ -187,7 +187,7 @@ namespace gstlrn
     return name;
   }
 
-  Id DbData::getUniqueIndex(ColID&& colid) const
+  Id DbData::getUniqueIndex(const ColID& colid) const
   {
     const auto icol = _getColumnIndex(colid, true);
     return icol ? _cols[*icol].getUniqueIndex() : -1;
@@ -199,7 +199,7 @@ namespace gstlrn
    * @param colid Column Identifier
    * @return Id
    */
-  Id DbData::getColumnIndex(ColID&& colid) const
+  Id DbData::getColumnIndex(const ColID& colid) const
   {
     const auto icol = _getColumnIndex(colid, false);
     return icol ? *icol : -1;
@@ -211,13 +211,13 @@ namespace gstlrn
    * @param colid Column Identifier
    * @return RoleID
    */
-  RoleID DbData::getRoleID(ColID&& colid) const
+  RoleID DbData::getRoleID(const ColID& colid) const
   {
     const auto icol = _getColumnIndex(colid);
     return icol ? _roleIDs[*icol] : RoleID();
   }
 
-  const ERole& DbData::getRole(ColID&& colid) const
+  const ERole& DbData::getRole(const ColID& colid) const
   {
     const auto icol = _getColumnIndex(colid);
     return icol ? _roleIDs[*icol].getRole() : ERole::UNDEFINED;
@@ -272,7 +272,7 @@ namespace gstlrn
     return ColID();
   }
 
-  void DbData::setRoleID(ColID&& colid, const RoleID& roleID)
+  void DbData::setRoleID(const ColID& colid, const RoleID& roleID)
   {
     const auto icol = _getColumnIndex(colid);
     if (!icol) return;
@@ -285,7 +285,7 @@ namespace gstlrn
     _rebuildRoleMap();
   }
 
-  void DbData::deleteVersion(ColID&& colid, Id version)
+  void DbData::deleteVersion(const ColID& colid, Id version)
   {
     const auto icol = _getColumnIndex(colid);
     if (!icol) return;
@@ -293,7 +293,7 @@ namespace gstlrn
     _cols[*icol].deleteVersion(version);
   }
 
-  void DbData::setName(ColID&& colid, const String& newName)
+  void DbData::setName(const ColID& colid, const String& newName)
   {
     const auto icol = _getColumnIndex(colid);
     if (!icol) return;
@@ -369,7 +369,7 @@ namespace gstlrn
     return _cols[0].getNSamples();
   }
 
-  void DbData::removeRole(ColID&& colid)
+  void DbData::removeRole(const ColID& colid)
   {
     const auto icol = _getColumnIndex(colid);
     if (!icol) return;
@@ -387,7 +387,7 @@ namespace gstlrn
     _rebuildRoleMap();
   }
 
-  Id DbData::getNVersions(ColID&& colid) const
+  Id DbData::getNVersions(const ColID& colid) const
   {
     const auto icol = _getColumnIndex(colid);
     if (!icol) return 0;
@@ -405,7 +405,7 @@ namespace gstlrn
     return count;
   }
 
-  Id DbData::getNRoles(ColID&& colid) const
+  Id DbData::getNRoles(const ColID& colid) const
   {
     const auto icol = _getColumnIndex(colid, false);
     if (!icol) return 0;

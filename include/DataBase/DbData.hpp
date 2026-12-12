@@ -87,31 +87,31 @@ namespace gstlrn
 #ifndef SWIG
     template<typename T>
     std::optional<T>
-      getValue(ColID&& colid, Id isample, bool verbose = true) const;
+      getValue(const ColID& colid, Id isample, bool verbose = true) const;
 
     template<typename T>
-    bool setValue(ColID&& colid, const Id isample, const T& value);
+    bool setValue(const ColID& colid, const Id isample, const T& value);
 
     template<typename VectorType>
-    VectorType& getColumn(ColID&& colid);
+    VectorType& getColumn(const ColID& colid);
 
     template<typename VectorType>
-    const VectorType& getColumn(ColID&& colid) const;
+    const VectorType& getColumn(const ColID& colid) const;
 
     template<typename VectorType>
     span<typename VectorType::value_type>
-      getColumnByVersion(ColID&& colid, Id version = 0);
+      getColumnByVersion(const ColID& colid, Id version = 0);
 
     template<typename VectorType>
     span<const typename VectorType::value_type>
-      getColumnByVersion(ColID&& colid, Id version = 0) const;
+      getColumnByVersion(const ColID& colid, Id version = 0) const;
 
     template<typename VectorType>
-    bool setColumn(ColID&& colid, const VectorType& values);
+    bool setColumn(const ColID& colid, const VectorType& values);
 
     template<typename VectorType>
     bool setColumnByVersion(
-      ColID&& colid,
+      const ColID& colid,
       const VectorType& values,
       Id version = 0);
 #endif
@@ -125,19 +125,19 @@ namespace gstlrn
     ColProxy role(const ERole& role, Id index = 0);
 #endif
 
-    bool renameColumn(ColID&& colid, const String& newName);
-    void deleteColumn(ColID&& colid);
+    bool renameColumn(const ColID& colid, const String& newName);
+    void deleteColumn(const ColID& colid);
     void deleteAllColumns();
-    bool hasColumn(ColID&& colid) const;
-    bool hasValidVersion(ColID&& colid) const;
-    String getName(ColID&& colid, bool withVersion = false) const;
+    bool hasColumn(const ColID& colid) const;
+    bool hasValidVersion(const ColID& colid) const;
+    String getName(const ColID& colid, bool withVersion = false) const;
     VectorString getNames() const;
-    Id getColumnIndex(ColID&& colid) const;
-    Id getUniqueIndex(ColID&& colid) const;
-    RoleID getRoleID(ColID&& colid) const;
-    const ERole& getRole(ColID&& colid) const;
+    Id getColumnIndex(const ColID& colid) const;
+    Id getUniqueIndex(const ColID& colid) const;
+    RoleID getRoleID(const ColID& colid) const;
+    const ERole& getRole(const ColID& colid) const;
     ColID resolveColID(const ColID& colid) const;
-    void removeRole(ColID&& colid);
+    void removeRole(const ColID& colid);
     void removeAllRoles();
     ColIDs getColIDs(const String& name) const;
     ColIDs getColIDs(const VectorString& name) const;
@@ -145,18 +145,18 @@ namespace gstlrn
 
     Id getNColumns() const { return static_cast<Id>(_cols.size()); }
 
-    Id getNVersions(ColID&& colid) const;
+    Id getNVersions(const ColID& colid) const;
     Id getNSamples() const;
     Id getNRoles(const ERole& role) const;
-    Id getNRoles(ColID&& colid) const;
-    void setName(ColID&& colid, const String& newName);
-    void setRoleID(ColID&& colid, const RoleID& roleID);
+    Id getNRoles(const ColID& colid) const;
+    void setName(const ColID& colid, const String& newName);
+    void setRoleID(const ColID& colid, const RoleID& roleID);
     void printContents(const String& title = "") const;
     void clearRole(const ERole& role);
     void clearAllRoles();
     void addSamples(Id nadd, const double valinit);
     void deleteSample(Id idel);
-    void deleteVersion(ColID&& colid, Id version);
+    void deleteVersion(const ColID& colid, Id version);
 
     Id getUniqueIndexCounter() const { return _uniqueIndexCounter; }
 
@@ -167,9 +167,10 @@ namespace gstlrn
     ColID findLastColumn(Id number = 0) const;
 
   private:
-    std::optional<std::reference_wrapper<DbCol>> _identifyColumn(ColID&& colid);
+    std::optional<std::reference_wrapper<DbCol>>
+      _identifyColumn(const ColID& colid);
     std::optional<std::reference_wrapper<const DbCol>>
-      _identifyColumn(ColID&& colid, bool verbose = false) const;
+      _identifyColumn(const ColID& colid, bool verbose = false) const;
     std::optional<Id>
       _getColumnIndex(const ColID& colid, bool verbose = true) const;
 
@@ -327,8 +328,7 @@ namespace gstlrn
         ColID colid(_colid);
         for (Id v = 0; v < nversions; ++v)
         {
-          auto val =
-            _db.getValue<double>(std::move(colid.setVersion(v)), _targetIdx);
+          auto val = _db.getValue<double>(colid.setVersion(v), _targetIdx);
           result[v] = val ? *val : getNA<double>();
         }
         return result;
@@ -401,7 +401,7 @@ namespace gstlrn
         ColID colid(_colid);
         for (Id v = 0; v < nversions; ++v)
         {
-          _db.setValue<T>(std::move(colid.setVersion(v)), _targetIdx, value);
+          _db.setValue<T>(colid.setVersion(v), _targetIdx, value);
         }
       }
       else // FULL_MATRIX
@@ -728,9 +728,9 @@ namespace gstlrn
 #ifndef SWIG
   template<typename T>
   std::optional<T>
-    DbData::getValue(ColID&& colid, Id isample, bool verbose) const
+    DbData::getValue(const ColID& colid, Id isample, bool verbose) const
   {
-    const auto array = _identifyColumn(std::move(colid), verbose);
+    const auto array = _identifyColumn(colid, verbose);
     if (!array) return std::nullopt;
 
     const Id version = colid.getVersion();
@@ -738,9 +738,9 @@ namespace gstlrn
   }
 
   template<typename T>
-  bool DbData::setValue(ColID&& colid, const Id isample, const T& value)
+  bool DbData::setValue(const ColID& colid, const Id isample, const T& value)
   {
-    const auto array = _identifyColumn(std::move(colid));
+    const auto array = _identifyColumn(colid);
     if (!array) return false;
 
     const Id version = colid.getVersion();
@@ -748,11 +748,11 @@ namespace gstlrn
   }
 
   template<typename VectorType>
-  VectorType& DbData::getColumn(ColID&& colid)
+  VectorType& DbData::getColumn(const ColID& colid)
   {
     static VectorType empty{};
 
-    auto col = _identifyColumn(std::move(colid));
+    auto col = _identifyColumn(colid);
     if (!col) return empty;
 
     auto vec = col->get().template getVector<VectorType>();
@@ -762,11 +762,11 @@ namespace gstlrn
   }
 
   template<typename VectorType>
-  const VectorType& DbData::getColumn(ColID&& colid) const
+  const VectorType& DbData::getColumn(const ColID& colid) const
   {
     static const VectorType empty{};
 
-    auto col = _identifyColumn(std::move(colid));
+    auto col = _identifyColumn(colid);
     if (!col) return empty;
 
     auto vec = col->get().template getVector<VectorType>();
@@ -777,9 +777,9 @@ namespace gstlrn
 
   template<typename VectorType>
   span<typename VectorType::value_type>
-    DbData::getColumnByVersion(ColID&& colid, Id version)
+    DbData::getColumnByVersion(const ColID& colid, Id version)
   {
-    auto col = _identifyColumn(std::move(colid));
+    auto col = _identifyColumn(colid);
     if (!col) return {};
 
     auto span = col->get().template getVectorByVersion<VectorType>(version);
@@ -790,9 +790,9 @@ namespace gstlrn
 
   template<typename VectorType>
   span<const typename VectorType::value_type>
-    DbData::getColumnByVersion(ColID&& colid, Id version) const
+    DbData::getColumnByVersion(const ColID& colid, Id version) const
   {
-    auto col = _identifyColumn(std::move(colid));
+    auto col = _identifyColumn(colid);
     if (!col) return {};
 
     auto span = col->get().template getVectorByVersion<VectorType>(version);
@@ -802,9 +802,9 @@ namespace gstlrn
   }
 
   template<typename VectorType>
-  bool DbData::setColumn(ColID&& colid, const VectorType& values)
+  bool DbData::setColumn(const ColID& colid, const VectorType& values)
   {
-    auto col = _identifyColumn(std::move(colid));
+    auto col = _identifyColumn(colid);
     if (!col) return false;
 
     return col->get().template setVector<VectorType>(values);
@@ -812,11 +812,11 @@ namespace gstlrn
 
   template<typename VectorType>
   bool DbData::setColumnByVersion(
-    ColID&& colid,
+    const ColID& colid,
     const VectorType& values,
     Id version)
   {
-    auto col = _identifyColumn(std::move(colid));
+    auto col = _identifyColumn(colid);
     if (!col) return false;
 
     return col->get().template setVectorByVersion<VectorType>(values, version);

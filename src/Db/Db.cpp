@@ -443,7 +443,7 @@ namespace gstlrn
     const VectorDouble& values)
   {
     for (Id i = 0, n = static_cast<Id>(iechs.size()); i < n; i++)
-      _data.setValue(ColID(colid), iechs[i], values[i]);
+      _data.setValue(colid, iechs[i], values[i]);
   }
 
   /**
@@ -515,7 +515,7 @@ namespace gstlrn
     VectorDouble& values) const
   {
     for (Id i = 0, n = static_cast<Id>(iechs.size()); i < n; i++)
-      values[i] = *_data.getValue<double>(ColID(colid), iechs[i]);
+      values[i] = *_data.getValue<double>(colid, iechs[i]);
   }
 
   void Db::getArrayBySampleInPlace(VectorDouble& vals, Id iech) const
