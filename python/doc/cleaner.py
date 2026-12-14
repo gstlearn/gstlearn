@@ -15,12 +15,20 @@ def clean_file(file_path):
     with open(file_path, "r", encoding="utf-8") as file:
         lines = file.readlines()
 
+    # Look for "proxy of" string
+    index = next((i for i, line in enumerate(lines) if "proxy of " in line), None)
+
+    if index is None:
+        raise ValueError(f'"proxy of " not found in {file_path}')
+
     text_to_insert = [
         "        if isinstance(self, AEnum):\n",
         '            strthis = self.getDescr() + " | " + str(self.getValue())\n',
         "            return strthis\n",
     ]
-    lines[slice(21, 21) if os.name == "nt" else slice(18, 18)] = text_to_insert
+
+    # Insert AEnum specific repr
+    lines[index + 1 : index + 1] = text_to_insert
 
     cleaned_lines = []
     i = 0
