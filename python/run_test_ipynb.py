@@ -147,7 +147,7 @@ if out_type == "asciidoc":
         r"Requirement already satisfied.*", "#NO_DIFF#XXX", notebook_node
     )
     # Remove this: +*Out[3]:*+
-    notebook_node = re.sub(r"\+\*Out\[[0-9]+\]:\*\+", "#NO_DIFF#XXX", notebook_node)
+    notebook_node = re.sub(r"\+\*Out\[[0-9]+\]:\*+", "#NO_DIFF#XXX", notebook_node)
     # Remove this: [png]
     notebook_node = re.sub(r"\!\[png\].*", "#NO_DIFF#XXX", notebook_node)
 
