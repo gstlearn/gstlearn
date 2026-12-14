@@ -1,7 +1,6 @@
 build*
 _codeql_build_dir
 _codeql_detected_source_root
-python/doc/documentation.i
 tests/data/*/*.out
 __pycache__
 .venv
@@ -62,5 +61,3 @@ test_*-Data
 test_*-Grid
 test_a_template.cpp
 .ruff_cache
-python/doc/source/generated/*
-python/doc/source/classes.rst
