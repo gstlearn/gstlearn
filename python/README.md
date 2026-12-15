@@ -116,7 +116,7 @@ Please, look at [CHANGES file](https://github.com/gstlearn/gstlearn/blob/main/CH
 
 For building the *gstlearn* Python package, the requirements for compiling *gstlearn* C++ library must be installed beforehand. Then, the following additional tools must be also available:
 
-* SWIG 4 or higher
+* SWIG 4.4.1 or higher
 * Python 3 or higher with *uv* and *numpy* modules installed
 
 For building python package documentation, additional requirements are needed:

@@ -1,0 +1,740 @@
+
+Data Base Characteristics
+=========================
+
+Data Base Summary
+-----------------
+File is organized as a set of isolated points
+Space dimension              = 2
+Number of Columns            = 5
+Total number of samples      = 102
+
+Data Base Extension
+-------------------
+Coor #1 - Min =     109.850 - Max =     143.010 - Ext = 33.16
+Coor #2 - Min =     483.660 - Max =     513.040 - Ext = 29.38
+
+Variables
+---------
+Column = 0 - Name = rank - Locator = NA
+Column = 1 - Name = X - Locator = x1
+Column = 2 - Name = Y - Locator = x2
+Column = 3 - Name = Zn - Locator = z1
+Column = 4 - Name = Pb - Locator = NA
+NULL
+List of all variable names = rank X Y Zn Pb 
+NULL
+
+Data Base Characteristics
+=========================
+
+Data Base Summary
+-----------------
+File is organized as a set of isolated points
+Space dimension              = 2
+Number of Columns            = 6
+Total number of samples      = 102
+Number of active samples     = 99
+
+Variables
+---------
+Column = 0 - Name = rank - Locator = NA
+Column = 1 - Name = X - Locator = x1
+Column = 2 - Name = Y - Locator = x2
+Column = 3 - Name = Zn - Locator = NA
+Column = 4 - Name = Pb - Locator = z1
+Column = 5 - Name = sel - Locator = sel
+NULL
+
+Variogram characteristics
+=========================
+Number of variable(s)       = 1
+Number of direction(s)      = 1
+Space dimension             = 2
+Variable(s)                 = [Pb]
+
+Variance-Covariance Matrix      2.881
+
+Direction #1
+------------
+Number of lags              = 10
+Direction coefficients      =       1.000      0.000
+Direction angles (degrees)  =       0.000
+Tolerance on direction      =      90.000 (degrees)
+Calculation lag             =       1.000
+Tolerance on distance       =      50.000 (Percent of the lag value)
+
+For variable 1
+       Rank     Npairs   Distance      Value
+          0      3.000      0.389      0.462
+          1    123.000      1.081      1.495
+          2    183.000      2.038      1.620
+          3    205.000      3.006      2.526
+          4    231.000      4.013      2.240
+          5    229.000      5.036      2.524
+          6    198.000      5.962      2.396
+          7    187.000      7.000      2.708
+          8    204.000      7.996      2.772
+          9    184.000      8.990      2.868
+NULL
+[1] 0
+
+Variogram characteristics
+=========================
+Number of variable(s)       = 1
+Number of direction(s)      = 4
+Space dimension             = 2
+Variable(s)                 = [Pb]
+
+Variance-Covariance Matrix      2.881
+
+Direction #1
+------------
+Number of lags              = 10
+Direction coefficients      =       1.000      0.000
+Direction angles (degrees)  =       0.000
+Tolerance on direction      =      22.500 (degrees)
+Calculation lag             =       1.000
+Tolerance on distance       =      50.000 (Percent of the lag value)
+
+For variable 1
+       Rank     Npairs   Distance      Value
+          0      1.000      0.410      0.180
+          1     29.000      1.094      1.634
+          2     47.000      2.079      1.415
+          3     53.000      3.003      2.824
+          4     63.000      3.999      2.348
+          5     66.000      5.035      2.319
+          6     60.000      5.978      3.115
+          7     52.000      7.045      2.746
+          8     52.000      8.020      3.927
+          9     37.000      8.980      2.554
+
+Direction #2
+------------
+Number of lags              = 10
+Direction coefficients      =       0.707      0.707
+Direction angles (degrees)  =      45.000
+Tolerance on direction      =      22.500 (degrees)
+Calculation lag             =       1.000
+Tolerance on distance       =      50.000 (Percent of the lag value)
+
+For variable 1
+       Rank     Npairs   Distance      Value
+          0      1.000      0.344      0.080
+          1     31.000      1.051      1.113
+          2     50.000      1.960      1.890
+          3     62.000      2.999      2.443
+          4     58.000      4.014      2.701
+          5     51.000      5.016      2.702
+          6     36.000      5.999      1.833
+          7     37.000      7.015      2.130
+          8     50.000      7.997      2.060
+          9     53.000      8.995      2.381
+
+Direction #3
+------------
+Number of lags              = 10
+Direction coefficients      =       0.000      1.000
+Direction angles (degrees)  =      90.000
+Tolerance on direction      =      22.500 (degrees)
+Calculation lag             =       1.000
+Tolerance on distance       =      50.000 (Percent of the lag value)
+
+For variable 1
+       Rank     Npairs   Distance      Value
+          1     32.000      1.149      1.631
+          2     39.000      2.080      1.670
+          3     39.000      2.979      2.511
+          4     48.000      4.012      2.120
+          5     51.000      5.029      3.055
+          6     47.000      5.939      2.856
+          7     49.000      6.965      2.386
+          8     42.000      7.952      2.708
+          9     41.000      9.018      2.320
+
+Direction #4
+------------
+Number of lags              = 10
+Direction coefficients      =      -0.707      0.707
+Direction angles (degrees)  =     135.000
+Tolerance on direction      =      22.500 (degrees)
+Calculation lag             =       1.000
+Tolerance on distance       =      50.000 (Percent of the lag value)
+
+For variable 1
+       Rank     Npairs   Distance      Value
+          0      1.000      0.411      1.125
+          1     31.000      1.028      1.606
+          2     47.000      2.044      1.496
+          3     51.000      3.040      2.330
+          4     62.000      4.028      1.791
+          5     61.000      5.058      2.155
+          6     55.000      5.939      1.587
+          7     49.000      6.975      3.425
+          8     60.000      8.004      2.408
+          9     53.000      8.972      3.996
+
+Data Base Grid Characteristics
+==============================
+
+Data Base Summary
+-----------------
+File is organized as a regular grid
+Space dimension              = 2
+Number of Columns            = 5
+Total number of samples      = 1681
+
+Grid characteristics:
+---------------------
+Origin :     -33.160    -29.380
+Mesh   :       1.658      1.469
+Number :          41         41
+
+Variables
+---------
+Column = 0 - Name = rank - Locator = NA
+Column = 1 - Name = x1 - Locator = x1
+Column = 2 - Name = x2 - Locator = x2
+Column = 3 - Name = VMAP.Pb.Var - Locator = z1
+Column = 4 - Name = VMAP.Pb.Nb - Locator = NA
+NULL
+
+Model characteristics
+=====================
+Space dimension              = 2
+Number of variable(s)        = 1
+Number of basic structure(s) = 2
+Number of drift function(s)  = 0
+Number of drift equation(s)  = 0
+
+Covariance Part
+---------------
+Exponential
+- Sill         =       1.032
+- Range        =       1.000
+- Theo. Range  =       0.334
+Spherical
+- Sill         =       1.605
+- Range        =       5.880
+Total Sill     =       2.638
+Known Mean(s)      0.000
+
+Model characteristics
+=====================
+Space dimension              = 2
+Number of variable(s)        = 1
+Number of basic structure(s) = 2
+Number of drift function(s)  = 1
+Number of drift equation(s)  = 1
+
+Covariance Part
+---------------
+Exponential
+- Sill         =       1.038
+- Ranges       =       2.070      0.411
+- Theo. Ranges =       0.691      0.137
+- Angles       =      45.079      0.000
+- Rotation Matrix
+                 [,  0]     [,  1]
+      [  0,]     -0.706      0.708
+      [  1,]     -0.708     -0.706
+Spherical
+- Sill         =       1.606
+- Ranges       =       6.885      5.014
+- Angles       =     136.527      0.000
+- Rotation Matrix
+                 [,  0]     [,  1]
+      [  0,]     -0.726     -0.688
+      [  1,]      0.688     -0.726
+Total Sill     =       2.644
+
+Drift Part
+----------
+Universality_Condition
+
+Moving Neighborhood
+===================
+Minimum number of samples           = 1
+Maximum number of samples           = 6
+Maximum horizontal distance         = 10
+
+Data Base Grid Characteristics
+==============================
+
+Data Base Summary
+-----------------
+File is organized as a regular grid
+Space dimension              = 2
+Number of Columns            = 2
+Total number of samples      = 5913
+
+Grid characteristics:
+---------------------
+Origin :     105.000    479.000
+Mesh   :       0.500      0.500
+Number :          81         73
+
+Variables
+---------
+Column = 0 - Name = x1 - Locator = x1
+Column = 1 - Name = x2 - Locator = x2
+
+Data Base Grid Characteristics
+==============================
+
+Data Base Summary
+-----------------
+File is organized as a regular grid
+Space dimension              = 2
+Number of Columns            = 7
+Total number of samples      = 5913
+
+Grid characteristics:
+---------------------
+Origin :     105.000    479.000
+Mesh   :       0.500      0.500
+Number :          81         73
+
+Variables
+---------
+Column = 0 - Name = x1 - Locator = x1
+Column = 1 - Name = x2 - Locator = x2
+Column = 2 - Name = Neigh.Pb.Number - Locator = NA
+Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
+Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
+Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
+Column = 6 - Name = Neigh.Pb.NbCESect - Locator = z1
+
+Data Base Characteristics
+=========================
+
+Data Base Summary
+-----------------
+File is organized as a set of isolated points
+Space dimension              = 2
+Number of Columns            = 8
+Total number of samples      = 102
+Number of active samples     = 99
+
+Variables
+---------
+Column = 0 - Name = rank - Locator = NA
+Column = 1 - Name = X - Locator = x1
+Column = 2 - Name = Y - Locator = x2
+Column = 3 - Name = Zn - Locator = NA
+Column = 4 - Name = Pb - Locator = NA
+Column = 5 - Name = sel - Locator = sel
+Column = 6 - Name = Xvalid.Pb.esterr - Locator = z1
+Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
+
+Data Base Grid Characteristics
+==============================
+
+Data Base Summary
+-----------------
+File is organized as a regular grid
+Space dimension              = 2
+Number of Columns            = 9
+Total number of samples      = 5913
+
+Grid characteristics:
+---------------------
+Origin :     105.000    479.000
+Mesh   :       0.500      0.500
+Number :          81         73
+
+Variables
+---------
+Column = 0 - Name = x1 - Locator = x1
+Column = 1 - Name = x2 - Locator = x2
+Column = 2 - Name = Neigh.Pb.Number - Locator = NA
+Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
+Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
+Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
+Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
+Column = 7 - Name = Kriging.Pb.estim - Locator = z1
+Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
+
+Hermitian Anamorphosis
+----------------------
+Minimum absolute value for Y  = -2.7
+Maximum absolute value for Y  = 2.6
+Minimum absolute value for Z  = 3.0029
+Maximum absolute value for Z  = 12.9777
+Minimum practical value for Y = -2.7
+Maximum practical value for Y = 2.6
+Minimum practical value for Z = 3.0029
+Maximum practical value for Z = 12.9777
+Mean                          = 5.65758
+Variance                      = 2.86296
+Number of Hermite polynomials = 30
+Normalized coefficients for Hermite polynomials (punctual variable)
+                 [,  0]     [,  1]     [,  2]     [,  3]     [,  4]     [,  5]     [,  6]
+      [  0,]      5.658     -1.625      0.440     -0.069     -0.017      0.082     -0.061
+      [  7,]      0.001      0.036     -0.044      0.004      0.047     -0.030     -0.029
+      [ 14,]      0.037      0.007     -0.031      0.010      0.018     -0.019     -0.003
+      [ 21,]      0.019     -0.010     -0.014      0.019      0.006     -0.023      0.004
+      [ 28,]      0.022     -0.013
+
+Data Base Characteristics
+=========================
+
+Data Base Summary
+-----------------
+File is organized as a set of isolated points
+Space dimension              = 2
+Number of Columns            = 9
+Total number of samples      = 102
+Number of active samples     = 99
+
+Variables
+---------
+Column = 0 - Name = rank - Locator = NA
+Column = 1 - Name = X - Locator = x1
+Column = 2 - Name = Y - Locator = x2
+Column = 3 - Name = Zn - Locator = NA
+Column = 4 - Name = Pb - Locator = NA
+Column = 5 - Name = sel - Locator = sel
+Column = 6 - Name = Xvalid.Pb.esterr - Locator = NA
+Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
+Column = 8 - Name = Y.Pb - Locator = z1
+
+Data Base Grid Characteristics
+==============================
+
+Data Base Summary
+-----------------
+File is organized as a regular grid
+Space dimension              = 2
+Number of Columns            = 10
+Total number of samples      = 5913
+
+Grid characteristics:
+---------------------
+Origin :     105.000    479.000
+Mesh   :       0.500      0.500
+Number :          81         73
+
+Variables
+---------
+Column = 0 - Name = x1 - Locator = x1
+Column = 1 - Name = x2 - Locator = x2
+Column = 2 - Name = Neigh.Pb.Number - Locator = NA
+Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
+Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
+Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
+Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
+Column = 7 - Name = Kriging.Pb.estim - Locator = NA
+Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
+Column = 9 - Name = Simu.Y.Pb - Locator = z1 - Versions = 10
+                     Mean    St. Dev.     Minimum     Maximum
+ Simu.Y.Pb.S1       0.588       1.605      -5.204       5.766
+ Simu.Y.Pb.S2       0.233       1.507      -5.358       5.867
+ Simu.Y.Pb.S3      -0.276       1.583      -6.395       6.154
+ Simu.Y.Pb.S4       0.271       1.600      -5.463       7.397
+ Simu.Y.Pb.S5       0.230       1.562      -5.222       6.003
+ Simu.Y.Pb.S6       0.521       1.605      -4.512       6.176
+ Simu.Y.Pb.S7       0.144       1.456      -4.442       5.645
+ Simu.Y.Pb.S8       0.109       1.597      -6.784       6.506
+ Simu.Y.Pb.S9       0.193       1.584      -5.317       6.490
+Simu.Y.Pb.S10       0.310       1.514      -4.296       5.819
+
+Data Base Grid Characteristics
+==============================
+
+Data Base Summary
+-----------------
+File is organized as a regular grid
+Space dimension              = 2
+Number of Columns            = 10
+Total number of samples      = 5913
+
+Grid characteristics:
+---------------------
+Origin :     105.000    479.000
+Mesh   :       0.500      0.500
+Number :          81         73
+
+Variables
+---------
+Column = 0 - Name = x1 - Locator = x1
+Column = 1 - Name = x2 - Locator = x2
+Column = 2 - Name = Neigh.Pb.Number - Locator = NA
+Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
+Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
+Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
+Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
+Column = 7 - Name = Kriging.Pb.estim - Locator = NA
+Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
+Column = 9 - Name = Z.Simu.Y.Pb - Locator = z1 - Versions = 10
+                       Mean    St. Dev.     Minimum     Maximum
+ Z.Simu.Y.Pb.S1       7.097       3.051       3.003      12.978
+ Z.Simu.Y.Pb.S2       6.403       2.742       3.003      12.978
+ Z.Simu.Y.Pb.S3       5.649       2.496       3.003      12.978
+ Z.Simu.Y.Pb.S4       6.503       2.892       3.003      12.978
+ Z.Simu.Y.Pb.S5       6.427       2.852       3.003      12.978
+ Z.Simu.Y.Pb.S6       6.971       3.036       3.003      12.978
+ Z.Simu.Y.Pb.S7       6.206       2.619       3.003      12.978
+ Z.Simu.Y.Pb.S8       6.242       2.777       3.003      12.978
+ Z.Simu.Y.Pb.S9       6.390       2.840       3.003      12.978
+Z.Simu.Y.Pb.S10       6.549       2.810       3.003      12.978
+
+Data Base Grid Characteristics
+==============================
+
+Data Base Summary
+-----------------
+File is organized as a regular grid
+Space dimension              = 2
+Number of Columns            = 11
+Total number of samples      = 5913
+
+Grid characteristics:
+---------------------
+Origin :     105.000    479.000
+Mesh   :       0.500      0.500
+Number :          81         73
+
+Variables
+---------
+Column = 0 - Name = x1 - Locator = x1
+Column = 1 - Name = x2 - Locator = x2
+Column = 2 - Name = Neigh.Pb.Number - Locator = NA
+Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
+Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
+Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
+Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
+Column = 7 - Name = Kriging.Pb.estim - Locator = NA
+Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
+Column = 9 - Name = Z.Simu.Y.Pb - Locator = NA - Versions = 10
+Column = 10 - Name = Stats.MEAN - Locator = z1
+
+Hermitian Anamorphosis
+----------------------
+Minimum absolute value for Y  = -2.5
+Maximum absolute value for Y  = 2.6
+Minimum absolute value for Z  = 1.1469
+Maximum absolute value for Z  = 12.1276
+Minimum practical value for Y = -2.5
+Maximum practical value for Y = 2.6
+Minimum practical value for Z = 1.1469
+Maximum practical value for Z = 12.1276
+Mean                          = 2.88061
+Variance                      = 2.76263
+Number of Hermite polynomials = 30
+Normalized coefficients for Hermite polynomials (punctual variable)
+                 [,  0]     [,  1]     [,  2]     [,  3]     [,  4]     [,  5]     [,  6]
+      [  0,]      2.881     -1.277      0.877     -0.447     -0.095      0.294     -0.121
+      [  7,]     -0.087      0.134     -0.029     -0.087      0.069      0.034     -0.065
+      [ 14,]      0.005      0.044     -0.026     -0.020      0.034      0.001     -0.033
+      [ 21,]      0.010      0.027     -0.016     -0.019      0.016      0.012     -0.014
+      [ 28,]     -0.005      0.011
+
+Data Base Characteristics
+=========================
+
+Data Base Summary
+-----------------
+File is organized as a set of isolated points
+Space dimension              = 2
+Number of Columns            = 10
+Total number of samples      = 102
+Number of active samples     = 99
+
+Variables
+---------
+Column = 0 - Name = rank - Locator = NA
+Column = 1 - Name = X - Locator = x1
+Column = 2 - Name = Y - Locator = x2
+Column = 3 - Name = Zn - Locator = NA
+Column = 4 - Name = Pb - Locator = NA
+Column = 5 - Name = sel - Locator = sel
+Column = 6 - Name = Xvalid.Pb.esterr - Locator = NA
+Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
+Column = 8 - Name = Y.Pb - Locator = NA
+Column = 9 - Name = Y.Zn - Locator = z1
+
+Data Base Grid Characteristics
+==============================
+
+Data Base Summary
+-----------------
+File is organized as a regular grid
+Space dimension              = 2
+Number of Columns            = 12
+Total number of samples      = 5913
+
+Grid characteristics:
+---------------------
+Origin :     105.000    479.000
+Mesh   :       0.500      0.500
+Number :          81         73
+
+Variables
+---------
+Column = 0 - Name = x1 - Locator = x1
+Column = 1 - Name = x2 - Locator = x2
+Column = 2 - Name = Neigh.Pb.Number - Locator = NA
+Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
+Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
+Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
+Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
+Column = 7 - Name = Kriging.Pb.estim - Locator = NA
+Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
+Column = 9 - Name = Stats.MEAN - Locator = NA
+Column = 10 - Name = Simu.Y.Pb - Locator = z1 - Versions = 10
+Column = 11 - Name = Simu.Y.Zn - Locator = z2 - Versions = 10
+                       Mean    St. Dev.     Minimum     Maximum
+ Z.Simu.Y.Pb.S1       5.718       1.680       3.003      12.978
+ Z.Simu.Y.Pb.S2       5.764       1.700       3.003      12.978
+ Z.Simu.Y.Pb.S3       5.900       1.851       3.003      12.978
+ Z.Simu.Y.Pb.S4       5.757       1.752       3.003      12.978
+ Z.Simu.Y.Pb.S5       5.680       1.748       3.003      12.978
+ Z.Simu.Y.Pb.S6       5.626       1.689       3.003      12.978
+ Z.Simu.Y.Pb.S7       5.770       1.740       3.003      12.978
+ Z.Simu.Y.Pb.S8       5.753       1.855       3.003      12.978
+ Z.Simu.Y.Pb.S9       5.835       1.721       3.003      12.978
+Z.Simu.Y.Pb.S10       5.926       1.765       3.003      12.978
+Bound( 1 ) : ] -Inf ; 4 [
+Bound( 2 ) : [ 4 ; 6 [
+Bound( 3 ) : [ 6 ;  +Inf [
+
+Data Base Characteristics
+=========================
+
+Data Base Summary
+-----------------
+File is organized as a set of isolated points
+Space dimension              = 2
+Number of Columns            = 13
+Total number of samples      = 102
+Number of active samples     = 99
+
+Variables
+---------
+Column = 0 - Name = rank - Locator = NA
+Column = 1 - Name = X - Locator = x1
+Column = 2 - Name = Y - Locator = x2
+Column = 3 - Name = Zn - Locator = NA
+Column = 4 - Name = Pb - Locator = NA
+Column = 5 - Name = sel - Locator = sel
+Column = 6 - Name = Xvalid.Pb.esterr - Locator = NA
+Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
+Column = 8 - Name = Y.Pb - Locator = NA
+Column = 9 - Name = Y.Zn - Locator = NA
+Column = 10 - Name = Indicator.Pb.Class.S1 - Locator = z1
+Column = 11 - Name = Indicator.Pb.Class.S2 - Locator = z2
+Column = 12 - Name = Indicator.Pb.Class.S3 - Locator = z3
+
+Variogram characteristics
+=========================
+Number of variable(s)       = 3
+Number of direction(s)      = 1
+Space dimension             = 2
+Variable(s)                 = [Indicator.Pb.Class.S1 Indicator.Pb.Class.S2 Indicator.Pb.Class.S3]
+
+Variance-Covariance Matrix
+                 [,  0]     [,  1]     [,  2]
+      [  0,]      0.107     -0.062     -0.044
+      [  1,]     -0.062      0.250     -0.187
+      [  2,]     -0.044     -0.187      0.231
+
+Direction #1
+------------
+Number of lags              = 10
+Direction coefficients      =       1.000      0.000
+Direction angles (degrees)  =       0.000
+Tolerance on direction      =      90.000 (degrees)
+Calculation lag             =       1.000
+Tolerance on distance       =      50.000 (Percent of the lag value)
+
+For variable 1
+       Rank     Npairs   Distance      Value
+          0      3.000      0.389      0.000
+          1    123.000      1.081      0.081
+          2    183.000      2.038      0.126
+          3    205.000      3.006      0.156
+          4    231.000      4.013      0.132
+          5    229.000      5.036      0.159
+          6    198.000      5.962      0.152
+          7    187.000      7.000      0.107
+          8    204.000      7.996      0.096
+          9    184.000      8.990      0.068
+
+For variables 2 and 1
+       Rank     Npairs   Distance      Value
+          0      3.000      0.389      0.000
+          1    123.000      1.081     -0.065
+          2    183.000      2.038     -0.077
+          3    205.000      3.006     -0.085
+          4    231.000      4.013     -0.093
+          5    229.000      5.036     -0.085
+          6    198.000      5.962     -0.061
+          7    187.000      7.000     -0.045
+          8    204.000      7.996     -0.042
+          9    184.000      8.990     -0.038
+
+For variable 2
+       Rank     Npairs   Distance      Value
+          0      3.000      0.389      0.167
+          1    123.000      1.081      0.199
+          2    183.000      2.038      0.221
+          3    205.000      3.006      0.251
+          4    231.000      4.013      0.292
+          5    229.000      5.036      0.258
+          6    198.000      5.962      0.237
+          7    187.000      7.000      0.254
+          8    204.000      7.996      0.228
+          9    184.000      8.990      0.234
+
+For variables 3 and 1
+       Rank     Npairs   Distance      Value
+          0      3.000      0.389      0.000
+          1    123.000      1.081     -0.016
+          2    183.000      2.038     -0.049
+          3    205.000      3.006     -0.071
+          4    231.000      4.013     -0.039
+          5    229.000      5.036     -0.074
+          6    198.000      5.962     -0.091
+          7    187.000      7.000     -0.061
+          8    204.000      7.996     -0.054
+          9    184.000      8.990     -0.030
+
+For variables 3 and 2
+       Rank     Npairs   Distance      Value
+          0      3.000      0.389     -0.167
+          1    123.000      1.081     -0.134
+          2    183.000      2.038     -0.145
+          3    205.000      3.006     -0.166
+          4    231.000      4.013     -0.199
+          5    229.000      5.036     -0.172
+          6    198.000      5.962     -0.177
+          7    187.000      7.000     -0.209
+          8    204.000      7.996     -0.186
+          9    184.000      8.990     -0.196
+
+For variable 3
+       Rank     Npairs   Distance      Value
+          0      3.000      0.389      0.167
+          1    123.000      1.081      0.150
+          2    183.000      2.038      0.194
+          3    205.000      3.006      0.237
+          4    231.000      4.013      0.238
+          5    229.000      5.036      0.247
+          6    198.000      5.962      0.268
+          7    187.000      7.000      0.270
+          8    204.000      7.996      0.240
+          9    184.000      8.990      0.226
+
+Data Base Characteristics
+=========================
+
+Data Base Statistics
+--------------------
+1 - Name Category.Pb
+ Nb of data          =         102
+ Nb of active values =          99
+ Class          1 =          12 (     12.121%)
+ Class          2 =          51 (     51.515%)
+ Class          3 =          36 (     36.364%)

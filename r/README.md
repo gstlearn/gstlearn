@@ -80,7 +80,7 @@ Please, look at [CHANGES file](https://github.com/gstlearn/gstlearn/blob/main/CH
 
 For building the *gstlearn* R package, the requirements for building *gstlearn C++ library* must be installed beforehand. Then, the following additional tools must be also available:
 
-* SWIG 4.3.0 **customized by Fabien Ors** (not the official version!)
+* SWIG 4.3.0 **customized by Fabien Ors** or higher (not the official version!)
 * R 4.2 or higher
 * RTools 4.2 or higher (for Windows users only)
 * *roxygen2* R package (for generating R documentation)
@@ -108,21 +108,21 @@ sudo apt install pcre2-devel # Ubuntu 18
 sudo apt install libpcre2-dev # Ubuntu 20
 ````
 
-4. In a directory of your choice, get the source of SWIG 4.3.0 [customized] by executing following commands (in the same shell):
+4. In a directory of your choice, get the source of SWIG 4.3.0+ [customized] by executing following commands (in the same shell):
 
 ````
 git clone https://github.com/fabien-ors/swig.git
 cd swig
 ````
 
-Next time (if a new version of SWIG 4.3.0 [customized] is delivered), you will only need to pull the repository
+Next time (if a new version of SWIG 4.3.0+ [customized] is delivered), you will only need to pull the repository
 
 ````
 cd swig
 git pull
 ````
 
-5. Then compile and install SWIG 4.3.0 [customized] :
+5. Then compile and install SWIG 4.3.0+ [customized] :
 
 ````
 cmake -Bbuild
@@ -153,21 +153,21 @@ brew install bison
 brew install pcre2-devel
 ````
 
-4. In a directory of your choice, get the source of SWIG 4.3.0 [customized] by executing following commands (in the same shell):
+4. In a directory of your choice, get the source of SWIG 4.3.0+ [customized] by executing following commands (in the same shell):
 
 ````
 git clone https://github.com/fabien-ors/swig.git
 cd swig
 ````
 
-Next time (if a new version of SWIG 4.3.0 [customized] is delivered), you will only need to pull the repository
+Next time (if a new version of SWIG 4.3.0+ [customized] is delivered), you will only need to pull the repository
 
 ````
 cd swig
 git pull
 ````
 
-5. Then compile and install SWIG 4.3.0 [customized] :
+5. Then compile and install SWIG 4.3.0+ [customized] :
 
 ````
 cmake -Bbuild
@@ -201,21 +201,21 @@ pacman -Sy bison
 pacman -Sy mingw-w64-ucrt-x86_64-pcre2
 ````
 
-4. In a directory of your choice, get the source of SWIG 4.3.0 [customized] by executing following commands (in the same shell):
+4. In a directory of your choice, get the source of SWIG 4.3.0+ [customized] by executing following commands (in the same shell):
 
 ````
 git clone https://github.com/fabien-ors/swig.git
 cd swig
 ````
 
-Next time (if a new version of SWIG 4.3.0 [customized] is delivered), you will only need to pull the repository
+Next time (if a new version of SWIG 4.3.0+ [customized] is delivered), you will only need to pull the repository
 
 ````
 cd swig
 git pull
 ````
 
-5. Then compile and install SWIG 4.3.0 [customized] :
+5. Then compile and install SWIG 4.3.0+ [customized] :
 
 ````
 cmake -G "MSYS Makefiles" -Bbuild -DCMAKE_INSTALL_PREFIX:PATH=/mingw64/

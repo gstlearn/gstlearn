@@ -110,6 +110,15 @@ jobs:
         echo "DEMO_FOLDER=${{env.BUILD_DIR}}/demo" >> "$GITHUB_ENV"
         echo "PROJECT_FULL_VERSION=${PROJECT_FULL_VERSION}" >> "$GITHUB_OUTPUT"
 
+    - name: Diagnostic
+      if: failure()
+      run: |
+        cat /etc/os-release
+        uv run python -VV
+        uv pip list
+        free -h
+        sudo dmesg | grep -iE "segfault|out of memory|killed process" | tail -20
+
     - uses: actions/upload-artifact@v6
       with:
         # This will become the folder name in the server

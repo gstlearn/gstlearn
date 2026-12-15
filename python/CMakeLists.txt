@@ -23,8 +23,8 @@ if (BUILD_DOC)
   find_package(Sphinx REQUIRED)
 endif()
 
-# Look for SWIG 4 [No need for customized swig]
-find_package(SWIG 4.0 REQUIRED)
+# Look for SWIG 4.4.1 [No need for customized swig]
+find_package(SWIG 4.4.1 REQUIRED)
 include(${SWIG_USE_FILE})
 
 ######################################

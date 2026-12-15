@@ -125,6 +125,13 @@ foreach(TARGET_EXE ${TARGETS_EXE})
           set(REF_FILE ${REF_FILE_CLANG})
         endif()
       endif()
+      # Use maybe a specific output log for gcc15
+      if (GCC15)
+        set(REF_FILE_GCC15 ${CMAKE_CURRENT_SOURCE_DIR}/output/${TARGET_EXE}_gcc15.ref)
+        if(EXISTS ${REF_FILE_GCC15})
+          set(REF_FILE ${REF_FILE_GCC15})
+        endif()
+      endif()
       # Use git diff (cross-platform) with:
       # - no-index (no need to have files under git control)
       # - ignore lines starting with #NO_DIFF#

@@ -86,6 +86,11 @@ if (CMAKE_CXX_COMPILER_ID MATCHES "Clang")
   # Clang compiler detected (define the shortcut variable)
   set(CLANG ON)
 endif()
+if (CMAKE_COMPILER_IS_GNUCC
+    AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 15.0)
+  # GCC 15.x or upper detected
+  set(GCC15 ON)
+endif()
 message(STATUS "BUILD_CPP="     ${BUILD_CPP})
 message(STATUS "BUILD_PYTHON="  ${BUILD_PYTHON})
 message(STATUS "BUILD_R="       ${BUILD_R})
