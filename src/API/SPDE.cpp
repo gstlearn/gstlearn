@@ -1256,7 +1256,7 @@ namespace gstlrn
   {
     Id nmc = getNMC();
     Id seed = getSeed();
-    return _spdeop->loglikelihood(Z, nmc, seed, verbose);
+    return _spdeop->loglikelihood(Z, nmc, seed, verbose, getFlagCholesky());
   }
 
 } // namespace gstlrn

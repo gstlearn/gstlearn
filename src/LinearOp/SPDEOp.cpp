@@ -67,9 +67,12 @@ namespace gstlrn
     if (w2) _workdat2.resize(_getNDat());
   }
 
-  double
-    ASPDEOp::loglikelihood(const VectorDouble& Z, Id nmc, Id seed, bool verbose)
-      const
+  double ASPDEOp::loglikelihood(
+    const VectorDouble& Z,
+    Id nmc,
+    Id seed,
+    bool verbose,
+    bool flagCholesky) const
   {
     Id size = static_cast<Id>(Z.size());
     double logdet = computeTotalLogDet(nmc, seed);
@@ -82,6 +85,8 @@ namespace gstlrn
     {
       message("Likelihood calculation:\n");
       message("Nb. active samples = %d\n", size);
+      message("Nb. Monte-Carlo    = %d\n", nmc);
+      message("Cholesky           = %d\n", flagCholesky);
       message("Log-Determinant    = %lf\n", logdet);
       message("Quadratic term     = %lf\n", quad);
       message("Log-likelihood     = %lf\n", loglike);

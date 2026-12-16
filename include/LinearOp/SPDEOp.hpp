@@ -119,7 +119,8 @@ namespace gstlrn
       const VectorDouble& Z,
       Id nmc = 1,
       Id seed = 134343,
-      bool verbose = false) const;
+      bool verbose = false,
+      bool flagCholesky = false) const;
 
     void setVerbose(bool v) { _verbose = v; }
 
