@@ -444,7 +444,7 @@ namespace gstlrn
         for (Id rank = 0; rank < ncol; rank++)
         {
           auto colid = db->resolveColID(rank);
-          st_csv_print_string(colid.getName().c_str());
+          st_csv_print_string(db->getName(colid).c_str());
         }
       }
       else
@@ -453,12 +453,12 @@ namespace gstlrn
           for (Id idim = 0; idim < ndim; idim++)
           {
             auto colid = db->resolveColID(RoleID(ERole::X, idim));
-            st_csv_print_string(colid.getName().c_str());
+            st_csv_print_string(db->getName(colid).c_str());
           }
         for (Id ivar = 0; ivar < nvar; ivar++)
         {
           auto colid = db->resolveColID(RoleID(ERole::Z, ivar));
-          st_csv_print_string(colid.getName().c_str());
+          st_csv_print_string(db->getName(colid).c_str());
         }
       }
     }
@@ -479,8 +479,7 @@ namespace gstlrn
         if (flag_coor)
           for (Id idim = 0; idim < ndim; idim++)
           {
-            Id iatt = db->getUID(RoleID(ERole::X, idim));
-            csv_print_double(db->getCoordinate(iech, iatt));
+            csv_print_double(db->getCoordinate(iech, idim));
           }
         for (Id ivar = 0; ivar < nvar; ivar++)
         {

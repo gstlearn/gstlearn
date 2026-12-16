@@ -131,14 +131,14 @@ namespace gstlrn
     sstr << "Is Time used as External Drift: %s" << NOK[_matchTime]
          << std::endl;
     if (!_colidrefD.empty())
-      sstr << "Rank of the Reference Depth Map = " << _colidrefD.getICol()
-           << std::endl;
+      sstr << "Rank of the Reference Depth Map = "
+           << _dbout->getColumnIndex(_colidrefD) << std::endl;
     if (!_colidrefT.empty())
-      sstr << "Rank of the Reference Time Map = " << _colidrefT.getICol()
-           << std::endl;
+      sstr << "Rank of the Reference Time Map = "
+           << _dbout->getColumnIndex(_colidrefT) << std::endl;
     if (!_colidrefB.empty())
-      sstr << "Rank of the Bottom Depth Map = " << _colidrefB.getICol()
-           << std::endl;
+      sstr << "Rank of the Bottom Depth Map = "
+           << _dbout->getColumnIndex(_colidrefB) << std::endl;
 
     sstr << "Number of layers = " << _nlayers << std::endl;
     sstr << "Number of drift functions (per layer) = " << _nbfl << std::endl;

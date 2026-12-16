@@ -106,8 +106,7 @@ namespace gstlrn
       << _factor << std::endl;
     sstr << toStrVector("Transition probability matrix", _trans, true, true);
     if (!_colidFac.empty())
-      sstr << "Attribute rank for desorientation factor = "
-           << _colidFac.getName() << std::endl;
+      sstr << "Using Attribute for desorientation factor" << std::endl;
     if (!_colidsAng.empty())
       sstr << "Using Attributes for Desorientation Vector" << std::endl;
 

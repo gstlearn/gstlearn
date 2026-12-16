@@ -59,11 +59,6 @@ namespace gstlrn
   {
   }
 
-  bool ColID::hasRoleDefined() const
-  {
-    return _roleID.getRole().isDifferent(ERole::UNDEFINED);
-  }
-
 #ifndef SWIG
   ColID ColID::create(std::string_view name, Id version)
   {
@@ -115,15 +110,6 @@ namespace gstlrn
     return (
       _icol < 0 && _name.empty() && _roleID.getRole().isEqual(ERole::UNDEFINED)
       && _uid < 0);
-  }
-
-  // This temporary method has been designed to get the UID of the first item of a ColIDs object.
-  // It is used when the function called needs an UID rather than the ColIDs directly.
-  Id getUIDFromColIDs(const ColIDs& colids, Id shift)
-  {
-    if (colids.empty()) return -1;
-    if (static_cast<Id>(colids.size()) <= shift) return -1;
-    return colids[shift].getUID();
   }
 
 } // namespace gstlrn

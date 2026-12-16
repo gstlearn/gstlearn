@@ -64,7 +64,7 @@ int main(int argc, char* argv[])
 
   // Simulating on the initial grid
   (void)simtub(nullptr, grid_data, model);
-  auto colid_in = grid_data->getLastColumn();
+  auto colid_in = grid_data->getLastColID();
 
   // Save the initial grid in a NF
   (void)grid_data->dumpToNF("Initial.NF");

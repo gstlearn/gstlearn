@@ -47,16 +47,11 @@ gl.mestitle(0, "Names")
 
 # We now add one new field (named *first*) where values are generated randomly
 # (uniform drawn between 0 and 1). Note that, when adding this new field,
-# a value is returned which corresponds to the number of the newly created
-# *attribute*.
-# **Important remark: all numerical variables used to identify a field within
-# a Db are considered as indices, i.e. they are numbered starting from 0**
-
+# a ColID is returned which corresponds to the descritpion of the newly created
+# column.
 
 tab = gl.VH.simulateUniform(nech)
 colid = grid.addOneColumn("first", 0.0, tab)
-iatt1 = colid.getUID()
-print(f"Attribute corresponding to 'first' = {iatt1}")
 
 # We can double-check the attribute information by visiting the current
 # contents of the *grid* Db. We check that the field *first* is the fourth
@@ -68,14 +63,9 @@ grid
 # with a constant value equal to 5. We also define a locator assigned to all
 # the newly created variables: they will be considered as data variable
 # (locator = *z*).
-# Note the returned value: it corresponds to the attribute number assigned
-# to the first new variable.
 
 colids = grid.addMultiColumns(
     ["second"], 5.0, gl.VectorDouble(), gl.ERole.Z, 1, False, False, 0, 0, 3
-)
-print(
-    f"Attribute corresponding to the first variable named 'second-x' = {gl.getUIDFromColIDs(colids)}"
 )
 grid
 

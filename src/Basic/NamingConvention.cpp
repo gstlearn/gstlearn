@@ -299,7 +299,7 @@ namespace gstlrn
     for (Id ivar = 0, ecr = 0; ivar < nloc; ivar++)
     {
       for (Id item = 0; item < nitems; item++, ecr++)
-        reservedList.push_back(colids[ecr].getName());
+        reservedList.push_back(dbout->getName(colids[ecr]));
     }
     correctNamesForDuplicates(outnames, dbout->getAllNames(), reservedList);
 

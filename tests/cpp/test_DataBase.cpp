@@ -219,12 +219,12 @@ int main(int argc, char* argv[])
   message("\nMatching the name 'VDb*', the following columns are found:\n");
   auto colids = data.getColIDs("VDb*");
   for (auto& colID: colids)
-    message("Matching Column: %s\n", colID.getName().c_str());
+    message("Matching Column: %s\n", data.getName(colID).c_str());
 
   message("\nMatching the role 'X', the following columns are found:\n");
   colids = data.getColIDs(ERole::X);
   for (auto& colID: colids)
-    message("Matching Column: %s\n", colID.getName().c_str());
+    message("Matching Column: %s\n", data.getName(colID).c_str());
 
   return 0;
 }

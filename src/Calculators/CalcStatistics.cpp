@@ -129,8 +129,8 @@ namespace gstlrn
         getDbin(), _nameResp, _nameAux, _regrMode, _flagCst, getDbout(),
         _model);
       if (reg.apply(
-            getDbin(), getUIDFromColIDs(_colidsOut), _nameResp, _nameAux,
-            _regrMode, _flagCst, getDbout(), _model))
+            getDbin(), _colidsOut[0], _nameResp, _nameAux, _regrMode, _flagCst,
+            getDbout(), _model))
         return false;
     }
     return true;

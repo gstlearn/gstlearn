@@ -190,7 +190,7 @@ namespace gstlrn
     std::vector<const char*> vc(_colids.size(), nullptr);
     for (Id i = 0; i < static_cast<Id>(names.size()); i++)
     {
-      vc[i] = _colids[i].getName().c_str();
+      vc[i] = names[i].c_str();
     }
 
     /* Write the file */

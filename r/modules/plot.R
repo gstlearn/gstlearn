@@ -321,7 +321,7 @@ plot.init <- function(dims = NA, xlim = NA, ylim = NA, asp = NA) {
 
   if (!is.null(name)) {
     # Check that the variable exists
-    if (db$getUID(name) < 0) {
+    if (!db$hasColumn(name)) {
       return(NULL)
     }
     return(name)
@@ -334,7 +334,7 @@ plot.init <- function(dims = NA, xlim = NA, ylim = NA, asp = NA) {
     name = db$getName(RoleID(ERole_Z(), 0))
   } else {
     # Use the last defined variable
-    name = db$getLastColumn()$getName()
+    name = db$getName(db$getLastColID())
   }
   return(name)
 
