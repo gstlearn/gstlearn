@@ -141,7 +141,7 @@ namespace gstlrn
    * @param names Names of the input variables.
    * @param nvar Number of variables.
    * @param dbout Output Db containing the variables to be named.
-   * @param iattout_start Index of the first output variable.
+   * @param colids Column IDs of the output variables.
    * @param qualifier Qualifier describing the output variables.
    * @param nitems Number of items generated for each variable.
    * @param flagSetLocator If true, assign the configured locator to the
@@ -152,7 +152,7 @@ namespace gstlrn
     const VectorString& names,
     Id nvar,
     Db* dbout,
-    Id iattout_start,
+    const ColIDs& colids,
     const String& qualifier,
     Id nitems,
     bool flagSetLocator,
@@ -160,20 +160,15 @@ namespace gstlrn
   {
     // If (starting) UID is negative, simply skip the naming process
     // (this is a common case when no output variable is created)
-    if (iattout_start < 0) return;
-
-    // The corresponding column may have been deleted in the meantime,
-    // so we check that the UID is still valid
-    if (!dbout->isUIDValid(iattout_start)) return;
+    if (colids.empty()) return;
 
     VectorString nameloc;
     nvar = _getNames(names, nvar, nameloc);
 
     VectorString outnames;
-    _setNames(dbout, iattout_start, nameloc, nvar, qualifier, nitems, outnames);
+    _setNames(dbout, colids, nameloc, nvar, qualifier, nitems, outnames);
 
-    if (flagSetLocator)
-      setLocators(dbout, iattout_start, nvar, nitems, locatorShift);
+    if (flagSetLocator) _setLocators(dbout, colids, nvar, nitems, locatorShift);
 
     if (Db::isOldStyle())
     {
@@ -244,18 +239,17 @@ namespace gstlrn
   /**
    * @brief Assign the configured locator to output variables.
    *
-   * The locator is assigned to a set of output variables starting at
-   * `iattout_start`.
+   * The locator is assigned to a set of output variables in 'colids'
    *
    * @param dbout Output Db containing the variables.
-   * @param iattout_start Index of the first variable receiving the locator.
+   * @param colids Column IDs of the output variables.
    * @param nvar Number of variables.
    * @param nitems Number of items associated with each variable.
    * @param locatorShift Shift applied when assigning the locator.
    */
-  void NamingConvention::setLocators(
+  void NamingConvention::_setLocators(
     Db* dbout,
-    Id iattout_start,
+    const ColIDs& colids,
     Id nvar,
     Id nitems,
     Id locatorShift) const
@@ -269,9 +263,7 @@ namespace gstlrn
 
     // Set the locator for all variables
     for (Id ecr = 0; ecr < nvar * nitems; ecr++)
-      dbout->setLocator(
-        dbout->fromUID(iattout_start + ecr), _locatorOutType,
-        ecr + locatorShift);
+      dbout->setLocator(colids[ecr], _locatorOutType, ecr + locatorShift);
   }
 
   Id NamingConvention::_getNameCount(const VectorString& names, Id nvar)
@@ -293,7 +285,7 @@ namespace gstlrn
 
   void NamingConvention::_setNames(
     Db* dbout,
-    Id iattout_start,
+    const ColIDs& colids,
     const VectorString& names,
     Id nvar,
     const String& qualifier,
@@ -303,25 +295,16 @@ namespace gstlrn
     auto nloc = _getNameCount(names, nvar);
     outnames = _createNames(names, nloc, qualifier, nitems);
 
-    VectorInt iuids;
     VectorString reservedList;
     for (Id ivar = 0, ecr = 0; ivar < nloc; ivar++)
     {
       for (Id item = 0; item < nitems; item++, ecr++)
-      {
-        auto iuid = iattout_start + ecr;
-        iuids.push_back(iuid);
-        reservedList.push_back(dbout->getName(dbout->fromUID(iuid)));
-      }
+        reservedList.push_back(colids[ecr].getName());
     }
-    auto navoid = static_cast<Id>(reservedList.size());
-
     correctNamesForDuplicates(outnames, dbout->getAllNames(), reservedList);
 
-    for (Id i = 0; i < navoid; i++)
-    {
-      dbout->setName(dbout->fromUID(iuids[i]), outnames[i]);
-    }
+    for (Id i = 0, n = static_cast<Id>(reservedList.size()); i < n; i++)
+      dbout->setName(colids[i], outnames[i]);
   }
 
   VectorString NamingConvention::_createNames(
@@ -499,8 +482,7 @@ namespace gstlrn
     bool flagSetRole,
     Id roleIndex) const
   {
-    auto iuid = dbout->getUID(colid);
-    _setOutput({name}, 1, dbout, iuid, radix, 1, flagSetRole, roleIndex);
+    _setOutput({name}, 1, dbout, {colid}, radix, 1, flagSetRole, roleIndex);
   }
 
   /**
@@ -536,11 +518,7 @@ namespace gstlrn
     if (nitems <= 0) nitems = 1;
     auto nvar = number / nitems;
 
-    // For the time being, the variables are assumed to be allocated continuously.
-    // Then it suffices to consider the UID of the first variable to derive the whole set
-    // TODO: this should be improved to allow for non-continuous allocation of the variable
-    auto iuid0 = getUIDFromColIDs(colids);
     _setOutput(
-      names, nvar, dbout, iuid0, radix, nitems, flagSetRole, roleIndex);
+      names, nvar, dbout, colids, radix, nitems, flagSetRole, roleIndex);
   }
 } // namespace gstlrn

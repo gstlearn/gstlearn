@@ -504,7 +504,7 @@ namespace gstlrn
       if (jvar < 0)
         value = TEST;
       else
-        value = DBOUT->getValue(DBOUT->fromUID(jvar), IECH_OUT);
+        value = DBOUT->getValue(jvar, IECH_OUT);
     }
 
     return (value);
@@ -2789,13 +2789,13 @@ namespace gstlrn
     if (colids_EST.empty()) return 1;
     VectorInt active(nvar);
     VectorDouble lterm(nvar);
-    VectorInt iuids = dbin->getUIDs(ERole::Z);
+    auto colids = dbin->getColIDs(ERole::Z);
 
     /* Setting options */
 
     // Locally turn the problem to a Monovariate case to have it accepted
     dbin->clearLocators(ELoc::Z);
-    dbin->setLocator(dbin->fromUID(iuids[0]), ELoc::Z, 0);
+    dbin->setLocator(colids[0], ELoc::Z, 0);
     KrigingSystem ksys(dbin, dbout, model, neigh);
     if (ksys.updKrigOptEstim(colids_EST)) return 1;
     if (ksys.setKrigOptFlagLTerm(true)) return 1;
@@ -2806,7 +2806,7 @@ namespace gstlrn
     for (Id ivar = 0; ivar < nvar; ivar++)
     {
       dbin->clearLocators(ELoc::Z);
-      dbin->setLocator(dbin->fromUID(iuids[ivar]), ELoc::Z, 0);
+      dbin->setLocator(colids[ivar], ELoc::Z, 0);
       if (ksys.resetData()) return 1;
       if (ksys.updKrigOptEstim(ColIDs{colids_EST[ivar]})) return 1;
       (void)gslSPrintf(string, "Kriging of variable #%d at sample", ivar + 1);
@@ -2881,7 +2881,7 @@ namespace gstlrn
 
     dbin->clearLocators(ELoc::Z);
     for (Id ivar = 0; ivar < nvar; ivar++)
-      dbin->setLocator(dbin->fromUID(iuids[ivar]), ELoc::Z, ivar);
+      dbin->setLocator(colids[ivar], ELoc::Z, ivar);
     auto names = dbin->getNames(ERole::Z);
     namconv.setMultiColumns(dbout, colids_EST, "estim", names);
 

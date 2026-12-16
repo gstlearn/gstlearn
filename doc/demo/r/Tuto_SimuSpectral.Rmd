@@ -148,7 +148,7 @@ p = plot.init(asp=1) +
 plot.end(p)
 
 # Control that the values on the intersection of the two grids are identical
-err = migrate(dbin = grid1, dbout = grid2, name = var_name,
+err = migrate(dbin = grid1, dbout = grid2, var_name,
               namconv = NamingConvention("grid1"))
 p = plot.init() +
   plot.correlation(grid2, namex = var_name, namey = paste("grid1", var_name, sep = "."), asPoint = TRUE,

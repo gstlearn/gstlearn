@@ -24,7 +24,7 @@ namespace gstlrn
     , _nameCoord()
     , _colidsEst()
     , _colidsStd()
-    , _iuidFactors()
+    , _colidsFactors()
     , _modelLocal(nullptr)
   {
   }
@@ -35,7 +35,7 @@ namespace gstlrn
   {
     // Turn the problem to Monovariate before checking consistency with 'Model'
     getDbin()->clearLocators(ELoc::Z);
-    getDbin()->setLocator(getDbin()->fromUID(_iuidFactors[0]), ELoc::Z, 0);
+    getDbin()->setLocator(_colidsFactors[0], ELoc::Z, 0);
 
     if (!ACalcInterpolator::_check()) return false;
 
@@ -139,7 +139,7 @@ namespace gstlrn
     /* Free the temporary variables */
     _cleanVariableDb(2);
 
-    getDbin()->setLocators(_iuidFactors, ELoc::Z, 0);
+    getDbin()->setLocators(_colidsFactors, ELoc::Z, 0);
 
     _renameVariable(2, _colidsStd, VectorString(), ELoc::Z, "stdev", 1);
     _renameVariable(2, _colidsEst, VectorString(), ELoc::Z, "estim", 1);
@@ -158,7 +158,7 @@ namespace gstlrn
 
   Id CalcKrigingFactors::_getNFactors() const
   {
-    return static_cast<Id>(_iuidFactors.size());
+    return static_cast<Id>(_colidsFactors.size());
   }
 
   /****************************************************************************/
@@ -187,8 +187,7 @@ namespace gstlrn
       ColIDs colids_class_std =
         (_flagStd) ? ColIDs(1, _colidsStd[iclass - 1]) : ColIDs();
       getDbin()->clearLocators(ELoc::Z);
-      getDbin()->setLocator(
-        getDbin()->fromUID(_iuidFactors[iclass - 1]), ELoc::Z, 0);
+      getDbin()->setLocator(_colidsFactors[iclass - 1], ELoc::Z, 0);
       if (ksys.updKrigOptEstim(colids_class_est, colids_class_std, ColIDs()))
         return 1;
       if (ksys.updKrigOptIclass(iclass, _getNFactors())) return 1;

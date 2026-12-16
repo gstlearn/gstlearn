@@ -199,7 +199,7 @@ namespace gstlrn
 
     static void _plungeSegment(
       DbGrid* dbgrid,
-      Id iptr,
+      const ColID& colid,
       double delta,
       double value,
       double x1,
@@ -217,7 +217,7 @@ namespace gstlrn
     static void _trajAdd(VectorDouble& traj, double x, double y);
     static void _plungeSegmentGradual(
       DbGrid* dbgrid,
-      Id iptr,
+      const ColID& colid,
       double delta,
       VectorDouble& traj,
       double perm1,

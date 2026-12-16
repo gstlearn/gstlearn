@@ -10,7 +10,6 @@
 /******************************************************************************/
 #include "Basic/Law.hpp"
 #include "Basic/NamingConvention.hpp"
-#include "Basic/OptDbg.hpp"
 #include "Basic/Utilities.hpp"
 #include "Basic/VectorHelper.hpp"
 #include "Calculators/CalcMigrate.hpp"
@@ -564,204 +563,6 @@ namespace gstlrn
     namconv.setMultiColumns(dbin, colids);
     if (!colids_cstd.empty()) namconv.setMultiColumns(dbin, colids_cstd, "STD");
     if (!colids_ce.empty()) namconv.setMultiColumns(dbin, colids_ce, "CE");
-
-  label_end:
-    return (error);
-  }
-
-  /****************************************************************************/
-  /*!
-   **  Perform a set of valid conditional or non-conditional simulations
-   **
-   ** \return  Error return code
-   **
-   ** \param[in]  dbin         Input Db structure (optional)
-   ** \param[in]  dbout        Output Db structure
-   ** \param[in]  model        Model structure
-   ** \param[in]  neigh        ANeigh structure (optional)
-   ** \param[in]  seed         Seed for random number generator
-   ** \param[in]  nbtuba       Number of turning bands
-   ** \param[in]  nbsimu_min   Minimum number of simulations
-   ** \param[in]  nbsimu_quant Additional quantum of simulations
-   ** \param[in]  niter_max    Maximum number of iterations
-   ** \param[in]  cols         Vector of column indices
-   ** \param[in]  func_valid   Testing function
-   **
-   ** \remarks  This function calls a simulation outcome.
-   ** \remarks  It provides a return code:
-   ** \remarks  -1: the simulation outcome is not valid and the process must be
-   ** \remarks      interrupted gently with no error (case of non-convergence)
-   ** \remarks   0: the simulation outcome is not valid
-   ** \remarks   1: the simulation outcome is valid and must be kept
-   ** \remarks   2: the simulation outcome is valid and its returned version
-   ** \remarks      must be kept (this is usefull if func_valid() has modified it).
-   ** \remarks
-   ** \remarks  The func_valid prototype has the following arguments:
-   ** \li       ndim    Space dimension
-   ** \li       nx      Array of number of grid meshes along all space direction
-   ** \li       dx      Array of grid mesh along all space direction
-   ** \li       x0      Array of grid origin along all space direction
-   ** \li       nonval  Value corresponding to a missing grid value
-   ** \li       percent Percentage of the simulations already validated
-   ** \li       tab     Array containing the simulated outcome
-   **
-   ** \remarks  The following lines give an example of func_valid() which considers
-   ** \remarks  a simulation outcome as valid if more than 50% of the valid samples
-   ** \remarks  have a positive value.
-   **
-   ** \code
-   **   Id func_valid(Id flag_grid,Id ndim,Id nech,
-   **                  Id *nx,double *dx,double *x0,
-   **                  double nonval, double percent, double *tab)
-   **  {
-   **    double ratio;
-   **    Id i,npositive,nvalid;
-   **
-   **    for (i=0; i<nech; i++)
-   **      {
-   **         if (tab[i] == nonval) continue;
-   **         nvalid++;
-   **         if (tab[i] > 10.) npositive++;
-   **      }
-   **      ratio = (nvalid > 0) ? npositive / nvalid : 0.;
-   **      return(ratio > 0.5);
-   **   }
-   ** \endcode
-   **
-   *****************************************************************************/
-  Id simtub_constraints(
-    Db* dbin,
-    Db* dbout,
-    Model* model,
-    ANeigh* neigh,
-    Id seed,
-    Id nbtuba,
-    Id nbsimu_min,
-    Id nbsimu_quant,
-    Id niter_max,
-    VectorInt& cols,
-    Id (*func_valid)(
-      Id flag_grid,
-      Id nDim,
-      Id nech,
-      Id* nx,
-      double* dx,
-      double* x0,
-      double nonval,
-      double percent,
-      VectorDouble& tab))
-  {
-    Id iatt, retval, nbtest;
-    Id error, nbsimu, nvalid, isimu, ndim, iter, nech, flag_grid, i;
-    double percent;
-    VectorDouble tab;
-    VectorDouble dx;
-    VectorDouble x0;
-    VectorInt nx;
-
-    /* Initializations */
-
-    error = 1;
-    law_set_random_seed(seed);
-    cols.clear();
-
-    /* Preliminary check */
-
-    flag_grid = dbout->isGrid();
-    ndim = dbout->getNDim();
-    nech = dbout->getNSample();
-    tab.resize(dbout->getNSample());
-    if (flag_grid)
-    {
-      auto* dbgrid = dynamic_cast<DbGrid*>(dbout);
-      nx.resize(ndim);
-      dx.resize(ndim);
-      x0.resize(ndim);
-
-      for (i = 0; i < ndim; i++)
-      {
-        nx[i] = dbgrid->getNX(i);
-        dx[i] = dbgrid->getDX(i);
-        x0[i] = dbgrid->getX0(i);
-      }
-    }
-
-    /* Implicit loop on the simulations */
-
-    iatt = dbout->getNColumn();
-    nvalid = iter = nbtest = 0;
-    nbsimu = nbsimu_min + nbsimu_quant;
-    while (nvalid < nbsimu_min && iter < niter_max)
-    {
-
-      /* Performing the simulations */
-
-      iter++;
-      nbtest += nbsimu;
-      if (simtub(dbin, dbout, model, neigh, nbsimu, 0, nbtuba)) goto label_end;
-
-      /* Check if the simulated outcomes are valid */
-
-      for (isimu = 0; isimu < nbsimu; isimu++, iatt++)
-      {
-
-        /* Load the target simulation into the interface buffer */
-
-        tab = dbout->getColumn(dbout->fromUID(iatt), true);
-
-        /* Check if the simulation is valid */
-
-        percent = 100. * nvalid / nbsimu_min;
-        retval = func_valid(
-          flag_grid, ndim, nech, nx.data(), dx.data(), x0.data(), TEST, percent,
-          tab);
-        if (retval == 0)
-        {
-
-          /* Delete the current simulation */
-
-          dbout->deleteColumn(dbout->fromUID(iatt));
-
-          /* Interrupt the loop (if requested) */
-
-          if (retval < 0)
-          {
-            error = 0;
-            goto label_end;
-          }
-        }
-        else
-        {
-
-          /* The current simulation is accepted */
-
-          if (retval > 1)
-          {
-
-            /* Update the vector (optional) */
-
-            dbout->setColumn(dbout->fromUID(iatt), tab);
-          }
-          cols.push_back(iatt);
-          nvalid++;
-        }
-      }
-
-      /* Optional printout */
-
-      if (OptDbg::query(EDbg::CONVERGE))
-        message(
-          "Iteration #%2d - Simulations %3d tested, %2d valid\n", iter, nbtest,
-          nvalid);
-
-      /* Define the number of simulations for the next batch */
-
-      nbsimu = nbsimu_quant;
-    }
-
-    /* Set the error return code */
-
-    error = 0;
 
   label_end:
     return (error);
@@ -1380,7 +1181,7 @@ namespace gstlrn
     auto colid = db->addOneColumn("Simu");
 
     SimuSpherical simsphe(1, seed);
-    if (simsphe.simulate(db, model, sphepar, colid.getUID(), verbose)) return 1;
+    if (simsphe.simulate(db, model, colid, sphepar, verbose)) return 1;
 
     namconv.setOneColumn(db, colid, "", "Simu");
     return 0;
@@ -1454,38 +1255,45 @@ namespace gstlrn
     return (-1);
   }
 
-  static Id
-    st_getFACIES(const DbGrid* dbgrid, Id nfacies, Id indFacies, Id iech)
+  static Id st_getFACIES(
+    const DbGrid* dbgrid,
+    Id nfacies,
+    const ColID& colid_facies,
+    Id iech)
   {
-    Id ifacies =
-      static_cast<Id>(dbgrid->getValue(dbgrid->fromUID(indFacies), iech));
+    Id ifacies = static_cast<Id>(dbgrid->getValue(colid_facies, iech));
     if (ifacies < 0 || ifacies > nfacies || isNA(ifacies)) ifacies = 0;
     return (ifacies);
   }
 
-  static double st_getPORO(const DbGrid* dbgrid, Id indPoro, Id iech)
+  static double
+    st_getPORO(const DbGrid* dbgrid, const ColID& colid_poro, Id iech)
   {
-    if (indPoro <= 0) return (1);
-    double poro = dbgrid->getValue(dbgrid->fromUID(indPoro), iech);
+    if (colid_poro.empty()) return (1);
+    double poro = dbgrid->getValue(colid_poro, iech);
     if (FFFF(poro) || poro < 0.) poro = 0.;
     return (poro);
   }
 
-  static double st_getDATE(const DbGrid* dbgrid, Id indDate, Id iech)
+  static double
+    st_getDATE(const DbGrid* dbgrid, const ColID& colid_date, Id iech)
   {
     double date;
 
-    if (indDate <= 0) return (0);
-    date = dbgrid->getValue(dbgrid->fromUID(indDate), iech);
+    if (colid_date.empty()) return (0);
+    date = dbgrid->getValue(colid_date, iech);
     if (FFFF(date)) return (0);
     date = MAX(1., date);
     return (date);
   }
 
-  static Id st_getFLUID(const DbGrid* dbgrid, Id nfluids, Id indFluid, Id iech)
+  static Id st_getFLUID(
+    const DbGrid* dbgrid,
+    Id nfluids,
+    const ColID& colid_fluid,
+    Id iech)
   {
-    Id ifluid =
-      static_cast<Id>(dbgrid->getValue(dbgrid->fromUID(indFluid), iech));
+    Id ifluid = static_cast<Id>(dbgrid->getValue(colid_fluid, iech));
     if (ifluid < 0 || ifluid > nfluids || isNA(ifluid)) ifluid = 0;
     return (ifluid);
   }
@@ -1546,25 +1354,25 @@ namespace gstlrn
 
     /* Define global variables */
 
-    Id ind_facies = dbgrid->getUID(name_facies);
-    Id ind_fluid = dbgrid->getUID(name_fluid);
-    Id ind_date = dbgrid->getUID(name_date);
-    if (ind_facies < 0)
+    auto colid_facies = dbgrid->resolveColID(name_facies);
+    auto colid_fluid = dbgrid->resolveColID(name_fluid);
+    auto colid_date = dbgrid->resolveColID(name_date);
+    if (colid_facies.empty())
     {
       messerr("Variable 'Facies' must be provided");
       return 1;
     }
-    if (ind_fluid < 0)
+    if (colid_fluid.empty())
     {
       messerr("Variable 'Fluid' must be provided");
       return 1;
     }
-    if (ind_date < 0)
+    if (colid_date.empty())
     {
       messerr("Variable 'Date' must be provided");
       return 1;
     }
-    Id ind_poro = dbgrid->getUID(name_poro);
+    auto colid_poro = dbgrid->resolveColID(name_poro);
 
     /* Initialize the array */
 
@@ -1588,10 +1396,11 @@ namespace gstlrn
     for (Id iech = 0; iech < nxyz; iech++)
     {
 
-      if (st_getFACIES(dbgrid, nfacies, ind_facies, iech) != facies0) continue;
-      if (st_getFLUID(dbgrid, nfluids, ind_fluid, iech) != fluid0) continue;
-      double volume = st_getPORO(dbgrid, ind_poro, iech);
-      double date = st_getDATE(dbgrid, ind_date, iech);
+      if (st_getFACIES(dbgrid, nfacies, colid_facies, iech) != facies0)
+        continue;
+      if (st_getFLUID(dbgrid, nfluids, colid_fluid, iech) != fluid0) continue;
+      double volume = st_getPORO(dbgrid, colid_poro, iech);
+      double date = st_getDATE(dbgrid, colid_date, iech);
       if (date > datmax) datmax = date;
 
       totnum += 1;

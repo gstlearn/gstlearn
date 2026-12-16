@@ -10,11 +10,11 @@
 /******************************************************************************/
 #pragma once
 
-#include "geoslib_define.h"
-#include "gstlearn_export.hpp"
-
 #include "Basic/AStringable.hpp"
 #include "Basic/VectorNumT.hpp"
+#include "DataBase/ColID.hpp"
+#include "geoslib_define.h"
+#include "gstlearn_export.hpp"
 
 #include <array>
 
@@ -70,15 +70,14 @@ namespace gstlrn
 
     bool isCompatiblePore(const Db* db);
     bool isCompatibleGrainAdd(const Db* db);
-    bool isCompatibleGrainDelete(const Db* db, Id iptr_cover);
+    bool isCompatibleGrainDelete(const Db* db, const ColID& colid_cover);
     void projectToGrid(
       DbGrid* dbout,
-      Id iptr_simu,
-      Id iptr_rank,
-      Id isimu,
+      const ColID& colid_simu,
+      const ColID& colid_rank,
       Id facies,
       Id rank);
-    Id coverageUpdate(Db* db, Id iptr_cover, Id val);
+    Id coverageUpdate(Db* db, const ColID& colid_cover, Id val);
     VectorDouble getValues() const;
     static bool isPore(const Db* db, Id iech);
     static bool isGrain(const Db* db, Id iech);
@@ -95,9 +94,10 @@ namespace gstlrn
     bool _isInObject(const VectorDouble& coor);
 
     bool _isInBoundingBox(const VectorDouble& coor);
-    static Id _getCoverageAtSample(const Db* db, Id iptr_cover, Id iech);
+    static Id
+      _getCoverageAtSample(const Db* db, const ColID& colid_cover, Id iech);
     static void
-      _updateCoverageAtSample(Db* db, Id iptr_cover, Id iech, Id ival);
+      _updateCoverageAtSample(Db* db, const ColID& _cover, Id iech, Id ival);
     static void _generateCoordinatesInPlace(
       const DbGrid* dbout,
       const SimuBooleanParam& boolparam,

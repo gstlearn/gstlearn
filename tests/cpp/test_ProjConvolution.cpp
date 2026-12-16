@@ -64,7 +64,7 @@ int main(int argc, char* argv[])
 
   // Simulating on the initial grid
   (void)simtub(nullptr, grid_data, model);
-  auto uid_in = grid_data->getLastUID();
+  auto colid_in = grid_data->getLastColumn();
 
   // Save the initial grid in a NF
   (void)grid_data->dumpToNF("Initial.NF");
@@ -73,7 +73,7 @@ int main(int argc, char* argv[])
   ProjConvolution Aproj(convolution, grid_seismic);
 
   // Extract the simulation from the input Grid
-  VectorDouble data = grid_data->getColumn(grid_data->fromUID(uid_in));
+  VectorDouble data = grid_data->getColumn(colid_in);
 
   // Perform the convolution
   VectorDouble seismic(grid_seismic->getNSample());

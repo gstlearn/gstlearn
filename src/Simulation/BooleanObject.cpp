@@ -363,20 +363,21 @@ namespace gstlrn
     return (db->getValue(RoleID(ERole::Z, 0), iech) != 0);
   }
 
-  Id BooleanObject::_getCoverageAtSample(const Db* db, Id iptr_cover, Id iech)
+  Id BooleanObject::_getCoverageAtSample(
+    const Db* db,
+    const ColID& colid_cover,
+    Id iech)
   {
-    return static_cast<Id>(db->getValue(db->fromUID(iptr_cover), iech));
+    return static_cast<Id>(db->getValue(colid_cover, iech));
   }
 
   void BooleanObject::_updateCoverageAtSample(
     Db* db,
-    Id iptr_cover,
+    const ColID& colid_cover,
     Id iech,
     Id ival)
   {
-    db->setValue(
-      db->fromUID(iptr_cover), iech,
-      db->getValue(db->fromUID(iptr_cover), iech) + ival);
+    db->setValue(colid_cover, iech, db->getValue(colid_cover, iech) + ival);
   }
 
   /*****************************************************************************/
@@ -439,10 +440,12 @@ namespace gstlrn
    **  Check if an object can be deleted with regards to the constraining grains
    **
    ** \param[in]  db         Constraining data set
-   ** \param[in]  iptr_cover UIUD for coverage variable
+   ** \param[in]  colid_cover Column ID for coverage variable
    **
    *****************************************************************************/
-  bool BooleanObject::isCompatibleGrainDelete(const Db* db, Id iptr_cover)
+  bool BooleanObject::isCompatibleGrainDelete(
+    const Db* db,
+    const ColID& colid_cover)
   {
     if (db == nullptr) return true;
     for (Id iech = 0, nech = db->getNSample(); iech < nech; iech++)
@@ -451,7 +454,7 @@ namespace gstlrn
       if (!isGrain(db, iech)) continue;
       VectorDouble coor = db->getSampleCoordinates(iech);
       if (!_isInBoundingBox(coor)) continue;
-      if (_getCoverageAtSample(db, iptr_cover, iech) > 1) continue;
+      if (_getCoverageAtSample(db, colid_cover, iech) > 1) continue;
       if (_isInObject(coor)) return false;
     }
     return true;
@@ -465,12 +468,12 @@ namespace gstlrn
    ** \return  Count of grains not covered after the operation
    **
    ** \param[in]  db       Db structure
-   ** \param[in]  iptr_cover UID for the covering variable
+   ** \param[in]  colid_cover UID for the covering variable
    ** \param[in]  val      type of the operation to be tested
    **                      1 for addition; -1 for deletion
    **
    *****************************************************************************/
-  Id BooleanObject::coverageUpdate(Db* db, Id iptr_cover, Id val)
+  Id BooleanObject::coverageUpdate(Db* db, const ColID& colid_cover, Id val)
   {
     if (db == nullptr) return 0;
     Id not_covered = 0;
@@ -483,19 +486,18 @@ namespace gstlrn
       {
         if (_isInObject(coor))
         {
-          _updateCoverageAtSample(db, iptr_cover, iech, val);
+          _updateCoverageAtSample(db, colid_cover, iech, val);
         }
       }
-      if (_getCoverageAtSample(db, iptr_cover, iech) <= 0) not_covered++;
+      if (_getCoverageAtSample(db, colid_cover, iech) <= 0) not_covered++;
     }
     return not_covered;
   }
 
   void BooleanObject::projectToGrid(
     DbGrid* dbout,
-    Id iptr_simu,
-    Id iptr_rank,
-    Id isimu,
+    const ColID& colid_simu,
+    const ColID& colid_rank,
     Id facies,
     Id rank)
   {
@@ -572,18 +574,15 @@ namespace gstlrn
 
           /* Set the values */
 
-          if (iptr_simu >= 0)
+          if (!colid_simu.empty())
           {
-            dbout->setValue(dbout->fromUID(iptr_simu, isimu), iad, facies);
+            dbout->setValue(colid_simu, iad, facies);
           }
-          if (iptr_rank >= 0)
+          if (!colid_rank.empty())
           {
-            double value =
-              dbout->getValue(dbout->fromUID(iptr_rank, isimu), iad);
+            double value = dbout->getValue(colid_rank, iad);
             if (FFFF(value) || value == 0)
-              dbout->setValue(
-                dbout->fromUID(iptr_rank, isimu), iad,
-                static_cast<double>(rank));
+              dbout->setValue(colid_rank, iad, static_cast<double>(rank));
           }
         }
   }

@@ -1248,16 +1248,23 @@ def getdbitem(self,arg):
         rows = slice(None,None,None) # extract all rows
         columns = arg
 
-    # extract columns
+    # extract columns and account for multiple versions per variable
     col_names = find_column_names(self, columns)
-    nbvar = len(col_names)
+    nbvar = sum(max(1, int(self.getNVersions(name))) for name in col_names)
     temp = np.array(self.getColumns(col_names, self.useSel))
-    temp = temp.reshape([nbvar,nrows]).T
+
+    # determine sample count (active samples if selection is used, otherwise total samples)
+    n_samples = self.getNSampleActive() if self.useSel else self.getNSample()
+    if temp.size > 0 and n_samples > 0 and temp.size % n_samples == 0:
+        actual_nbvar = temp.size // n_samples
+        temp = temp.reshape([actual_nbvar, n_samples]).T
+        nbvar = actual_nbvar
+    elif nbvar > 0 and nrows > 0:
+        temp = temp.reshape([nbvar, nrows]).T
 
     # extract rows
     temp = temp[rows,]
-    if len(temp.shape) == 2:
-      if temp.shape[1] == 1:
+    if len(temp.shape) == 2 and temp.shape[1] == 1 and nbvar == 1:
         return temp[:,0]
 
     return temp
@@ -1322,29 +1329,53 @@ def setdbitem(self,name,tab):
             raise ValueError("There is more than one variable name corresponding to '{}' "
                              "in the Db: {}".format(name, existing_names))
 
+        nvers = max(1, int(self.getNVersions(name))) if len(existing_names) == 1 else 1
+
         if n_sel_rows > 0:
             use_sel = self.useSel
             if len(existing_names) == 0: # create new variable
                 nrows_tot = get_n_rows(self, use_sel)
                 tab_i = np.empty(nrows_tot)
                 tab_i.fill(np.nan) # NaNs outside of target rows
+                tab_i[np.isnan(tab_i)] = np.nan
+                vect_double = np.double(tab_i)
+                self.setColumn(name, vect_double.tolist(), use_sel)
             elif len(existing_names) == 1: # modify existing variable
-                tab_i = self[name]
-
-            tab_i = np.squeeze(tab_i)
-            if (n_sel_rows == 1):
-                tab_i[rows,] = tab[i]
-            else:
-                tab_i[rows,] = tab[:,i]
+                for iv in range(nvers):
+                    colid = gl.ColID(name, iv)
+                    tab_iv = np.squeeze(self.getColumn(colid, use_sel))
+                    if (n_sel_rows == 1):
+                        tab_iv[rows,] = tab[i] if nvers == 1 else tab[iv]
+                    else:
+                        tab_iv[rows,] = tab[:,i] if nvers == 1 else tab[:,iv]
+                    tab_iv[np.isnan(tab_iv)] = np.nan
+                    vect_double = np.double(tab_iv)
+                    self.setColumn(colid, vect_double.tolist(), use_sel)
 
         else:
             use_sel = check_nrows(self, nrows)
-            tab_i = np.empty(nrows)
-            tab_i[:] = tab[:,i]
-
-        tab_i[np.isnan(tab_i)] = np.nan
-        vect_double = np.double(tab_i)
-        self.setColumn(name, vect_double.tolist(), use_sel)
+            if nvers > 1 and tab.shape[1] == nvers:
+                # write each version column into its corresponding ColID version
+                for iv in range(nvers):
+                    tab_iv = np.empty(nrows)
+                    tab_iv[:] = tab[:,iv]
+                    tab_iv[np.isnan(tab_iv)] = np.nan
+                    vect_double = np.double(tab_iv)
+                    self.setColumn(gl.ColID(name, iv), vect_double.tolist(), use_sel)
+            elif nvers > 1 and tab.shape[1] == 1:
+                # broadcast a single column across all versions of the variable
+                for iv in range(nvers):
+                    tab_iv = np.empty(nrows)
+                    tab_iv[:] = tab[:,0]
+                    tab_iv[np.isnan(tab_iv)] = np.nan
+                    vect_double = np.double(tab_iv)
+                    self.setColumn(gl.ColID(name, iv), vect_double.tolist(), use_sel)
+            else:
+                tab_i = np.empty(nrows)
+                tab_i[:] = tab[:,i]
+                tab_i[np.isnan(tab_i)] = np.nan
+                vect_double = np.double(tab_i)
+                self.setColumn(name, vect_double.tolist(), use_sel)
 
     return
 

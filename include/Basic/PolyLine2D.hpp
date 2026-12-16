@@ -130,7 +130,7 @@ namespace gstlrn
   GSTLEARN_EXPORT Id dbFoldPolyline(
     DbGrid* dbin,
     Db* dbout,
-    const VectorInt& cols,
+    const ColIDs& colidsIn,
     const PolyLine2D& polyline,
     const NamingConvention& namconv = NamingConvention("Fold"));
   GSTLEARN_EXPORT Id dbFromPolylines(

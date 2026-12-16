@@ -178,13 +178,18 @@ namespace gstlrn
    **  Scale the proportions and store the proportions
    **
    ** \param[in]  dbout      Db for the output grid
-   ** \param[in]  iptr       Writing pointer
+   ** \param[in]  colids     Column IDs for writing
    ** \param[in]  iech       Rank of the target sample
    ** \param[in]  nitem      Number of items
    ** \param[in]  tab        Array of cumulative statistics
    **
    *****************************************************************************/
-  void _scaleAndAffect(Db* dbout, Id iptr, Id iech, Id nitem, VectorDouble& tab)
+  void _scaleAndAffect(
+    Db* dbout,
+    const ColIDs& colids,
+    Id iech,
+    Id nitem,
+    VectorDouble& tab)
   {
     double value;
 
@@ -197,7 +202,7 @@ namespace gstlrn
         value = TEST;
       else
         value = tab[ifac] / total;
-      dbout->setValue(dbout->fromUID(iptr + ifac), iech, value);
+      dbout->setValue(colids[ifac], iech, value);
     }
   }
 
@@ -372,7 +377,7 @@ namespace gstlrn
     Db* db,
     const VectorString& names,
     const std::vector<EStatOption>& opers,
-    Id iptr0,
+    const ColIDs& colidsOut,
     double proba,
     double vmin,
     double vmax)
@@ -380,10 +385,10 @@ namespace gstlrn
     Id noper = static_cast<Id>(opers.size());
     if (noper <= 0) return;
     if (names.empty()) return;
-    VectorInt iuids = db->getUIDs(names);
-    Id niuid = static_cast<Id>(iuids.size());
-    if (iuids.empty()) return;
-    auto ntot = db->getSumNVersions(iuids);
+    auto colidsIn = db->resolveMultID(names);
+    if (colidsIn.empty()) return;
+    Id ncol = static_cast<Id>(colidsIn.size());
+    auto ntot = db->getSumNVersions(colidsIn);
     if (ntot <= 0) return;
 
     /* Loop on the samples */
@@ -404,13 +409,12 @@ namespace gstlrn
       double metal = 0.;
       double mini = MAXIMUM_BIG;
       double maxi = MINIMUM_BIG;
-      for (Id iuid = 0; iuid < niuid; iuid++)
+      for (Id icol = 0; icol < ncol; icol++)
       {
-        Id juid = iuids[iuid];
-        auto ncol = db->getNVersions(db->fromUID(juid));
-        for (Id version = 0; version < ncol; version++)
+        auto nversion = db->getNVersions(colidsIn[icol]);
+        for (Id version = 0; version < nversion; version++)
         {
-          double value = db->getValue(db->fromUID(juid, version), iech);
+          double value = db->getValue(colidsIn[icol].setVersion(version), iech);
           if (FFFF(value)) continue;
 
           local[neff] = value;
@@ -471,7 +475,7 @@ namespace gstlrn
           else
             return;
         }
-        db->setValue(db->fromUID(iptr0 + i), iech, tab);
+        db->setValue(colidsOut[i], iech, tab);
       }
     }
   }
@@ -502,10 +506,10 @@ namespace gstlrn
     Id noper = static_cast<Id>(opers.size());
     if (noper <= 0) return table;
     if (names.empty()) return table;
-    VectorInt iuids = db->getUIDs(names);
-    Id niuid = static_cast<Id>(iuids.size());
-    if (iuids.empty()) return table;
-    auto ntot = db->getSumNVersions(iuids);
+    auto colids = db->resolveMultID(names);
+    if (colids.empty()) return table;
+    Id ncol = static_cast<Id>(colids.size());
+    auto ntot = db->getSumNVersions(colids);
     if (ntot <= 0) return table;
     Id nech = db->getNSample();
 
@@ -520,12 +524,12 @@ namespace gstlrn
       if (!db->isActive(iech)) continue;
       accept[iech] = true;
       Id nundef = 0;
-      for (Id iuid = 0; iuid < niuid; iuid++)
+      for (Id icol = 0; icol < ncol; icol++)
       {
-        auto nversion = db->getNVersions(db->fromUID(iuids[iuid]));
+        auto nversion = db->getNVersions(colids[icol]);
         for (Id version = 0; version < nversion && nundef <= 0; version++)
         {
-          double value = db->getValue(db->fromUID(iuids[iuid], version), iech);
+          double value = db->getValue(colids[icol].setVersion(version), iech);
           if (FFFF(value)) nundef++;
         }
       }
@@ -534,10 +538,10 @@ namespace gstlrn
 
     // Loop on the attributes
     auto nrow = 0;
-    for (Id iuid = 0; iuid < niuid; iuid++)
+    for (Id icol = 0; icol < ncol; icol++)
     {
       // Loop on the versions of the attribute
-      auto nversion = db->getNVersions(db->fromUID(iuids[iuid]));
+      auto nversion = db->getNVersions(colids[icol]);
       for (Id version = 0; version < nversion; version++)
       {
         nrow++;
@@ -557,7 +561,7 @@ namespace gstlrn
         for (Id iech = 0; iech < nech; iech++)
         {
           if (!accept[iech]) continue;
-          double value = db->getValue(db->fromUID(iuids[iuid], version), iech);
+          double value = db->getValue(colids[icol].setVersion(version), iech);
           // Skip TEST values (this test is necessary when flagIso is set to FALSE)
           if (FFFF(value)) continue;
 
@@ -669,12 +673,12 @@ namespace gstlrn
     table.setSkipDescription(true);
     table.resetFromVD(nrow, noper, tab, false);
 
-    for (Id iuid = 0, irow = 0; iuid < niuid; iuid++)
+    for (Id icol = 0, irow = 0; icol < ncol; icol++)
     {
-      auto nversion = db->getNVersions(db->fromUID(iuids[iuid]));
+      auto nversion = db->getNVersions(colids[icol]);
       for (Id version = 0; version < nversion; version++, irow++)
         table.setRowName(
-          irow, db->getName(db->fromUID(iuids[iuid], version), true));
+          irow, db->getName(colids[icol].setVersion(version), true));
     }
     for (Id icol = 0; icol < noper; icol++)
       table.setColumnName(icol, String{opers[icol].getDescr()});
@@ -780,22 +784,26 @@ namespace gstlrn
     bool flagIso,
     const String& title)
   {
-    VectorInt iuids = db->getUIDs(names);
-    Id niuid = static_cast<Id>(iuids.size());
-    auto ncol = db->getSumNVersions(iuids);
+    Table table;
+
+    auto colids = db->resolveMultID(names);
+    if (colids.empty()) return table;
+    Id ncol = static_cast<Id>(colids.size());
+    auto ntot = db->getSumNVersions(colids);
+    if (ntot <= 0) return table;
 
     /* Core allocation */
 
-    VectorDouble data(ncol, 0.);
-    VectorDouble mean(ncol, 0.);
-    VectorDouble var(ncol, 0.);
-    VectorDouble num(ncol, 0.);
-    VectorDouble cov(ncol * ncol, 0.);
+    VectorDouble data(ntot, 0.);
+    VectorDouble mean(ntot, 0.);
+    VectorDouble var(ntot, 0.);
+    VectorDouble num(ntot, 0.);
+    VectorDouble cov(ntot * ntot, 0.);
 
     /* Loop on the samples */
 
     Id numiso = 0;
-    Id ijcol = 0;
+    Id ijtot = 0;
     for (Id iech = 0, nech = db->getNSample(); iech < nech; iech++)
     {
       if (!db->isActive(iech)) continue;
@@ -803,75 +811,75 @@ namespace gstlrn
       /* Look for isotopic sample */
 
       Id nundef = 0;
-      for (Id iuid = 0, icol = 0; iuid < niuid; iuid++)
+      for (Id icol = 0, itot = 0; icol < ncol; icol++)
       {
-        auto nversion = db->getNVersions(db->fromUID(iuids[iuid]));
-        for (Id version = 0; version < nversion; version++, icol++)
+        auto nversion = db->getNVersions(colids[icol]);
+        for (Id version = 0; version < nversion; version++, itot++)
         {
-          data[icol] = db->getValue(db->fromUID(iuids[iuid], version), iech);
-          if (FFFF(data[icol])) nundef++;
+          data[itot] = db->getValue(colids[icol].setVersion(version), iech);
+          if (FFFF(data[itot])) nundef++;
         }
       }
       if (flagIso && nundef > 0) continue;
 
       /* Calculate the 1-point statistics */
 
-      for (Id icol = 0; icol < ncol; icol++)
+      for (Id itot = 0; itot < ntot; itot++)
       {
-        if (FFFF(data[icol])) continue;
-        num[icol] += 1.;
-        mean[icol] += data[icol];
-        var[icol] += data[icol] * data[icol];
+        if (FFFF(data[itot])) continue;
+        num[itot] += 1.;
+        mean[itot] += data[itot];
+        var[itot] += data[itot] * data[itot];
       }
       if (nundef > 0) continue;
 
       numiso++;
-      for (Id icol = ijcol = 0; icol < ncol; icol++)
-        for (Id jcol = 0; jcol < ncol; jcol++, ijcol++)
-          cov[ijcol] += data[icol] * data[jcol];
+      for (Id itot = ijtot = 0; itot < ntot; itot++)
+        for (Id jtot = 0; jtot < ntot; jtot++, ijtot++)
+          cov[ijtot] += data[itot] * data[jtot];
     }
 
     /* Normalization */
 
-    for (Id icol = 0; icol < ncol; icol++)
+    for (Id itot = 0; itot < ntot; itot++)
     {
-      if (num[icol] > 0)
+      if (num[itot] > 0)
       {
-        mean[icol] /= num[icol];
-        var[icol] /= num[icol];
-        var[icol] -= mean[icol] * mean[icol];
-        if (var[icol] <= 0) var[icol] = 0.;
+        mean[itot] /= num[itot];
+        var[itot] /= num[itot];
+        var[itot] -= mean[itot] * mean[itot];
+        if (var[itot] <= 0) var[itot] = 0.;
       }
     }
     if (numiso > 0)
     {
-      for (Id icol = ijcol = 0; icol < ncol; icol++)
-        for (Id jcol = 0; jcol < ncol; jcol++, ijcol++)
+      for (Id itot = ijtot = 0; itot < ntot; itot++)
+        for (Id jtot = 0; jtot < ntot; jtot++, ijtot++)
         {
-          cov[ijcol] /= numiso;
-          cov[ijcol] -= mean[icol] * mean[jcol];
-          cov[ijcol] /= sqrt(var[icol] * var[jcol]);
+          cov[ijtot] /= numiso;
+          cov[ijtot] -= mean[itot] * mean[jtot];
+          cov[ijtot] /= sqrt(var[itot] * var[jtot]);
         }
     }
 
     // Store the results in the symmetric square matrix
-    Table table;
+
     if (title.empty())
       table.setSkipTitle(true);
     else
       table.setTitle(title);
     table.setSkipDescription(true);
-    table.resetFromVD(ncol, ncol, cov, false);
+    table.resetFromVD(ntot, ntot, cov, false);
 
-    for (Id iuid = 0, irow = 0; iuid < niuid; iuid++)
+    for (Id icol = 0, irow = 0; icol < ncol; icol++)
     {
-      auto nversion = db->getNVersions(db->fromUID(iuids[iuid]));
+      auto nversion = db->getNVersions(colids[icol]);
       for (Id version = 0; version < nversion; version++, irow++)
       {
         table.setRowName(
-          irow, db->getName(db->fromUID(iuids[iuid], version), true));
+          irow, db->getName(colids[icol].setVersion(version), true));
         table.setColumnName(
-          irow, db->getName(db->fromUID(iuids[iuid], version), true));
+          irow, db->getName(colids[icol].setVersion(version), true));
       }
     }
 
@@ -1004,7 +1012,7 @@ namespace gstlrn
             indg[aux1] = i1;
             _updateProportions(dbin, indg, nfacies, prop);
           }
-          _scaleAndAffect(dbout, getUIDFromColIDs(colids), iech, nfacies, prop);
+          _scaleAndAffect(dbout, colids, iech, nfacies, prop);
         }
       }
       else
@@ -1024,7 +1032,7 @@ namespace gstlrn
               indg[aux2] = i2;
               _updateProportions(dbin, indg, nfacies, prop);
             }
-          _scaleAndAffect(dbout, getUIDFromColIDs(colids), iech, nfacies, prop);
+          _scaleAndAffect(dbout, colids, iech, nfacies, prop);
         }
       }
     }
@@ -1106,7 +1114,7 @@ namespace gstlrn
             indg[aux1] = i1;
             _updateTransition(dbin, pos, indg, nfacies, orient, trans);
           }
-          _scaleAndAffect(dbout, getUIDFromColIDs(colids), iech, nitem, trans);
+          _scaleAndAffect(dbout, colids, iech, nitem, trans);
         }
       }
       else
@@ -1126,7 +1134,7 @@ namespace gstlrn
               indg[aux2] = i2;
               _updateTransition(dbin, pos, indg, nfacies, orient, trans);
             }
-          _scaleAndAffect(dbout, getUIDFromColIDs(colids), iech, nitem, trans);
+          _scaleAndAffect(dbout, colids, iech, nitem, trans);
         }
       }
     }
@@ -1179,31 +1187,32 @@ namespace gstlrn
     const String& radix)
   {
     String string;
-    VectorInt iuids = db->getUIDs(names);
-    if (iuids.empty()) return;
-    Id niuid = static_cast<Id>(iuids.size());
-    auto ncol = db->getSumNVersions(iuids);
+    auto colids = db->resolveMultID(names);
+    if (colids.empty()) return;
+    Id ncol = static_cast<Id>(colids.size());
+    auto ntot = db->getSumNVersions(colids);
+    if (ntot <= 0) return;
 
     /* Preliminary checks */
 
-    if (flagCorrel && ncol <= 1)
+    if (flagCorrel && ntot <= 1)
       messerr("Correlation matrix will not be printed for a single variable");
 
     /* Core allocation */
 
-    VectorDouble data(ncol, 0.);
-    VectorDouble mean(ncol, 0.);
-    VectorDouble mini(ncol, MAXIMUM_BIG);
-    VectorDouble maxi(ncol, MINIMUM_BIG);
-    VectorDouble var(ncol, 0.);
-    VectorDouble num(ncol, 0.);
+    VectorDouble data(ntot, 0.);
+    VectorDouble mean(ntot, 0.);
+    VectorDouble mini(ntot, MAXIMUM_BIG);
+    VectorDouble maxi(ntot, MINIMUM_BIG);
+    VectorDouble var(ntot, 0.);
+    VectorDouble num(ntot, 0.);
     VectorDouble cov;
-    if (flagCorrel) cov.resize(ncol * ncol, 0.);
+    if (flagCorrel) cov.resize(ntot * ntot, 0.);
 
     /* Loop on the samples */
 
     Id numiso = 0;
-    Id ijcol = 0;
+    Id ijtot = 0;
     for (Id iech = 0, nech = db->getNSample(); iech < nech; iech++)
     {
       if (!db->isActive(iech)) continue;
@@ -1211,57 +1220,57 @@ namespace gstlrn
       /* Look for isotopic sample */
 
       Id nundef = 0;
-      for (Id iuid = 0, icol = 0; iuid < niuid; iuid++)
+      for (Id icol = 0, itot = 0; icol < ncol; icol++)
       {
-        auto nversion = db->getNVersions(db->fromUID(iuids[iuid]));
-        for (Id version = 0; version < nversion; version++, icol++)
+        auto nversion = db->getNVersions(colids[icol]);
+        for (Id version = 0; version < nversion; version++, itot++)
         {
-          data[icol] = db->getValue(db->fromUID(iuids[iuid], version), iech);
-          if (FFFF(data[icol])) nundef++;
+          data[itot] = db->getValue(colids[icol].setVersion(version), iech);
+          if (FFFF(data[itot])) nundef++;
         }
       }
       if (flagIso && nundef > 0) continue;
 
       /* Calculate the 1-point statistics */
 
-      for (Id icol = 0; icol < ncol; icol++)
+      for (Id itot = 0; itot < ntot; itot++)
       {
-        if (FFFF(data[icol])) continue;
-        num[icol] += 1.;
-        mean[icol] += data[icol];
-        var[icol] += data[icol] * data[icol];
-        if (data[icol] < mini[icol]) mini[icol] = data[icol];
-        if (data[icol] > maxi[icol]) maxi[icol] = data[icol];
+        if (FFFF(data[itot])) continue;
+        num[itot] += 1.;
+        mean[itot] += data[itot];
+        var[itot] += data[itot] * data[itot];
+        if (data[itot] < mini[itot]) mini[itot] = data[itot];
+        if (data[itot] > maxi[itot]) maxi[itot] = data[itot];
       }
       if (nundef > 0) continue;
 
       numiso++;
       if (flagCorrel)
-        for (Id icol = ijcol = 0; icol < ncol; icol++)
-          for (Id jcol = 0; jcol < ncol; jcol++, ijcol++)
-            cov[ijcol] += data[icol] * data[jcol];
+        for (Id itot = ijtot = 0; itot < ncol; itot++)
+          for (Id jtot = 0; jtot < ncol; jtot++, ijtot++)
+            cov[ijtot] += data[itot] * data[jtot];
     }
 
     /* Normalization */
 
-    for (Id icol = 0; icol < ncol; icol++)
+    for (Id itot = 0; itot < ntot; itot++)
     {
-      if (num[icol] > 0)
+      if (num[itot] > 0)
       {
-        mean[icol] /= num[icol];
-        var[icol] /= num[icol];
-        var[icol] -= mean[icol] * mean[icol];
-        if (var[icol] <= 0) var[icol] = 0.;
+        mean[itot] /= num[itot];
+        var[itot] /= num[itot];
+        var[itot] -= mean[itot] * mean[itot];
+        if (var[itot] <= 0) var[itot] = 0.;
       }
     }
     if (numiso > 0 && flagCorrel)
     {
-      for (Id icol = ijcol = 0; icol < ncol; icol++)
-        for (Id jcol = 0; jcol < ncol; jcol++, ijcol++)
+      for (Id itot = ijtot = 0; itot < ncol; itot++)
+        for (Id jtot = 0; jtot < ncol; jtot++, ijtot++)
         {
-          cov[ijcol] /= numiso;
-          cov[ijcol] -= mean[icol] * mean[jcol];
-          cov[ijcol] /= sqrt(var[icol] * var[jcol]);
+          cov[ijtot] /= numiso;
+          cov[ijtot] -= mean[itot] * mean[jtot];
+          cov[ijtot] /= sqrt(var[itot] * var[jtot]);
         }
     }
 
@@ -1274,14 +1283,14 @@ namespace gstlrn
     /* Calculate the maximum size of the variable */
 
     Id taille = 0;
-    for (Id iuid = 0, icol = 0; iuid < niuid; iuid++)
+    for (Id icol = 0, itot = 0; icol < ncol; icol++)
     {
-      auto nversion = db->getNVersions(db->fromUID(iuids[iuid]));
-      for (Id version = 0; version < nversion; version++, icol++)
+      auto nversion = db->getNVersions(colids[icol]);
+      for (Id version = 0; version < nversion; version++, itot++)
       {
         _getRowname(
           radix, ncol, icol,
-          db->getName(db->fromUID(iuids[iuid], version), true), string);
+          db->getName(colids[icol].setVersion(version), true), string);
         taille = MAX(taille, static_cast<Id>(string.size()));
       }
     }
@@ -1299,26 +1308,26 @@ namespace gstlrn
 
     /* Print the monovariate statistics */
 
-    for (Id iuid = 0, icol = 0; iuid < niuid; iuid++)
+    for (Id icol = 0, itot = 0; icol < ncol; icol++)
     {
-      auto nversion = db->getNVersions(db->fromUID(iuids[iuid]));
-      for (Id version = 0; version < nversion; version++, icol++)
+      auto nversion = db->getNVersions(colids[icol]);
+      for (Id version = 0; version < nversion; version++, itot++)
       {
         _getRowname(
           radix, ncol, icol,
-          db->getName(db->fromUID(iuids[iuid], version), true), string);
+          db->getName(colids[icol].setVersion(version), true), string);
         message("%s", _toStrRowHeader({string}, 0, taille).c_str());
 
         if (_operExists(opers, EStatOption::NUM))
-          printElement(static_cast<Id>(num[icol]));
-        if (num[icol] > 0)
+          printElement(static_cast<Id>(num[itot]));
+        if (num[itot] > 0)
         {
-          if (_operExists(opers, EStatOption::MINI)) printElement(mini[icol]);
-          if (_operExists(opers, EStatOption::MAXI)) printElement(maxi[icol]);
-          if (_operExists(opers, EStatOption::MEAN)) printElement(mean[icol]);
+          if (_operExists(opers, EStatOption::MINI)) printElement(mini[itot]);
+          if (_operExists(opers, EStatOption::MAXI)) printElement(maxi[itot]);
+          if (_operExists(opers, EStatOption::MEAN)) printElement(mean[itot]);
           if (_operExists(opers, EStatOption::STDV))
-            printElement(sqrt(var[icol]));
-          if (_operExists(opers, EStatOption::VAR)) printElement(var[icol]);
+            printElement(sqrt(var[itot]));
+          if (_operExists(opers, EStatOption::VAR)) printElement(var[itot]);
         }
         else
         {
@@ -1397,15 +1406,15 @@ namespace gstlrn
     const VectorDouble& cuts)
   {
     VectorDouble result;
-    Id iuid = db->getUID(name1);
-    Id juid = -1;
-    if (!name2.empty()) juid = db->getUID(name2);
+    ColID colid1 = db->resolveColID(name1);
+    ColID colid2;
+    if (!name2.empty()) colid2 = db->resolveColID(name2);
+    if (colid2.empty()) colid2 = colid1;
     double z1 = 0.;
     double z2 = 0.;
     Id nxyz = dbgrid->getNSample();
     Id ncut = static_cast<Id>(cuts.size());
     Id ndim = dbgrid->getNDim();
-    if (juid < 0) juid = iuid;
 
     bool flag1 = false;
     bool flag2 = false;
@@ -1495,12 +1504,12 @@ namespace gstlrn
 
       if (flag1)
       {
-        z1 = db->getValue(db->fromUID(iuid), iech);
+        z1 = db->getValue(colid1, iech);
         if (FFFF(z1)) continue;
       }
       if (flag2)
       {
-        z2 = db->getValue(db->fromUID(juid), iech);
+        z2 = db->getValue(colid2, iech);
         if (FFFF(z2)) continue;
       }
 
@@ -1644,22 +1653,10 @@ namespace gstlrn
 
     /* Initializations */
 
-    VectorInt cols = db->getUIDs(names);
-    Id ncol = static_cast<Id>(cols.size());
+    auto colids = db->resolveMultID(names);
+    Id ncol = static_cast<Id>(colids.size());
     Id nech = db->getNSample();
     Id ncol2 = ncol * ncol;
-
-    /* Check that all variables are defined */
-
-    for (Id icol = 0; icol < ncol; icol++)
-    {
-      Id jcol = cols[icol];
-      if (!db->isColIdxValid(jcol))
-      {
-        messerr("Error: Variable %d is not defined", cols[icol]);
-        return Table();
-      }
-    }
 
     /* Check the validity of the operator */
 
@@ -1705,16 +1702,14 @@ namespace gstlrn
 
       for (Id icol1 = 0; icol1 < ncol; icol1++)
       {
-        Id jcol1 = cols[icol1];
-        double val1 = db->getValue(db->fromUID(jcol1), iech);
+        double val1 = db->getValue(colids[icol1], iech);
         if (FFFF(val1)) continue;
 
         /* Loop on the second variable */
 
         for (Id icol2 = 0; icol2 < ncol; icol2++)
         {
-          Id jcol2 = cols[icol2];
-          double val2 = db->getValue(db->fromUID(jcol2), iech);
+          double val2 = db->getValue(colids[icol2], iech);
           if (FFFF(val2)) continue;
 
           /* Update statistics */
@@ -1838,10 +1833,10 @@ namespace gstlrn
     {
       table.resetFromVD(ncol, ncol, result, false);
       for (Id icol = 0; icol < ncol; icol++)
-        table.setColumnName(icol, db->getName(db->fromUID(cols[icol])));
+        table.setColumnName(icol, colids[icol].getName());
     }
     for (Id irow = 0; irow < ncol; irow++)
-      table.setRowName(irow, db->getName(db->fromUID(cols[irow])));
+      table.setRowName(irow, colids[irow].getName());
 
     return table;
   }
@@ -1854,26 +1849,25 @@ namespace gstlrn
    **
    ** \param[in]  db     Db for the points
    ** \param[in]  dbgrid Db for the grid
-   ** \param[in]  names  Vector of target variable names
+   ** \param[in]  colidsIn  Vector of target variable Columns
+   ** \param[in]  colidsOut Vector of target variable Columns
    ** \param[in]  oper   A EStatOption item
    ** \param[in]  radius Neighborhood radius
-   ** \param[in]  iptr0  Storage address (first variable)
    **
    *****************************************************************************/
   Id dbStatisticsInGridTool(
     Db* db,
     DbGrid* dbgrid,
-    const VectorString& names,
+    const ColIDs& colidsIn,
+    const ColIDs& colidsOut,
     const EStatOption& oper,
-    Id radius,
-    Id iptr0)
+    Id radius)
   {
     ColID colid_iptm(-1);
     ColID colid_iptn(-1);
     Id nxyz = dbgrid->getNSample();
     Id ndim = dbgrid->getNDim();
-    VectorInt iuids = db->getUIDs(names);
-    Id nuid = static_cast<Id>(iuids.size());
+    Id nuid = static_cast<Id>(colidsIn.size());
     Id count =
       static_cast<Id>(pow(2. * radius + 1., static_cast<double>(ndim)));
 
@@ -1901,12 +1895,6 @@ namespace gstlrn
 
     for (Id iuid = 0; iuid < nuid; iuid++)
     {
-
-      /* Create the output attribute */
-
-      Id juid = iuids[iuid];
-      Id iptr = iptr0 + iuid;
-
       /* Loop on the samples */
 
       Id nmed = 0;
@@ -1919,7 +1907,7 @@ namespace gstlrn
         db->getCoordinatesInPlace(coor, iech);
         if (dbgrid->getGrid().coordinateToIndicesInPlace(coor, indg0, true))
           continue;
-        double value = db->getValue(db->fromUID(juid), iech);
+        double value = db->getValue(colidsIn[iuid], iech);
         if (FFFF(value)) continue;
 
         /* Loop on the neighboring cells */
@@ -1932,29 +1920,29 @@ namespace gstlrn
 
           if (oper == EStatOption::NUM)
           {
-            dbgrid->updValue(dbgrid->fromUID(iptr), iad, EOperator::ADD, 1.);
+            dbgrid->updValue(colidsOut[iuid], iad, EOperator::ADD, 1.);
           }
           else if (oper == EStatOption::MEAN)
           {
             dbgrid->updValue(colid_iptn, iad, EOperator::ADD, 1.);
-            dbgrid->updValue(dbgrid->fromUID(iptr), iad, EOperator::ADD, value);
+            dbgrid->updValue(colidsOut[iuid], iad, EOperator::ADD, value);
           }
           else if (oper == EStatOption::VAR || oper == EStatOption::STDV)
           {
             dbgrid->updValue(colid_iptn, iad, EOperator::ADD, 1.);
             dbgrid->updValue(colid_iptm, iad, EOperator::ADD, value);
             dbgrid->updValue(
-              dbgrid->fromUID(iptr), iad, EOperator::ADD, value * value);
+              colidsOut[iuid], iad, EOperator::ADD, value * value);
           }
           else if (oper == EStatOption::MINI)
           {
-            if (value < dbgrid->getValue(dbgrid->fromUID(iptr), iad))
-              dbgrid->setValue(dbgrid->fromUID(iptr), iad, value);
+            if (value < dbgrid->getValue(colidsOut[iuid], iad))
+              dbgrid->setValue(colidsOut[iuid], iad, value);
           }
           else if (oper == EStatOption::MAXI)
           {
-            if (value > dbgrid->getValue(dbgrid->fromUID(iptr), iad))
-              dbgrid->setValue(dbgrid->fromUID(iptr), iad, value);
+            if (value > dbgrid->getValue(colidsOut[iuid], iad))
+              dbgrid->setValue(colidsOut[iuid], iad, value);
           }
           else if (oper == EStatOption::MEDIAN)
           {
@@ -1963,17 +1951,17 @@ namespace gstlrn
           else if (oper == EStatOption::PLUS)
           {
             if (value > 0.)
-              dbgrid->updValue(dbgrid->fromUID(iptr), iad, EOperator::ADD, 1.);
+              dbgrid->updValue(colidsOut[iuid], iad, EOperator::ADD, 1.);
           }
           else if (oper == EStatOption::MOINS)
           {
             if (value < 0.)
-              dbgrid->updValue(dbgrid->fromUID(iptr), iad, EOperator::ADD, 1.);
+              dbgrid->updValue(colidsOut[iuid], iad, EOperator::ADD, 1.);
           }
           else if (oper == EStatOption::ZERO)
           {
             if (value == 0.)
-              dbgrid->updValue(dbgrid->fromUID(iptr), iad, EOperator::ADD, 1.);
+              dbgrid->updValue(colidsOut[iuid], iad, EOperator::ADD, 1.);
           }
           else
           {
@@ -1990,10 +1978,9 @@ namespace gstlrn
         {
           double ratio = dbgrid->getValue(colid_iptn, i);
           if (ratio <= 0.)
-            dbgrid->setValue(dbgrid->fromUID(iptr), i, TEST);
+            dbgrid->setValue(colidsOut[iuid], i, TEST);
           else
-            dbgrid->updValue(
-              dbgrid->fromUID(iptr), i, EOperator::DIVIDE, ratio);
+            dbgrid->updValue(colidsOut[iuid], i, EOperator::DIVIDE, ratio);
         }
       }
       else if (oper == EStatOption::VAR || oper == EStatOption::STDV)
@@ -2002,17 +1989,17 @@ namespace gstlrn
         {
           double ratio = dbgrid->getValue(colid_iptn, i);
           if (ratio <= 0.)
-            dbgrid->setValue(dbgrid->fromUID(iptr), i, TEST);
+            dbgrid->setValue(colidsOut[iuid], i, TEST);
           else
           {
             double mean = dbgrid->getValue(colid_iptm, i) / ratio;
             double value =
-              dbgrid->getValue(dbgrid->fromUID(iptr), i) / ratio - mean * mean;
+              dbgrid->getValue(colidsOut[iuid], i) / ratio - mean * mean;
             if (value < 0) value = 0.;
             if (oper == EStatOption::VAR)
-              dbgrid->setValue(dbgrid->fromUID(iptr), i, value);
+              dbgrid->setValue(colidsOut[iuid], i, value);
             else
-              dbgrid->setValue(dbgrid->fromUID(iptr), i, sqrt(value));
+              dbgrid->setValue(colidsOut[iuid], i, sqrt(value));
           }
         }
       }
@@ -2021,25 +2008,23 @@ namespace gstlrn
         for (Id i = 0; i < nxyz; i++)
         {
           double value = (nmed > 0) ? medtab[nmed / 2] : TEST;
-          dbgrid->setValue(dbgrid->fromUID(iptr), i, value);
+          dbgrid->setValue(colidsOut[iuid], i, value);
         }
       }
       else if (oper == EStatOption::MINI)
       {
         for (Id i = 0; i < nxyz; i++)
         {
-          double value = dbgrid->getValue(dbgrid->fromUID(iptr), i);
-          if (value == MAXIMUM_BIG)
-            dbgrid->setValue(dbgrid->fromUID(iptr), i, TEST);
+          double value = dbgrid->getValue(colidsOut[iuid], i);
+          if (value == MAXIMUM_BIG) dbgrid->setValue(colidsOut[iuid], i, TEST);
         }
       }
       else if (oper == EStatOption::MAXI)
       {
         for (Id i = 0; i < nxyz; i++)
         {
-          double value = dbgrid->getValue(dbgrid->fromUID(iptr), i);
-          if (value == MINIMUM_BIG)
-            dbgrid->setValue(dbgrid->fromUID(iptr), i, TEST);
+          double value = dbgrid->getValue(colidsOut[iuid], i);
+          if (value == MINIMUM_BIG) dbgrid->setValue(colidsOut[iuid], i, TEST);
         }
       }
     }
@@ -2263,16 +2248,20 @@ namespace gstlrn
    **
    ** \param[in]  db1          Db descriptor (first variable)
    ** \param[in]  db2          Db descriptor (second variable for flag.same=T)
-   ** \param[in]  icol1        Rank of the first column
-   ** \param[in]  icol2        Rank of the second column
+   ** \param[in]  colid1       Rank of the first column
+   ** \param[in]  colid2       Rank of the second column
    ** \param[in]  polygon      Polygons structure
    **
    ** \remarks The two input Db must match exactly (same number of samples with
    ** \remarks same set of coordinates and same optional selection)
    **
    *****************************************************************************/
-  Id
-    correlationIdentify(Db* db1, Db* db2, Id icol1, Id icol2, Polygons* polygon)
+  Id correlationIdentify(
+    Db* db1,
+    Db* db2,
+    const ColID& colid1,
+    const ColID& colid2,
+    Polygons* polygon)
   {
     if (db1 == nullptr) return (1);
     if (db2 == nullptr) return (1);
@@ -2284,9 +2273,9 @@ namespace gstlrn
     for (Id iech = 0; iech < nech; iech++)
     {
       if (!db1->isActive(iech)) continue;
-      double val1 = db1->getValue(db1->fromUID(icol1), iech);
+      double val1 = db1->getValue(colid1, iech);
       if (FFFF(val1)) continue;
-      double val2 = db2->getValue(db2->fromUID(icol2), iech);
+      double val2 = db2->getValue(colid2, iech);
       if (FFFF(val2)) continue;
 
       /* Check of the sample belongs to the polygon */
@@ -2314,8 +2303,8 @@ namespace gstlrn
    **
    ** \param[in]  db1           Db descriptor (for target variable)
    ** \param[in]  db2           Db descriptor (for auxiliary variables)
-   ** \param[in]  icol1         Rank of the target variable
-   ** \param[in]  icol2         Rank of the explanatory variable
+   ** \param[in]  colid1        Rank of the target variable
+   ** \param[in]  colid2        Rank of the explanatory variable
    ** \param[in]  mini          Minimum value for the explanaroty variable
    ** \param[in]  maxi          Maximum value for the explanaroty variable
    ** \param[in]  nclass        Number of classes
@@ -2325,8 +2314,8 @@ namespace gstlrn
   VectorVectorDouble condexp(
     Db* db1,
     Db* db2,
-    Id icol1,
-    Id icol2,
+    const ColID& colid1,
+    const ColID& colid2,
     double mini,
     double maxi,
     Id nclass,
@@ -2342,9 +2331,9 @@ namespace gstlrn
     for (Id iech = 0; iech < db1->getNSample(); iech++)
     {
       if (!db1->isActive(iech)) continue;
-      double val1 = db1->getValue(db1->fromUID(icol1), iech);
+      double val1 = db1->getValue(colid1, iech);
       if (FFFF(val1)) continue;
-      double val2 = db2->getValue(db2->fromUID(icol2), iech);
+      double val2 = db2->getValue(colid2, iech);
       if (FFFF(val2)) continue;
       if (val2 < mini || val2 > maxi) continue;
 

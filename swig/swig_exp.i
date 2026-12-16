@@ -83,6 +83,10 @@ typedef std::string String;  // Add to allow aliasing String and std::string
 %include Basic/Message.hpp
 %include Basic/NamingConvention.hpp
 
+%include "DataBase/RoleID.hpp"
+%include "DataBase/ColID.hpp"
+%include "DataBase/MultID.hpp"
+
 %include Transform/ATransform.hpp
 %include Transform/ATransformWithAutoDiff.hpp
 %include Transform/TuckeyGH.hpp
@@ -335,12 +339,7 @@ typedef std::string String;  // Add to allow aliasing String and std::string
 %include API/SPDEParam.hpp
 %include API/Potential.hpp
 
-// 2. Define types
-%include "DataBase/RoleID.hpp"
-%include "DataBase/ColID.hpp"
-%include "DataBase/MultID.hpp"
 
-// Load the headers that use ColID
 %include "DataBase/DbData.hpp"
 %include "DataBase/DbCol.hpp"
 %include "DataBase/Category.hpp"

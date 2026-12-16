@@ -9,7 +9,6 @@
 /*                                                                            */
 /******************************************************************************/
 #include "OutputFormat/AOF.hpp"
-#include "Basic/AStringable.hpp"
 #include "Basic/File.hpp"
 #include "Db/DbGrid.hpp"
 
@@ -21,7 +20,7 @@ namespace gstlrn
     : _filename(filename)
     , _db(db)
     , _dbgrid(nullptr)
-    , _cols()
+    , _colids()
     , _file(nullptr)
   {
     if (db != nullptr) _dbgrid = dynamic_cast<const DbGrid*>(db);
@@ -31,7 +30,7 @@ namespace gstlrn
     : _filename(r._filename)
     , _db(r._db)
     , _dbgrid(r._dbgrid)
-    , _cols(r._cols)
+    , _colids(r._colids)
     , _file(r._file)
   {
   }
@@ -43,7 +42,7 @@ namespace gstlrn
       _filename = r._filename;
       _db = r._db;
       _dbgrid = r._dbgrid;
-      _cols = r._cols;
+      _colids = r._colids;
       _file = r._file;
     }
     return *this;
@@ -64,7 +63,7 @@ namespace gstlrn
 
   bool AOF::isValidForVariable() const
   {
-    Id ncol = static_cast<Id>(_cols.size());
+    Id ncol = static_cast<Id>(_colids.size());
     if (mustBeOneVariable() && ncol > 1)
     {
       messerr("This function requires a single Variable but ncol = %d", ncol);
@@ -133,16 +132,10 @@ namespace gstlrn
     _file = nullptr;
   }
 
-  void AOF::setCols(Id ncol, const Id* icols)
+  void AOF::setColID(const ColID& colid)
   {
-    _cols = VectorInt(ncol);
-    for (Id icol = 0; icol < ncol; icol++) _cols[icol] = icols[icol];
-  }
-
-  void AOF::setCol(Id icol)
-  {
-    _cols = VectorInt(1);
-    _cols[0] = icol;
+    _colids = ColIDs(1);
+    _colids[0] = colid;
   }
 
   bool AOF::isAuthorized() const

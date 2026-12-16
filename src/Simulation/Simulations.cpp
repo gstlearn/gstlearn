@@ -90,10 +90,10 @@ namespace gstlrn
     seden.setDbout(dbgrid);
     seden.setNamingConvention(namconv);
 
-    seden.setIndFacies(dbgrid->getUID(name_facies));
-    seden.setIndFluid(dbgrid->getUID(name_fluid));
-    if (!name_poro.empty()) seden.setIndPoro(dbgrid->getUID(name_poro));
-    if (!name_perm.empty()) seden.setIndPerm(dbgrid->getUID(name_perm));
+    seden.setColIDFacies(dbgrid->resolveColID(name_facies));
+    seden.setColIDFluid(dbgrid->resolveColID(name_fluid));
+    if (!name_poro.empty()) seden.setColIDPoro(dbgrid->resolveColID(name_poro));
+    if (!name_perm.empty()) seden.setColIDPerm(dbgrid->resolveColID(name_perm));
 
     seden.setSpeeds(speeds);
     seden.setShowFluid(show_fluid);

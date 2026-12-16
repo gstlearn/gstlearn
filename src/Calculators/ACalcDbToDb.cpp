@@ -183,11 +183,6 @@ namespace gstlrn
     return db;
   }
 
-  String ACalcDbToDb::_identifyVariable(Id iuid) const
-  {
-    return _dbin->getName(_dbin->fromUID(iuid));
-  }
-
   /**
    * Store the IUID of the new variable in the relevant internal list
    * @param whichDb 1 for variable in 'dbin'; 2 for variable in 'dbout'
@@ -228,6 +223,26 @@ namespace gstlrn
     if (colids.empty()) return ColIDs();
     _storeInVariableList(whichDb, status, colids);
     return colids;
+  }
+
+  ColID ACalcDbToDb::_addOneVariableDb(
+    Id whichDb,
+    Id status,
+    const ELoc& locatorType,
+    Id locatorIndex,
+    Id nversion,
+    double valinit)
+  {
+    DECLARE_UNUSED(locatorIndex);
+    Db* db = _whichDb(whichDb);
+    if (db == nullptr) return ColID();
+
+    auto colid = db->addOneColumn(
+      String(), valinit, VectorDouble(), toERole(locatorType), locatorIndex,
+      nversion, false, false);
+    if (colid.empty()) return ColID();
+    _storeInVariableList(whichDb, status, {colid});
+    return colid;
   }
 
   /**
@@ -397,9 +412,9 @@ namespace gstlrn
       // locator of the newly created variables
       NamingConvention* namconv = NamingConvention::create("Migrate");
       namconv->setLocatorOutType(locatorType);
-      Id error = migrateByLocator(
-        dbgrid, getDbin(), locatorType, 1, VectorDouble(), false, false, false,
-        *namconv);
+      Id error = migrateMulti(
+        dbgrid, getDbin(), toERole(locatorType), 1, VectorDouble(), false,
+        false, false, *namconv);
       delete namconv;
       if (error != 0) return 1;
     }

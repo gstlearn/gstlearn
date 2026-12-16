@@ -3680,7 +3680,7 @@ namespace gstlrn
 
     // Migrate information from grid to point
 
-    if (migrateByAttribute(dbout, dbc, iuids, 0, VectorDouble(), false, false))
+    if (migrate(dbout, dbc, colid_pinch, 0, VectorDouble(), false, false))
     {
       dbc->deleteColumn(colid_iptr);
       return 1;
@@ -3738,7 +3738,7 @@ namespace gstlrn
 
       auto colid_iptr = st_m2d_migrate_pinch_to_point(dbout, dbc, colid_pinch);
       if (colid_iptr.empty()) return 1;
-      st_m2d_set_M(m2denv, nlayer, colid_iptr.getUID(), dbc, m2denv->colids_fd);
+      st_m2d_set_M(m2denv, nlayer, colid_iptr, dbc, m2denv->colids_fd);
       dbc->deleteColumn(colid_iptr);
 
       /* Check validity of drift at data points */
@@ -4171,7 +4171,9 @@ namespace gstlrn
 
         // Migrate the information from Grid to Wells
 
-        migrateByAttribute(dbout, dbin, iuids, 0, VectorDouble(), false, false);
+        migrate(
+          dbout, dbin, RoleID(ERole::F, ilayer), 0, VectorDouble(), false,
+          false);
 
         // Calculate the statistics of the external drift on the grid
 
@@ -4576,19 +4578,22 @@ namespace gstlrn
   static void
     st_define_locators(M2D_Environ* m2denv, Db* db, Id ndim, Id nvar, Id nlayer)
   {
-    Id ivar;
-
-    ivar = 1;
-    db->setLocatorsByUIDRange(ndim, ivar, ELoc::X, 0);
-    ivar += ndim;
+    Id ecr = 0;
+    for (Id idim = 0; idim < ndim; idim++)
+    {
+      db->setLocator(ecr++, ELoc::X, idim);
+    }
     for (Id ilayer = 0; ilayer < nlayer; ilayer++)
     {
-      db->setLocator(db->fromUID(ivar++), ELoc::L, ilayer);
-      db->setLocator(db->fromUID(ivar++), ELoc::U, ilayer);
-      if (ilayer < nvar) db->setLocator(db->fromUID(ivar), ELoc::Z, ilayer);
-      ivar++;
+      db->setLocator(ecr++, ELoc::L, ilayer);
+      db->setLocator(ecr++, ELoc::U, ilayer);
+      if (ilayer < nvar) db->setLocator(ecr++, ELoc::Z, ilayer);
     }
-    if (m2denv->flag_ed) db->setLocatorsByUIDRange(nlayer, ivar, ELoc::F, 0);
+    if (m2denv->flag_ed)
+      for (Id ilayer = 0; ilayer < nlayer; ilayer++)
+      {
+        db->setLocator(ecr++, ELoc::F, ilayer);
+      }
   }
 
   /****************************************************************************/
@@ -4710,27 +4715,27 @@ namespace gstlrn
     // Assigning names to the variables (not pointers yet)
 
     ecr = 0;
-    db->setName(db->fromUID(ecr++), "rank");
+    db->setName(ecr++, "rank");
     for (Id idim = 0; idim < ndim; idim++)
     {
       (void)gslSPrintf(string_encode, "X%d", idim + 1);
-      db->setName(db->fromUID(ecr++), string_encode);
+      db->setName(ecr++, string_encode);
     }
     for (Id ilayer = 0; ilayer < nlayer; ilayer++)
     {
       (void)gslSPrintf(string_encode, "Lower%d", ilayer + 1);
-      db->setName(db->fromUID(ecr++), string_encode);
+      db->setName(ecr++, string_encode);
       (void)gslSPrintf(string_encode, "Upper%d", ilayer + 1);
-      db->setName(db->fromUID(ecr++), string_encode);
+      db->setName(ecr++, string_encode);
       (void)gslSPrintf(string_encode, "Value%d", ilayer + 1);
-      db->setName(db->fromUID(ecr++), string_encode);
+      db->setName(ecr++, string_encode);
     }
     if (m2denv->flag_ed)
     {
       for (Id ilayer = 0; ilayer < nlayer; ilayer++)
       {
         (void)gslSPrintf(string_encode, "Drift%d", ilayer + 1);
-        db->setName(db->fromUID(ecr++), string_encode);
+        db->setName(ecr++, string_encode);
       }
     }
 

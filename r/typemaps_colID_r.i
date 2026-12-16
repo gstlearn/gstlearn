@@ -2,10 +2,6 @@
 /*                                                                         */
 /*  R typemaps for gstlrn::ColID                                           */
 /*                                                                         */
-/*  Dual-binding support for both:                                         */
-/*    1. const gstlrn::ColID&  (Preferred API facade in Db.hpp)            */
-/*    2. gstlrn::ColID&&       (Legacy / Low-level engine in DbData.hpp)   */
-/*                                                                         */
 /*  This typemap transparently converts high-level R arguments into        */
 /*  a C++ ColID temporary instance.                                        */
 /*                                                                         */
@@ -36,9 +32,9 @@
 /* 1. BYPASS SWIG R AUTOMATIC S4 COERCION & AS() CONVERSIONS                 */
 /* ========================================================================= */
 
-%typemap(rtype)      gstlrn::ColID, const gstlrn::ColID&, gstlrn::ColID&& "ANY";
-%typemap(scoercein)  gstlrn::ColID, const gstlrn::ColID&, gstlrn::ColID&& "$input";
-%typemap(sclass)     gstlrn::ColID, const gstlrn::ColID&, gstlrn::ColID&& "ANY";
+%typemap(rtype)      gstlrn::ColID, const gstlrn::ColID& "ANY";
+%typemap(scoercein)  gstlrn::ColID, const gstlrn::ColID& "$input";
+%typemap(sclass)     gstlrn::ColID, const gstlrn::ColID& "ANY";
 
 /* ========================================================================= */
 /* 2. UNIVERSAL TYPECHECK FOR SWIG OVERLOAD RESOLUTION                       */
@@ -46,8 +42,7 @@
 
 %typemap(typecheck, precedence=SWIG_TYPECHECK_POINTER)
     gstlrn::ColID,
-    const gstlrn::ColID&,
-    gstlrn::ColID&&
+    const gstlrn::ColID&
 {
     SEXP obj = $input;
     if (TYPEOF(obj) == VECSXP && LENGTH(obj) == 2)
@@ -72,8 +67,7 @@
 
 %typemap(in, typemap="in")
     gstlrn::ColID                (gstlrn::ColID *temp_colid = nullptr),
-    const gstlrn::ColID&         (gstlrn::ColID *temp_colid = nullptr),
-    gstlrn::ColID&&              (gstlrn::ColID *temp_colid = nullptr)
+    const gstlrn::ColID&         (gstlrn::ColID *temp_colid = nullptr)
 {
     SEXP obj = $input;
     SEXP target = obj;
@@ -286,8 +280,7 @@
 
 %typemap(freearg)
     gstlrn::ColID,
-    const gstlrn::ColID&,
-    gstlrn::ColID&&
+    const gstlrn::ColID&
 {
     if ($1)
         delete $1;

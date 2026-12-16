@@ -752,7 +752,7 @@ namespace gstlrn
    **  Monovariate statistics
    **
    ** \param[in]  db     Db structure
-   ** \param[in]  iatt   Rank of the attribute
+   ** \param[in]  colid  Column ID of the attribute
    **
    ** \param[out]  wtot Sum of the weights
    ** \param[out]  mean Mean of the variable
@@ -763,7 +763,7 @@ namespace gstlrn
    *****************************************************************************/
   void db_monostat(
     Db* db,
-    Id iatt,
+    const ColID& colid,
     double* wtot,
     double* mean,
     double* var,
@@ -784,7 +784,7 @@ namespace gstlrn
     for (iech = 0; iech < db->getNSample(); iech++)
     {
       if (!db->isActive(iech)) continue;
-      value = db->getValue(db->fromUID(iatt), iech);
+      value = db->getValue(colid, iech);
       if (FFFF(value)) continue;
       weight = db->getWeight(iech);
       if (weight <= 0.) continue;
@@ -874,7 +874,7 @@ namespace gstlrn
 
     auto colids = dbgrid->addEmptyColumns(VectorString(), 0., 0, nclass);
     if (colids.empty()) return 1;
-    dbgrid->setLocatorsByUIDRange(nclass, getUIDFromColIDs(colids), ELoc::P, 0);
+    dbgrid->setLocators(colids, ELoc::P, 0);
 
     /* Loop on the samples of the input data Db */
 
@@ -1406,7 +1406,7 @@ namespace gstlrn
    ** \return  Returned value
    **
    ** \param[in]  dbgrid   Db Grid structure
-   ** \param[in]  iptr     Rank of the column
+   ** \param[in]  colid    Column ID of the attribute
    ** \param[in]  indg     Working index array (Dimension: ndim)
    ** \param[in]  ix       Rank of the node along first dimension
    ** \param[in]  iy       Rank of the node along second dimension
@@ -1415,7 +1415,7 @@ namespace gstlrn
    *****************************************************************************/
   double get_grid_value(
     DbGrid* dbgrid,
-    Id iptr,
+    const ColID& colid,
     VectorInt& indg,
     Id ix,
     Id iy,
@@ -1430,7 +1430,7 @@ namespace gstlrn
     if (ndim >= 3) indg[2] = iz;
 
     iad = dbgrid->indiceToRank(indg);
-    value = dbgrid->getValue(dbgrid->fromUID(iptr), iad);
+    value = dbgrid->getValue(colid, iad);
     return (value);
   }
 
@@ -1439,7 +1439,7 @@ namespace gstlrn
    **  Set the value in the a 3-D (maximum) grid
    **
    ** \param[in]  dbgrid   Db Grid structure
-   ** \param[in]  iptr     Rank of the column
+   ** \param[in]  colid    Column ID of the attribute
    ** \param[in]  indg     Working index array (Dimension: ndim)
    ** \param[in]  ix       Rank of the node along first dimension
    ** \param[in]  iy       Rank of the node along second dimension
@@ -1449,7 +1449,7 @@ namespace gstlrn
    *****************************************************************************/
   void set_grid_value(
     DbGrid* dbgrid,
-    Id iptr,
+    const ColID& colid,
     VectorInt& indg,
     Id ix,
     Id iy,
@@ -1464,7 +1464,7 @@ namespace gstlrn
     if (ndim >= 3) indg[2] = iz;
 
     iad = dbgrid->indiceToRank(indg);
-    dbgrid->setValue(dbgrid->fromUID(iptr), iad, value);
+    dbgrid->setValue(colid, iad, value);
   }
 
   /****************************************************************************/
@@ -1474,7 +1474,7 @@ namespace gstlrn
    **  Selection in the input grid is taken into account
    **
    ** \param[in]  db_grid       Db structure
-   ** \param[in]  iptr          Rank of the column of the target variable
+   ** \param[in]  colid         Column ID of the target variable
    ** \param[in]  margin        Array of margins (or NULL)
    ** \param[in]  limmin        Array of minimum dimensions (or NULL)
    ** \param[in]  flag_sel      Create the selection
@@ -1486,7 +1486,7 @@ namespace gstlrn
    *****************************************************************************/
   DbGrid* db_grid_reduce(
     DbGrid* db_grid,
-    Id iptr,
+    const ColID& colid,
     const Id* margin,
     const Id* limmin,
     Id flag_sel,
@@ -1520,7 +1520,7 @@ namespace gstlrn
     for (Id i = 0; i < db_grid->getNSample(); i++)
     {
       if (!db_grid->isActive(i)) continue;
-      value = db_grid->getValue(db_grid->fromUID(iptr), i);
+      value = db_grid->getValue(colid, i);
       if (value < vmin || value >= vmax) continue;
       db_grid->rankToIndice(i, indcur);
 
@@ -1596,7 +1596,7 @@ namespace gstlrn
         ss_grid->rankToIndice(i, indcur);
         for (Id idim = 0; idim < ndim; idim++) indcur[idim] += indmin[idim];
         iech = db_grid->indiceToRank(indcur);
-        value = db_grid->getValue(db_grid->fromUID(iptr), iech);
+        value = db_grid->getValue(colid, iech);
         retval = (value >= vmin && value < vmax);
         ss_grid->setValue(colid_isel, i, retval);
       }
@@ -1618,7 +1618,7 @@ namespace gstlrn
         if (!db_grid->isActive(iech)) retval = 0.;
         if (retval)
         {
-          value = db_grid->getValue(db_grid->fromUID(iptr), iech);
+          value = db_grid->getValue(colid, iech);
           if (value < vmin || value >= vmax) retval = 0.;
         }
         ss_grid->setValue(colid_icopy, i, retval);
@@ -1646,9 +1646,9 @@ namespace gstlrn
    **
    ** \param[in]  ss_grid       Db sub-grid structure
    ** \param[in]  db_grid       Db main grid structure
-   ** \param[in]  iptr_ss       Rank of the attribute in the sub-grid
-   ** \param[in]  iptr_db       Rank of the attribute in the main grid
-   ** \param[in]  iptr_rank     Rank of the attribute storing object rank
+   ** \param[in]  colid_ss      Column ID of the attribute in the sub-grid
+   ** \param[in]  colid_db      Column ID of the attribute in the main grid
+   ** \param[in]  colid_rank    Column ID of the attribute storing object rank
    **                           If <0, no check is performed: always patch
    ** \param[in]  new_rank      Rank of current object to patch in main grid
    ** \param[in]  oper          >0 for larger; <0 for smaller
@@ -1666,9 +1666,9 @@ namespace gstlrn
   Id db_grid_patch(
     DbGrid* ss_grid,
     DbGrid* db_grid,
-    Id iptr_ss,
-    Id iptr_db,
-    Id iptr_rank,
+    const ColID& colid_ss,
+    const ColID& colid_db,
+    const ColID& colid_rank,
     Id new_rank,
     Id oper,
     Id verbose)
@@ -1728,7 +1728,7 @@ namespace gstlrn
       }
 
       // Get the value
-      value = ss_grid->getValue(ss_grid->fromUID(iptr_ss), iech);
+      value = ss_grid->getValue(colid_ss, iech);
 
       // The value of the subgrid is undefined
       if (FFFF(value))
@@ -1753,9 +1753,9 @@ namespace gstlrn
         flag_save = 0;
 
         // The rank attribute is defined
-        if (iptr_rank >= 0)
+        if (!colid_rank.empty())
         {
-          rank = db_grid->getValue(db_grid->fromUID(iptr_rank), jech);
+          rank = db_grid->getValue(colid_rank, jech);
           if (FFFF(rank))
             flag_save = 1;
           else
@@ -1778,7 +1778,7 @@ namespace gstlrn
         // Is the new value saved
         if (flag_save)
         {
-          db_grid->setValue(db_grid->fromUID(iptr_db), jech, value);
+          db_grid->setValue(colid_db, jech, value);
           nused++;
         }
         else
@@ -1796,7 +1796,7 @@ namespace gstlrn
       for (Id iech = 0; iech < db_grid->getNSample(); iech++)
       {
         if (!db_grid->isActive(iech)) continue;
-        value = db_grid->getValue(db_grid->fromUID(iptr_db), iech);
+        value = db_grid->getValue(colid_db, iech);
         nbnomask++;
         if (!FFFF(value)) ndef++;
       }

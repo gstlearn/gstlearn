@@ -123,7 +123,7 @@ gdy = dz
 defineDefaultSpace(ESpaceType_RN(), ndim)
 grid = DbGrid_create(c(gnx,gny),c(gdx,gdy),c(0,0))
 colid = grid$addOneColumn("fac", 0., arr_flat, ERole_Z())
-att_simu = grid$getLastUID()
+colid_simu = grid$getLastColumn()
 if (verbose)
 {
     dbfmt = DbStringFormat()
@@ -182,7 +182,7 @@ Calculate the connected components for each facies.
 
 ```{r connected_components}
 eps = 0.5
-compnum = grid$getColumn(grid$fromUID(att_simu))
+compnum = grid$getColumn(colid_simu)
 for (fac in ufacies) {
     vmin = fac - eps
     vmax = fac + eps

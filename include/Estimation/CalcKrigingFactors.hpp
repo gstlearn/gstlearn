@@ -32,9 +32,9 @@ namespace gstlrn
     CalcKrigingFactors& operator=(const CalcKrigingFactors& r) = delete;
     virtual ~CalcKrigingFactors();
 
-    void setIuidFactors(const VectorInt& iuidFactors)
+    void setColIDsFactors(const ColIDs& colidsFactors)
     {
-      _iuidFactors = iuidFactors;
+      _colidsFactors = colidsFactors;
     }
 
   private:
@@ -57,7 +57,7 @@ namespace gstlrn
     ColIDs _colidsEst;
     ColIDs _colidsStd;
 
-    VectorInt _iuidFactors;
+    ColIDs _colidsFactors;
 
     Model* _modelLocal;
   };

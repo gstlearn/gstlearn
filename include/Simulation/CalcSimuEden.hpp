@@ -66,13 +66,18 @@ namespace gstlrn
     Id isToBeFilled(Id ipos) const override;
     double getWeight(Id ipos, Id idir) const override;
 
-    void setIndFacies(Id indFacies) { _indFacies = indFacies; }
+    void setColIDFacies(const ColID& colidFacies)
+    {
+      _colidFacies = colidFacies;
+    }
 
-    void setIndFluid(Id indFluid) { _indFluid = indFluid; }
+    void setColIDFluid(const ColID& colidFluid) { _colidFluid = colidFluid; }
 
-    void setIndPerm(Id indPerm) { _indPerm = indPerm; }
+    void setColIDPerm(const ColID& colidPerm) { _colidPerm = colidPerm; }
 
-    void setIndPoro(Id indPoro) { _indPoro = indPoro; }
+    void setColIDPoro(const ColID& colidPoro) { _colidPoro = colidPoro; }
+
+    void setColIDDate(const ColID& colidDate) { _colidDate = colidDate; }
 
     void setSpeeds(const VectorInt& speeds) { _speeds = speeds; }
 
@@ -140,11 +145,11 @@ namespace gstlrn
     double _numberMax; /// Maximum count of cells invaded (or TEST)
     double _volumeMax; /// Maximum volume invaded (or TEST)
 
-    Id _indFacies; /// Rank of the variable containing the Facies
-    Id _indFluid; /// Rank of the variable containing the Fluid
-    Id _indPerm; /// Rank of the variable containing the Permeability
-    Id _indPoro; /// Rank of the variable containing the Porosity
-    Id _indDate;
+    ColID _colidFacies; /// Rank of the variable containing the Facies
+    ColID _colidFluid; /// Rank of the variable containing the Fluid
+    ColID _colidPerm; /// Rank of the variable containing the Permeability
+    ColID _colidPoro; /// Rank of the variable containing the Porosity
+    ColID _colidDate; /// Rank of the variable containing the Date
 
     Id _nxyz;
     Id _ncork;

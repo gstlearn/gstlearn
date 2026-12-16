@@ -101,18 +101,16 @@ namespace gstlrn
           {
             double factor = 0.;
             VectorDouble vector(3);
-            if (_subparam.getColfac() >= 0)
+            if (!_subparam.getColIDFac().empty())
             {
-              factor =
-                dbgrid->getValue(dbgrid->fromUID(_subparam.getColfac()), iech);
+              factor = dbgrid->getValue(_subparam.getColIDFac(), iech);
               SimuSubstitutionParam::isValidFactor(&factor);
             }
             if (_subparam.isAngleLocal())
             {
               for (Id i = 0; i < 3; i++)
-                if (_subparam.getColang(i) >= 0)
-                  vector[i] = dbgrid->getValue(
-                    dbgrid->fromUID(_subparam.getColang(i)), iech);
+                if (!_subparam.getColIDAng(i).empty())
+                  vector[i] = dbgrid->getValue(_subparam.getColIDAng(i), iech);
               SimuSubstitutionParam::isValidOrientation(vector);
             }
             _calculValue(ip, factor, vector);

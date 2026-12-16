@@ -26,15 +26,13 @@
 
 #define ARRAY(ix, iy) (array[(iy) * NX + (ix)])
 #define LIMIT(ix, iy) (limit[(iy) * NX + (ix)])
-#define VV(itr, iz)                                                            \
-  (db_v->getValue(db_v->fromUID(iatt_v), NTRACE * (iz) + itr) / VFACT)
+#define VV(itr, iz) (db_v->getValue(colid_v, NTRACE * (iz) + itr) / VFACT)
 #define LB(ivar, jvar) (lb[(jvar) * NVAR + (ivar)])
 #define IND(iech, ivar) ((iech) + (ivar) * nech)
 #define RHS(i, iv, jv) (rhs[IND(i, iv) + neqmax * (jv)])
 #define ARRAY(ix, iy) (array[(iy) * NX + (ix)])
 #define LIMIT(ix, iy) (limit[(iy) * NX + (ix)])
-#define VV(itr, iz)                                                            \
-  (db_v->getValue(db_v->fromUID(iatt_v), NTRACE * (iz) + itr) / VFACT)
+#define VV(itr, iz) (db_v->getValue(colid_v, NTRACE * (iz) + itr) / VFACT)
 #define LB(ivar, jvar) (lb[(jvar) * NVAR + (ivar)])
 
 /*! \endcond */
@@ -533,7 +531,7 @@ namespace gstlrn
    **
    ** \param[in]  verbose Verbose flag
    ** \param[in]  db_z    Depth Grid structure
-   ** \param[in]  iatt_v  Attribute address of the Velocity (Id Depth Grid)
+   ** \param[in]  colid_v  Attribute address of the Velocity (Id Depth Grid)
    **
    ** \param[out] nx      Number of grid nodes along each direction
    ** \param[out] x0      Origin of the grid along each direction
@@ -543,7 +541,7 @@ namespace gstlrn
   Id seismic_z2t_grid(
     Id verbose,
     DbGrid* db_z,
-    Id iatt_v,
+    const ColID& colid_v,
     Id* nx,
     double* x0,
     double* dx)
@@ -572,7 +570,7 @@ namespace gstlrn
 
     /* Read the velocity variable */
 
-    VectorDouble vv = db_z->getColumn(db_z->fromUID(iatt_v));
+    VectorDouble vv = db_z->getColumn(colid_v);
     if (st_velocity_minmax(nech, vv.data(), &v0, &v1, &vmin, &vmax)) return 1;
 
     /* Update the vertical direction */
@@ -604,7 +602,7 @@ namespace gstlrn
    **
    ** \param[in]  verbose Verbose flag
    ** \param[in]  db_t    Time Grid structure
-   ** \param[in]  iatt_v  Attribute address of the Velocity (in Time grid)
+   ** \param[in]  colid_v Attribute address of the Velocity (in Time grid)
    **
    ** \param[out] nx      Number of grid nodes along each direction
    ** \param[out] x0      Origin of the grid along each direction
@@ -614,7 +612,7 @@ namespace gstlrn
   Id seismic_t2z_grid(
     Id verbose,
     DbGrid* db_t,
-    Id iatt_v,
+    const ColID& colid_v,
     Id* nx,
     double* x0,
     double* dx)
@@ -643,7 +641,7 @@ namespace gstlrn
 
     /* Read the velocity variable */
 
-    VectorDouble vv = db_t->getColumn(db_t->fromUID(iatt_v));
+    VectorDouble vv = db_t->getColumn(colid_v);
     if (st_velocity_minmax(nech, vv.data(), &v0, &v1, &vmin, &vmax)) return 1;
 
     /* Update the vertical direction */
@@ -675,12 +673,19 @@ namespace gstlrn
    ** \li               0 : Copy from Db into array
    ** \li               1 : Copy from array into Db
    ** \param[in]  db    Db structure
+   ** \param[in]  colid Column ID of the variable
    ** \param[in]  iatt  Rank of the variable
    ** \param[in]  ival  Rank of the column
    ** \param[in]  tab   Array containing the column of values
    **
    *****************************************************************************/
-  static void st_copy(Id mode, DbGrid* db, Id iatt, Id ival, double* tab)
+  static void st_copy(
+    Id mode,
+    DbGrid* db,
+    const ColID& colid,
+    Id iatt,
+    Id ival,
+    double* tab)
   {
     Id ndim = db->getNDim();
     Id nech = db->getNSample();
@@ -693,12 +698,12 @@ namespace gstlrn
     {
       case 0: /* Copy from Db into array */
         for (Id i = 0; i < nval; i++)
-          tab[i] = db->getValue(db->fromUID(iatt), nby * i + ival);
+          tab[i] = db->getValue(colid, nby * i + ival);
         break;
 
       case 1: /* Copy from array into Db */
         for (Id i = 0; i < nval; i++)
-          db->setValue(db->fromUID(iatt), iatt + nby * i + ival, tab[i]);
+          db->setValue(colid, iatt + nby * i + ival, tab[i]);
         break;
     }
   }
@@ -769,18 +774,18 @@ namespace gstlrn
   **  Resample from depth to time
   **
   ** \param[in]  db_z     Depth Db
-  ** \param[in]  iatt_z   Address of the first variable of the Depth Db
+  ** \param[in]  colids_z Column IDs for the Depth Db
   ** \param[in]  nz       Number of meshes of the Depth Db
   ** \param[in]  z0       First Depth
   ** \param[in]  dz       Mesh of the Depth Db
   ** \param[in]  db_t     Time Db
-  ** \param[in]  iatt_t   Address of the first variable of the Time Db
+  ** \param[in]  colids_t Column IDs for the Time Db
   ** \param[in]  nt       Number of meshes of the Time Db
   ** \param[in]  t0       First Time
   ** \param[in]  t1       Last Time
   ** \param[in]  dt       Mesh of the Time Db
   ** \param[in]  db_v     Velocity Db
-  ** \param[in]  iatt_v   Address of the velocity variable in Depth Db
+  ** \param[in]  colid_v  Column ID for the velocity in Depth Db
   ** \param[in]  natt     Number of seismic attributes
   **
   ** \param[out] tz       Working array (dimension: nt)
@@ -794,19 +799,19 @@ namespace gstlrn
   *****************************************************************************/
   static void st_seismic_z2t_convert(
     DbGrid* db_z,
-    Id iatt_z,
+    const ColIDs& colids_z,
     Id nz,
     double z0,
     double /*z1*/,
     double dz,
     DbGrid* db_t,
-    Id iatt_t,
+    const ColIDs& colids_t,
     Id nt,
     double t0,
     double t1,
     double dt,
     DbGrid* db_v,
-    Id iatt_v,
+    const ColID& colid_v,
     Id natt,
     double* tz,
     double* zt,
@@ -848,9 +853,9 @@ namespace gstlrn
 
       for (iatt = 0; iatt < natt; iatt++)
       {
-        st_copy(0, db_z, iatt_z + iatt, itrace, az);
+        st_copy(0, db_z, colids_z[iatt], iatt, itrace, az);
         st_intt8r(NTABLE, table, nz, dz, z0, az, 0., 0., nt, zt, at);
-        st_copy(1, db_t, iatt_t + iatt, itrace, at);
+        st_copy(1, db_t, colids_t[iatt], iatt, itrace, at);
       }
     }
   }
@@ -860,19 +865,19 @@ namespace gstlrn
    **  Resample from time to depth
    **
    ** \param[in]  db_t     Time Db
-   ** \param[in]  iatt_t   Address of the first variable of the Time Db
+   ** \param[in]  colids_t  Address of the first variable of the Time Db
    ** \param[in]  nt       Number of meshes of the Time Db
    ** \param[in]  t0       First Time
    ** \param[in]  t1       Last Time
    ** \param[in]  dt       Mesh of the Time Db
    ** \param[in]  db_z     Depth Db
-   ** \param[in]  iatt_z   Address of the first variable of the Depth Db
+   ** \param[in]  colids_z  Address of the first variable of the Depth Db
    ** \param[in]  nz       Number of meshes of the Depth Db
    ** \param[in]  z0       First Depth
    ** \param[in]  z1       Last Depth
    ** \param[in]  dz       Mesh of the Depth Db
    ** \param[in]  db_v     Velocity Db
-   ** \param[in]  iatt_v   Address of the velocity variable in Depth Db
+   ** \param[in]  colid_v  Address of the velocity variable in Depth Db
    ** \param[in]  natt     Number of seismic attributes
    **
    ** \param[out] tz       Working array (dimension: nt)
@@ -886,19 +891,19 @@ namespace gstlrn
    *****************************************************************************/
   static void st_seismic_t2z_convert(
     DbGrid* db_t,
-    Id iatt_t,
+    const ColIDs& colids_t,
     Id nt,
     double t0,
     double t1,
     double dt,
     DbGrid* db_z,
-    Id iatt_z,
+    const ColIDs& colids_z,
     Id nz,
     double z0,
     double z1,
     double dz,
     DbGrid* db_v,
-    Id iatt_v,
+    const ColID& colid_v,
     Id natt,
     double* tz,
     double* zt,
@@ -940,9 +945,9 @@ namespace gstlrn
 
       for (iatt = 0; iatt < natt; iatt++)
       {
-        st_copy(0, db_t, iatt_t + iatt, itrace, at);
+        st_copy(0, db_t, colids_t[iatt], iatt, itrace, at);
         st_intt8r(NTABLE, table, nt, dt, t0, at, 0., 0., nz, tz, az);
-        st_copy(1, db_z, iatt_z + iatt, itrace, az);
+        st_copy(1, db_z, colids_z[iatt], iatt, itrace, az);
       }
     }
   }
@@ -954,16 +959,15 @@ namespace gstlrn
    ** \return  Returned value
    **
    ** \param[in]  db        Db structure
-   ** \param[in]  iatt_in   Address of the first input attribute
+   ** \param[in]  colids    Address of the first input attribute
    ** \param[in]  iatt      Rank of the internal attribute
    ** \param[in]  itrace    Rank of the trace
    ** \param[in]  it        Rank of the sample on the trace
    **
    *****************************************************************************/
-  static double TR_IN(Db* db, Id iatt_in, Id iatt, Id itrace, Id it)
+  static double TR_IN(Db* db, const ColIDs& colids, Id iatt, Id itrace, Id it)
   {
-    return (
-      db->getValue(db->fromUID(iatt_in + iatt), NTRACE * (it) + (itrace)));
+    return (db->getValue(colids[iatt], NTRACE * (it) + (itrace)));
   }
 
   /****************************************************************************/
@@ -971,16 +975,22 @@ namespace gstlrn
    **  Local function to write into the Data Base
    **
    ** \param[in]  db        Db structure
-   ** \param[in]  iatt_out  Address of the first input attribute
+   ** \param[in]  colids_out  Address of the first input attribute
    ** \param[in]  iatt      Rank of the internal attribute
    ** \param[in]  itr       Rank of the trace
    ** \param[in]  it        Rank of the sample on the trace
    ** \param[in]  value     Value to be stored
    **
    *****************************************************************************/
-  static void TR_OUT(Db* db, Id iatt_out, Id iatt, Id itr, Id it, double value)
+  static void TR_OUT(
+    Db* db,
+    const ColIDs& colids_out,
+    Id iatt,
+    Id itr,
+    Id it,
+    double value)
   {
-    db->setValue(db->fromUID(iatt_out + iatt), NTRACE * (it) + (itr), value);
+    db->setValue(colids_out[iatt], NTRACE * (it) + (itr), value);
   }
 
   /****************************************************************************/
@@ -993,8 +1003,8 @@ namespace gstlrn
    ** \param[in]  oper      Operator flag (ENUM_SEISMICS)
    ** \param[in]  natt      Number of seismic attributes
    ** \param[in]  nt        Number of samples on input trace
-   ** \param[in]  iatt_in   Address of the first input attribute
-   ** \param[in]  iatt_out  Address of the first output attribute
+   ** \param[in]  colids_in Address of the first input attribute
+   ** \param[in]  colids_out Address of the first output attribute
    ** \param[in]  dt        time sampling interval
    **
    ** \remark Operations inv, slog and slog10 are "punctuated", meaning that if,
@@ -1006,8 +1016,8 @@ namespace gstlrn
     Id oper,
     Id natt,
     Id nt,
-    Id iatt_in,
-    Id iatt_out,
+    const ColIDs& colids_in,
+    const ColIDs& colids_out,
     double dt)
   {
     Id it, iatt, itrace, count;
@@ -1025,10 +1035,10 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
-                (FFFF(x)) ? TEST : ABS(TR_IN(db, iatt_in, iatt, itrace, it)));
+                db, colids_out, iatt, itrace, it,
+                (FFFF(x)) ? TEST : ABS(TR_IN(db, colids_in, iatt, itrace, it)));
             }
           break;
 
@@ -1036,9 +1046,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
+                db, colids_out, iatt, itrace, it,
                 FFFF(x) ? TEST : SIGN(x, sqrt(ABS(x))));
             }
           break;
@@ -1047,8 +1057,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
-              TR_OUT(db, iatt_out, iatt, itrace, it, (FFFF(x)) ? TEST : x * x);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
+              TR_OUT(
+                db, colids_out, iatt, itrace, it, (FFFF(x)) ? TEST : x * x);
             }
           break;
 
@@ -1056,9 +1067,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
+                db, colids_out, iatt, itrace, it,
                 (FFFF(x)) ? TEST : SIGN(x, x * x));
             }
           break;
@@ -1067,9 +1078,10 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it, (FFFF(x)) ? TEST : SIGN(x, 1));
+                db, colids_out, iatt, itrace, it,
+                (FFFF(x)) ? TEST : SIGN(x, 1));
             }
           break;
 
@@ -1077,8 +1089,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
-              TR_OUT(db, iatt_out, iatt, itrace, it, (FFFF(x)) ? TEST : exp(x));
+              x = TR_IN(db, colids_in, iatt, itrace, it);
+              TR_OUT(
+                db, colids_out, iatt, itrace, it, (FFFF(x)) ? TEST : exp(x));
             }
           break;
 
@@ -1086,9 +1099,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
+                db, colids_out, iatt, itrace, it,
                 (FFFF(x) || ABS(x) <= 0) ? TEST : SIGN(x, log(ABS(x))));
             }
           break;
@@ -1097,9 +1110,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
+                db, colids_out, iatt, itrace, it,
                 (FFFF(x) || ABS(x) <= 0) ? TEST : SIGN(x, log10(ABS(x))));
             }
           break;
@@ -1108,8 +1121,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
-              TR_OUT(db, iatt_out, iatt, itrace, it, (FFFF(x)) ? TEST : cos(x));
+              x = TR_IN(db, colids_in, iatt, itrace, it);
+              TR_OUT(
+                db, colids_out, iatt, itrace, it, (FFFF(x)) ? TEST : cos(x));
             }
           break;
 
@@ -1117,16 +1131,17 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
-                sin(TR_IN(db, iatt_in, iatt, itrace, it)));
+                db, colids_out, iatt, itrace, it,
+                sin(TR_IN(db, colids_in, iatt, itrace, it)));
           break;
 
         case SEISMIC_TAN:
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
-              TR_OUT(db, iatt_out, iatt, itrace, it, (FFFF(x)) ? TEST : tan(x));
+              x = TR_IN(db, colids_in, iatt, itrace, it);
+              TR_OUT(
+                db, colids_out, iatt, itrace, it, (FFFF(x)) ? TEST : tan(x));
             }
           break;
 
@@ -1134,9 +1149,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it, (FFFF(x)) ? TEST : cosh(x));
+                db, colids_out, iatt, itrace, it, (FFFF(x)) ? TEST : cosh(x));
             }
           break;
 
@@ -1144,9 +1159,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it, (FFFF(x)) ? TEST : sinh(x));
+                db, colids_out, iatt, itrace, it, (FFFF(x)) ? TEST : sinh(x));
             }
           break;
 
@@ -1154,9 +1169,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it, (FFFF(x)) ? TEST : tanh(x));
+                db, colids_out, iatt, itrace, it, (FFFF(x)) ? TEST : tanh(x));
             }
           break;
 
@@ -1166,15 +1181,15 @@ namespace gstlrn
             max = 0.0;
             for (it = 0; it < nt; it++)
             {
-              x = ABS(TR_IN(db, iatt_in, iatt, itrace, it));
+              x = ABS(TR_IN(db, colids_in, iatt, itrace, it));
               if (!FFFF(x) && max < x) max = x;
             }
             if (max != 0.0)
               for (it = 0; it < nt; it++)
               {
-                x = TR_IN(db, iatt_in, iatt, itrace, it);
+                x = TR_IN(db, colids_in, iatt, itrace, it);
                 TR_OUT(
-                  db, iatt_out, iatt, itrace, it, (FFFF(x)) ? TEST : x / max);
+                  db, colids_out, iatt, itrace, it, (FFFF(x)) ? TEST : x / max);
               }
           }
           break;
@@ -1183,9 +1198,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
+                db, colids_out, iatt, itrace, it,
                 (FFFF(TEST) || ABS(x) <= 0) ? TEST
                                             : 20.0 * SIGN(x, log10(ABS(x))));
             }
@@ -1195,8 +1210,8 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
-              TR_OUT(db, iatt_out, iatt, itrace, it, (FFFF(x)) ? TEST : -x);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
+              TR_OUT(db, colids_out, iatt, itrace, it, (FFFF(x)) ? TEST : -x);
             }
           break;
 
@@ -1204,9 +1219,10 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it, (FFFF(x) || x <= 0) ? TEST : x);
+                db, colids_out, iatt, itrace, it,
+                (FFFF(x) || x <= 0) ? TEST : x);
             }
           break;
 
@@ -1214,9 +1230,10 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it, (FFFF(x) || x >= 0) ? TEST : x);
+                db, colids_out, iatt, itrace, it,
+                (FFFF(x) || x >= 0) ? TEST : x);
             }
           break;
 
@@ -1225,14 +1242,14 @@ namespace gstlrn
           {
             for (it = 0; it < nt; it++)
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
-                TR_IN(db, iatt_in, iatt, itrace, it));
+                db, colids_out, iatt, itrace, it,
+                TR_IN(db, colids_in, iatt, itrace, it));
             for (it = 1; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
-              y = TR_IN(db, iatt_in, iatt, itrace, it - 1);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
+              y = TR_IN(db, colids_in, iatt, itrace, it - 1);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
+                db, colids_out, iatt, itrace, it,
                 (FFFF(x) || FFFF(y)) ? TEST : (x + y) * (2. * dt));
             }
           }
@@ -1245,35 +1262,35 @@ namespace gstlrn
             /* do centered differences for the rest */
             for (it = 2; it < nt - 2; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it + 1);
-              y = TR_IN(db, iatt_in, iatt, itrace, it - 1);
+              x = TR_IN(db, colids_in, iatt, itrace, it + 1);
+              y = TR_IN(db, colids_in, iatt, itrace, it - 1);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
+                db, colids_out, iatt, itrace, it,
                 (FFFF(x) || FFFF(y)) ? TEST : (x - y) / (2. * dt));
             }
 
             /* simple difference for tr.data[0] */
-            x = TR_IN(db, iatt_in, iatt, itrace, 1);
-            y = TR_IN(db, iatt_in, iatt, itrace, 0);
+            x = TR_IN(db, colids_in, iatt, itrace, 1);
+            y = TR_IN(db, colids_in, iatt, itrace, 0);
             TR_OUT(
-              db, iatt_out, iatt, itrace, 0,
+              db, colids_out, iatt, itrace, 0,
               (FFFF(x) || FFFF(y)) ? TEST : (x - y) / dt);
-            x = TR_IN(db, iatt_in, iatt, itrace, nt - 1);
-            y = TR_IN(db, iatt_in, iatt, itrace, nt - 2);
+            x = TR_IN(db, colids_in, iatt, itrace, nt - 1);
+            y = TR_IN(db, colids_in, iatt, itrace, nt - 2);
             TR_OUT(
-              db, iatt_out, iatt, itrace, nt - 1,
+              db, colids_out, iatt, itrace, nt - 1,
               (FFFF(x) || FFFF(y)) ? TEST : (x - y) / dt);
 
             /* centered difference for tr.data[1] */
-            x = TR_IN(db, iatt_in, iatt, itrace, 2);
-            y = TR_IN(db, iatt_in, iatt, itrace, 0);
+            x = TR_IN(db, colids_in, iatt, itrace, 2);
+            y = TR_IN(db, colids_in, iatt, itrace, 0);
             TR_OUT(
-              db, iatt_out, iatt, itrace, 1,
+              db, colids_out, iatt, itrace, 1,
               (FFFF(x) || FFFF(y)) ? TEST : (x - y) / (2. * dt));
-            x = TR_IN(db, iatt_in, iatt, itrace, nt - 1);
-            y = TR_IN(db, iatt_in, iatt, itrace, nt - 3);
+            x = TR_IN(db, colids_in, iatt, itrace, nt - 1);
+            y = TR_IN(db, colids_in, iatt, itrace, nt - 3);
             TR_OUT(
-              db, iatt_out, iatt, itrace, nt - 2,
+              db, colids_out, iatt, itrace, nt - 2,
               (FFFF(x) || FFFF(y)) ? TEST : (x - y) / (2. * dt));
           }
           break;
@@ -1283,19 +1300,19 @@ namespace gstlrn
           {
             for (it = nt - 1; it > 0; --it)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
-              y = TR_IN(db, iatt_in, iatt, itrace, it - 1);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
+              y = TR_IN(db, colids_in, iatt, itrace, it - 1);
               if (FFFF(x) || FFFF(y))
-                TR_OUT(db, iatt_out, iatt, itrace, it, TEST);
+                TR_OUT(db, colids_out, iatt, itrace, it, TEST);
               else
               {
                 denom = (x + y);
                 TR_OUT(
-                  db, iatt_out, iatt, itrace, it,
+                  db, colids_out, iatt, itrace, it,
                   (denom == 0.) ? TEST : (x - y) / denom);
               }
             }
-            TR_OUT(db, iatt_out, iatt, itrace, 0, TEST);
+            TR_OUT(db, colids_out, iatt, itrace, 0, TEST);
           }
           break;
 
@@ -1303,15 +1320,15 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               if (FFFF(x))
-                TR_OUT(db, iatt_out, iatt, itrace, it, TEST);
+                TR_OUT(db, colids_out, iatt, itrace, it, TEST);
               else
               {
                 y = x;
                 while (y < 0) y += 2. * GV_PI;
                 while (y >= 2. * GV_PI) y -= 2. * GV_PI;
-                TR_OUT(db, iatt_out, iatt, itrace, it, y);
+                TR_OUT(db, colids_out, iatt, itrace, it, y);
               }
             }
           break;
@@ -1320,9 +1337,9 @@ namespace gstlrn
           for (iatt = 0; iatt < natt; iatt++)
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
+                db, colids_out, iatt, itrace, it,
                 (FFFF(x) || x == 0.) ? TEST : 1. / x);
             }
           break;
@@ -1333,16 +1350,16 @@ namespace gstlrn
             sum = count = 0;
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               if (FFFF(x)) continue;
               count++;
               sum += x;
             }
             for (it = 0; it < nt; it++)
             {
-              x = TR_IN(db, iatt_in, iatt, itrace, it);
+              x = TR_IN(db, colids_in, iatt, itrace, it);
               TR_OUT(
-                db, iatt_out, iatt, itrace, it,
+                db, colids_out, iatt, itrace, it,
                 (FFFF(x) || count <= 0) ? TEST : x - sum / count);
             }
           }
@@ -1519,7 +1536,7 @@ namespace gstlrn
    ** \return  Error return code
    **
    ** \param[in]  db_z     Depth Grid structure
-   ** \param[in]  iatt_v   Address of the Velocity variable (in Depth grid)
+   ** \param[in]  colid_v  Address of the Velocity variable (in Depth grid)
    **
    ** \param[out]  db_t    Time Grid structure
    **
@@ -1527,18 +1544,9 @@ namespace gstlrn
    ** \remark determine interval velocities at times not specified.
    **
    *****************************************************************************/
-  Id seismic_z2t_convert(DbGrid* db_z, Id iatt_v, DbGrid* db_t)
+  Id seismic_z2t_convert(DbGrid* db_z, const ColID& colid_v, DbGrid* db_t)
   {
-    Id iatt_z;
-    VectorDouble zt;
-    VectorDouble tz;
-    VectorDouble az;
-    VectorDouble at;
-
-    /* Initializations */
-
-    if (st_match(db_z, db_t)) return (1);
-    Id error = 1;
+    if (st_match(db_z, db_t)) return 1;
     DbGrid* db_v = db_z;
     Id ndim = db_z->getNDim();
     Id natt = db_z->getNLoc(ELoc::Z);
@@ -1554,28 +1562,24 @@ namespace gstlrn
     /* Create the output variables */
 
     auto colids_t = db_t->addEmptyColumns(VectorString(), 0., 0, natt);
-    if (colids_t.empty()) goto label_end;
-    iatt_z = db_z->getUID(RoleID(ERole::Z, 0));
+    if (colids_t.empty()) return 1;
+    auto colids_z = db_z->resolveMultID(ERole::Z);
+    if (colids_z.empty()) return 1;
 
     /* Core allocation */
 
-    zt.resize(nt);
-    tz.resize(nz);
-    az.resize(nz);
-    at.resize(nt);
+    VectorDouble zt(nt);
+    VectorDouble tz(nz);
+    VectorDouble az(nz);
+    VectorDouble at(nt);
 
     /* Perform the conversion from Depth to Time */
 
     st_seismic_z2t_convert(
-      db_z, iatt_z, nz, z0, z1, dz, db_t, getUIDFromColIDs(colids_t), nt, t0,
-      t1, dt, db_v, iatt_v, natt, tz.data(), zt.data(), at.data(), az.data());
+      db_z, colids_z, nz, z0, z1, dz, db_t, colids_t, nt, t0, t1, dt, db_v,
+      colid_v, natt, tz.data(), zt.data(), at.data(), az.data());
 
-    /* Set the error return code */
-
-    error = 0;
-
-  label_end:
-    return (error);
+    return 0;
   }
 
   /****************************************************************************/
@@ -1585,7 +1589,7 @@ namespace gstlrn
    ** \return  Error return code
    **
    ** \param[in]  db_t     Time Grid structure
-   ** \param[in]  iatt_v   Address of the Velocity variable (in Time grid)
+   ** \param[in]  colid_v  Address of the Velocity variable (in Time grid)
    **
    ** \param[out]  db_z    Depth Grid structure
    **
@@ -1593,18 +1597,9 @@ namespace gstlrn
    ** \remark determine interval velocities at times not specified.
    **
    *****************************************************************************/
-  Id seismic_t2z_convert(DbGrid* db_t, Id iatt_v, DbGrid* db_z)
+  Id seismic_t2z_convert(DbGrid* db_t, const ColID& colid_v, DbGrid* db_z)
   {
-    Id iatt_t;
-    VectorDouble zt;
-    VectorDouble tz;
-    VectorDouble az;
-    VectorDouble at;
-
-    /* Initializations */
-
     if (st_match(db_z, db_t)) return (1);
-    Id error = 1;
     DbGrid* db_v = db_t;
     Id natt = db_t->getNLoc(ELoc::Z);
     Id ndim = db_t->getNDim();
@@ -1620,28 +1615,24 @@ namespace gstlrn
     /* Create the output variables */
 
     auto colids_z = db_t->addEmptyColumns(VectorString(), 0., 0, natt);
-    if (colids_z.empty()) goto label_end;
-    iatt_t = db_t->getUID(RoleID(ERole::Z, 0));
+    if (colids_z.empty()) return 1;
+    auto colids_t = db_t->resolveMultID(ERole::Z);
+    if (colids_t.empty()) return 1;
 
     /* Core allocation */
 
-    zt.resize(nt);
-    tz.resize(nz);
-    az.resize(nz);
-    at.resize(nt);
+    VectorDouble zt(nt);
+    VectorDouble tz(nz);
+    VectorDouble az(nz);
+    VectorDouble at(nt);
 
     /* Perform the conversion from Time to Depth */
 
     st_seismic_t2z_convert(
-      db_t, iatt_t, nt, t0, t1, dt, db_z, getUIDFromColIDs(colids_z), nz, z0,
-      z1, dz, db_v, iatt_v, natt, tz.data(), zt.data(), at.data(), az.data());
+      db_t, colids_t, nt, t0, t1, dt, db_z, colids_z, nz, z0, z1, dz, db_v,
+      colid_v, natt, tz.data(), zt.data(), at.data(), az.data());
 
-    /* Set the error return code */
-
-    error = 0;
-
-  label_end:
-    return (error);
+    return 0;
   }
 
   /****************************************************************************/
@@ -1659,10 +1650,6 @@ namespace gstlrn
    *****************************************************************************/
   Id seismic_operate(DbGrid* db, Id oper)
   {
-    Id iatt_in;
-
-    /* Initializations */
-
     if (st_match(db, nullptr)) return (1);
     Id ndim = db->getNDim();
     Id natt = db->getNLoc(ELoc::Z);
@@ -1671,18 +1658,14 @@ namespace gstlrn
 
     /* Create the output variables */
 
-    iatt_in = db->getUID(RoleID(ERole::Z, 0));
-    if (iatt_in < 0) return (1);
+    auto colids_in = db->resolveMultID(ERole::Z);
+    if (colids_in.empty()) return 1;
     auto colids_out = db->addMultiColumns(
       VectorString(), 0., VectorDouble(), ERole::UNDEFINED, 1, false, false, 0,
       0, natt);
     if (colids_out.empty()) return 1;
 
-    if (st_seismic_operate(
-          db, oper, natt, nt, iatt_in, getUIDFromColIDs(colids_out), dt))
-      return (1);
-
-    return (0);
+    return st_seismic_operate(db, oper, natt, nt, colids_in, colids_out, dt);
   }
 
   /****************************************************************************/
@@ -1817,20 +1800,11 @@ namespace gstlrn
     double val_after,
     VectorDouble& wavelet)
   {
-    Id iatt, itrace, iz, iatt_in, size, shift;
-    VectorDouble tab0;
-    VectorDouble tab1;
-    VectorDouble tab2;
-
-    /* Initializations */
-
-    if (st_match(db, nullptr)) return (1);
+    if (st_match(db, nullptr)) return 1;
     Id ndim = db->getNDim();
     Id natt = db->getNLoc(ELoc::Z);
     Id nz = db->getNX(ndim - 1);
     double dz = db->getDX(ndim - 1);
-    Id error = 0;
-    ColIDs colids_out;
 
     /* Generation of the wavelet */
 
@@ -1840,34 +1814,37 @@ namespace gstlrn
         !flag_operate, type, ntw, tindex, dz, fpeak, period, amplitude,
         distort);
     }
-    if (wavelet.empty()) goto label_end;
-    if (!flag_operate) goto label_end;
+    if (wavelet.empty()) return 1;
+    if (!flag_operate)
+    {
+      if (type >= 0) wavelet.clear();
+      return 0;
+    }
 
     /* Create the output variables */
 
-    error = 1;
-    iatt_in = db->getUID(RoleID(ERole::Z, 0));
-    if (iatt_in < 0) return (1);
-    colids_out = db->addEmptyColumns(VectorString(), 0., 0, natt);
+    auto colids_in = db->resolveMultID(ERole::Z);
+    if (colids_in.empty()) return 1;
+    auto colids_out = db->addEmptyColumns(VectorString(), 0., 0, natt);
     if (colids_out.empty()) return 1;
 
     /* Core allocation */
 
-    shift = (option > 0) ? ntw : 0;
-    size = nz + 2 * shift;
-    tab0.resize(size);
-    tab1.resize(size);
-    tab2.resize(size);
+    Id shift = (option > 0) ? ntw : 0;
+    Id size = nz + 2 * shift;
+    VectorDouble tab0(size);
+    VectorDouble tab1(size);
+    VectorDouble tab2(size);
 
     /* Loop on the attributes */
 
-    for (itrace = 0; itrace < NTRACE; itrace++)
+    for (Id itrace = 0; itrace < NTRACE; itrace++)
     {
-      for (iatt = 0; iatt < natt; iatt++)
+      for (Id iatt = 0; iatt < natt; iatt++)
       {
 
-        for (iz = 0; iz < nz; iz++)
-          tab0[iz] = TR_IN(db, iatt_in, iatt, itrace, iz);
+        for (Id iz = 0; iz < nz; iz++)
+          tab0[iz] = TR_IN(db, colids_in, iatt, itrace, iz);
 
         /* Perform the constrast (if required) */
 
@@ -1896,25 +1873,20 @@ namespace gstlrn
         /* In case of edge erosion, set the edge to FFFF */
 
         if (option < 0)
-          for (iz = 0; iz < ntw; iz++) tab2[iz] = tab2[nz - iz - 1] = TEST;
+          for (Id iz = 0; iz < ntw; iz++) tab2[iz] = tab2[nz - iz - 1] = TEST;
 
         /* Save the output attribute */
 
-        for (iz = 0; iz < nz; iz++)
+        for (Id iz = 0; iz < nz; iz++)
           TR_OUT(
-            db, getUIDFromColIDs(colids_out), iatt, itrace, iz,
-            (FFFF(TR_IN(db, iatt_in, iatt, itrace, iz))) ? TEST
-                                                         : tab2[iz + shift]);
+            db, colids_out, iatt, itrace, iz,
+            (FFFF(TR_IN(db, colids_in, iatt, itrace, iz))) ? TEST
+                                                           : tab2[iz + shift]);
       }
     }
 
-    /* Set the error return code */
-
-    error = 0;
-
-  label_end:
     if (type >= 0) wavelet.clear();
-    return (error);
+    return 0;
   }
 
   /****************************************************************************/

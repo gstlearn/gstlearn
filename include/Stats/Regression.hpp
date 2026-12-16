@@ -12,6 +12,7 @@
 
 #include "Basic/AStringable.hpp"
 #include "Basic/VectorNumT.hpp"
+#include "DataBase/ColID.hpp"
 #include "gstlearn_export.hpp"
 
 #include "geoslib_define.h"
@@ -58,7 +59,7 @@ namespace gstlrn
 
     Id apply(
       Db* db1,
-      Id iptr0,
+      const ColID& colidOut,
       const String& nameResp,
       const VectorString& nameAux,
       Id mode = 0,

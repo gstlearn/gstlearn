@@ -3129,7 +3129,7 @@ namespace gstlrn
 
     if (getCalcul() == ECalcVario::COVARIOGRAM)
     {
-      colid_old = db->getColID(ERole::W);
+      colid_old = db->resolveColID(ERole::W);
       colid_new = db->addOneColumn(String(), 0., VectorDouble(), ERole::W);
       if (colid_new.empty()) return 1;
       maille = db->getCellSize();

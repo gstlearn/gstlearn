@@ -856,7 +856,10 @@ namespace gstlrn
   /**
    * Calculate the gradient orientations of a colored image
    */
-  void db_morpho_angle2D(DbGrid* dbgrid, const VectorInt& radius, Id iptr0)
+  void db_morpho_angle2D(
+    DbGrid* dbgrid,
+    const VectorInt& radius,
+    const ColID& colid)
   {
     Id iad;
     double result;
@@ -870,7 +873,7 @@ namespace gstlrn
     _st_morpho_image_radius_define(radius);
     Id ndim = dbgrid->getNDim();
     VectorInt indg(ndim);
-    Id icolz = dbgrid->getColumnIndex(RoleID(ERole::Z, 0));
+    auto colid_z = dbgrid->resolveColID(ERole::Z);
 
     /* Processing */
 
@@ -884,7 +887,7 @@ namespace gstlrn
         indg[0] = iix;
         indg[1] = iiy;
         iad = dbgrid->indiceToRank(indg);
-        double z0 = dbgrid->getValue(dbgrid->fromUID(icolz), iad);
+        double z0 = dbgrid->getValue(colid_z, iad);
         if (FFFF(z0)) continue;
 
         for (Id jx = -RADIUS[0]; jx <= RADIUS[0]; jx++)
@@ -899,7 +902,7 @@ namespace gstlrn
             iad = dbgrid->indiceToRank(indg);
             double xi = dbgrid->getCoordinate(iad, 0);
             double yi = dbgrid->getCoordinate(iad, 1);
-            double zi = dbgrid->getValue(dbgrid->fromUID(icolz), iad);
+            double zi = dbgrid->getValue(colid_z, iad);
             if (FFFF(zi)) continue;
             zi -= z0;
             a.updValue(0, 0, EOperator::ADD, xi * xi);
@@ -921,15 +924,14 @@ namespace gstlrn
         if (ndim >= 1) indg[0] = iix;
         if (ndim >= 2) indg[1] = iiy;
         if (ndim >= 3) indg[2] = iiz;
-        dbgrid->setValue(
-          dbgrid->fromUID(iptr0), dbgrid->indiceToRank(indg), result);
+        dbgrid->setValue(colid, dbgrid->indiceToRank(indg), result);
       }
   }
 
   /**
    * Calculate the gradient components of a colord image
    */
-  void db_morpho_gradients(DbGrid* dbgrid, Id iptr)
+  void db_morpho_gradients(DbGrid* dbgrid, const ColIDs& colids)
   {
     Id j1, j2, number;
 
@@ -938,7 +940,7 @@ namespace gstlrn
     VectorInt NX = dbgrid->getNXsExt(3);
     Id ndim = dbgrid->getNDim();
     VectorInt indg(ndim);
-    Id iptrz = dbgrid->getColumnIndex(RoleID(ERole::Z, 0));
+    auto colid_z = dbgrid->resolveColID(ERole::Z);
 
     /* Calculate the Gradient components */
 
@@ -962,13 +964,11 @@ namespace gstlrn
             {
               j1 = (ix + 1 > nmax - 1) ? ix : ix + 1;
               indg[0] = j1;
-              v1 = dbgrid->getValue(
-                dbgrid->fromUID(iptrz), dbgrid->indiceToRank(indg));
+              v1 = dbgrid->getValue(colid_z, dbgrid->indiceToRank(indg));
               if (FFFF(v1)) continue;
               j2 = (ix - 1 < 0) ? ix : ix - 1;
               indg[0] = j2;
-              v2 = dbgrid->getValue(
-                dbgrid->fromUID(iptrz), dbgrid->indiceToRank(indg));
+              v2 = dbgrid->getValue(colid_z, dbgrid->indiceToRank(indg));
               if (FFFF(v2)) continue;
               number = j1 - j2;
             }
@@ -977,13 +977,11 @@ namespace gstlrn
             {
               j1 = (iy + 1 > nmax - 1) ? iy : iy + 1;
               indg[1] = j1;
-              v1 = dbgrid->getValue(
-                dbgrid->fromUID(iptrz), dbgrid->indiceToRank(indg));
+              v1 = dbgrid->getValue(colid_z, dbgrid->indiceToRank(indg));
               if (FFFF(v1)) continue;
               j2 = (iy - 1 < 0) ? iy : iy - 1;
               indg[1] = j2;
-              v2 = dbgrid->getValue(
-                dbgrid->fromUID(iptrz), dbgrid->indiceToRank(indg));
+              v2 = dbgrid->getValue(colid_z, dbgrid->indiceToRank(indg));
               if (FFFF(v2)) continue;
               number = j1 - j2;
             }
@@ -992,13 +990,11 @@ namespace gstlrn
             {
               j1 = (iz + 1 > nmax - 1) ? iz : iz + 1;
               indg[2] = j1;
-              v1 = dbgrid->getValue(
-                dbgrid->fromUID(iptrz), dbgrid->indiceToRank(indg));
+              v1 = dbgrid->getValue(colid_z, dbgrid->indiceToRank(indg));
               if (FFFF(v1)) continue;
               j2 = (iz - 1 < 0) ? iz : iz - 1;
               indg[2] = j2;
-              v2 = dbgrid->getValue(
-                dbgrid->fromUID(iptrz), dbgrid->indiceToRank(indg));
+              v2 = dbgrid->getValue(colid_z, dbgrid->indiceToRank(indg));
               if (FFFF(v2)) continue;
               number = j1 - j2;
             }
@@ -1007,8 +1003,7 @@ namespace gstlrn
             if (ndim >= 2) indg[1] = iy;
             if (ndim >= 3) indg[2] = iz;
             double delta = (v1 - v2) / (number * dinc);
-            dbgrid->setValue(
-              dbgrid->fromUID(iptr + idim), dbgrid->indiceToRank(indg), delta);
+            dbgrid->setValue(colids[idim], dbgrid->indiceToRank(indg), delta);
           }
         }
   }
@@ -1018,7 +1013,7 @@ namespace gstlrn
    */
   Id db_morpho_calc(
     DbGrid* dbgrid,
-    Id iptr0,
+    const ColIDs& colids,
     const EMorpho& oper,
     double vmin,
     double vmax,
@@ -1084,13 +1079,13 @@ namespace gstlrn
     }
     else if (oper == EMorpho::ANGLE)
     {
-      db_morpho_angle2D(dbgrid, radius, iptr0);
+      db_morpho_angle2D(dbgrid, radius, colids[0]);
       alreadyLoaded = true;
       alreadySaved = true;
     }
     else if (oper == EMorpho::GRADIENT)
     {
-      db_morpho_gradients(dbgrid, iptr0);
+      db_morpho_gradients(dbgrid, colids);
       alreadyLoaded = true;
       alreadySaved = true;
     }
@@ -1108,7 +1103,7 @@ namespace gstlrn
     }
     if (!alreadySaved)
     {
-      dbgrid->setColumn(dbgrid->fromUID(iptr0), tabout);
+      dbgrid->setColumn(colids[0], tabout);
     }
     return 0;
   }
@@ -1154,9 +1149,9 @@ namespace gstlrn
     Id ix0, iy0;
 
     double th = 0.;
-    Id ind_depth = dbgrid->getUID(name_depth);
-    Id ind_data = dbgrid->getUID(name_data);
-    if (ind_depth < 0 || ind_data < 0)
+    auto colid_depth = dbgrid->resolveColID(name_depth);
+    auto colid_data = dbgrid->resolveColID(name_data);
+    if (colid_depth.empty() || colid_data.empty())
     {
       messerr("Variables 'name_depth' and 'name_data' are compulsory");
       res.success = false;
@@ -1164,8 +1159,8 @@ namespace gstlrn
     }
 
     Id error = spill_point(
-      dbgrid, ind_depth, ind_data, option, flag_up, verbose_step, hmax, &h, &th,
-      &ix0, &iy0);
+      dbgrid, colid_depth, colid_data, option, flag_up, verbose_step, hmax, &h,
+      &th, &ix0, &iy0);
 
     res.success = (error == 0);
     res.h = h;

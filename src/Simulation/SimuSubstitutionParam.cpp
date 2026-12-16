@@ -27,14 +27,14 @@ namespace gstlrn
     : AStringable()
     , _nfacies(nfacies)
     , _nstates(0)
-    , _colfac(-1)
     , _flagDirect(flag_direct)
     , _flagCoding(flag_coding)
     , _flagOrient(flag_orient)
     , _flagAuto(true)
     , _intensity(intensity)
     , _factor(0.)
-    , _colang()
+    , _colidFac()
+    , _colidsAng()
     , _vector()
     , _trans()
   {
@@ -45,14 +45,14 @@ namespace gstlrn
     : AStringable(r)
     , _nfacies(r._nfacies)
     , _nstates(r._nstates)
-    , _colfac(r._colfac)
     , _flagDirect(r._flagDirect)
     , _flagCoding(r._flagCoding)
     , _flagOrient(r._flagOrient)
     , _flagAuto(r._flagAuto)
     , _intensity(r._intensity)
     , _factor(r._factor)
-    , _colang(r._colang)
+    , _colidFac(r._colidFac)
+    , _colidsAng(r._colidsAng)
     , _vector(r._vector)
     , _trans(r._trans)
   {
@@ -66,14 +66,14 @@ namespace gstlrn
       AStringable::operator=(r);
       _nfacies = r._nfacies;
       _nstates = r._nstates;
-      _colfac = r._colfac;
       _flagDirect = r._flagDirect;
       _flagCoding = r._flagCoding;
       _flagOrient = r._flagOrient;
       _flagAuto = r._flagAuto;
       _intensity = r._intensity;
       _factor = r._factor;
-      _colang = r._colang;
+      _colidFac = r._colidFac;
+      _colidsAng = r._colidsAng;
       _vector = r._vector;
       _trans = r._trans;
     }
@@ -105,11 +105,11 @@ namespace gstlrn
       << "Factor for desorientation strength (0: isotropic; 1: stratified) = "
       << _factor << std::endl;
     sstr << toStrVector("Transition probability matrix", _trans, true, true);
-    if (_colfac >= 0)
-      sstr << "Attribute rank for desorientation factor = " << _colfac
-           << std::endl;
-    if (!_colang.empty())
-      sstr << toStrVector("Attribute ranks for Desorientation Vector", _colang);
+    if (!_colidFac.empty())
+      sstr << "Attribute rank for desorientation factor = "
+           << _colidFac.getName() << std::endl;
+    if (!_colidsAng.empty())
+      sstr << "Using Attributes for Desorientation Vector" << std::endl;
 
     return sstr.str();
   }
@@ -127,7 +127,7 @@ namespace gstlrn
 
       /* Check the (constant) desorientation factor */
 
-      if (getColfac() < 0)
+      if (getColIDFac().empty())
       {
         isValidFactor(&_factor, verbose);
       }
@@ -274,15 +274,15 @@ namespace gstlrn
 
   bool SimuSubstitutionParam::isAngleLocal() const
   {
-    if (_colang.empty()) return false;
-    for (Id i = 0; i < static_cast<Id>(_colang.size()); i++)
-      if (_colang[i] >= 0) return true;
+    if (_colidsAng.empty()) return false;
+    for (Id i = 0; i < static_cast<Id>(_colidsAng.size()); i++)
+      if (!_colidsAng[i].empty()) return true;
     return false;
   }
 
   bool SimuSubstitutionParam::isLocal() const
   {
-    return isAngleLocal() || _colfac >= 0;
+    return isAngleLocal() || !_colidFac.empty();
   }
 
   bool SimuSubstitutionParam::_isValidTransition(bool verbose, double eps)
@@ -308,9 +308,4 @@ namespace gstlrn
     return true;
   }
 
-  Id SimuSubstitutionParam::getColang(Id idim) const
-  {
-    if (idim < static_cast<Id>(_colang.size())) return _colang[idim];
-    return 0.;
-  }
 } // namespace gstlrn

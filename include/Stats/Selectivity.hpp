@@ -126,14 +126,18 @@ namespace gstlrn
     bool isUsedStD(const ESelectivity& code) const;
     bool isNeededT() const;
     bool isNeededQ() const;
-    Id getAddressQTEst(const ESelectivity& code, Id iptr0, Id rank = 0) const;
-    Id getAddressQTStd(const ESelectivity& code, Id iptr0, Id rank = 0) const;
+    Id getAddressQTEst(const ESelectivity& code, Id rank = 0) const;
+    Id getAddressQTStd(const ESelectivity& code, Id rank = 0) const;
     Id getNQTEst(const ESelectivity& code) const;
     Id getNQTStd(const ESelectivity& code) const;
     VectorInt getNQTEst() const;
     VectorInt geNQTStd() const;
-    void
-      storeInDb(Db* db, Id iech0, Id iptr, double zestim, double zstdev) const;
+    void storeInDb(
+      Db* db,
+      Id iech0,
+      const ColIDs& colids,
+      double zestim,
+      double zstdev) const;
     void interpolateSelectivity(const Selectivity* selecin);
 
     void setFlagTonnageCorrect(bool flagTonnageCorrect)
