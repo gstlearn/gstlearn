@@ -56,7 +56,7 @@ int main(int argc, char* argv[])
   // Perform a non-conditional simulation
   simtub(nullptr, grid, model);
   grid->display(&dbfmt);
-  auto colid = grid->getLastColumn();
+  auto colid = grid->getLastColID();
 
   mestitle(1, "Writing VTK Grid");
   filename = ASerializable::buildFileName(2, "VTK.grid");

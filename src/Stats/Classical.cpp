@@ -1833,10 +1833,10 @@ namespace gstlrn
     {
       table.resetFromVD(ncol, ncol, result, false);
       for (Id icol = 0; icol < ncol; icol++)
-        table.setColumnName(icol, colids[icol].getName());
+        table.setColumnName(icol, db->getName(colids[icol]));
     }
     for (Id irow = 0; irow < ncol; irow++)
-      table.setRowName(irow, colids[irow].getName());
+      table.setRowName(irow, db->getName(colids[irow]));
 
     return table;
   }

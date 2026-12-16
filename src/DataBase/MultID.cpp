@@ -92,45 +92,39 @@ namespace gstlrn
   {
   }
 
-  /**
-   * @brief Constructs a String which gives all possible information on a Column Identifier
-   *
-   * @return String
-   */
-  String MultID::getDescr() const
+  String MultID::toString(const AStringFormat* strfmt) const
   {
-    String descr;
+    DECLARE_UNUSED(strfmt);
+    std::stringstream sstr;
 
     if (!_names.empty())
     {
-      descr = "Names: ";
+      sstr << "Names: ";
       for (const auto& name: _names)
       {
-        descr += name + " ";
+        sstr << name << " ";
       }
-      return descr;
+      return sstr.str();
     }
 
     if (!_icols.empty())
     {
-      descr += "Column Indices: ";
+      sstr << "Column Indices: ";
       for (const auto& icol: _icols)
       {
-        descr += std::to_string(icol) + " ";
+        sstr << icol << " ";
       }
-      return descr;
+      return sstr.str();
     }
 
-    if (hasRoleDefined())
+    if (_hasRoleDefined())
     {
-      descr = "Role: ";
-      descr += _role.getKey();
-      descr += ", ";
+      sstr << "Role: " << _role.getKey() << ", ";
     }
-    return descr;
+    return sstr.str();
   }
 
-  bool MultID::hasRoleDefined() const
+  bool MultID::_hasRoleDefined() const
   {
     return _role.isDifferent(ERole::UNDEFINED);
   }

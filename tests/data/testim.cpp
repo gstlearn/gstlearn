@@ -146,7 +146,7 @@ int main(int argc, char* argv[])
           0, 5., true, true, true))
       messageAbort("gibbs_sampler");
     /* Set the current variable to the conditional expectation */
-    dbin->setLocator(dbin->getLastColumn(), ELoc::Z, 0);
+    dbin->setLocator(dbin->getLastColID(), ELoc::Z, 0);
   }
 
   /* Perform the estimation */
