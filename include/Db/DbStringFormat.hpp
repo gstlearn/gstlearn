@@ -20,12 +20,12 @@
 
 namespace gstlrn
 {
-  static unsigned char FLAG_RESUME = 1; //!< Print the Db summary
-  static unsigned char FLAG_VARS = 2; //!< Print the Field names
-  static unsigned char FLAG_EXTEND = 4; //!< Print the Db extension
-  static unsigned char FLAG_STATS = 8; //!< Print the variable statistics
-  static unsigned char FLAG_ARRAY = 16; //!< Print the variable contents
-  static unsigned char FLAG_LOCATOR = 32; //!< Print the locators
+  static constexpr unsigned char FLAG_RESUME = 1; //!< Summary
+  static constexpr unsigned char FLAG_VARS = 2; //!< Field names
+  static constexpr unsigned char FLAG_EXTEND = 4; //!< Db extension
+  static constexpr unsigned char FLAG_STATS = 8; //!< Variable statistics
+  static constexpr unsigned char FLAG_ARRAY = 16; //!< Variable contents
+  static constexpr unsigned char FLAG_LOCATOR = 32; //!< Variable Locators
 
   class GSTLEARN_EXPORT DbStringFormat: public AStringable, public AStringFormat
   {
