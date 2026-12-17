@@ -33,6 +33,8 @@ namespace gstlrn
 
     void setTitle(const String& title) { _title = title; }
 
+    void setLevel(Id level) { _level = level; }
+
   private:
     Id _level;
     String _title;

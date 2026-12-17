@@ -67,7 +67,7 @@ namespace gstlrn
 
     sstr << toStrTitle(0, "Data Base Grid Characteristics");
 
-    if (dsf.matchResume())
+    if (dsf.matchSummary())
     {
       sstr << _summaryString();
       sstr << _grid.toString();

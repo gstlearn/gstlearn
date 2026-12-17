@@ -128,10 +128,10 @@ As described in the "Data Base Summary" section, this *Db* object contains 5 fie
 
 In addition, some interesting information tells you that this data base corresponds to a 2-D dimension one: this will be described later together with the use of the Locator information.
 
-Remark: To get more information on the contents of the Db, we can provide the `display` method of a *Db* with a *DbStringFormat* object used to describe which information we would like to print. Such objects can be created using the function `DbStringFormat_createFromFlags`. We refer the reader to the documentation of the *DbStringFormat* class for more details. The example below provides a way to add summary statistics about some variables of the *Db* to the *Db* summary.
+Remark: To get more information on the contents of the Db, we can provide the `display` method of a *Db* with a *DbStringFormat* object used to describe which information we would like to print. Such objects can be created using the function `DbStringFormat_create`. We refer the reader to the documentation of the *DbStringFormat* class for more details. The example below provides a way to add summary statistics about some variables of the *Db* to the *Db* summary.
 
 ```{r}
-dbfmt = DbStringFormat_createFromFlags(flag_stats=TRUE, names=c("Elevation", "January_temp"))
+dbfmt = DbStringFormat_create(FLAG_SUMMARY() + FLAG_VARS() + FLAG_STATS(), c("Elevation", "January_temp"))
 dat$display(dbfmt)
 ```
 

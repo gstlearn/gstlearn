@@ -43,7 +43,6 @@ int main(int argc, char* argv[])
   Rule* rule[2];
   Option_VarioFit options;
   RuleStringFormat rulefmt;
-  DbStringFormat dbfmt;
   double total;
   Id i, j, lec, nbsimu, seed, nbtuba, npgs, ntot, nfac[2];
   Id flag_vario, flag_grid, nclass;
@@ -53,6 +52,8 @@ int main(int argc, char* argv[])
   static int niter = 100;
   static int nboot = 10;
   static bool verbose = false;
+  auto dbfmt =
+    DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_ARRAY);
 
   /* Initializations */
 
@@ -96,7 +97,6 @@ int main(int argc, char* argv[])
   dbin = Db::createFromNF(filename, verbose);
   if (dbin == nullptr) goto label_end;
   colid_z = dbin->resolveColID(ERole::Z);
-  dbfmt.setFlags(true, false, true, true, true);
   dbin->display(&dbfmt);
 
   /* Define the Default Space according to the Dimension of the Input Db */
@@ -209,7 +209,6 @@ int main(int argc, char* argv[])
             1))
         goto label_end;
     }
-    dbfmt.setFlags(true, false, true, true, true);
     dbout->display(&dbfmt);
   }
 

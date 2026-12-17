@@ -66,8 +66,7 @@ data
 err = gl.simulateSPDE(None, resultDb, model)
 
 # Produce statistics
-dbfmt = gl.DbStringFormat()
-dbfmt.setFlags(flag_stats=True)
+dbfmt = gl.DbStringFormat(gl.FLAG_SUMMARY | gl.FLAG_VARS | gl.FLAG_STATS)
 resultDb.display(dbfmt)
 
 # Store results

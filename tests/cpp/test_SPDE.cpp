@@ -76,8 +76,8 @@ int main(int argc, char* argv[])
 
   // Print statistics on the results
 
-  DbStringFormat dbfmt;
-  dbfmt.setFlags(true, true, true, true, true);
+  auto dbfmt = DbStringFormat(
+    FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_VARS | FLAG_ARRAY);
   dbgrid->display(&dbfmt);
   (void)dbgrid->dumpToNF("grid.NF");
 
