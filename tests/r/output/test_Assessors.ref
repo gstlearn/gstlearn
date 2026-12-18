@@ -12,9 +12,9 @@ Total number of samples      = 4
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      1.000     1.000
-Number :          2         2
+Origin :       0.000      0.000
+Mesh   :       1.000      1.000
+Number :           2          2
 
 Variables
 ---------
@@ -35,9 +35,9 @@ Total number of samples      = 4
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      1.000     1.000
-Number :          2         2
+Origin :       0.000      0.000
+Mesh   :       1.000      1.000
+Number :           2          2
 
 Variables
 ---------
@@ -61,9 +61,9 @@ Total number of samples      = 4
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      1.000     1.000
-Number :          2         2
+Origin :       0.000      0.000
+Mesh   :       1.000      1.000
+Number :           2          2
 
 Variables
 ---------
@@ -91,14 +91,14 @@ Data Base Summary
 -----------------
 File is organized as a regular grid
 Space dimension              = 2
-Number of Columns            = 7
+Number of Columns            = 6
 Total number of samples      = 4
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      1.000     1.000
-Number :          2         2
+Origin :       0.000      0.000
+Mesh   :       1.000      1.000
+Number :           2          2
 
 Variables
 ---------
@@ -107,38 +107,37 @@ Column = 1 - Name = x1 - Locator = x1
 Column = 2 - Name = x2 - Locator = x2
 Column = 3 - Name = var1 - Locator = NA
 Column = 4 - Name = var2 - Locator = NA
-Column = 5 - Name = newvar-1 - Locator = NA
-Column = 6 - Name = newvar-2 - Locator = NA
+Column = 5 - Name = newvar - Locator = NA - Versions = 2
 NULL
-   newvar-1   newvar-2
+   newvar.0   newvar.1
 0 0.4734910  0.1617478
 1 0.6131213 -0.9835053
 2 0.4461058 -1.3778506
 3 0.3660199 -1.6900733
-   newvar-1   newvar-2
+   newvar.0   newvar.1
 0        NA  0.1617478
 1 0.6131213 -0.9835053
 2 0.4461058 -1.3778506
 3 0.3660199 -1.6900733
 NULL
-  var2  newvar-1   newvar-2
-0    0        NA  0.1617478
-1    1 0.6131213 -0.9835053
-2    0 0.4461058 -1.3778506
-3    0 0.3660199 -1.6900733
-  var2  newvar-1   newvar-2
-0    0        NA  0.1617478
-1    1 0.6131213 -0.9835053
-2    0 0.4461058 -1.3778506
+  var2    newvar
+0    0        NA
+1    1 0.6131213
+2    0 0.4461058
+3    0 0.3660199
+  var2    newvar
+0    0        NA
+1    1 0.6131213
+2    0 0.4461058
 [1] "Testing Table"
 NULL
 NULL
 - Number of Rows    = 2
 - Number of Columns = 3
 
-           Col1       Col2       Col3
-Row1      0.000      0.000      0.000
-Row2      0.000      0.000      0.000
+            Col1        Col2        Col3
+Row1       0.000       0.000       0.000
+Row2       0.000       0.000       0.000
 [1] "data.frame"
      Col1 Col2 Col3
 Row1    0    0    0
@@ -147,11 +146,11 @@ Row2    0    0    0
 [1] "Case of a Standard Matrix"
 - Number of rows    = 4
 - Number of columns = 5
-               [,  0]    [,  1]    [,  2]    [,  3]    [,  4]
-     [  0,]     0.269     0.262     0.214     0.165     0.417
-     [  1,]     0.245     0.558     0.457     0.374     0.733
-     [  2,]     0.702     0.626     0.945     0.302     0.998
-     [  3,]     0.707     0.678     0.268     0.728     0.771
+                 [,  0]     [,  1]     [,  2]     [,  3]     [,  4]
+      [  0,]      0.269      0.262      0.214      0.165      0.417
+      [  1,]      0.245      0.558      0.457      0.374      0.733
+      [  2,]      0.702      0.626      0.945      0.302      0.998
+      [  3,]      0.707      0.678      0.268      0.728      0.771
 NULL
 [1] "_p_gstlrn__MatrixDense"
 attr(,"package")
@@ -163,12 +162,11 @@ NULL
 - Number of rows    = 4
 - Number of columns = 5
 - Sparse Format
-               [,  0]    [,  1]    [,  2]    [,  3]    [,  4]
-     [  0,]     0.269     0.262     0.214     0.165     0.417
-     [  1,]     0.245     0.558     0.457     0.374     0.733
-     [  2,]     0.702     0.626     0.945     0.302     0.998
-     [  3,]     0.707     0.678     0.268     0.728     0.771
-
+                 [,  0]     [,  1]     [,  2]     [,  3]     [,  4]
+      [  0,]      0.269      0.262      0.214      0.165      0.417
+      [  1,]      0.245      0.558      0.457      0.374      0.733
+      [  2,]      0.702      0.626      0.945      0.302      0.998
+      [  3,]      0.707      0.678      0.268      0.728      0.771
 NULL
 [1] "_p_gstlrn__MatrixDense"
 attr(,"package")
@@ -185,65 +183,65 @@ Space dimension             = 2
 Variable(s)                 = [Simu1 Simu1.1]
 
 Variance-Covariance Matrix
-               [,  0]    [,  1]
-     [  0,]     0.085    -0.002
-     [  1,]    -0.002     0.083
+                 [,  0]     [,  1]
+      [  0,]      0.085     -0.002
+      [  1,]     -0.002      0.083
 
 Direction #1
 ------------
 Number of lags              = 4
-Direction coefficients      =      1.000     0.000
-Direction angles (degrees)  =      0.000
-Tolerance on direction      =      0.000 (degrees)
-Calculation lag             =      1.000
-Tolerance on distance       =     50.000 (Percent of the lag value)
-Grid Direction coefficients =          1         0
+Direction coefficients      =       1.000      0.000
+Direction angles (degrees)  =       0.000
+Tolerance on direction      =       0.000 (degrees)
+Calculation lag             =       1.000
+Tolerance on distance       =      50.000 (Percent of the lag value)
+Grid Direction coefficients =           1          0
 
 For variable 1
-      Rank    Npairs  Distance     Value
-         1  9900.000     1.000     0.084
-         2  9800.000     2.000     0.086
-         3  9700.000     3.000     0.085
+       Rank     Npairs   Distance      Value
+          1   9900.000      1.000      0.084
+          2   9800.000      2.000      0.086
+          3   9700.000      3.000      0.085
 
 For variables 2 and 1
-      Rank    Npairs  Distance     Value
-         1  9900.000     1.000    -0.002
-         2  9800.000     2.000    -0.001
-         3  9700.000     3.000    -0.002
+       Rank     Npairs   Distance      Value
+          1   9900.000      1.000     -0.002
+          2   9800.000      2.000     -0.001
+          3   9700.000      3.000     -0.002
 
 For variable 2
-      Rank    Npairs  Distance     Value
-         1  9900.000     1.000     0.080
-         2  9800.000     2.000     0.082
-         3  9700.000     3.000     0.084
+       Rank     Npairs   Distance      Value
+          1   9900.000      1.000      0.080
+          2   9800.000      2.000      0.082
+          3   9700.000      3.000      0.084
 
 Direction #2
 ------------
 Number of lags              = 4
-Direction coefficients      =      0.000     1.000
-Direction angles (degrees)  =     90.000
-Tolerance on direction      =      0.000 (degrees)
-Calculation lag             =      1.000
-Tolerance on distance       =     50.000 (Percent of the lag value)
-Grid Direction coefficients =          0         1
+Direction coefficients      =       0.000      1.000
+Direction angles (degrees)  =      90.000
+Tolerance on direction      =       0.000 (degrees)
+Calculation lag             =       1.000
+Tolerance on distance       =      50.000 (Percent of the lag value)
+Grid Direction coefficients =           0          1
 
 For variable 1
-      Rank    Npairs  Distance     Value
-         1  9900.000     1.000     0.084
-         2  9800.000     2.000     0.086
-         3  9700.000     3.000     0.086
+       Rank     Npairs   Distance      Value
+          1   9900.000      1.000      0.084
+          2   9800.000      2.000      0.086
+          3   9700.000      3.000      0.086
 
 For variables 2 and 1
-      Rank    Npairs  Distance     Value
-         1  9900.000     1.000    -0.002
-         2  9800.000     2.000    -0.002
-         3  9700.000     3.000    -0.002
+       Rank     Npairs   Distance      Value
+          1   9900.000      1.000     -0.002
+          2   9800.000      2.000     -0.002
+          3   9700.000      3.000     -0.002
 
 For variable 2
-      Rank    Npairs  Distance     Value
-         1  9900.000     1.000     0.084
-         2  9800.000     2.000     0.083
-         3  9700.000     3.000     0.083
+       Rank     Npairs   Distance      Value
+          1   9900.000      1.000      0.084
+          2   9800.000      2.000      0.083
+          3   9700.000      3.000      0.083
 NULL
 [1] 0.08363187
 [1] 0.1234

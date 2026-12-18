@@ -886,6 +886,38 @@ setMethod('[[<-', '_p_gstlrn__VectorNumTT_VectorNumTT_float_t_t',             se
   namcol
 }
 
+"DbCheckNrows" <-
+function (db, nrows, use_sel = FALSE)
+{
+  # Check whether nrows is a multiple of active samples (when use_sel is TRUE)
+  # or total samples (when use_sel is FALSE)
+  use_sel = isTRUE(use_sel)
+  n_ref = as.integer(db$getNSample(use_sel))
+
+  if (nrows <= 0) {
+    messerr("Input table must have at least one row.")
+    stop()
+  }
+
+  if (n_ref > 0) {
+    if ((nrows %% n_ref) == 0) {
+      return(list(use_sel = use_sel, multiplicity = as.integer(nrows %/% n_ref)))
+    }
+    messerr(paste0(
+      "Dimension error: number of rows (",
+      nrows,
+      ") must be a multiple of ",
+      if (use_sel) "active" else "total",
+      " samples (",
+      n_ref,
+      ")."
+    ))
+    stop()
+  }
+
+  list(use_sel = use_sel, multiplicity = 1)
+}
+
 "getDbitem" <-
 function (x, i, j, ..., drop = TRUE)
 {
@@ -922,7 +954,21 @@ function (x, i, j, ..., drop = TRUE)
     messerr("The variable does not exist")
     messerr("This is not authorized in this function")
     stop()
-  } else {
+  }
+  else if (length(namcols) == 1 && max(1, as.integer(db$getNVersions(namcols[1]))) > 1 && exists("ColID"))
+  {
+    nm = namcols[1]
+    nvers = as.integer(db$getNVersions(nm))
+    cols_list = lapply(seq_len(nvers), function(iv) {
+      col_vals = db$getColumn(ColID(nm, iv - 1))
+      col_vals[rows + 1]
+    })
+    res = as.data.frame(cols_list, optional = TRUE)
+    names(res) = paste0(nm, ".", seq_len(nvers) - 1)
+    row.names(res) = row_names
+  }
+  else
+  {
     res <- db$getValues(namcols, rows)
 
     if (length(res) > 0 && nrow > 0 && (length(res) %% nrow) == 0) {
@@ -933,8 +979,8 @@ function (x, i, j, ..., drop = TRUE)
           names(res) = namcols
         } else {
           col_labels = unlist(lapply(namcols, function(nm) {
-            nv = max(1L, as.integer(db$getNVersions(nm)))
-            if (nv > 1L) paste0(nm, ".", seq_len(nv) - 1L) else nm
+            nv = max(1, as.integer(db$getNVersions(nm)))
+            if (nv > 1) paste0(nm, ".", seq_len(nv) - 1) else nm
           }))
           if (length(col_labels) == actual_ncol) {
             names(res) = col_labels
@@ -948,81 +994,179 @@ function (x, i, j, ..., drop = TRUE)
 }
 
 "setDbitem" <-
-  function (x,i,j,...,value)
+function (db, name, value, irow = NA, icol = NA, flag_compress = TRUE, use_sel = FALSE)
 {
-  db   <- x
-  args = list()
-  if (deparse(substitute(i)) != "") args = append(args, list(i))
-  if (deparse(substitute(j)) != "") args = append(args, list(j))
-  dots = list(...)
-  if (length(dots) > 0) args = append(args, dots)
-  nargs = length(args)
+  use_sel = isTRUE(use_sel)
+  flag_compress = isTRUE(flag_compress)
 
-  nech_abs = db$getNSample()
-  ncol_abs = db$getNColumn()
-
-  rows <- NA
-  namcols <- NA
-  new_names = "New"
-  if (nargs == 2) {
-    rows = DbIdentifyRows(db, unlist(args[1]))
-    namcols = DbIdentifyCols(db, unlist(args[2]))
-    new_names = j
-  } else if (nargs == 1) {
-    namcols = DbIdentifyCols(db, unlist(args[1]))
-    new_names = unlist(args[1])
+  if (is.null(value)) {
+    messerr("Input value cannot be NULL.")
+    stop()
   }
 
-  isRowUndefined = is.undef(rows)
-  if (isRowUndefined) rows = seq(0, nech_abs - 1)
-  nrow = length(rows)
-
-  is_mat = is.matrix(value) || is.data.frame(value)
-  mat_val = if (is_mat) as.matrix(value) else NULL
-  vec_val = as.numeric(unlist(value))
-
-  if (length(namcols) <= 0)
-  {
-    colids_new = db$addMultiColumns(new_names, 0., vec_val)
+  if (is.matrix(value) || is.data.frame(value)) {
+    tab = as.matrix(value)
+    nrows = as.integer(nrow(tab))
+    ncols = as.integer(ncol(tab))
+    vals = suppressWarnings(as.numeric(tab))
+  } else {
+    vals = suppressWarnings(as.numeric(value))
+    nrows = as.integer(length(vals))
+    ncols = 1L
   }
-  else if (length(namcols) == 1)
-  {
-    nm = namcols[1]
-    nvers = max(1L, as.integer(db$getNVersions(nm)))
-    if (nvers > 1 && exists("ColID"))
-    {
-      for (iv in seq_len(nvers))
-      {
-        colid = ColID(nm, iv - 1L)
-        if (!is.null(mat_val) && ncol(mat_val) == nvers) {
-          v_iv = as.numeric(mat_val[, iv])
-        } else if (!is.null(mat_val) && ncol(mat_val) == 1) {
-          v_iv = as.numeric(mat_val[, 1])
-        } else if (length(vec_val) == nrow * nvers) {
-          start_idx = (iv - 1L) * nrow + 1L
-          v_iv = vec_val[start_idx:(start_idx + nrow - 1L)]
-        } else {
-          v_iv = vec_val
+
+  role_undef = ERole_fromKey("UNDEFINED")
+
+  targets = character(0)
+  if (!is.null(name) && length(name) > 0L) {
+    exp_res = tryCatch(db$expandNameList(name), error = function(e) character(0))
+    if (length(exp_res) > 0L) {
+      targets = as.character(exp_res)
+    } else {
+      id_res = tryCatch(db$identifyNames(name), error = function(e) character(0))
+      targets = if (length(id_res) > 0L) as.character(id_res) else as.character(name)
+    }
+  }
+
+  if (!is.na(irow[1])) {
+    rows_idx = as.integer(irow)
+    n_tot = as.integer(Db_getNSample(db, FALSE))
+    if (any(is.na(rows_idx)) || any(rows_idx < 1L) || any(rows_idx > n_tot)) {
+      messerr("Row index out of range.")
+      stop()
+    }
+    n_target = length(rows_idx)
+    if (length(vals) == 1L && n_target > 1L) {
+      vals = rep(vals[1], n_target)
+    } else if (length(vals) != n_target * ncols) {
+      messerr("Dimension error: value length does not match selected rows.")
+      stop()
+    }
+
+    col_names = if (is.na(icol[1])) targets else targets[as.integer(icol)]
+    if (length(col_names) != ncols) {
+      messerr("Dimension error: number of columns does not match target columns.")
+      stop()
+    }
+
+    for (j in seq_len(ncols)) {
+      cname = col_names[j]
+      if (!isTRUE(Db_hasColumn(db, cname))) {
+        Db_addOneColumn(db, cname, 0.0, rep(NA_real_, n_tot), role_undef, 0L, 1L, FALSE)
+      }
+      cur_col = Db_getColumn(db, cname, FALSE)
+      start_idx = (j - 1L) * n_target + 1L
+      end_idx = j * n_target
+      cur_col[rows_idx] = vals[start_idx:end_idx]
+      Db_setColumn(db, cname, cur_col, FALSE)
+    }
+
+    return(invisible(db))
+  }
+
+  n_ref = as.integer(Db_getNSample(db, use_sel))
+
+  if (length(vals) == 1L && ncols == 1L && n_ref > 1L) {
+    vals = rep(vals[1], n_ref)
+    nrows = n_ref
+  }
+
+  chk = DbCheckNrows(db, nrows, use_sel = use_sel)
+  use_sel = chk$use_sel
+  multiplicity = chk$multiplicity
+
+  if (multiplicity > 1L && ncols > 1L) {
+    messerr("Simultaneous multi-version and multi-column assignment is not supported.")
+    stop()
+  }
+
+  if (ncols > 1L) {
+    has_existing = length(targets) == ncols &&
+      all(vapply(targets, function(cn) isTRUE(Db_hasColumn(db, cn)), logical(1)))
+    if (has_existing) {
+      for (j in seq_len(ncols)) {
+        start_idx = (j - 1L) * nrows + 1L
+        end_idx = j * nrows
+        c_vals = vals[start_idx:end_idx]
+        if (multiplicity > 1L) {
+          c_vals = c_vals[seq_len(n_ref)]
         }
-        db$setColumn(colid, v_iv)
+        Db_setColumn(db, targets[j], c_vals, use_sel)
+      }
+      return(invisible(db))
+    }
+
+    if (length(targets) == 1L && isTRUE(Db_hasColumn(db, targets[1])) && nrows == n_ref) {
+      nver = tryCatch(as.integer(db$getNVersions(targets[1])), error = function(e) 1L)
+      if (nver == ncols) {
+        Db_deleteColumn(db, targets[1])
+        Db_addOneColumn(db, targets[1], 0.0, vals, role_undef, 0L, as.integer(ncols), use_sel)
+        return(invisible(db))
+      }
+      Db_setColumn(db, targets[1], vals[seq_len(n_ref)], use_sel)
+      return(invisible(db))
+    }
+
+    if (nrows == n_ref && multiplicity == 1L) {
+      if (isTRUE(Db_hasColumn(db, name))) {
+        Db_setColumn(db, name, vals, use_sel)
+      } else {
+        Db_addOneColumn(db, name, 0.0, vals, role_undef, 0L, as.integer(ncols), use_sel)
+      }
+      return(invisible(db))
+    }
+
+    for (j in seq_len(ncols)) {
+      cname = paste0(name, ".", j - 1L)
+      start_idx = (j - 1L) * nrows + 1L
+      end_idx = j * nrows
+      c_vals = vals[start_idx:end_idx]
+      if (isTRUE(Db_hasColumn(db, cname))) {
+        Db_setColumn(db, cname, c_vals, use_sel)
+      } else {
+        Db_addOneColumn(db, cname, 0.0, c_vals, role_undef, 0L, 1L, use_sel)
       }
     }
-    else
-    {
-      db$setValues(namcols, rows, vec_val)
+    return(invisible(db))
+  }
+
+  if (multiplicity > 1L) {
+    target_name = if (length(targets) == 1L) targets[1] else name
+    if (isTRUE(Db_hasColumn(db, target_name))) {
+      Db_setColumn(db, target_name, vals, use_sel)
+    } else {
+      Db_addOneColumn(db, target_name, 0.0, vals, role_undef, 0L, as.integer(multiplicity), use_sel)
     }
+    return(invisible(db))
   }
-  else
-  {
-    db$setValues(namcols, rows, vec_val)
+
+  target_name = if (length(targets) == 1L) targets[1] else name
+  if (isTRUE(Db_hasColumn(db, target_name))) {
+    Db_setColumn(db, target_name, vals, use_sel)
+  } else {
+    Db_addOneColumn(db, target_name, 0.0, vals, role_undef, 0L, 1L, use_sel)
   }
-  db
+
+  invisible(db)
+}
+
+"setDbitemMethod" <-
+function(x, i, j, ..., value)
+{
+  if (!missing(i) && !missing(j)) {
+    setDbitem(x, name = j, value = value, irow = i, ...)
+  } else if (!missing(i)) {
+    setDbitem(x, name = i, value = value, ...)
+  } else {
+    messerr("Missing column/variable selector in assignment.")
+    stop()
+  }
 }
 
 setMethod('[',    '_p_gstlrn__Db',               getDbitem)
-setMethod('[<-',  '_p_gstlrn__Db',               setDbitem)
+setMethod('[<-',  '_p_gstlrn__Db',               setDbitemMethod)
 setMethod('[',    '_p_gstlrn__DbGrid',           getDbitem)
-setMethod('[<-',  '_p_gstlrn__DbGrid',           setDbitem)
+setMethod('[<-',  '_p_gstlrn__DbGrid',           setDbitemMethod)
 
 ##
 ## Add toTL to Db R class

@@ -103,7 +103,7 @@ qc_simulations <- function(grid, names, nsim, var_model, title, stat_keys) {
 
   # histogram of simulation  #1
   i = 1
-  hist(grid[names[i]], xlab = names, main = title, nc = 25, col = "orange", bg = "gray")
+  hist(grid[names][,i], xlab = names, main = title, nc = 25, col = "orange", bg = "gray")
   # p = plot.init() +
   #     plot.hist(grid, name = names[i], useSel = TRUE, col = "gray", fill = "orange") +
   #     plot.decoration(xlab = names[i], title = title)

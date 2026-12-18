@@ -888,8 +888,7 @@ namespace gstlrn
     {
       static double dummy = std::numeric_limits<double>::quiet_NaN();
       if (!isSampleIndexValid(iech)) return dummy;
-      auto colid = ColID(name);
-      auto& vec = _data.getColumn<VectorDouble>(colid);
+      auto& vec = _data.getColumn<VectorDouble>(name);
       if (vec.empty()) return dummy;
       return vec[iech];
     }

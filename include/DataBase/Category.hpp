@@ -55,6 +55,7 @@ namespace gstlrn
     String _name{};
   };
 
+#ifndef SWIG
   template<>
   inline Category getNA<Category>()
   {
@@ -66,5 +67,6 @@ namespace gstlrn
   {
     return v.getId() < 0;
   }
+#endif
 
 } // namespace gstlrn
