@@ -25,14 +25,8 @@ int main(int argc, char* argv[])
   ASerializable::setPrefixName("test_a_template-");
 
   auto* db = Db::createFillRandom(10);
-
-  mestitle(0, "premier appel");
-  DbStringFormat fmt1(FLAG_EXTEND);
-  db->display(&fmt1);
-
-  mestitle(0, "second appel");
-  DbStringFormat fmt2(FLAG_STATS, {"z"});
-  db->display(&fmt2);
+  auto dbfmt = DbStringFormat(FLAG_STATS, {"z*"}, VectorInt(), true, true);
+  db->display(&dbfmt);
 
   return 0;
 }

@@ -50,7 +50,7 @@ err = mydb$setLocator("Y",ELoc_X(),1)
 err = mydb$setLocator("Zn",ELoc_Z())
 if (verbose)
 {
-  dbfmt = DbStringFormat(FLAG_EXTEND())
+  dbfmt = DbStringFormat(FLAG_SUMMARY() + FLAG_VARS() + FLAG_EXTEND())
   mydb$display(dbfmt)
 }
 ```
@@ -542,10 +542,10 @@ if (graphics)
 Then we build a categorical variable which gives the index of the class to which each sample belongs
 
 ```{r}
-err = limits$toCategory(mydb,"Pb")
+err = limits$toCategory(mydb, "Pb")
 if (verbose)
 {
-  dbfmt = DbStringFormat(FLAG_SUMMARY() + FLAG_VARS() + FLAG_STATS(), c("Category*"), "", TRUE, TRUE)
+  dbfmt = DbStringFormat(FLAG_STATS(), c("Category*"), c(), TRUE, TRUE)
   err = mydb$display(dbfmt)
 }
 ```

@@ -131,7 +131,7 @@ In addition, some interesting information tells you that this data base correspo
 Remark: To get more information on the contents of the Db, we can provide the `display` method of a *Db* with a *DbStringFormat* object used to describe which information we would like to print. Such objects can be created using the function `DbStringFormat_create`. We refer the reader to the documentation of the *DbStringFormat* class for more details. The example below provides a way to add summary statistics about some variables of the *Db* to the *Db* summary.
 
 ```{r}
-dbfmt = DbStringFormat_create(FLAG_STATS, c("Elevation", "January_temp"))
+dbfmt = DbStringFormat_create(FLAG_SUMMARY() + FLAG_VARS() + FLAG_STATS(), c("Elevation", "January_temp"))
 dat$display(dbfmt)
 ```
 

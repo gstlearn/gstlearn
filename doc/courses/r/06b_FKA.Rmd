@@ -68,8 +68,8 @@ Note that some pixels are not informed for variable **P**.
 \frametitle{Statistics on auxiliary variables}
 
 
-```{r Statistics_Cr}
-dbfmt = DbStringFormat(FLAG_STATS(), c("Cr"))
+```{r Statistics_Ni}
+dbfmt = DbStringFormat(FLAG_STATS(), c("Ni"))
 grid$display(dbfmt)
 ```
 
@@ -77,8 +77,8 @@ grid$display(dbfmt)
 
 \frametitle{Statistics on auxiliary variables}
 
-```{r Statistics_Ni}
-dbfmt = DbStringFormat(FLAG_STATS(), c("Ni"))
+```{r Statistics_Cr}
+dbfmt = DbStringFormat(FLAG_STATS(), c("Cr"))
 grid$display(dbfmt)
 ```
 

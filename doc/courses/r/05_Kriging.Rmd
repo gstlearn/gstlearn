@@ -55,7 +55,7 @@ grid = DbGrid_create(x0=c(65,530),dx=c(4.94, 4.96),nx=c(82,138))
 We then print a summary of the content of the grid using the `display` method of `Db` class, which we supply with a `DbStringFormat` object specifying that we would like information about the extent of the grid (argument `FLAG_EXTEND` in the `DbStringFormat_create` function).
 
 ```{r Creating_Grid_display_format}
-dbfmt = DbStringFormat_create(FLAG_EXTEND)
+dbfmt = DbStringFormat_create(FLAG_SUMMARY() + FLAG_VARS() +FLAG_EXTEND())
 grid$display(dbfmt)
 ```
 
