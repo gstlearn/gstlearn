@@ -29,9 +29,7 @@ locatornames = gl.generateMultipleNames("z", ncol, delim="")
 db = gl.Db.createFromSamples(
     nech=Xtrain.shape[0], tab=Xtrain.flatten(), names=names, locatorNames=locatornames
 )
-dbfmt = gl.DbStringFormat.createFromFlags(
-    flag_array=True, flag_resume=False, flag_vars=False
-)
+dbfmt = gl.DbStringFormat(gl.FLAG_SUMMARY | gl.FLAG_VARS | gl.FLAG_ARRAY, ["*"])
 
 gl.OptCst.defineByKey("NTCOL", -1)
 db

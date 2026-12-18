@@ -47,17 +47,15 @@ if filetype == "":
 if filetype == "Db":
     db = gl.Db.createFromNF(filename, False)
     checkValidPointer(db)
-    dbfmt = gl.DbStringFormat()
-    varnames = getVariableNames(db, ranks)
-    dbfmt.setFlags(flag_vars=True, flag_stats=nargs > 2, names=varnames)
+    flags = gl.FLAG_VARS | (gl.FLAG_STATS if nargs > 2 else 0)
+    dbfmt = gl.DbStringFormat(flags, getVariableNames(db, ranks))
     db.display(dbfmt)
 
 elif filetype == "DbGrid":
     dbgrid = gl.DbGrid.createFromNF(filename, False)
     checkValidPointer(dbgrid)
-    dbfmt = gl.DbStringFormat()
-    varnames = getVariableNames(dbgrid, ranks)
-    dbfmt.setFlags(flag_vars=True, flag_stats=nargs > 2, names=varnames)
+    flags = gl.FLAG_VARS | (gl.FLAG_STATS if nargs > 2 else 0)
+    dbfmt = gl.DbStringFormat(flags, getVariableNames(dbgrid, ranks))
     dbgrid.display(dbfmt)
 
 elif filetype == "Vario":

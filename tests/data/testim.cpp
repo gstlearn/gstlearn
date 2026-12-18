@@ -41,11 +41,12 @@ int main(int argc, char* argv[])
   Model* model;
   ANeigh* neigh;
   Constraints constraints;
-  DbStringFormat dbfmt;
   Id nbsimu, seed, nbtuba;
   static int nboot = 10;
   static int niter = 10;
   static bool verbose = false;
+  auto dbfmt =
+    DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_ARRAY);
 
   /* Initializations */
 
@@ -84,7 +85,6 @@ int main(int argc, char* argv[])
   ascii_filename("Data", 0, 0, filename);
   dbin = Db::createFromNF(filename, verbose);
   if (dbin == nullptr) goto label_end;
-  dbfmt.setFlags(true, false, true, true, true);
   dbin->display(&dbfmt);
 
   /* Define the Default Space according to the Dimension of the Input Db */
@@ -161,7 +161,6 @@ int main(int argc, char* argv[])
       if (verbose) message("Performing Simulations");
       if (simtub(dbin, dbout, model, neigh, nbsimu, seed, nbtuba))
         messageAbort("Simulations");
-      dbfmt.setFlags(true, false, true, true, true);
       dbout->display(&dbfmt);
       dbout->dumpToNF("Simu.out", EFormatNF::DEFAULT);
     }
@@ -173,7 +172,6 @@ int main(int argc, char* argv[])
         /* Cross-validation */
         if (verbose) message("Performing Cross-validation\n");
         if (xvalid(dbin, model, neigh, false, 1, 0, 0)) messageAbort("xvalid");
-        dbfmt.setFlags(true, false, true, true, true);
         dbin->display(&dbfmt);
       }
       else
@@ -194,7 +192,6 @@ int main(int argc, char* argv[])
           if (kriging(dbin, dbout, model, neigh, true, true, false))
             messageAbort("kriging");
         }
-        dbfmt.setFlags(true, false, true, true, true);
         dbout->display(&dbfmt);
         dbout->dumpToNF("Krige.out", EFormatNF::DEFAULT);
       }

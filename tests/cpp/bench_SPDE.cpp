@@ -203,8 +203,7 @@ int main(int argc, char* argv[])
       EStatOption::fromKeys({"MINI", "MAXI", "MEAN", "STDV"}));
   if (flagExhaustiveTest)
   {
-    DbStringFormat* dbfmt =
-      DbStringFormat::createFromFlags(false, false, false, false, true);
+    DbStringFormat* dbfmt = DbStringFormat::create(FLAG_ARRAY);
     grid->display(dbfmt);
   }
   (void)grid->dumpToNF("Grid.NF");

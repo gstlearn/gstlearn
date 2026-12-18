@@ -19,8 +19,7 @@ gl.ASerializable.setPrefixName("test_DbNaming-")
 # The following object will enable having a complete view of
 # the column / attribute manipulation. It will be used later in the notebook.
 
-dbfmt = gl.DbStringFormat()
-dbfmt.setFlags(flag_locator=True)
+dbfmt = gl.DbStringFormat(gl.FLAG_LOCATOR)
 
 ## Creating a data file
 gl.mestitle(0, "Creating a data file")
@@ -263,8 +262,7 @@ gl.mestitle(0, "Conclusion")
 # which has outcomes varying from 10 to 14 (as demonstrated next).
 
 gl.OptCst.define(gl.ECst.NTCOL, -1)
-dbfmt = gl.DbStringFormat()
-dbfmt.setFlags(flag_array=True)
+dbfmt = gl.DbStringFormat(gl.FLAG_ARRAY)
 grid.display(dbfmt)
 
 # We define a set of adjacent classes with bounds ranging from 10 to 14.
