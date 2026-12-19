@@ -962,7 +962,7 @@ namespace gstlrn
 
     error = 0;
 
-    namconv.setOneColumn(dbgrid, colidOut, "", colidIn.getName());
+    namconv.setOneColumn(dbgrid, colidOut, "", dbgrid->getName(colidIn));
 
   label_end:
     delete skin;

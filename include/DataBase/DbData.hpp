@@ -466,18 +466,18 @@ namespace gstlrn
       : _db(db)
       , _colid(colid)
     {
-      ERole role = _colid.getRole();
+      ERole role = _colid._getRole();
 
       if (role != ERole::UNDEFINED)
       {
         auto it = ERoleAttr.find(role.getKey());
         bool isUnique = (it != ERoleAttr.end()) ? it->second.isUnique : false;
 
-        if (isUnique && _colid.getIndex() > 0)
+        if (isUnique && _colid._getIndex() > 0)
         {
           message(
             "Warning: Role '%s' is unique. Rank %d ignored, using rank 0.\n",
-            std::string(role.getKey()).c_str(), _colid.getIndex());
+            std::string(role.getKey()).c_str(), _colid._getIndex());
 
           _colid = ColID(role, 0);
         }
@@ -733,7 +733,7 @@ namespace gstlrn
     const auto array = _identifyColumn(colid, verbose);
     if (!array) return std::nullopt;
 
-    const Id version = colid.getVersion();
+    const Id version = colid._getVersion();
     return array->get().getValue<T>(isample, version);
   }
 
@@ -743,7 +743,7 @@ namespace gstlrn
     const auto array = _identifyColumn(colid);
     if (!array) return false;
 
-    const Id version = colid.getVersion();
+    const Id version = colid._getVersion();
     return array->get().setValue<T>(isample, version, value);
   }
 

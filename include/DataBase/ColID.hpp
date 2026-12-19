@@ -74,22 +74,6 @@ namespace gstlrn
     /// AStringable Interface
     String toString(const AStringFormat* strfmt = nullptr) const override;
 
-    const String& getName() const { return _name; }
-
-    Id getICol() const { return _icol; }
-
-    const RoleID& getRoleID() const { return _roleID; }
-
-    const ERole& getRole() const { return _roleID.getRole(); }
-
-    Id getIndex() const { return _roleID.getIndex(); }
-
-    Id getVersion() const { return _version; }
-
-    bool hasRoleDefined() const;
-
-    Id getUID() const { return _uid; }
-
     bool empty() const;
 
     void clear();
@@ -128,6 +112,20 @@ namespace gstlrn
 
     void _setUID(Id uid) { _uid = uid; }
 
+    const String& _getName() const { return _name; }
+
+    Id _getVersion() const { return _version; }
+
+    const RoleID& _getRoleID() const { return _roleID; }
+
+    const ERole& _getRole() const { return _roleID.getRole(); }
+
+    Id _getIndex() const { return _roleID.getIndex(); }
+
+    Id _getICol() const { return _icol; }
+
+    Id _getUID() const { return _uid; }
+
   private:
     Id _icol{-1};
     String _name{};
@@ -140,7 +138,5 @@ namespace gstlrn
   };
 
   using ColIDs = std::vector<ColID>;
-
-  Id getUIDFromColIDs(const ColIDs& colids, Id shift = 0);
 
 } // namespace gstlrn

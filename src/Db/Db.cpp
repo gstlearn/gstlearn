@@ -300,7 +300,7 @@ namespace gstlrn
     auto colids = _data.getColIDs(toERole(locatorType));
     for (const auto& colID: colids)
     {
-      if (getUID(colID.getICol()) == iuid) return colID.getIndex();
+      if (getUID(colID._getICol()) == iuid) return colID._getIndex();
     }
     return -1;
   }
@@ -1446,7 +1446,7 @@ namespace gstlrn
 
     if (!hasColumn(colid))
       (void)
-        addOneColumn(colid.getName(), 0., tab, ERole::UNDEFINED, 0, 1, useSel);
+        addOneColumn(colid._getName(), 0., tab, ERole::UNDEFINED, 0, 1, useSel);
     else
     {
       if (!hasValidVersion(colid)) return;
@@ -1499,7 +1499,7 @@ namespace gstlrn
     VectorDouble tabloc(nech);
     for (Id i = 0; i < ncol; i++)
     {
-      Id icol = colids[i].getICol();
+      Id icol = colids[i]._getICol();
       for (Id j = 0; j < getNSample(useSel); j++) tabloc[j] = tabs[lec++];
       setColumn(icol, tabloc, useSel);
     }
@@ -3003,12 +3003,16 @@ namespace gstlrn
 
   /**
    * Returns the Column ID of the lastly added UID in the Db
-   * Returns the Column ID of the lastly added UID in the Db
+   * @param number UID of the column
+   *
    * @return
+   *
+   * @remark: this ColID is resolved before return
    */
-  ColID Db::getLastColumn(Id number) const
+  ColID Db::getLastColID(Id number) const
   {
-    return _data.findLastColumn(number);
+    auto colid = _data.findLastColumn(number);
+    return resolveColID(colid);
   }
 
   bool Db::hasColumn(const ColID& colid) const
@@ -3045,7 +3049,7 @@ namespace gstlrn
     VectorString names;
     for (Id i = 0; i < static_cast<Id>(colids.size()); i++)
     {
-      names.push_back(colids[i].getName());
+      names.push_back(_data.getName(colids[i]));
     }
     return names;
   }
@@ -3106,7 +3110,7 @@ namespace gstlrn
     auto newName = name;
     for (Id i = 0; i < ncol; i++)
     {
-      auto icol = colids[i].getICol();
+      auto icol = colids[i]._getICol();
       if (icol < 0) continue;
       if (ncol > 1) newName = generateOneName(name, i + 1);
       _data.setName(icol, newName);
@@ -4196,7 +4200,7 @@ namespace gstlrn
     if (colidsIn.empty()) return;
     VectorString nameloc;
     for (Id i = 0, n = static_cast<Id>(colidsIn.size()); i < n; i++)
-      nameloc.push_back(colidsIn[i].getName());
+      nameloc.push_back(getName(colidsIn[i]));
 
     // Add the variables for PointWise statistics
     auto colidsOut = addEmptyColumns(VectorString(), 0., 0, noper);

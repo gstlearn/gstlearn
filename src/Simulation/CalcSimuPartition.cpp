@@ -143,7 +143,7 @@ namespace gstlrn
     if (simtub(
           NULL, dbgrid, _modelLocal, NULL, 1, getSeed(), _parparam.getNbtuba()))
       return false;
-    auto colid = dbgrid->getLastColumn();
+    auto colid = dbgrid->getLastColID();
 
     /***********************/
     /* Information process */
