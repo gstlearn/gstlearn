@@ -71,7 +71,7 @@ namespace gstlrn
 
     sstr << _toStringCommon(&dsf);
 
-    if (dsf.matchResume())
+    if (dsf.matchSummary())
     {
       sstr << _summaryString();
     }

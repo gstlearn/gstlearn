@@ -87,8 +87,7 @@ library(gstlearn)
 law_set_random_seed(32131)
 OptCustom_define("ompthreads", 1)
 # Defining the format for dumping statistics of variables in a Db
-dbfmt = DbStringFormat()
-dbfmt$setFlags(flag_resume=TRUE,flag_vars=FALSE,flag_locator=TRUE)
+dbfmt = DbStringFormat(FLAG_SUMMARY() + FLAG_VARS() + FLAG_LOCATOR())
 
 # Defining global options
 flag.debug = FALSE

@@ -81,7 +81,7 @@ int main(int argc, char* argv[])
   Db* db = dbline->createStatToHeader();
 
   DbStringFormat* dbfmt =
-    DbStringFormat::createFromFlags(true, true, false, false, true);
+    DbStringFormat::create(FLAG_SUMMARY | FLAG_VARS | FLAG_ARRAY);
   db->display(dbfmt);
 
   delete dbline;

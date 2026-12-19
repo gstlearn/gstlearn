@@ -37,8 +37,7 @@ static Db*
   // Complement the Data Set
 
   Db* datap = data->clone();
-  DbStringFormat* dbfmt =
-    DbStringFormat::createFromFlags(false, false, false, false, true);
+  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_ARRAY);
 
   auto iech = datap->addSamples(1);
   datap->setSampleCoordinates(iech, target->getSampleCoordinates(0));
@@ -50,8 +49,7 @@ static Db*
 static Db* _dataTargetDeplement(Db* data, const VectorInt& varXvalid, Id iech0)
 {
   Db* datap = data->clone();
-  DbStringFormat* dbfmt =
-    DbStringFormat::createFromFlags(false, false, false, false, true);
+  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_ARRAY);
 
   // Delete the cross-validation information
   for (Id i = 0, nval = static_cast<Id>(varXvalid.size()); i < nval; i++)
@@ -64,8 +62,7 @@ static Db* _dataTargetDeplement(Db* data, const VectorInt& varXvalid, Id iech0)
 static Db* _dataAsIs(Db* data)
 {
   Db* datap = data->clone();
-  DbStringFormat* dbfmt =
-    DbStringFormat::createFromFlags(false, false, false, false, true);
+  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_ARRAY);
   datap->display(dbfmt);
   delete dbfmt;
 
