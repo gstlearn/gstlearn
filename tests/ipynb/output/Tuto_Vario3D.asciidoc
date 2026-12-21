@@ -18,11 +18,11 @@ Total number of samples      = 150
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Z - Locator = x3
-Column = 4 - Name = value - Locator = z1----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Z - Role = x3 - Storage = Double
+Column = 4 - Name = value - Role = z1 - Storage = Double----
 
 
 #NO_DIFF#XXX

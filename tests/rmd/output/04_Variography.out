@@ -30,10 +30,10 @@ Number :        100       100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Cloud.January_temp - Locator = NA
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = x1 - Role =x1 - Storage = Double
+Column = 2 - Name = x2 - Role =x2 - Storage = Double
+Column = 3 - Name = Cloud.January_temp - Role =NA - Storage = Double
 NULL
 <style>md-block { color:gray; background-color:white; }</style>
 <md-block>
@@ -307,9 +307,9 @@ Number :         41        41
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = VMAP.January_temp.Var - Locator = NA
-Column = 4 - Name = VMAP.January_temp.Nb - Locator = NA
-Column = 5 - Name = VMAP.Model - Locator = z1
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = x1 - Role =x1 - Storage = Double
+Column = 2 - Name = x2 - Role =x2 - Storage = Double
+Column = 3 - Name = VMAP.January_temp.Var - Role =NA - Storage = Double
+Column = 4 - Name = VMAP.January_temp.Nb - Role =NA - Storage = Double
+Column = 5 - Name = VMAP.Model - Role =z1 - Storage = Double

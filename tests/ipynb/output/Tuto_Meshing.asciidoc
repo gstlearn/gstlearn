@@ -18,9 +18,9 @@ Total number of samples      = 40
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -37,9 +37,9 @@ Turbo Meshing
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      5.000     5.000
-Number :         31        21
+Origin :       0.000      0.000
+Mesh   :       5.000      5.000
+Number :          31         21
 Euclidean Geometry
 Space Dimension           = 2
 Number of Apices per Mesh = 3
@@ -67,9 +67,9 @@ Turbo Meshing
 
 Grid characteristics:
 ---------------------
-Origin :      0.648     3.385
-Mesh   :      2.892     1.928
-Number :         50        50
+Origin :       0.648      3.385
+Mesh   :       2.892      1.928
+Number :          50         50
 Euclidean Geometry
 Space Dimension           = 2
 Number of Apices per Mesh = 3
@@ -110,9 +110,9 @@ Turbo Meshing
 
 Grid characteristics:
 ---------------------
-Origin :      0.648     3.385
-Mesh   :      2.892     1.928
-Number :         50        50
+Origin :       0.648      3.385
+Mesh   :       2.892      1.928
+Number :          50         50
 Euclidean Geometry
 Space Dimension           = 2
 Number of Apices per Mesh = 3
@@ -147,9 +147,9 @@ Turbo Meshing
 
 Grid characteristics:
 ---------------------
-Origin :      0.648     3.385
-Mesh   :      2.892     1.928
-Number :         50        50
+Origin :       0.648      3.385
+Mesh   :       2.892      1.928
+Number :          50         50
 Euclidean Geometry
 Space Dimension           = 2
 Number of Apices per Mesh = 3
@@ -191,24 +191,24 @@ Total number of samples      = 24
 
 Grid characteristics:
 ---------------------
-Origin :     10.000    20.000
-Mesh   :      1.000     5.000
-Number :          6         4
-Rotation Angles        =    -80.000     0.000
+Origin :      10.000     20.000
+Mesh   :       1.000      5.000
+Number :           6          4
+Rotation Angles        =     -80.000      0.000
 Direct Rotation Matrix
-               [,  0]    [,  1]
-     [  0,]     0.174     0.985
-     [  1,]    -0.985     0.174
+                 [,  0]     [,  1]
+      [  0,]      0.174      0.985
+      [  1,]     -0.985      0.174
 Inverse Rotation Matrix
-               [,  0]    [,  1]
-     [  0,]     0.174    -0.985
-     [  1,]     0.985     0.174
+                 [,  0]     [,  1]
+      [  0,]      0.174     -0.985
+      [  1,]      0.985      0.174
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 #NO_DIFF#XXX
 ----
@@ -228,15 +228,15 @@ Number of drift equation(s)  = 0
 Covariance Part
 ---------------
 Cubic
-- Sill         =      1.000
-- Ranges       =     10.000     5.000
-- Angles       =     30.000     0.000
+- Sill         =       1.000
+- Ranges       =      10.000      5.000
+- Angles       =      30.000      0.000
 - Rotation Matrix
-               [,  0]    [,  1]
-     [  0,]     0.866    -0.500
-     [  1,]     0.500     0.866
-Total Sill     =      1.000
-Known Mean(s)     0.000
+                 [,  0]     [,  1]
+      [  0,]      0.866     -0.500
+      [  1,]      0.500      0.866
+Total Sill     =       1.000
+Known Mean(s)      0.000
 ----
 
 
@@ -248,18 +248,18 @@ Turbo Meshing
 
 Grid characteristics:
 ---------------------
-Origin :     12.201     8.767
-Mesh   :      1.000     0.500
-Number :         21        25
-Rotation Angles        =     30.000     0.000
+Origin :      12.201      8.767
+Mesh   :       1.000      0.500
+Number :          21         25
+Rotation Angles        =      30.000      0.000
 Direct Rotation Matrix
-               [,  0]    [,  1]
-     [  0,]     0.866    -0.500
-     [  1,]     0.500     0.866
+                 [,  0]     [,  1]
+      [  0,]      0.866     -0.500
+      [  1,]      0.500      0.866
 Inverse Rotation Matrix
-               [,  0]    [,  1]
-     [  0,]     0.866     0.500
-     [  1,]    -0.500     0.866
+                 [,  0]     [,  1]
+      [  0,]      0.866      0.500
+      [  1,]     -0.500      0.866
 Euclidean Geometry
 Space Dimension           = 2
 Number of Apices per Mesh = 3

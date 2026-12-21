@@ -11,9 +11,9 @@ Total number of samples      = 1000
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -33,9 +33,9 @@ Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 Model characteristics
 =====================
@@ -66,10 +66,10 @@ Total number of samples      = 1000
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = Simu - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -89,10 +89,10 @@ Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = z1 - Storage = Double
 
 Experimental variogram on Data Samples
 ======================================
@@ -365,11 +365,11 @@ Number :          41         41
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = VMAP.Simu.Var - Locator = z1
-Column = 4 - Name = VMAP.Simu.Nb - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = VMAP.Simu.Var - Role = z1 - Storage = Double
+Column = 4 - Name = VMAP.Simu.Nb - Role = NA - Storage = Double
 
 Variogram Map on Grid
 =====================
@@ -379,30 +379,17 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name VMAP.Simu.Var
- Nb of data          =        1681
- Nb of active values =        1681
- Minimum value       =       0.000
- Maximum value       =       1.094
- Mean value          =       0.798
- Standard Deviation  =       0.185
- Variance            =       0.034
-2 - Name VMAP.Simu.Nb
- Nb of data          =        1681
- Nb of active values =        1681
- Minimum value       =    6400.000
- Maximum value       =   10000.000
- Mean value          =    8056.157
- Standard Deviation  =     752.441
- Variance            =  566166.790
+                    Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+VMAP.Simu.Var        1681        1681       0.000       1.094       0.798       0.185       0.034
+ VMAP.Simu.Nb        1681        1681    6400.000   10000.000    8056.157     752.441  566166.790
 
 Calculation of all forms of Variograms on Standard Data
 =======================================================
           Number     Minimum     Maximum        Mean    St. Dev.    Variance
-rank      10.000       1.000      10.000       5.500       2.872       8.250
-  x1      10.000       0.000       9.000       4.500       2.872       8.250
- z-1      10.000      -1.777       1.837       0.033       1.261       1.591
- z-2      10.000      -1.545       1.370       0.051       1.095       1.200
+rank          10       1.000      10.000       5.500       2.872       8.250
+  x1          10       0.000       9.000       4.500       2.872       8.250
+ z-1          10      -1.777       1.837       0.033       1.261       1.591
+ z-2          10      -1.545       1.370       0.051       1.095       1.200
 
 Variogram characteristics
 =========================

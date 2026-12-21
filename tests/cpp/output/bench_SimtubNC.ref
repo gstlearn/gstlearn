@@ -1,15 +1,9 @@
-#NO_DIFF# Non-conditional Simulation on Grid: 386 ms. (Ref = 6800 ms.)
+#NO_DIFF# Non-conditional Simulation on Grid: 383 ms. (Ref = 6800 ms.)
 
 Data Base Grid Characteristics
 ==============================
 
 Data Base Statistics
 --------------------
-1 - Name Simu
- Nb of data          =       40000
- Nb of active values =       40000
- Minimum value       =      -3.086
- Maximum value       =       3.304
- Mean value          =      -0.004
- Standard Deviation  =       0.963
- Variance            =       0.928
+           Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Simu       40000       40000      -3.086       3.304      -0.004       0.963       0.928

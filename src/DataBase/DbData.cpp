@@ -228,6 +228,12 @@ namespace gstlrn
     return icol ? _roleIDs[*icol].getRole() : ERole::UNDEFINED;
   }
 
+  String DbData::getTypeName(const ColID& colid) const
+  {
+    const auto icol = _getColumnIndex(colid);
+    return icol ? _cols[*icol].getTypeName() : String();
+  }
+
   ColID DbData::resolveColID(const ColID& colid) const
   {
     const auto icol = _getColumnIndex(colid, false);

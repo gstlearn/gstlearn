@@ -6,22 +6,9 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Permeability 
- Nb of data          =       2500
- Nb of active values =       2500
- Minimum value       =      1.086
- Maximum value       =  26831.300
- Mean value          =    551.502
- Standard Deviation  =   1528.406
- Variance            = 2336025.270
-2 - Name LogPerm
- Nb of data          =       2500
- Nb of active values =       2500
- Minimum value       =      0.000
- Maximum value       =     10.000
- Mean value          =      4.496
- Standard Deviation  =      1.709
- Variance            =      2.920
+                   Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Permeability        2500        2500       1.086   26831.300     551.502    1528.406 2336025.270
+     LogPerm        2500        2500       0.000      10.000       4.496       1.709       2.920
 ----
 
 

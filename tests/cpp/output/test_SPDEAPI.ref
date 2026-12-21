@@ -32,93 +32,24 @@ Total number of samples      = 100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = variable - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = variable - Role = z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =        1.00
- Maximum value       =    10201.00
- Mean value          =     5101.00
- Standard Deviation  =     2944.78
- Variance            =  8671700.00
-2 - Name x1
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =        0.00
- Maximum value       =      100.00
- Mean value          =       50.00
- Standard Deviation  =       29.15
- Variance            =      850.00
-3 - Name x2
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =        0.00
- Maximum value       =      100.00
- Mean value          =       50.00
- Standard Deviation  =       29.15
- Variance            =      850.00
-4 - Name K-spirale.variable.estim
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       -2.21
- Maximum value       =        3.47
- Mean value          =        0.11
- Standard Deviation  =        0.72
- Variance            =        0.52
-5 - Name NCS-spirale.S1
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       -3.51
- Maximum value       =        3.71
- Mean value          =        0.14
- Standard Deviation  =        1.00
- Variance            =        0.99
-6 - Name NCS-spirale.S2
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       -2.91
- Maximum value       =        3.27
- Mean value          =        0.19
- Standard Deviation  =        0.90
- Variance            =        0.81
-7 - Name NCS-spirale.S3
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       -4.30
- Maximum value       =        3.23
- Mean value          =       -0.22
- Standard Deviation  =        1.07
- Variance            =        1.15
-8 - Name CDS-spirale.variable.S1
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       -3.34
- Maximum value       =        3.98
- Mean value          =        0.10
- Standard Deviation  =        1.01
- Variance            =        1.02
-9 - Name CDS-spirale.variable.S2
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       -2.72
- Maximum value       =        3.50
- Mean value          =        0.18
- Standard Deviation  =        0.95
- Variance            =        0.91
-10 - Name CDS-spirale.variable.S3
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       -3.05
- Maximum value       =        3.69
- Mean value          =        0.23
- Standard Deviation  =        1.06
- Variance            =        1.12
+                               Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+                    rank       10201       10201        1.00    10201.00     5101.00     2944.78  8671700.00
+                      x1       10201       10201        0.00      100.00       50.00       29.15      850.00
+                      x2       10201       10201        0.00      100.00       50.00       29.15      850.00
+K-spirale.variable.estim       10201       10201       -2.21        3.47        0.11        0.72        0.52
+          NCS-spirale.S1       10201       10201       -3.51        3.71        0.14        1.00        0.99
+          NCS-spirale.S2       10201       10201       -2.91        3.27        0.19        0.90        0.81
+          NCS-spirale.S3       10201       10201       -4.30        3.23       -0.22        1.07        1.15
+ CDS-spirale.variable.S1       10201       10201       -3.34        3.98        0.10        1.01        1.02
+ CDS-spirale.variable.S2       10201       10201       -2.72        3.50        0.18        0.95        0.91
+ CDS-spirale.variable.S3       10201       10201       -3.05        3.69        0.23        1.06        1.12

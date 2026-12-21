@@ -16,11 +16,11 @@ Coor #2 - Min =     483.660 - Max =     513.040 - Ext = 29.38
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = z1
-Column = 4 - Name = Pb - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Zn - Role = z1 - Storage = Double
+Column = 4 - Name = Pb - Role = NA - Storage = Double
 
 Look for duplicates
 -------------------

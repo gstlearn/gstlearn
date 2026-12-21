@@ -11,10 +11,10 @@ Total number of samples      = 10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -28,15 +28,15 @@ Total number of samples      = 25
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      0.200     0.200
-Number :          5         5
+Origin :       0.000      0.000
+Mesh   :       0.200      0.200
+Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 Model characteristics
 =====================
@@ -49,10 +49,10 @@ Number of drift equation(s)  = 0
 Covariance Part
 ---------------
 Spherical
-- Sill         =      1.000
-- Range        =      0.300
-Total Sill     =      1.000
-Known Mean(s)     0.000
+- Sill         =       1.000
+- Range        =       0.300
+Total Sill     =       1.000
+Known Mean(s)      0.000
 
 Global estimation by arithmetic average
 ---------------------------------------

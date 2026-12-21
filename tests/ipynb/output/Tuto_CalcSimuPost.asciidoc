@@ -84,15 +84,15 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Post1.Var1.Mean - Locator = NA
-Column = 4 - Name = Post1.Var1.Variance - Locator = NA
-Column = 5 - Name = Post1.Var2.Mean - Locator = NA
-Column = 6 - Name = Post1.Var2.Variance - Locator = NA
-Column = 7 - Name = Post1.Var3.Mean - Locator = NA
-Column = 8 - Name = Post1.Var3.Variance - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Post1.Var1.Mean - Role = NA - Storage = Double
+Column = 4 - Name = Post1.Var1.Variance - Role = NA - Storage = Double
+Column = 5 - Name = Post1.Var2.Mean - Role = NA - Storage = Double
+Column = 6 - Name = Post1.Var2.Variance - Role = NA - Storage = Double
+Column = 7 - Name = Post1.Var3.Mean - Role = NA - Storage = Double
+Column = 8 - Name = Post1.Var3.Variance - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX

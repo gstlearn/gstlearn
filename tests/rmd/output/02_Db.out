@@ -248,10 +248,10 @@ Total number of samples      = 236
 
 Variables
 ---------
-Column = 0 - Name = Longitude - Locator = NA
-Column = 1 - Name = Latitude - Locator = NA
-Column = 2 - Name = Elevation - Locator = NA
-Column = 3 - Name = January_temp - Locator = NA
+Column = 0 - Name = Longitude - Role = NA - Storage = Double
+Column = 1 - Name = Latitude - Role = NA - Storage = Double
+Column = 2 - Name = Elevation - Role = NA - Storage = Double
+Column = 3 - Name = January_temp - Role = NA - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -265,11 +265,11 @@ Total number of samples      = 236
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = Longitude - Locator = NA
-Column = 2 - Name = Latitude - Locator = NA
-Column = 3 - Name = Elevation - Locator = NA
-Column = 4 - Name = January_temp - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = Longitude - Role = NA - Storage = Double
+Column = 2 - Name = Latitude - Role = NA - Storage = Double
+Column = 3 - Name = Elevation - Role = NA - Storage = Double
+Column = 4 - Name = January_temp - Role = NA - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -283,11 +283,11 @@ Total number of samples      = 236
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = Longitude - Locator = x1
-Column = 2 - Name = Latitude - Locator = x2
-Column = 3 - Name = Elevation - Locator = NA
-Column = 4 - Name = January_temp - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = Longitude - Role = x1 - Storage = Double
+Column = 2 - Name = Latitude - Role = x2 - Storage = Double
+Column = 3 - Name = Elevation - Role = NA - Storage = Double
+Column = 4 - Name = January_temp - Role = z1 - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -301,11 +301,11 @@ Total number of samples      = 236
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = Longitude - Locator = x1
-Column = 2 - Name = Latitude - Locator = x2
-Column = 3 - Name = Elevation - Locator = NA
-Column = 4 - Name = January_temp - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = Longitude - Role = x1 - Storage = Double
+Column = 2 - Name = Latitude - Role = x2 - Storage = Double
+Column = 3 - Name = Elevation - Role = NA - Storage = Double
+Column = 4 - Name = January_temp - Role = z1 - Storage = Double
 NULL
 
 Data Base Characteristics
@@ -320,30 +320,17 @@ Total number of samples      = 236
 
 Data Base Statistics
 --------------------
-1 - Name Elevation 
- Nb of data          =         236
- Nb of active values =         236
- Minimum value       =       2.000
- Maximum value       =     800.000
- Mean value          =     146.441
- Standard Deviation  =     165.138
- Variance            =   27270.713
-2 - Name January_temp 
- Nb of data          =         236
- Nb of active values =         151
- Minimum value       =       0.600
- Maximum value       =       5.200
- Mean value          =       2.815
- Standard Deviation  =       1.010
- Variance            =       1.020
+                   Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+   Elevation         236         236       2.000     800.000     146.441     165.138   27270.713
+January_temp         236         151       0.600       5.200       2.815       1.010       1.020
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = Longitude - Locator = x1
-Column = 2 - Name = Latitude - Locator = x2
-Column = 3 - Name = Elevation - Locator = NA
-Column = 4 - Name = January_temp - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = Longitude - Role = x1 - Storage = Double
+Column = 2 - Name = Latitude - Role = x2 - Storage = Double
+Column = 3 - Name = Elevation - Role = NA - Storage = Double
+Column = 4 - Name = January_temp - Role = z1 - Storage = Double
 NULL
                     Mean     Minimum     Maximum
    Elevation      87.974       3.000     387.000
@@ -863,12 +850,12 @@ Total number of samples      = 236
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = Longitude - Locator = x1
-Column = 2 - Name = Latitude - Locator = x2
-Column = 3 - Name = Elevation - Locator = NA
-Column = 4 - Name = January_temp - Locator = z1
-Column = 5 - Name = newvar - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = Longitude - Role = x1 - Storage = Double
+Column = 2 - Name = Latitude - Role = x2 - Storage = Double
+Column = 3 - Name = Elevation - Role = NA - Storage = Double
+Column = 4 - Name = January_temp - Role = z1 - Storage = Double
+Column = 5 - Name = newvar - Role = NA - Storage = Double
 NULL
 
 Data Base Characteristics
@@ -883,11 +870,11 @@ Total number of samples      = 236
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = Longitude - Locator = x1
-Column = 2 - Name = Latitude - Locator = x2
-Column = 3 - Name = Elevation - Locator = NA
-Column = 4 - Name = January_temp - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = Longitude - Role = x1 - Storage = Double
+Column = 2 - Name = Latitude - Role = x2 - Storage = Double
+Column = 3 - Name = Elevation - Role = NA - Storage = Double
+Column = 4 - Name = January_temp - Role = z1 - Storage = Double
 NULL
 NULL
 NULL
@@ -904,11 +891,11 @@ Total number of samples      = 236
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = Longitude - Locator = x1
-Column = 2 - Name = Latitude - Locator = x2
-Column = 3 - Name = Elevation - Locator = NA
-Column = 4 - Name = January_temp - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = Longitude - Role = x1 - Storage = Double
+Column = 2 - Name = Latitude - Role = x2 - Storage = Double
+Column = 3 - Name = Elevation - Role = NA - Storage = Double
+Column = 4 - Name = January_temp - Role = z1 - Storage = Double
   -1 -   UNDEFINED : No locator
    0 -           X : Coordinate
    1 -           Z : Variable
@@ -960,7 +947,7 @@ Number :          81        137
 
 Variables
 ---------
-Column = 0 - Name = Longitude - Locator = x1
-Column = 1 - Name = Latitude - Locator = x2
-Column = 2 - Name = Elevation - Locator = f1
-Column = 3 - Name = inshore - Locator = sel
+Column = 0 - Name = Longitude - Role = x1 - Storage = Double
+Column = 1 - Name = Latitude - Role = x2 - Storage = Double
+Column = 2 - Name = Elevation - Role = f1 - Storage = Double
+Column = 3 - Name = inshore - Role = sel - Storage = Double

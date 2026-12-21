@@ -11,20 +11,20 @@ Total number of samples      = 1000000
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z-1 - Locator = z1
-Column = 4 - Name = z-2 - Locator = z2
-Column = 5 - Name = z-3 - Locator = z3
-Column = 6 - Name = z-4 - Locator = z4
-Column = 7 - Name = z-5 - Locator = z5
-Column = 8 - Name = z-6 - Locator = z6
-Column = 9 - Name = z-7 - Locator = z7
-Column = 10 - Name = z-8 - Locator = z8
-Column = 11 - Name = z-9 - Locator = z9
-Column = 12 - Name = z-10 - Locator = z10
-#NO_DIFF# Dump into NF: 9519 ms.
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z-1 - Role = z1 - Storage = Double
+Column = 4 - Name = z-2 - Role = z2 - Storage = Double
+Column = 5 - Name = z-3 - Role = z3 - Storage = Double
+Column = 6 - Name = z-4 - Role = z4 - Storage = Double
+Column = 7 - Name = z-5 - Role = z5 - Storage = Double
+Column = 8 - Name = z-6 - Role = z6 - Storage = Double
+Column = 9 - Name = z-7 - Role = z7 - Storage = Double
+Column = 10 - Name = z-8 - Role = z8 - Storage = Double
+Column = 11 - Name = z-9 - Role = z9 - Storage = Double
+Column = 12 - Name = z-10 - Role = z10 - Storage = Double
+#NO_DIFF# Dump into NF: 7524 ms.
 
 Data Base Characteristics
 =========================
@@ -38,17 +38,17 @@ Total number of samples      = 1000000
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z-1 - Locator = z1
-Column = 4 - Name = z-2 - Locator = z2
-Column = 5 - Name = z-3 - Locator = z3
-Column = 6 - Name = z-4 - Locator = z4
-Column = 7 - Name = z-5 - Locator = z5
-Column = 8 - Name = z-6 - Locator = z6
-Column = 9 - Name = z-7 - Locator = z7
-Column = 10 - Name = z-8 - Locator = z8
-Column = 11 - Name = z-9 - Locator = z9
-Column = 12 - Name = z-10 - Locator = z10
-#NO_DIFF# Load from NF: 33012 ms.
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z-1 - Role = z1 - Storage = Double
+Column = 4 - Name = z-2 - Role = z2 - Storage = Double
+Column = 5 - Name = z-3 - Role = z3 - Storage = Double
+Column = 6 - Name = z-4 - Role = z4 - Storage = Double
+Column = 7 - Name = z-5 - Role = z5 - Storage = Double
+Column = 8 - Name = z-6 - Role = z6 - Storage = Double
+Column = 9 - Name = z-7 - Role = z7 - Storage = Double
+Column = 10 - Name = z-8 - Role = z8 - Storage = Double
+Column = 11 - Name = z-9 - Role = z9 - Storage = Double
+Column = 12 - Name = z-10 - Role = z10 - Storage = Double
+#NO_DIFF# Load from NF: 9337 ms.

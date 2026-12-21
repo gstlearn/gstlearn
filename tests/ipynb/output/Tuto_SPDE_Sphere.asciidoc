@@ -9,13 +9,13 @@
 <style>md-block { color:gray; background-color:white; }</style><md-block>
 **SPDE on the Sphere**
 
-The aim of this tutorial is to show how to use gstlearn to simulate the solution of 
+The aim of this tutorial is to show how to use gstlearn to simulate the solution of
 
 $$(\kappa^2-\Delta_{\mathcal{S}_R})^{\alpha/2}Z = \sigma\mathcal{W}$$
 
 on the sphere $\mathcal{S}_R$ of radius $R$.
 
-- $\Delta_{{\mathcal{S}_R}}$ is the Laplace-Beltrami operator, i.e, it acts on each point of the sphere as the usual Laplacian on the tangent plane at this point. 
+- $\Delta_{{\mathcal{S}_R}}$ is the Laplace-Beltrami operator, i.e, it acts on each point of the sphere as the usual Laplacian on the tangent plane at this point.
 
 - $\kappa$ is the inverse of the scale parameter
 
@@ -77,7 +77,7 @@ For $n\geq 0$, $$f(n) = \frac{2n+1}{ (R^2\kappa^2 + n ( n + 1))^\alpha}$$
 
 For numerical computations, the sums are truncated at **N**.
 
-For more details on the covariances on sphere, see 
+For more details on the covariances on sphere, see
 [Lantuejoul, Freulon and Renard (2019)](https://link.springer.com/content/pdf/10.1007/s11004-019-09799-4.pdf)
 </md-block>
 ----
@@ -111,11 +111,11 @@ Total number of samples      = 4000
 
 Variables
 ---------
-Column = 0 - Name = x - Locator = x1
-Column = 1 - Name = y - Locator = x2
-Column = 2 - Name = sizes - Locator = NA
-Column = 3 - Name = colors - Locator = NA
-Column = 4 - Name = simu - Locator = z1----
+Column = 0 - Name = x - Role = x1 - Storage = Double
+Column = 1 - Name = y - Role = x2 - Storage = Double
+Column = 2 - Name = sizes - Role = NA - Storage = Double
+Column = 3 - Name = colors - Role = NA - Storage = Double
+Column = 4 - Name = simu - Role = z1 - Storage = Double----
 
 
 #NO_DIFF#XXX

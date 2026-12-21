@@ -13,10 +13,10 @@ Number of active samples     = 3
 
 Variables
 ---------
-Column = 0 - Name = long - Locator = x1
-Column = 1 - Name = lat - Locator = x2
-Column = 2 - Name = z - Locator = z1
-Column = 3 - Name = sel - Locator = sel----
+Column = 0 - Name = long - Role = x1 - Storage = Double
+Column = 1 - Name = lat - Role = x2 - Storage = Double
+Column = 2 - Name = z - Role = z1 - Storage = Double
+Column = 3 - Name = sel - Role = sel - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -36,4 +36,3 @@ Column = 3 - Name = sel - Locator = sel----
 |9 |0.392118 |0.531828 |-1.428681 |1.0
 |===
 ----
-

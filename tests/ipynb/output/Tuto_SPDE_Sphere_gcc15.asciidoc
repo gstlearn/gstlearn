@@ -111,11 +111,11 @@ Total number of samples      = 4000
 
 Variables
 ---------
-Column = 0 - Name = x - Locator = x1
-Column = 1 - Name = y - Locator = x2
-Column = 2 - Name = sizes - Locator = NA
-Column = 3 - Name = colors - Locator = NA
-Column = 4 - Name = simu - Locator = z1----
+Column = 0 - Name = x - Role =x1 - Storage = Double
+Column = 1 - Name = y - Role =x2 - Storage = Double
+Column = 2 - Name = sizes - Role =NA - Storage = Double
+Column = 3 - Name = colors - Role =NA - Storage = Double
+Column = 4 - Name = simu - Role =z1 - Storage = Double----
 
 
 #NO_DIFF#XXX

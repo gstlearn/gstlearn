@@ -113,35 +113,8 @@ Data Base Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Kriging.z-1.estim
- Nb of data          =           1
- Nb of active values =           1
- Minimum value       =       0.072
- Maximum value       =       0.072
- Mean value          =       0.072
- Standard Deviation  =       0.000
- Variance            =       0.000
-2 - Name Kriging.z-2.estim
- Nb of data          =           1
- Nb of active values =           1
- Minimum value       =       0.026
- Maximum value       =       0.026
- Mean value          =       0.026
- Standard Deviation  =       0.000
- Variance            =       0.000
-3 - Name Kriging.z-1.stdev
- Nb of data          =           1
- Nb of active values =           1
- Minimum value       =       0.304
- Maximum value       =       0.304
- Mean value          =       0.304
- Standard Deviation  =       0.000
- Variance            =       0.000
-4 - Name Kriging.z-2.stdev
- Nb of data          =           1
- Nb of active values =           1
- Minimum value       =       0.470
- Maximum value       =       0.470
- Mean value          =       0.470
- Standard Deviation  =       0.000
- Variance            =       0.000
+                        Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Kriging.z-1.estim           1           1       0.072       0.072       0.072       0.000       0.000
+Kriging.z-2.estim           1           1       0.026       0.026       0.026       0.000       0.000
+Kriging.z-1.stdev           1           1       0.304       0.304       0.304       0.000       0.000
+Kriging.z-2.stdev           1           1       0.470       0.470       0.470       0.000       0.000

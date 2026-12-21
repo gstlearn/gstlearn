@@ -19,16 +19,16 @@ Total number of samples      = 100
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      1.000     1.000
-Number :         10        10
+Origin :       0.000      0.000
+Mesh   :       1.000      1.000
+Number :          10         10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = z1 - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = z1 - Role = z1 - Storage = Double
 ----
 
 
@@ -51,8 +51,8 @@ Column = 3 - Name = z1 - Locator = z1
 
 
 #NO_DIFF#XXX
-----         Mean   Variance
-z1      1.531      1.615----
+----          Mean    Variance
+z1       1.531       1.615----
 
 
 #NO_DIFF#XXX
@@ -74,8 +74,8 @@ z1      1.531      1.615----
 
 
 #NO_DIFF#XXX
-----         Mean   Variance
-z1      1.531      0.974----
+----          Mean    Variance
+z1       1.531       0.974----
 
 
 #NO_DIFF#XXX
@@ -91,8 +91,8 @@ z1      1.531      0.974----
 
 
 #NO_DIFF#XXX
-----         Mean   Variance
-z1      1.364      1.165----
+----          Mean    Variance
+z1       1.364       1.165----
 
 
 #NO_DIFF#XXX

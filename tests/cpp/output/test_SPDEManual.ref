@@ -17,9 +17,9 @@ Number :         101        101
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 Turbo Meshing
 =============
@@ -73,38 +73,11 @@ Total number of samples      = 1000
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =       1.000
- Maximum value       =    1000.000
- Mean value          =     500.500
- Standard Deviation  =     288.675
- Variance            =   83333.250
-2 - Name x-1
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =       0.065
- Maximum value       =      99.991
- Mean value          =      49.178
- Standard Deviation  =      29.030
- Variance            =     842.744
-3 - Name x-2
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =       0.022
- Maximum value       =      99.960
- Mean value          =      50.158
- Standard Deviation  =      28.975
- Variance            =     839.526
-4 - Name SimuNC
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =      -4.069
- Maximum value       =       3.223
- Mean value          =      -0.320
- Standard Deviation  =       1.074
- Variance            =       1.154
+             Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+  rank        1000        1000       1.000    1000.000     500.500     288.675   83333.250
+   x-1        1000        1000       0.065      99.991      49.178      29.030     842.744
+   x-2        1000        1000       0.022      99.960      50.158      28.975     839.526
+SimuNC        1000        1000      -4.069       3.223      -0.320       1.074       1.154
 
 Data Base Grid Characteristics
 ==============================
@@ -124,43 +97,9 @@ Number :         101        101
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       1.000
- Maximum value       =   10201.000
- Mean value          =    5101.000
- Standard Deviation  =    2944.775
- Variance            = 8671700.000
-2 - Name x1
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       0.000
- Maximum value       =     100.000
- Mean value          =      50.000
- Standard Deviation  =      29.155
- Variance            =     850.000
-3 - Name x2
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       0.000
- Maximum value       =     100.000
- Mean value          =      50.000
- Standard Deviation  =      29.155
- Variance            =     850.000
-4 - Name SimuNC
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =      -5.349
- Maximum value       =       3.356
- Mean value          =      -0.336
- Standard Deviation  =       1.058
- Variance            =       1.120
-5 - Name Kriging
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =      -0.434
- Maximum value       =       0.320
- Mean value          =      -0.034
- Standard Deviation  =       0.102
- Variance            =       0.010
+              Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+   rank       10201       10201       1.000   10201.000    5101.000    2944.775 8671700.000
+     x1       10201       10201       0.000     100.000      50.000      29.155     850.000
+     x2       10201       10201       0.000     100.000      50.000      29.155     850.000
+ SimuNC       10201       10201      -5.349       3.356      -0.336       1.058       1.120
+Kriging       10201       10201      -0.434       0.320      -0.034       0.102       0.010

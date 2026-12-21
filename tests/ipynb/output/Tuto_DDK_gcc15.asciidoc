@@ -41,16 +41,16 @@ Total number of samples      = 1000
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Y - Locator = NA
-Column = 4 - Name = Z - Locator = NA
-Column = 5 - Name = Indicator.Z.Class.S1 - Locator = NA
-Column = 6 - Name = Indicator.Z.Class.S2 - Locator = NA
-Column = 7 - Name = Indicator.Z.Class.S3 - Locator = NA
-Column = 8 - Name = Indicator.Z.Class.S4 - Locator = NA
-Column = 9 - Name = Indicator.Z.Mean - Locator = z1
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = x1 - Role =x1 - Storage = Double
+Column = 2 - Name = x2 - Role =x2 - Storage = Double
+Column = 3 - Name = Y - Role =NA - Storage = Double
+Column = 4 - Name = Z - Role =NA - Storage = Double
+Column = 5 - Name = Indicator.Z.Class.S1 - Role =NA - Storage = Double
+Column = 6 - Name = Indicator.Z.Class.S2 - Role =NA - Storage = Double
+Column = 7 - Name = Indicator.Z.Class.S3 - Role =NA - Storage = Double
+Column = 8 - Name = Indicator.Z.Class.S4 - Role =NA - Storage = Double
+Column = 9 - Name = Indicator.Z.Mean - Role =z1 - Storage = Double
 
 
 #NO_DIFF#XXX

@@ -18,15 +18,15 @@ Total number of samples      = 100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = NA
-Column = 4 - Name = code - Locator = c
-Column = 5 - Name = MyVar.code.Class.S1 - Locator = z1
-Column = 6 - Name = MyVar.code.Class.S2 - Locator = z2
-Column = 7 - Name = MyVar.code.Class.S3 - Locator = z3
-Column = 8 - Name = MyVar.code.Class.S4 - Locator = z4
-Column = 9 - Name = MyVar.code.Class.S5 - Locator = z5
-Column = 10 - Name = MyVar.code.Class.S6 - Locator = z6
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = NA - Storage = Double
+Column = 4 - Name = code - Role = c - Storage = Double
+Column = 5 - Name = MyVar.code.Class.S1 - Role = z1 - Storage = Double
+Column = 6 - Name = MyVar.code.Class.S2 - Role = z2 - Storage = Double
+Column = 7 - Name = MyVar.code.Class.S3 - Role = z3 - Storage = Double
+Column = 8 - Name = MyVar.code.Class.S4 - Role = z4 - Storage = Double
+Column = 9 - Name = MyVar.code.Class.S5 - Role = z5 - Storage = Double
+Column = 10 - Name = MyVar.code.Class.S6 - Role = z6 - Storage = Double
 NULL

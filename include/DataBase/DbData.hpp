@@ -136,6 +136,7 @@ namespace gstlrn
     Id getUniqueIndex(const ColID& colid) const;
     RoleID getRoleID(const ColID& colid) const;
     const ERole& getRole(const ColID& colid) const;
+    String getTypeName(const ColID& colid) const;
     ColID resolveColID(const ColID& colid) const;
     void removeRole(const ColID& colid);
     void removeAllRoles();

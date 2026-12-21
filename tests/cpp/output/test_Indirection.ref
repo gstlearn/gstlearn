@@ -12,25 +12,25 @@ Number of active samples     = 8
 
 Grid characteristics:
 ---------------------
-Origin :     10.000    20.000
-Mesh   :      1.000     2.000
-Number :          5         4
+Origin :      10.000     20.000
+Mesh   :       1.000      2.000
+Number :           5          4
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = sel - Locator = sel
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = sel - Role = sel - Storage = Double
 
 Turbo Meshing
 =============
 
 Grid characteristics:
 ---------------------
-Origin :     10.000    20.000
-Mesh   :      1.000     2.000
-Number :          5         4
+Origin :      10.000     20.000
+Mesh   :       1.000      2.000
+Number :           5          4
 Euclidean Geometry
 Space Dimension           = 2
 Number of Apices per Mesh = 3
@@ -92,9 +92,9 @@ Turbo Meshing
 
 Grid characteristics:
 ---------------------
-Origin :     10.000    20.000
-Mesh   :      1.000     2.000
-Number :          5         4
+Origin :      10.000     20.000
+Mesh   :       1.000      2.000
+Number :           5          4
 Euclidean Geometry
 Space Dimension           = 2
 Number of Apices per Mesh = 3
