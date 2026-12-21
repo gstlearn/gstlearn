@@ -47,7 +47,6 @@ List of Non-Stationary Parameters
 
 #NO_DIFF#XXX
 ----
-Column Name 'paramnew' does not exist.
 The Name of the Non-stationary variable (paramnew) does not exist in the Reference Db
 ----
 

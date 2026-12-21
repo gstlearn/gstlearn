@@ -3661,7 +3661,6 @@ namespace gstlrn
   static ColID
     st_m2d_migrate_pinch_to_point(Db* dbout, Db* dbc, const ColID& colid_pinch)
   {
-    VectorInt iuids(1);
 
     // Initializations
 
@@ -4132,7 +4131,6 @@ namespace gstlrn
     VectorDouble dval;
     double value, delta;
     static double percent = 0.05;
-    VectorInt iuids(1);
 
     /* Initializations */
 
@@ -4167,7 +4165,6 @@ namespace gstlrn
 
       if (m2denv->flag_ed)
       {
-        iuids[0] = dbout->getUID(RoleID(ERole::F, ilayer));
 
         // Migrate the information from Grid to Wells
 

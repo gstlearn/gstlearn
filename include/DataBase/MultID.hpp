@@ -10,6 +10,7 @@
 /******************************************************************************/
 #pragma once
 
+#include "Basic/AStringable.hpp"
 #include "Basic/VectorNumT.hpp"
 #include "DataBase/ColID.hpp"
 #include "Enum/ERole.hpp"
@@ -33,10 +34,10 @@ namespace gstlrn
    * - using a single Column Index: this entry is weird as it only corresponds to a single column.
    * Nevertheless, it is provided for consistency with the other entries, and to allow a single column selection.
    *
-   * The aim of this class is to return internally a list of ColID(s), where one Colid is asggined
+   * The aim of this class is to return internally a list of ColID(s), where one Colid is assigned
    * to each one of the targeted Columns.
    */
-  class GSTLEARN_EXPORT MultID
+  class GSTLEARN_EXPORT MultID: public AStringable
   {
   public:
     MultID(const String& name);
@@ -58,17 +59,8 @@ namespace gstlrn
     MultID(std::initializer_list<Id> icols);
 #endif
 
-    const VectorString& getNames() const { return _names; }
-
-    const VectorInt& getICols() const { return _icols; }
-
-    const ERole& getRole() const { return _role; }
-
-    const ColIDs& getColIDs() const { return _colids; }
-
-    String getDescr() const;
-
-    bool hasRoleDefined() const;
+    /// AStringable Interface
+    String toString(const AStringFormat* strfmt = nullptr) const override;
 
     /**
      * Factory helpers mainly intended for language bindings (SWIG).
@@ -90,6 +82,16 @@ namespace gstlrn
     void _setERole(const ERole& role) { _role = role; }
 
     void _setColIDs(const ColIDs& colids) { _colids = colids; }
+
+    const VectorString& _getNames() const { return _names; }
+
+    const VectorInt& _getICols() const { return _icols; }
+
+    const ERole& _getRole() const { return _role; }
+
+    const ColIDs& _getColIDs() const { return _colids; }
+
+    bool _hasRoleDefined() const;
 
   private:
     VectorInt _icols{};

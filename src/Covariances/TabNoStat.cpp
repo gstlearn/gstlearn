@@ -258,7 +258,7 @@ namespace gstlrn
 
   bool TabNoStat::variableExistsInDb(const String& namecol) const
   {
-    if (_dbNoStatRef->getUID(namecol) < 0)
+    if (!_dbNoStatRef->hasColumn(namecol))
     {
       messerr(
         "The Name of the Non-stationary variable (%s) does not exist in the "

@@ -533,7 +533,7 @@ namespace gstlrn
     void resizeSamples(Id nnew);
     Id deleteVersion(const String& name, Id version = 0);
 
-    ColID getLastColumn(Id number = 0) const;
+    ColID getLastColID(Id number = 0) const;
 
     void extractVersion(
       const String& nameIn,
