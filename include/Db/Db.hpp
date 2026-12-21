@@ -951,8 +951,10 @@ namespace gstlrn
 
     String _summaryVariables(void) const;
     String _summaryExtensions(void) const;
-    String _summaryStats(const ColIDs& colidsIn, Id mode = 1, Id maxNClass = 50)
-      const;
+    String _summaryStats(
+      const ColIDs& colidsIn,
+      bool useCategory = false,
+      Id maxNClass = 50) const;
     String _summaryLocators(void) const;
     String _summaryArrays(const ColIDs& colidsIn, bool useSel = true) const;
 

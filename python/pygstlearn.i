@@ -1287,7 +1287,6 @@ def getdbitem(self,arg):
 # several versions are created.
 
 def setdbitem(self, name, tab):
-
     # Analyze input arguments
     n_sel_rows = get_n_selected_rows(self, name)
     if n_sel_rows >= 0:
@@ -1338,7 +1337,12 @@ def setdbitem(self, name, tab):
     # or (multiplicity * samples, 1) with multiplicity > 1
     elif isinstance(columns, (str, np.str_)) and n_sel_rows <= 0:
         use_sel, multiplicity = check_nrows(self, nrows)
-        new_names = [str(columns)]
+        if len(col_names) > 1:
+            raise ValueError(
+                f"There is more than one variable name corresponding to '{columns}' "
+                f"in the Db: {col_names}"
+            )
+        new_names = [col_names[0]] if len(col_names) == 1 else [str(columns)]
         if multiplicity > 1 and nvars > 1:
             raise NotImplementedError(
                 f"Multi-variable (nvars={nvars}) with row multiplicity ({multiplicity}) "
@@ -1365,6 +1369,9 @@ def setdbitem(self, name, tab):
     # Sample index varies first, then version index (see Db::addOneColumn)
     if create_multi_version:
         col_name = new_names[0]
+        if len(col_names) == 1:
+            self.deleteColumns([col_name])
+
         if multiplicity > 1:
             # tab has shape (multiplicity * base_len, 1) -> reshape to (base_len, multiplicity)
             base_len = nrows // multiplicity

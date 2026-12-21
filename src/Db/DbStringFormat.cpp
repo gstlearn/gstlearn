@@ -17,14 +17,15 @@ namespace gstlrn
     unsigned char params,
     const VectorString& names,
     const VectorInt& cols,
-    bool useSel)
+    bool useSel,
+    bool useCategory)
     : AStringable()
     , AStringFormat(1)
     , _params(params)
     , _cols(cols)
     , _names(names)
     , _useSel(useSel)
-    , _mode(1)
+    , _useCategory(useCategory)
   {
   }
 
@@ -35,7 +36,7 @@ namespace gstlrn
     , _cols(r._cols)
     , _names(r._names)
     , _useSel(r._useSel)
-    , _mode(r._mode)
+    , _useCategory(r._useCategory)
   {
   }
 
@@ -49,7 +50,7 @@ namespace gstlrn
       _cols = r._cols;
       _names = r._names;
       _useSel = r._useSel;
-      _mode = r._mode;
+      _useCategory = r._useCategory;
     }
     return *this;
   }
@@ -64,7 +65,7 @@ namespace gstlrn
 
     sstr << toStrTitle(1, "Db Format Specification");
 
-    if (_matchFlag(FLAG_RESUME)) sstr << "- Summary" << std::endl;
+    if (_matchFlag(FLAG_SUMMARY)) sstr << "- Summary" << std::endl;
     if (_matchFlag(FLAG_VARS))
       sstr << "- Variable characteristics" << std::endl;
     if (_matchFlag(FLAG_EXTEND)) sstr << "- Data Base Extension" << std::endl;
@@ -74,27 +75,27 @@ namespace gstlrn
     if (_matchFlag(FLAG_LOCATOR)) sstr << "- Locator Assignments" << std::endl;
 
     if (!_cols.empty())
-      sstr << "- Statistics on following columns:" << _cols.toString()
+      sstr << "- Statistics on following columns: " << _cols.toString()
            << std::endl;
 
     if (!_names.empty())
-      sstr << "- Statistics on following variables:" << _names.toString()
+      sstr << "- Statistics on following variables: " << _names.toString()
            << std::endl;
 
     if (_useSel)
       sstr << "- Takes the Selection into account (if available)" << std::endl;
 
-    if (_mode == 1)
-      sstr << "- Statistics are performed on Real values" << std::endl;
-    else
+    if (_useCategory)
       sstr << "- Statistics are performed on Categorical values" << std::endl;
+    else
+      sstr << "- Statistics are performed on Real values" << std::endl;
 
     return sstr.str();
   }
 
-  bool DbStringFormat::_matchFlag(Id flag) const
+  bool DbStringFormat::_matchFlag(unsigned char flag) const
   {
-    Id reste = _params & flag;
+    unsigned char reste = _params & flag;
     return (reste > 0);
   }
 
@@ -102,60 +103,10 @@ namespace gstlrn
     unsigned char params,
     const VectorString& names,
     const VectorInt& cols,
-    bool useSel)
+    bool useSel,
+    bool useCategory)
   {
-    return new DbStringFormat(params, names, cols, useSel);
-  }
-
-  DbStringFormat* DbStringFormat::createFromKeys(
-    unsigned char params,
-    const VectorString& names,
-    const VectorInt& cols,
-    bool useSel)
-  {
-    return new DbStringFormat(params, names, cols, useSel);
-  }
-
-  DbStringFormat* DbStringFormat::createFromFlags(
-    bool flag_resume,
-    bool flag_vars,
-    bool flag_extend,
-    bool flag_stats,
-    bool flag_array,
-    bool flag_locator,
-    const VectorString& names,
-    const VectorInt& cols,
-    bool useSel)
-  {
-    auto* dbfmt = new DbStringFormat();
-    dbfmt->setFlags(
-      flag_resume, flag_vars, flag_extend, flag_stats, flag_array, flag_locator,
-      names, cols, useSel);
-    return dbfmt;
-  }
-
-  void DbStringFormat::setFlags(
-    bool flag_resume,
-    bool flag_vars,
-    bool flag_extend,
-    bool flag_stats,
-    bool flag_array,
-    bool flag_locator,
-    const VectorString& names,
-    const VectorInt& cols,
-    bool useSel)
-  {
-    _cols = cols;
-    _names = names;
-    _useSel = useSel;
-
-    _params = 0;
-    if (flag_resume) _params = _params | FLAG_RESUME;
-    if (flag_vars) _params = _params | FLAG_VARS;
-    if (flag_extend) _params = _params | FLAG_EXTEND;
-    if (flag_stats) _params = _params | FLAG_STATS;
-    if (flag_array) _params = _params | FLAG_ARRAY;
-    if (flag_locator) _params = _params | FLAG_LOCATOR;
+    return new DbStringFormat(params, names, cols, useSel, useCategory);
   }
 
 } // namespace gstlrn

@@ -126,8 +126,7 @@ colid = grid$addOneColumn("fac", 0., arr_flat, ERole_Z())
 colid_simu = grid$getLastColID()
 if (verbose)
 {
-    dbfmt = DbStringFormat()
-    dbfmt$setFlags(flag_extend=TRUE, flag_stats=TRUE)
+    dbfmt = DbStringFormat(FLAG_EXTEND() + FLAG_STATS())
     grid$display(dbfmt)
 }
 plot.init(asp=1) + plot.raster(grid,name="fac",flagLegend=TRUE)

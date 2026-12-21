@@ -79,6 +79,7 @@ namespace gstlrn
 
     _rebuildRoleMap();
     _rebuildUIDMap();
+    _rebuildNameMap();
 
     return true;
   }
@@ -89,6 +90,7 @@ namespace gstlrn
     const auto icol = _getColumnIndex(colid);
     if (!icol) return false;
     this->_cols[*icol].setName(newName);
+    _rebuildNameMap();
     return true;
   }
 
@@ -109,6 +111,7 @@ namespace gstlrn
 
     _rebuildRoleMap();
     _rebuildUIDMap();
+    _rebuildNameMap();
   }
 
   void DbData::deleteAllColumns()
@@ -117,6 +120,7 @@ namespace gstlrn
     this->_roleIDs.clear();
     _rebuildRoleMap();
     _rebuildUIDMap();
+    _rebuildNameMap();
   }
 
   /**
@@ -306,6 +310,8 @@ namespace gstlrn
     auto proposedName = newName;
     _updateName(proposedName);
     _cols[*icol].setName(proposedName);
+
+    _rebuildNameMap();
   }
 
   /**
@@ -616,6 +622,18 @@ namespace gstlrn
     }
   }
 
+  void DbData::_rebuildNameMap()
+  {
+    DbOptim::incrementCounter("DbData::rebuildNameMap");
+
+    _nameToColMap.clear();
+    const Id ncol = getNColumns();
+    for (Id icol = 0; icol < ncol; ++icol)
+    {
+      _nameToColMap.emplace(_cols[icol].getName(), icol);
+    }
+  }
+
   /**
    * @brief Check if the new Category Column is Valid when forbidNA is true
    *
@@ -823,7 +841,10 @@ namespace gstlrn
   {
     DbOptim::incrementCounter("DbData::searchByName");
 
-    auto ncol = getNColumns();
+    auto it = _nameToColMap.find(name);
+    if (it != _nameToColMap.end()) return it->second;
+
+    const auto ncol = getNColumns();
     for (Id jcol = 0; jcol < ncol; ++jcol)
     {
       if (matchRegexp(_cols[jcol].getName(), name)) return jcol;

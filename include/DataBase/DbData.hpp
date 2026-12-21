@@ -191,6 +191,7 @@ namespace gstlrn
     void _updateRoleIDDeletion(RoleID& roleID);
     void _rebuildRoleMap();
     void _rebuildUIDMap();
+    void _rebuildNameMap();
 
     Id _searchColumnByUID(Id iuid) const;
 
@@ -214,6 +215,7 @@ namespace gstlrn
     std::vector<RoleID> _roleIDs;
     std::map<RoleID, Id> _roleToColMap;
     std::map<Id, Id> _uidToColMap;
+    std::map<String, Id> _nameToColMap;
     Id _uniqueIndexCounter = 0;
   };
 
@@ -681,6 +683,7 @@ namespace gstlrn
 
     _rebuildRoleMap();
     _rebuildUIDMap();
+    _rebuildNameMap();
   }
 
   template<typename VectorType>
@@ -723,6 +726,7 @@ namespace gstlrn
 
     _rebuildRoleMap();
     _rebuildUIDMap();
+    _rebuildNameMap();
   }
 
 #ifndef SWIG

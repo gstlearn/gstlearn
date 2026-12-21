@@ -91,8 +91,7 @@ Id st_mini_test()
   z2 += means[1];
   db->setColumn("z-2", z2);
 
-  DbStringFormat* dbfmt =
-    DbStringFormat::createFromFlags(false, false, false, false, true);
+  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_ARRAY);
   db->display(dbfmt);
 
   MatrixSymmetric* sills = MatrixSymmetric::createFromVD({3, 1, 1, 2});

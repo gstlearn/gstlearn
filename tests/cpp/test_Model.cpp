@@ -173,8 +173,7 @@ int main(int argc, char* argv[])
   workingDbc->addOneColumn("Sel", 0., {1, 1, 1, 0, 1, 0});
   OptCst::define(ECst::NTCOL, -1);
   OptCst::define(ECst::NTROW, -1);
-  DbStringFormat* dbfmt =
-    DbStringFormat::createFromFlags(false, true, false, false, true);
+  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_VARS | FLAG_ARRAY);
   workingDbc->display(dbfmt);
 
   // Complete Matrices on the whole grid

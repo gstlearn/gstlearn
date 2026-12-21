@@ -57,8 +57,7 @@ The loaded file (called **grid **) contains 3 variables:
 \frametitle{Statistics on main variable}
 
 ```{r Statistics_P}
-dbfmt = DbStringFormat()
-dbfmt$setFlags(flag_resume=FALSE,flag_vars=FALSE,flag_stats=TRUE, names="P")
+dbfmt = DbStringFormat(FLAG_STATS(), c("P"))
 grid$display(dbfmt)
 ```
 
@@ -69,8 +68,8 @@ Note that some pixels are not informed for variable **P**.
 \frametitle{Statistics on auxiliary variables}
 
 
-```{r Statistics_Cr}
-dbfmt$setFlags(flag_resume=FALSE,flag_vars=FALSE,flag_stats=TRUE, names="Ni")
+```{r Statistics_Ni}
+dbfmt = DbStringFormat(FLAG_STATS(), c("Ni"))
 grid$display(dbfmt)
 ```
 
@@ -78,8 +77,8 @@ grid$display(dbfmt)
 
 \frametitle{Statistics on auxiliary variables}
 
-```{r Statistics_Ni}
-dbfmt$setFlags(flag_resume=FALSE,flag_vars=FALSE,flag_stats=TRUE, names="Cr")
+```{r Statistics_Cr}
+dbfmt = DbStringFormat(FLAG_STATS(), c("Cr"))
 grid$display(dbfmt)
 ```
 

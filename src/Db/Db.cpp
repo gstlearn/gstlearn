@@ -3184,11 +3184,13 @@ namespace gstlrn
   /**
    * Print statistics on the variable
    * @param colidsIn List of Columns of target variable (all if empty)
-   * @param mode 1 for basic statistics; 2 for class statistics
+   * @param useCategory True for class statistics; False for basic statistics
    * @param maxNClass Maximum number of printed classes
    * @return
    */
-  String Db::_summaryStats(const ColIDs& colidsIn, Id mode, Id maxNClass) const
+  String
+    Db::_summaryStats(const ColIDs& colidsIn, bool useCategory, Id maxNClass)
+      const
   {
     std::stringstream sstr;
 
@@ -3227,7 +3229,7 @@ namespace gstlrn
 
         /* Dispatch */
 
-        if (mode == 1)
+        if (!useCategory)
         {
           sstr << " Minimum value       = " << toStr(stats.mini) << std::endl;
           sstr << " Maximum value       = " << toStr(stats.maxi) << std::endl;
@@ -3324,7 +3326,7 @@ namespace gstlrn
     /* Print the statistics */
 
     if (dsf.matchStats())
-      sstr << _summaryStats(colids, dsf.getMode(), MAX_NCLASS);
+      sstr << _summaryStats(colids, dsf.getUseCategory(), MAX_NCLASS);
 
     /* Print the contents of the Data Base */
 
@@ -3353,7 +3355,7 @@ namespace gstlrn
 
     sstr << toStrTitle(0, "Data Base Characteristics");
 
-    if (dsf.matchResume()) sstr << _summaryString();
+    if (dsf.matchSummary()) sstr << _summaryString();
 
     sstr << _toStringCommon(&dsf);
 
