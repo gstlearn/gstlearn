@@ -12,6 +12,8 @@
 #include "Basic/AException.hpp"
 #include "Basic/Message.hpp"
 #include "Basic/VectorHelper.hpp"
+#include "Boolean/ModelBoolean.hpp"
+#include "LinearOp/CholeskyDense.hpp"
 #include "Matrix/EigenVectors.hpp"
 #include "Matrix/MatrixDense.hpp"
 #include "Matrix/MatrixSquare.hpp"
@@ -142,6 +144,14 @@ namespace gstlrn
       }
 
     MatrixDense::_setValues(values, byCol);
+  }
+
+  bool MatrixSymmetric::invertByCholesky(MatrixSymmetric& tabout)
+  {
+    tabout.resize(getNRows(), getNCols());
+    CholeskyDense chol(*this);
+    chol.inverseInPlace(tabout);
+    return true;
   }
 
   Id MatrixSymmetric::_invert()

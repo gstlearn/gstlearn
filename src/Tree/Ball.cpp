@@ -145,6 +145,40 @@ namespace gstlrn
     return knn;
   }
 
+  Id Ball::querySpacePoint(
+    Id n_neighbors,
+    const SpacePoint& pt,
+    VectorInt& ranks)
+  {
+    // Extract coordinates from the query SpacePoint into a single-row matrix.
+    Id n_features = static_cast<Id>(pt.getNDim());
+    if (n_features != _tree.n_features)
+    {
+      messerr(
+        "query data dimension (%d) must match training data dimension (%d).",
+        n_features, _tree.n_features);
+      ranks.clear();
+      return 1;
+    }
+
+    _query.resize(1, n_features);
+    for (Id j = 0; j < n_features; ++j)
+    {
+      _query(0, j) = pt.getCoord(j);
+    }
+
+    // Query the ball tree for a single point and copy the resulting neighbor indices.
+
+    Id err = _knn.btree_query_inPlace(
+      _tree, _query, 1, n_features, n_neighbors, 0, ranks, _distances);
+    if (err != 0)
+    {
+      ranks.clear();
+      return err;
+    }
+    return 0;
+  }
+
   KNN Ball::queryOneAsVDFromSP(const SpacePoint& Pt, Id n_neighbors)
   {
     KNN knn;

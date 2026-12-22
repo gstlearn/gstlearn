@@ -54,6 +54,7 @@ namespace gstlrn
     KNN queryOneAsVD(const VectorDouble& test, Id n_neighbors = 1);
     KNN queryOneAsVDFromSP(const SpacePoint& Pt, Id n_neighbors = 1);
     virtual VectorInt getIndices(const SpacePoint& Pt, Id n_neighbors = 1);
+    Id querySpacePoint(Id n_neighbors, const SpacePoint& pt, VectorInt& ranks);
     Id queryClosest(const VectorDouble& test);
     void queryRadiusInPlace(
       const VectorDouble& test,
@@ -91,6 +92,9 @@ namespace gstlrn
 
   protected:
     t_btree _tree;
+    KNN _knn;
+    VectorDouble _distances;
+    MatrixT<double> _query;
   };
 
   GSTLEARN_EXPORT MatrixT<Id> findNN(

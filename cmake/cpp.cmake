@@ -153,6 +153,8 @@ if(Eigen3_FOUND)
     message(STATUS "Found Eigen3 version ${Eigen3_VERSION} in ${Eigen3_DIR}")
 endif()
 
+find_package(BLAS REQUIRED)
+
 # Look for NLOPT
 find_package(NLopt REQUIRED)
 if (NLopt_FOUND)
@@ -229,6 +231,9 @@ foreach(FLAVOR ${FLAVORS})
 
   # Link to Eigen
   target_link_libraries(${FLAVOR} PUBLIC Eigen3::Eigen)
+
+  #target_link_libraries(${FLAVOR} PUBLIC Eigen3::Eigen ${BLAS_LIBRARIES})
+  #target_compile_definitions(${FLAVOR} PUBLIC EIGEN_USE_BLAS)
 
   # Link to Boost (use headers)
   # Target for header-only dependencies. (Boost include directory)

@@ -34,6 +34,10 @@ namespace gstlrn
   class SpaceTarget;
   class ModelGeneric;
 
+#ifndef SWIG
+  extern thread_local std::unique_ptr<SpacePoint> _pin;
+  extern thread_local std::unique_ptr<SpacePoint> _pout;
+#endif
   /**
    * \brief
    * Class containing the Data Information.
@@ -577,6 +581,7 @@ namespace gstlrn
       getVecCoordinate(Id idim, bool useSel = false, bool flag_rotate = true)
         const;
     VectorVectorDouble getAllCoordinates(bool useSel = false) const;
+    VectorVectorDouble getAllCoordinatesByPoints(bool useSel = false) const;
     MatrixDense
       getAllCoordinatesMat(const MatrixDense& box = MatrixDense()) const;
     void setCoordinate(Id iech, Id idim, double value);

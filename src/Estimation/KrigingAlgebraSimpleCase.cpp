@@ -31,25 +31,11 @@ namespace gstlrn
     const VectorDouble& Means,
     Id flagchol,
     bool neighUnique)
-    : _Z(nullptr)
-    , _rankHandler(nullptr)
-    , _nbgh(nullptr)
-    , _X(nullptr)
-    , _Sigma(nullptr)
+    : _algForData()
     , _Sigma00(nullptr)
     , _Sigma0(nullptr)
     , _X0(nullptr)
-    , _Means()
-    , _InvSigma(nullptr)
-    , _cholSigma(nullptr)
-    , _XtInvSigma(nullptr)
-    , _invSigmaX(nullptr)
-    , _XtInvSigmaZ(nullptr)
-    , _invSigmac(nullptr)
-    , _Beta(nullptr)
     , _LambdaSK(nullptr)
-    , _bDual(nullptr)
-    , _invSigmaXBeta(nullptr)
     , _Zstar()
     , _LambdaSKtX()
     , _LambdaUK()
@@ -70,8 +56,6 @@ namespace gstlrn
     , _flagDual(flagDual)
     , _neighUnique(neighUnique)
     , _flagCholesky(flagchol == -1 ? (flagDual || _neighUnique) : flagchol)
-    , _dualHasChanged(true)
-    , _invSigmaHasChanged(true)
   {
     _Sigma0 = std::make_shared<MatrixDense>();
     _X0 = std::make_shared<MatrixDense>();
@@ -81,30 +65,32 @@ namespace gstlrn
     _Sigma00 = std::make_shared<MatrixSymmetric>();
     if (_flagCholesky)
     {
-      _cholSigma = std::make_shared<CholeskyDense>(*_Sigma);
-      _invSigmaX = std::make_shared<MatrixDense>();
+      _algForData._cholSigma =
+        std::make_shared<CholeskyDense>(*_algForData._Sigma);
+      _algForData._invSigmaX = std::make_shared<MatrixDense>();
     }
     else
     {
-      _InvSigma = std::make_shared<MatrixSymmetric>();
-      _XtInvSigma = std::make_shared<MatrixDense>();
+      _algForData._InvSigma = std::make_shared<MatrixSymmetric>();
+      _algForData._XtInvSigma = std::make_shared<MatrixDense>();
     }
 
-    _XtInvSigmaZ = std::make_shared<VectorDouble>();
-    _invSigmac = std::make_shared<MatrixSymmetric>();
-    _Beta = std::make_shared<VectorDouble>();
+    _algForData._XtInvSigmaZ = std::make_shared<VectorDouble>();
+    _algForData._Sigmac = std::make_shared<MatrixSymmetric>();
+    _algForData._invSigmac = std::make_shared<MatrixSymmetric>();
+    _algForData._Beta = std::make_shared<VectorDouble>();
     _LambdaSK =
       std::make_shared<MatrixDense>(); // Weights for SK (Dim: _neq * _nrhs)
 
     // Following elements are defined for Dual programming
-    _bDual = std::make_shared<
+    _algForData._bDual = std::make_shared<
       VectorDouble>(); // Fake Covariance part in Dual (Dim: _neq)
-    _invSigmaXBeta = std::make_shared<VectorDouble>();
+    _algForData._invSigmaXBeta = std::make_shared<VectorDouble>();
 
-    _Sigma = std::make_shared<MatrixSymmetric>();
-    _X = std::make_shared<MatrixDense>();
-    _rankHandler = std::make_shared<RankHandler>();
-    _nbgh = std::make_shared<VectorInt>();
+    _algForData._Sigma = std::make_shared<MatrixSymmetric>();
+    _algForData._X = std::make_shared<MatrixDense>();
+    _algForData._rankHandler = std::make_shared<RankHandler>();
+    _algForData._nbgh = std::make_shared<VectorInt>();
   }
 
   KrigingAlgebraSimpleCase::KrigingAlgebraSimpleCase(
@@ -130,7 +116,7 @@ namespace gstlrn
     const KrigingAlgebraSimpleCase& r)
   {
     // Quantities related to the model
-    _Means = r._Means;
+    _algForData._Means = r._algForData._Means;
     _nvar = r._nvar;
     _nbfl = r._nbfl;
 
@@ -142,101 +128,116 @@ namespace gstlrn
   void KrigingAlgebraSimpleCase::_copyPtrForUniqueNeigh(
     KrigingAlgebraSimpleCase& r)
   {
-    _Z = r._Z;
-    _rankHandler = r._rankHandler;
-    _nbgh = r._nbgh;
-    _X = r._X;
-    _Sigma = r._Sigma;
-    _InvSigma = r._InvSigma;
-    _cholSigma = r._cholSigma;
-    _XtInvSigma = r._XtInvSigma;
-    _invSigmaX = r._invSigmaX;
-    _XtInvSigmaZ = r._XtInvSigmaZ;
-    _invSigmac = r._invSigmac;
-    _Beta = r._Beta;
-    _bDual = r._bDual;
-    _invSigmaXBeta = r._invSigmaXBeta;
+    _algForData._Z = r._algForData._Z;
+    _algForData._rankHandler = r._algForData._rankHandler;
+    _algForData._nbgh = r._algForData._nbgh;
+    _algForData._X = r._algForData._X;
+    _algForData._Sigma = r._algForData._Sigma;
+    _algForData._InvSigma = r._algForData._InvSigma;
+    _algForData._cholSigma = r._algForData._cholSigma;
+    _algForData._XtInvSigma = r._algForData._XtInvSigma;
+    _algForData._invSigmaX = r._algForData._invSigmaX;
+    _algForData._XtInvSigmaZ = r._algForData._XtInvSigmaZ;
+    _algForData._invSigmac = r._algForData._invSigmac;
+    _algForData._Beta = r._algForData._Beta;
+    _algForData._bDual = r._algForData._bDual;
+    _algForData._invSigmaXBeta = r._algForData._invSigmaXBeta;
+    _algForData._Sigmac = r._algForData._Sigmac;
   }
 
   void KrigingAlgebraSimpleCase::_copyContentForMovingNeigh(
     const KrigingAlgebraSimpleCase& r)
   {
 
-    if (r._rankHandler == nullptr)
-      _rankHandler = std::make_shared<RankHandler>();
+    if (r._algForData._rankHandler == nullptr)
+      _algForData._rankHandler = std::make_shared<RankHandler>();
     else
-      _rankHandler =
-        std::shared_ptr<RankHandler>(new RankHandler(*r._rankHandler));
+      _algForData._rankHandler = std::shared_ptr<RankHandler>(
+        new RankHandler(*r._algForData._rankHandler));
 
-    _Z = _rankHandler->getZflatten();
+    _algForData._Z = _algForData._rankHandler->getZflatten();
 
-    if (r._nbgh == nullptr)
-      _nbgh = std::make_shared<VectorInt>();
+    if (r._algForData._nbgh == nullptr)
+      _algForData._nbgh = std::make_shared<VectorInt>();
     else
-      _nbgh = std::shared_ptr<VectorInt>(new VectorInt(*r._nbgh));
+      _algForData._nbgh =
+        std::shared_ptr<VectorInt>(new VectorInt(*r._algForData._nbgh));
 
-    if (r._X == nullptr)
-      _X = std::make_shared<MatrixDense>();
+    if (r._algForData._X == nullptr)
+      _algForData._X = std::make_shared<MatrixDense>();
     else
-      _X = std::shared_ptr<MatrixDense>(r._X->clone());
+      _algForData._X = std::shared_ptr<MatrixDense>(r._algForData._X->clone());
 
-    if (r._Sigma == nullptr)
-      _Sigma = std::make_shared<MatrixSymmetric>();
+    if (r._algForData._Sigma == nullptr)
+      _algForData._Sigma = std::make_shared<MatrixSymmetric>();
     else
-      _Sigma = std::shared_ptr<MatrixSymmetric>(r._Sigma->clone());
+      _algForData._Sigma =
+        std::shared_ptr<MatrixSymmetric>(r._algForData._Sigma->clone());
 
     if (r._flagCholesky)
     {
-      if (r._cholSigma == nullptr)
-        _cholSigma = std::make_shared<CholeskyDense>();
+      if (r._algForData._cholSigma == nullptr)
+        _algForData._cholSigma = std::make_shared<CholeskyDense>();
       else
-        _cholSigma =
-          std::shared_ptr<CholeskyDense>(new CholeskyDense(*r._Sigma));
+        _algForData._cholSigma = std::shared_ptr<CholeskyDense>(
+          new CholeskyDense(*r._algForData._Sigma));
 
-      if (r._invSigmaX == nullptr)
-        _invSigmaX = std::make_shared<MatrixDense>();
+      if (r._algForData._invSigmaX == nullptr)
+        _algForData._invSigmaX = std::make_shared<MatrixDense>();
       else
-        _invSigmaX = std::shared_ptr<MatrixDense>(_invSigmaX->clone());
+        _algForData._invSigmaX =
+          std::shared_ptr<MatrixDense>(_algForData._invSigmaX->clone());
     }
     else
     {
-      if (r._InvSigma == nullptr)
-        _InvSigma = std::make_shared<MatrixSymmetric>();
+      if (r._algForData._InvSigma == nullptr)
+        _algForData._InvSigma = std::make_shared<MatrixSymmetric>();
       else
-        _InvSigma = std::shared_ptr<MatrixSymmetric>(r._InvSigma->clone());
+        _algForData._InvSigma =
+          std::shared_ptr<MatrixSymmetric>(r._algForData._InvSigma->clone());
 
-      if (r._XtInvSigma == nullptr)
-        _XtInvSigma = std::make_shared<MatrixDense>();
+      if (r._algForData._XtInvSigma == nullptr)
+        _algForData._XtInvSigma = std::make_shared<MatrixDense>();
       else
-        _XtInvSigma = std::shared_ptr<MatrixDense>(r._XtInvSigma->clone());
+        _algForData._XtInvSigma =
+          std::shared_ptr<MatrixDense>(r._algForData._XtInvSigma->clone());
     }
 
-    if (r._XtInvSigmaZ == nullptr)
-      _XtInvSigmaZ = std::make_shared<VectorDouble>();
+    if (r._algForData._XtInvSigmaZ == nullptr)
+      _algForData._XtInvSigmaZ = std::make_shared<VectorDouble>();
     else
-      _XtInvSigmaZ =
-        std::shared_ptr<VectorDouble>(new VectorDouble(*r._XtInvSigmaZ));
+      _algForData._XtInvSigmaZ = std::shared_ptr<VectorDouble>(
+        new VectorDouble(*r._algForData._XtInvSigmaZ));
 
-    if (r._invSigmac == nullptr)
-      _invSigmac = std::make_shared<MatrixSymmetric>();
+    if (r._algForData._Sigmac == nullptr)
+      _algForData._Sigmac = std::make_shared<MatrixSymmetric>();
     else
-      _invSigmac = std::shared_ptr<MatrixSymmetric>(r._invSigmac->clone());
+      _algForData._Sigmac =
+        std::shared_ptr<MatrixSymmetric>(r._algForData._Sigmac->clone());
 
-    if (r._Beta == nullptr)
-      _Beta = std::make_shared<VectorDouble>();
+    if (r._algForData._invSigmac == nullptr)
+      _algForData._invSigmac = std::make_shared<MatrixSymmetric>();
     else
-      _Beta = std::shared_ptr<VectorDouble>(new VectorDouble(*r._Beta));
+      _algForData._invSigmac =
+        std::shared_ptr<MatrixSymmetric>(r._algForData._invSigmac->clone());
 
-    if (r._bDual == nullptr)
-      _bDual = std::make_shared<VectorDouble>();
+    if (r._algForData._Beta == nullptr)
+      _algForData._Beta = std::make_shared<VectorDouble>();
     else
-      _bDual = std::shared_ptr<VectorDouble>(new VectorDouble(*r._bDual));
+      _algForData._Beta =
+        std::shared_ptr<VectorDouble>(new VectorDouble(*r._algForData._Beta));
 
-    if (r._invSigmaXBeta == nullptr)
-      _invSigmaXBeta = std::make_shared<VectorDouble>();
+    if (r._algForData._bDual == nullptr)
+      _algForData._bDual = std::make_shared<VectorDouble>();
     else
-      _invSigmaXBeta =
-        std::shared_ptr<VectorDouble>(new VectorDouble(*r._invSigmaXBeta));
+      _algForData._bDual =
+        std::shared_ptr<VectorDouble>(new VectorDouble(*r._algForData._bDual));
+
+    if (r._algForData._invSigmaXBeta == nullptr)
+      _algForData._invSigmaXBeta = std::make_shared<VectorDouble>();
+    else
+      _algForData._invSigmaXBeta = std::shared_ptr<VectorDouble>(
+        new VectorDouble(*r._algForData._invSigmaXBeta));
   }
 
   void KrigingAlgebraSimpleCase::_copyOtherContent(
@@ -287,9 +288,9 @@ namespace gstlrn
     _flagDual = r._flagDual;
     _neighUnique = r._neighUnique;
     _flagCholesky = r._flagCholesky;
-    _dualHasChanged = r._dualHasChanged;
-    _invSigmaHasChanged = r._invSigmaHasChanged;
-    _XtInvSigmaHasChanged = r._XtInvSigmaHasChanged;
+    _algForData._dualHasChanged = r._algForData._dualHasChanged;
+    _algForData._invSigmaHasChanged = r._algForData._invSigmaHasChanged;
+    _algForData._XtInvSigmaHasChanged = r._algForData._XtInvSigmaHasChanged;
   }
 
   KrigingAlgebraSimpleCase::~KrigingAlgebraSimpleCase() {}
@@ -358,8 +359,8 @@ namespace gstlrn
   void KrigingAlgebraSimpleCase::_deleteBeta()
   {
     _deleteDual();
-    if (_Beta == nullptr) return;
-    _Beta->clear();
+    if (_algForData._Beta == nullptr) return;
+    _algForData._Beta->clear();
   }
 
   void KrigingAlgebraSimpleCase::_deleteInvSigma()
@@ -367,7 +368,7 @@ namespace gstlrn
     _deleteDual();
     _deleteLambdaSK();
     _deleteXtInvSigma();
-    _invSigmaHasChanged = true;
+    _algForData._invSigmaHasChanged = true;
   }
 
   void KrigingAlgebraSimpleCase::_deleteLambdaSK()
@@ -401,9 +402,9 @@ namespace gstlrn
     _deleteBeta();
     _deleteMuUK();
     _deleteDual();
-    _Sigmac.clear();
-    if (_invSigmac == nullptr) return;
-    _invSigmac->clear();
+    _algForData._Sigmac->clear();
+    if (_algForData._invSigmac == nullptr) return;
+    _algForData._invSigmac->clear();
   }
 
   void KrigingAlgebraSimpleCase::_deleteXtInvSigmaZ()
@@ -413,8 +414,8 @@ namespace gstlrn
     _deleteBeta();
     _deleteDual();
 
-    if (_XtInvSigmaZ == nullptr) return;
-    _XtInvSigmaZ->clear();
+    if (_algForData._XtInvSigmaZ == nullptr) return;
+    _algForData._XtInvSigmaZ->clear();
   }
 
   void KrigingAlgebraSimpleCase::_deleteXtInvSigma()
@@ -423,7 +424,7 @@ namespace gstlrn
     _deleteBeta();
     _deleteSigmac();
 
-    _XtInvSigmaHasChanged = true;
+    _algForData._XtInvSigmaHasChanged = true;
   }
 
   void KrigingAlgebraSimpleCase::_deleteStdv()
@@ -446,7 +447,7 @@ namespace gstlrn
   void KrigingAlgebraSimpleCase::_deleteDual()
   {
     _Zstar.clear();
-    _dualHasChanged = true;
+    _algForData._dualHasChanged = true;
   }
 
   /**
@@ -459,7 +460,7 @@ namespace gstlrn
 
   void KrigingAlgebraSimpleCase::setZ(std::shared_ptr<VectorDouble>& Z)
   {
-    _Z = Z;
+    _algForData._Z = Z;
   }
 
   /**
@@ -484,20 +485,20 @@ namespace gstlrn
     if (Z != nullptr)
     {
       if (!_checkDimensionVD("Z", Z, &_neq)) return 1;
-      _Z = std::make_shared<VectorDouble>(*Z);
+      _algForData._Z = std::make_shared<VectorDouble>(*Z);
     }
     else
     {
-      _Z = std::make_shared<VectorDouble>();
+      _algForData._Z = std::make_shared<VectorDouble>();
     }
 
     if (rankhandler != nullptr)
     {
-      _rankHandler = std::make_shared<RankHandler>(*rankhandler);
+      _algForData._rankHandler = std::make_shared<RankHandler>(*rankhandler);
     }
     else
     {
-      _rankHandler = std::make_shared<RankHandler>();
+      _algForData._rankHandler = std::make_shared<RankHandler>();
       _neq = 0;
     }
     // Argument Means
@@ -509,7 +510,7 @@ namespace gstlrn
   void KrigingAlgebraSimpleCase::setMeans(const VectorDouble& Means)
   {
     if (!_checkDimensionVD("Means", &Means, &_nvar)) return;
-    _Means = Means;
+    _algForData._Means = Means;
   }
 
   /**
@@ -532,19 +533,19 @@ namespace gstlrn
     if (Sigma != nullptr)
     {
       if (!_checkDimensionMatrix("Sigma", Sigma, &_neq, &_neq)) return 1;
-      _Sigma = std::make_shared<MatrixSymmetric>(*Sigma);
+      _algForData._Sigma = std::make_shared<MatrixSymmetric>(*Sigma);
     }
 
     // Argument X
     if (X == nullptr || X->getNRows() <= 0 || X->getNCols() <= 0)
     {
-      _X = nullptr;
+      _algForData._X = nullptr;
       _flagSK = true;
     }
     else
     {
       if (!_checkDimensionMatrix("X", X, &_neq, &_nbfl)) return 1;
-      _X = std::make_shared<MatrixDense>(*X);
+      _algForData._X = std::make_shared<MatrixDense>(*X);
       _flagSK = (_nbfl <= 0);
     }
 
@@ -758,22 +759,24 @@ namespace gstlrn
 
   Id KrigingAlgebraSimpleCase::_needInvSigma()
   {
-    if (!_invSigmaHasChanged) return 0;
+    if (!_algForData._invSigmaHasChanged) return 0;
     if (_notFindSigma()) return 1;
     if (_flagCholesky)
     {
-      _cholSigma = std::make_shared<CholeskyDense>(*_Sigma);
+      _algForData._cholSigma =
+        std::make_shared<CholeskyDense>(*_algForData._Sigma);
     }
     else
     {
-      _InvSigma->resize(_Sigma->getNRows(), _Sigma->getNCols());
-      if (_Sigma->invert2(*_InvSigma))
+      _algForData._InvSigma->resize(
+        _algForData._Sigma->getNRows(), _algForData._Sigma->getNCols());
+      if (!_algForData._Sigma->invertByCholesky(*_algForData._InvSigma))
       {
-        _printInversionErrorMessage(*_Sigma);
+        _printInversionErrorMessage(*_algForData._Sigma);
         return 1;
       }
     }
-    _invSigmaHasChanged = false;
+    _algForData._invSigmaHasChanged = false;
     return 0;
   }
 
@@ -787,20 +790,21 @@ namespace gstlrn
     if (_needDual()) return 1;
     if (_notFindZ()) return 1;
 
-    return (*_bDual).innerProduct(*_Z);
+    return (*_algForData._bDual).innerProduct(*_algForData._Z);
   }
 
   Id KrigingAlgebraSimpleCase::prepare()
   {
     if (!_neighUnique) return 0;
-
+    Id numthread = MatrixDense::getNumThreadsForEigen();
+    MatrixDense::setNumThreadsForEigen(
+      5); // OptCustom::query("ompthreads", 1));
     if (_flagDual)
     {
       if (_needDual()) return 1;
     }
     else
     {
-
       if (_nbfl > 0)
       {
         if (_needBeta()) return 1;
@@ -808,6 +812,7 @@ namespace gstlrn
       else if (_needInvSigma())
         return 1;
     }
+    MatrixDense::setNumThreadsForEigen(numthread);
     return 0;
   }
 
@@ -816,20 +821,21 @@ namespace gstlrn
     if (_needDual()) return 1;
     if (_notFindSigma0()) return 1;
     vect vZstar(_Zstar);
-    AMatrix::productInPlace(vZstar, *_Sigma0, *_bDual, true);
+    AMatrix::productInPlace(vZstar, *_Sigma0, *_algForData._bDual, true);
     if (_nbfl > 0)
     {
       if (_notFindX0()) return 1;
       if (_needBeta()) return 1;
       _X0Beta.resize(_nbfl);
       if (_notFindX0()) return 1;
-      AMatrix::productInPlace(_X0Beta, *_X0, *_Beta);
+      AMatrix::productInPlace(_X0Beta, *_X0, *_algForData._Beta);
       VH::linearCombinationInPlace(1., _Zstar, 1., _X0Beta, _Zstar);
     }
     else
     {
-      if (!_Means.empty())
-        VH::linearCombinationInPlace(1., _Zstar, 1., _Means, _Zstar);
+      if (!_algForData._Means.empty())
+        VH::linearCombinationInPlace(
+          1., _Zstar, 1., _algForData._Means, _Zstar);
     }
     return 0;
   }
@@ -838,11 +844,11 @@ namespace gstlrn
   {
 
     if (_needLambdaSK()) return 1;
-    AMatrix::productInPlace(_Zstar, *_Z, *_LambdaSK, false);
+    AMatrix::productInPlace(_Zstar, *_algForData._Z, *_LambdaSK, false);
 
     // Adding Mean per Variable
-    if (!_Means.empty())
-      VH::linearCombinationInPlace(1., _Zstar, 1., _Means, _Zstar);
+    if (!_algForData._Means.empty())
+      VH::linearCombinationInPlace(1., _Zstar, 1., _algForData._Means, _Zstar);
     return 0;
   }
 
@@ -858,7 +864,7 @@ namespace gstlrn
 
     if (_needLambdaUK()) return 1;
 
-    AMatrix::productInPlace(_Zstar, *_Z, _LambdaUK);
+    AMatrix::productInPlace(_Zstar, *_algForData._Z, _LambdaUK);
     return 0;
   }
 
@@ -867,7 +873,7 @@ namespace gstlrn
     if (!_VarZSK.empty()) return 0;
     if (_needLambdaSK()) return 1;
     _VarZSK.resize(_nrhs, _nrhs);
-    AMatrix::prodMatMatInPlace(_VarZSK, *_LambdaSK, *_Sigma0, true, false);
+    _VarZSK.prodMatMatNoCheck<true, false>(*_LambdaSK, *_Sigma0);
     return 0;
   }
 
@@ -876,7 +882,7 @@ namespace gstlrn
     if (!_VarZUK.empty()) return 0;
     if (_needLambdaUK()) return 1;
     _VarZUK.resize(_nrhs, _nrhs);
-    _VarZUK.prodNormMatMatInPlace(&_LambdaUK, _Sigma.get(), true);
+    _VarZUK.prodNormMatMatInPlace(&_LambdaUK, _algForData._Sigma.get(), true);
     return 0;
   }
 
@@ -898,9 +904,9 @@ namespace gstlrn
 
       _Stdv.resize(_nrhs, _nrhs);
       _LambdaUKtSigma0.resize(_nrhs, _nrhs);
-      AMatrix::prodMatMatInPlace(_LambdaUKtSigma0, _LambdaUK, *_Sigma0, true);
+      _LambdaUKtSigma0.prodMatMatNoCheck<true, false>(_LambdaUK, *_Sigma0);
       _MuUKtX0t.resize(_nrhs, _nrhs);
-      AMatrix::prodMatMatInPlace(_MuUKtX0t, _MuUK, *_X0, true, true);
+      _MuUKtX0t.prodMatMatNoCheck<true, true>(_MuUK, *_X0);
       AMatrix::linearCombinationInPlace(
         _Stdv, 0., 1., *_Sigma00, -1., _LambdaUKtSigma0, +1., _MuUKtX0t);
     }
@@ -924,7 +930,7 @@ namespace gstlrn
 
   bool KrigingAlgebraSimpleCase::_notFindX()
   {
-    return !_isPresentMatrix("X", _X.get());
+    return !_isPresentMatrix("X", _algForData._X.get());
   }
 
   bool KrigingAlgebraSimpleCase::_notFindX0()
@@ -934,7 +940,7 @@ namespace gstlrn
 
   bool KrigingAlgebraSimpleCase::_notFindSigma()
   {
-    return !_isPresentMatrix("Sigma", _Sigma.get());
+    return !_isPresentMatrix("Sigma", _algForData._Sigma.get());
   }
 
   bool KrigingAlgebraSimpleCase::_notFindSigma00()
@@ -949,52 +955,57 @@ namespace gstlrn
 
   Id KrigingAlgebraSimpleCase::_needXtInvSigmaZ()
   {
-    if (!_XtInvSigmaZ->empty()) return 0;
+    if (!_algForData._XtInvSigmaZ->empty()) return 0;
     if (_needXtInvSigma()) return 1;
     if (_notFindZ()) return 1;
-    _XtInvSigmaZ->resize(_nbfl);
-    constvect vZ(*_Z);
-    vect vres(*_XtInvSigmaZ);
+    _algForData._XtInvSigmaZ->resize(_nbfl);
+    constvect vZ(*_algForData._Z);
+    vect vres(*_algForData._XtInvSigmaZ);
     if (_flagCholesky)
-      AMatrix::productInPlace(vres, *_invSigmaX, vZ, true);
+      AMatrix::productInPlace(vres, *_algForData._invSigmaX, vZ, true);
     else
-      AMatrix::productInPlace(vres, *_XtInvSigma, vZ); // TODO in place
+      AMatrix::productInPlace(
+        vres, *_algForData._XtInvSigma, vZ); // TODO in place
     return 0;
   }
 
   Id KrigingAlgebraSimpleCase::_needXtInvSigma()
   {
-    if (!_XtInvSigmaHasChanged) return 0;
+    if (!_algForData._XtInvSigmaHasChanged) return 0;
     if (_notFindX()) return 1;
     if (_needInvSigma()) return 1;
     if (_flagCholesky)
     {
-      _invSigmaX->resize(_neq, _nbfl);
-      _cholSigma->solveMatInPlace(*_X, *_invSigmaX);
+      _algForData._invSigmaX->resize(_neq, _nbfl);
+      _algForData._cholSigma->solveMatInPlace(
+        *_algForData._X, *_algForData._invSigmaX);
     }
     else
     {
-      _XtInvSigma->resize(_nbfl, _neq);
-      AMatrix::prodMatMatInPlace(*_XtInvSigma, *_X, *_InvSigma, true, false);
+      _algForData._XtInvSigma->resize(_nbfl, _neq);
+      _algForData._XtInvSigma->prodMatMatNoCheck<true, false>(
+        *_algForData._X, *_algForData._InvSigma);
     }
-    _XtInvSigmaHasChanged = false;
+    _algForData._XtInvSigmaHasChanged = false;
     return 0;
   }
 
   Id KrigingAlgebraSimpleCase::_needSigmac()
   {
-    if (!_invSigmac->empty()) return 0;
+    if (!_algForData._invSigmac->empty()) return 0;
     if (_needXtInvSigma()) return 1;
-    _Sigmac.resize(_nbfl, _nbfl);
+    _algForData._Sigmac->resize(_nbfl, _nbfl);
     if (_flagCholesky)
-      AMatrix::prodMatMatInPlace(_Sigmac, *_invSigmaX, *_X, true);
+      AMatrix::prodMatMatInPlace(
+        *_algForData._Sigmac, *_algForData._invSigmaX, *_algForData._X, true);
     else
-      AMatrix::prodMatMatInPlace(_Sigmac, *_XtInvSigma, *_X);
+      AMatrix::prodMatMatInPlace(
+        *_algForData._Sigmac, *_algForData._XtInvSigma, *_algForData._X);
     // Compute the inverse matrix
-    _invSigmac->resize(_nbfl, _nbfl);
-    if (_Sigmac.invert2(*_invSigmac))
+    _algForData._invSigmac->resize(_nbfl, _nbfl);
+    if (_algForData._Sigmac->invert2(*_algForData._invSigmac))
     {
-      _printInversionErrorMessage(_Sigmac);
+      _printInversionErrorMessage(*_algForData._Sigmac);
       return 1;
     }
     return 0;
@@ -1010,11 +1021,12 @@ namespace gstlrn
 
   Id KrigingAlgebraSimpleCase::_needBeta()
   {
-    if (!_Beta->empty()) return 0;
+    if (!_algForData._Beta->empty()) return 0;
     if (_needSigmac()) return 1;
     if (_needXtInvSigmaZ()) return 1;
-    _Beta->resize(_nbfl);
-    AMatrix::productInPlace(*_Beta, *_invSigmac, *_XtInvSigmaZ);
+    _algForData._Beta->resize(_nbfl);
+    AMatrix::productInPlace(
+      *_algForData._Beta, *_algForData._invSigmac, *_algForData._XtInvSigmaZ);
     return 0;
   }
 
@@ -1030,9 +1042,9 @@ namespace gstlrn
     _LambdaSKtX.resize(_nrhs, _nbfl);
     _Y0.resize(_nrhs, _nbfl);
 
-    AMatrix::prodMatMatInPlace(_LambdaSKtX, *_LambdaSK, *_X, true, false);
+    _LambdaSKtX.prodMatMatNoCheck<true, false>(*_LambdaSK, *_algForData._X);
     AMatrix::linearCombinationInPlace(_Y0, 0., 1., *_X0, -1., _LambdaSKtX);
-    AMatrix::prodMatMatInPlace(_MuUK, *_invSigmac, _Y0, false, true);
+    _MuUK.prodMatMatNoCheck<false, true>(*_algForData._invSigmac, _Y0);
     return 0;
   }
 
@@ -1043,13 +1055,13 @@ namespace gstlrn
     _nvar = static_cast<Id>(getSampleRanks()->size());
     _Sigma0->resize(_neq, _nrhs);
     _resetLinkedToLHS();
-    _nbfl = _X->getNCols();
+    _nbfl = _algForData._X->getNCols();
     _X0->resize(_nrhs, _nbfl);
     _flagSK = (_nbfl <= 0);
-    if (_flagSK && !_Means.empty())
+    if (_flagSK && !_algForData._Means.empty())
     {
-      for (Id i = 0; i < static_cast<Id>(_Z->size()); i++)
-        (*_Z)[i] -= _Means[0];
+      for (Id i = 0; i < static_cast<Id>(_algForData._Z->size()); i++)
+        (*_algForData._Z)[i] -= _algForData._Means[0];
     }
   }
 
@@ -1060,7 +1072,7 @@ namespace gstlrn
     _nvar = static_cast<Id>(getSampleRanks()->size());
     _Sigma0->resize(_neq, _nrhs);
     _resetLinkedToLHS();
-    _nbfl = _X->getNCols();
+    _nbfl = _algForData._X->getNCols();
     _X0->resize(_nrhs, _nbfl);
     _flagSK = (_nbfl <= 0);
   }
@@ -1073,11 +1085,12 @@ namespace gstlrn
     _LambdaSK->resize(_neq, _nrhs);
     if (_flagCholesky)
     {
-      _cholSigma->solveMatInPlace(*_Sigma0, *_LambdaSK);
+      _algForData._cholSigma->solveMatInPlace(*_Sigma0, *_LambdaSK);
     }
     else
     {
-      _LambdaSK->prodMatMatNoCheck<false, false>(*_InvSigma, *_Sigma0);
+      _LambdaSK->prodMatMatNoCheck<false, false>(
+        *_algForData._InvSigma, *_Sigma0);
     }
     return 0;
   }
@@ -1089,12 +1102,12 @@ namespace gstlrn
 
   bool KrigingAlgebraSimpleCase::_notFindRankHandler()
   {
-    return !(_rankHandler == nullptr);
+    return !(_algForData._rankHandler == nullptr);
   }
 
   bool KrigingAlgebraSimpleCase::_notFindZ()
   {
-    return !_isPresentVector("Z", _Z.get());
+    return !_isPresentVector("Z", _algForData._Z.get());
   }
 
   Id KrigingAlgebraSimpleCase::_needLambdaUK()
@@ -1109,9 +1122,11 @@ namespace gstlrn
     _invSigmaXMuUK.resize(_neq, _nrhs);
 
     if (_flagCholesky)
-      AMatrix::prodMatMatInPlace(_invSigmaXMuUK, *_invSigmaX, _MuUK);
+      AMatrix::prodMatMatInPlace(
+        _invSigmaXMuUK, *_algForData._invSigmaX, _MuUK);
     else
-      AMatrix::prodMatMatInPlace(_invSigmaXMuUK, *_XtInvSigma, _MuUK, true);
+      _invSigmaXMuUK.prodMatMatNoCheck<true, false>(
+        *_algForData._XtInvSigma, _MuUK);
 
     MatrixDense::sum(_LambdaSK.get(), &_invSigmaXMuUK, &_LambdaUK);
 
@@ -1120,30 +1135,34 @@ namespace gstlrn
 
   Id KrigingAlgebraSimpleCase::_needDual()
   {
-    if (!_dualHasChanged) return 0;
+    if (!_algForData._dualHasChanged) return 0;
     if (_notFindZ()) return 1;
     if (_needInvSigma()) return 1;
 
-    _bDual->resize(_neq);
-    constvect vZ(*_Z);
-    vect vB(*_bDual);
+    _algForData._bDual->resize(_neq);
+    constvect vZ(*_algForData._Z);
+    vect vB(*_algForData._bDual);
 
     if (_flagCholesky)
-      _cholSigma->solve(vZ, vB);
+      _algForData._cholSigma->solve(vZ, vB);
     else
-      AMatrix::productInPlace(vB, *_InvSigma, vZ, true);
+      AMatrix::productInPlace(vB, *_algForData._InvSigma, vZ, true);
     if (_nbfl > 0)
     {
       if (_needBeta()) return 1;
-      _invSigmaXBeta->resize(_neq);
-      vect vISXD(*_invSigmaXBeta);
+      _algForData._invSigmaXBeta->resize(_neq);
+      vect vISXD(*_algForData._invSigmaXBeta);
       if (_flagCholesky)
-        AMatrix::productInPlace(vISXD, *_invSigmaX, *_Beta);
+        AMatrix::productInPlace(
+          vISXD, *_algForData._invSigmaX, *_algForData._Beta);
       else
-        AMatrix::productInPlace(vISXD, *_XtInvSigma, *_Beta, true);
-      VH::linearCombinationInPlace(1., *_bDual, -1., *_invSigmaXBeta, *_bDual);
+        AMatrix::productInPlace(
+          vISXD, *_algForData._XtInvSigma, *_algForData._Beta, true);
+      VH::linearCombinationInPlace(
+        1., *_algForData._bDual, -1., *_algForData._invSigmaXBeta,
+        *_algForData._bDual);
     }
-    _dualHasChanged = false;
+    _algForData._dualHasChanged = false;
     return 0;
   }
 
@@ -1179,16 +1198,16 @@ namespace gstlrn
 
     message("\nExternal Pointers\n");
     _printMatrix("Sigma00", _Sigma00.get());
-    _printMatrix("Sigma", _Sigma.get());
+    _printMatrix("Sigma", _algForData._Sigma.get());
     _printMatrix("Sigma0", _Sigma0.get());
-    _printMatrix("X", _X.get());
+    _printMatrix("X", _algForData._X.get());
     _printMatrix("X0", _X0.get());
-    _printVector("Z", _Z.get());
-    _printVector("Means", &_Means);
+    _printVector("Z", _algForData._Z.get());
+    _printVector("Means", &_algForData._Means);
 
     message("\nInternal Memory (retrievable)\n");
     _printVector("Zstar", &_Zstar);
-    _printVector("Beta", _Beta.get());
+    _printVector("Beta", _algForData._Beta.get());
     _printMatrix("LambdaSK", _LambdaSK.get());
     _printMatrix("LambdaUK", &_LambdaUK);
     _printMatrix("MuUK", &_MuUK);
@@ -1197,10 +1216,10 @@ namespace gstlrn
     _printMatrix("VarZUK", &_VarZUK);
 
     message("\nInternal Memory (hidden)\n");
-    _printMatrix("XtInvSigma", _invSigmaX->transpose());
+    _printMatrix("XtInvSigma", _algForData._invSigmaX->transpose());
     _printMatrix("Y0", &_Y0);
-    if (!_flagCholesky) _printMatrix("InvSigma", _InvSigma.get());
-    _printMatrix("Sigmac", _invSigmac.get());
+    if (!_flagCholesky) _printMatrix("InvSigma", _algForData._InvSigma.get());
+    _printMatrix("Sigmac", _algForData._invSigmac.get());
   }
 
   bool KrigingAlgebraSimpleCase::_isPresentMatrix(
@@ -1252,9 +1271,11 @@ namespace gstlrn
     /* General Header */
 
     mestitle(0, "LHS of Kriging matrix");
-    if (_Sigma != nullptr)
-      message("Dimension of the Covariance Matrix  = %d\n", _Sigma->getNRows());
-    if (_X != nullptr && !_flagSK)
+    if (_algForData._Sigma != nullptr)
+      message(
+        "Dimension of the Covariance Matrix  = %d\n",
+        _algForData._Sigma->getNRows());
+    if (_algForData._X != nullptr && !_flagSK)
       message("Dimension of the Drift Matrix       = %d\n", _nbfl);
 
     // LHS matrices
@@ -1278,9 +1299,9 @@ namespace gstlrn
           for (Id j = ideb; j < ifin; j++)
           {
             if (j < _neq)
-              printElement(_Sigma->getValue(i, j));
+              printElement(_algForData._Sigma->getValue(i, j));
             else
-              printElement(_X->getValue(i, j - _neq));
+              printElement(_algForData._X->getValue(i, j - _neq));
           }
           message("\n");
         }
@@ -1289,7 +1310,7 @@ namespace gstlrn
           for (Id j = ideb; j < ifin; j++)
           {
             if (j < _neq)
-              printElement(_X->getValue(j, i - _neq));
+              printElement(_algForData._X->getValue(j, i - _neq));
             else
               printElement(0.);
           }
@@ -1369,9 +1390,10 @@ namespace gstlrn
       for (Id j = 0; j < nbyvar; j++)
       {
         printElement(lec + 1);
-        double value = (*_Z)[lec];
+        double value = (*_algForData._Z)[lec];
         // Correct printout by the mean locally in case of SK
-        if (_flagSK && !_Means.empty()) value += _Means[ivar];
+        if (_flagSK && !_algForData._Means.empty())
+          value += _algForData._Means[ivar];
         printElement(value);
         for (Id irhs = 0; irhs < _nrhs; irhs++)
         {
@@ -1398,10 +1420,12 @@ namespace gstlrn
     // For Simple Kriging, dump the information on Means
     if (_nbfl <= 0)
     {
-      if (!_Means.empty())
+      if (!_algForData._Means.empty())
       {
         for (Id ivar = 0; ivar < _nvar; ivar++)
-          message("Mean for Variable Z%d = %lf\n", ivar + 1, _Means[ivar]);
+          message(
+            "Mean for Variable Z%d = %lf\n", ivar + 1,
+            _algForData._Means[ivar]);
       }
       return;
     }
@@ -1424,7 +1448,7 @@ namespace gstlrn
       printElement(ibfl + 1);
       for (Id irhs = 0; irhs < _nrhs; irhs++)
         printElement(_MuUK.getValue(ibfl, irhs));
-      printElement(_Beta->at(ibfl));
+      printElement(_algForData._Beta->at(ibfl));
       message("\n");
     }
   }

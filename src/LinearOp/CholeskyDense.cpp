@@ -101,11 +101,19 @@ namespace gstlrn
     return res;
   }
 
+  void CholeskyDense::inverseInPlace(MatrixDense& mat) const
+  {
+    if (!isReady()) return;
+    auto Identity = Eigen::MatrixXd::Identity(_size, _size);
+    mat.eigenMat() = _factor.solve(Identity);
+  }
+
   void CholeskyDense::solveMatInPlace(const MatrixDense& mat, MatrixDense& res)
     const
   {
     if (!isReady()) return;
-    res.eigenMat() = _factor.solve(mat.eigenMat());
+    auto Identity = Eigen::MatrixXd::Identity(_size, _size);
+    res.eigenMat() = _factor.solve(Identity);
   }
 
   Id CholeskyDense::addInvLtX(const constvect vecin, vect vecout) const

@@ -70,8 +70,7 @@ namespace gstlrn
       VectorDouble& tabwork);
     Id estimate(
       Id iechout,
-      SpacePoint& pin,
-      SpacePoint& pout,
+      const VectorDouble& coords,
       VectorDouble& tabwork,
       KrigingAlgebraSimpleCase& algebra,
       ModelGeneric& model,
