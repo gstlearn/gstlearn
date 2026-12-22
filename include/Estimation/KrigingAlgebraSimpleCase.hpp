@@ -12,7 +12,6 @@
 #include "Basic/OptCustom.hpp"
 #include "Basic/VectorNumT.hpp"
 #include "Db/RankHandler.hpp"
-#include "LinearOp/CholeskyDense.hpp"
 #include "Matrix/AMatrix.hpp"
 #include "Matrix/MatrixDense.hpp"
 #include "Matrix/MatrixSymmetric.hpp"
@@ -21,6 +20,45 @@
 
 namespace gstlrn
 {
+
+  class RankHandler;
+  class CholeskyDense;
+
+  struct KrigingAlgebraForData
+  {
+    std::shared_ptr<VectorDouble> _Z = nullptr; // Data [flattened] (Dim: _neq)
+    std::shared_ptr<RankHandler> _rankHandler = nullptr; // Rank Handler
+    std::shared_ptr<VectorInt> _nbgh = nullptr;
+    std::shared_ptr<MatrixDense> _X =
+      nullptr; // Drift at Data (Dim: _neq * _nbfl)
+    std::shared_ptr<MatrixSymmetric> _Sigma =
+      nullptr; // Covariance Matrix (Dim: _neq * _neq)
+    VectorDouble _Means; // Fixed drift coefficients
+    std::shared_ptr<MatrixSymmetric> _InvSigma =
+      nullptr; // Inv{Sigma} (Dim: _neq * _neq)
+    std::shared_ptr<CholeskyDense> _cholSigma =
+      nullptr; // Cholesky decomposition of Sigma
+    std::shared_ptr<MatrixDense> _XtInvSigma =
+      nullptr; // X^t * Inv{Sigma} (Dim: _nbfl * _neq);
+    std::shared_ptr<MatrixDense> _invSigmaX =
+      nullptr; // Inv{Sigma} X (Dim: _neq * _nbfl);
+    std::shared_ptr<VectorDouble> _XtInvSigmaZ =
+      nullptr; // X^t * Inv{Sigma} Z (Dim: _nbfl * _nvar);
+    std::shared_ptr<MatrixSymmetric> _invSigmac =
+      nullptr; // Inv{X^t * Inv{Sigma} * X} (Dim: _nbfl * _nbfl)
+    std::shared_ptr<VectorDouble> _Beta =
+      nullptr; // Drift coefficients (Dim: _nbfl)
+    std::shared_ptr<VectorDouble> _invSigmaXBeta =
+      nullptr; // Inv{Sigma} X Beta (Dim: _neq)
+    std::shared_ptr<VectorDouble> _bDual =
+      nullptr; // Fake Covariance part in Dual (Dim: _neq)
+    std::shared_ptr<MatrixSymmetric> _Sigmac =
+      nullptr; // X^t * Inv{Sigma} * X (Dim: _nbfl * _nbfl)
+    bool _dualHasChanged = true;
+    bool _invSigmaHasChanged = true;
+    bool _XtInvSigmaHasChanged = true;
+  };
+
   /**
    * @brief Perform the Algebra for Kriging and CoKriging
    *
@@ -36,8 +74,6 @@ namespace gstlrn
    * - the vector *Z* must be centered by the drift beforehand
    * - the vector *beta* corresponds to the vector of Means.
    */
-
-  class RankHandler;
 
   class GSTLEARN_EXPORT KrigingAlgebraSimpleCase
   {
@@ -91,13 +127,13 @@ namespace gstlrn
 
     bool isDual() const { return _flagDual; }
 
-    VectorDouble* getZ() { return _Z.get(); }
+    VectorDouble* getZ() { return _algForData._Z.get(); }
 
-    MatrixSymmetric* getSigma() { return _Sigma.get(); }
+    MatrixSymmetric* getSigma() { return _algForData._Sigma.get(); }
 
     MatrixSymmetric* getSigma00() { return _Sigma00.get(); }
 
-    MatrixDense* getX() { return _X.get(); }
+    MatrixDense* getX() { return _algForData._X.get(); }
 
     MatrixDense* getSigma0() { return _Sigma0.get(); }
 
@@ -108,24 +144,26 @@ namespace gstlrn
 
     const VectorVectorInt* getSampleRanks()
     {
-      return &_rankHandler->getSampleRanks();
+      return &_algForData._rankHandler->getSampleRanks();
     }
 
     VectorInt* getSampleRanksByVariable(Id ivar)
     {
-      return &_rankHandler->getSampleRanksByVariable(ivar);
+      return &_algForData._rankHandler->getSampleRanksByVariable(ivar);
     }
 
-    RankHandler* getRankHandler() { return _rankHandler.get(); }
+    RankHandler* getRankHandler() { return _algForData._rankHandler.get(); }
 
     void setRankHandler(std::shared_ptr<RankHandler>& rkh)
     {
-      _rankHandler = rkh;
+      _algForData._rankHandler = rkh;
     }
 
-    VectorInt* getNbgh() { return _nbgh.get(); }
+    VectorInt* getNbgh() { return _algForData._nbgh.get(); }
 
     void setMeans(const VectorDouble& means);
+
+    Id init();
 
   private:
     void _copyPtrForUniqueNeigh(KrigingAlgebraSimpleCase& r);
@@ -219,37 +257,16 @@ namespace gstlrn
 
   private:
     // Quantities to be defined by the user
-    std::shared_ptr<VectorDouble> _Z; // Data [flattened] (Dim: _neq)
-    std::shared_ptr<RankHandler> _rankHandler;
-    std::shared_ptr<VectorInt> _nbgh;
-    std::shared_ptr<MatrixDense> _X; // Drift at Data (Dim: _neq * _nbfl)
-    std::shared_ptr<MatrixSymmetric>
-      _Sigma; // Covariance Matrix (Dim: _neq * _neq)
+    KrigingAlgebraForData _algForData;
+
+    // Quantities related to the target
     std::shared_ptr<MatrixSymmetric>
       _Sigma00; // Variance at Target (Dim: _nrhs * _nrhs)
     std::shared_ptr<MatrixDense>
       _Sigma0; // Covariance at Target (Dim: _neq * _nrhs)
     std::shared_ptr<MatrixDense> _X0; // Drift at Target (Dim: _nrhs * _nbfl)
-
-    VectorDouble _Means; // Fixed drift coefficients
-
-    std::shared_ptr<MatrixSymmetric> _InvSigma; // Inv{Sigma} (Dim: _neq * _neq)
-    std::shared_ptr<CholeskyDense> _cholSigma;
-    std::shared_ptr<MatrixDense>
-      _XtInvSigma; // X^t * Inv{Sigma} (Dim: _nbfl * _neq);
-    std::shared_ptr<MatrixDense>
-      _invSigmaX; // Inv{Sigma} X (Dim: _neq * _nbfl);
-    std::shared_ptr<VectorDouble>
-      _XtInvSigmaZ; // X^t * Inv{Sigma} Z (Dim: _nbfl * _nvar);
-    std::shared_ptr<MatrixSymmetric>
-      _invSigmac; // Inv{X^t * Inv{Sigma} * X} (Dim: _nbfl * _nbfl)
-    std::shared_ptr<VectorDouble> _Beta; // Drift coefficients (Dim: _nbfl)
     std::shared_ptr<MatrixDense>
       _LambdaSK; // Weights for SK (Dim: _neq * _nrhs)
-    // Following elements are defined for Dual programming
-    std::shared_ptr<VectorDouble>
-      _bDual; // Fake Covariance part in Dual (Dim: _neq)
-    std::shared_ptr<VectorDouble> _invSigmaXBeta;
 
     VectorDouble _Zstar; // Estimated values (Dim: _nrhs)
 
@@ -259,7 +276,6 @@ namespace gstlrn
     MatrixSymmetric _Stdv; // Estimation stdv. (Dim: _nrhs * _nrhs)
     MatrixSymmetric _VarZSK; // Estimator variance in SK (Dim: _nrhs * _nrhs)
     MatrixSymmetric _VarZUK; // Estimator variance in UK (Dim: _nrhs * _nrhs)
-    MatrixSymmetric _Sigmac;
 
     // Following elements are defined for internal storage
     MatrixDense _Y0; // X0 - LambdaSK * X^t (Dim: _nrhs * _nbfl)
@@ -279,9 +295,6 @@ namespace gstlrn
     bool _flagDual;
     bool _neighUnique;
     bool _flagCholesky;
-    bool _dualHasChanged;
-    bool _invSigmaHasChanged;
-    bool _XtInvSigmaHasChanged;
 
     VectorDouble _dummy;
   };

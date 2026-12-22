@@ -46,6 +46,9 @@
 namespace gstlrn
 {
   static String ColString = "TempVar";
+  thread_local std::unique_ptr<gstlrn::SpacePoint> _pin;
+  thread_local std::unique_ptr<gstlrn::SpacePoint> _pout;
+  static String UIDString = "TempVar";
 
   // Default value for the Style used for Variable encoding
   bool Db::Old_Style_status = false;
@@ -827,6 +830,25 @@ namespace gstlrn
     for (Id idim = 0, ndim = getNDim(); idim < ndim; idim++)
     {
       VectorDouble local = getVecCoordinate(idim, useSel);
+      result.push_back(local);
+    }
+    return result;
+  }
+
+  /**
+   * Constitute a Vector of Vector of coordinates for all (active) samples
+   * - the first dimension is the space dimension
+   * - the second dimension is the number of (active) samples
+   * @param useSel
+   * @return
+   */
+  VectorVectorDouble Db::getAllCoordinatesByPoints(bool useSel) const
+  {
+    VectorVectorDouble result;
+    for (Id iech = 0, nech = getNSample(); iech < nech; iech++)
+    {
+      if (useSel && !isActive(iech)) continue;
+      VectorDouble local = getSampleCoordinates(iech);
       result.push_back(local);
     }
     return result;

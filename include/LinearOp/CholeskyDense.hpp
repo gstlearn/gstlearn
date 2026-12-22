@@ -56,6 +56,7 @@ namespace gstlrn
       const MatrixSymmetric& a,
       MatrixSymmetric& b);
     MatrixDense inverse() const;
+    void inverseInPlace(MatrixDense& mat) const;
     void clear();
     bool empty() const;
 

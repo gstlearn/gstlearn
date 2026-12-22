@@ -53,6 +53,7 @@ namespace gstlrn
     setFlagXvalid(flag_xvalid);
 
     setBallSearch(useBallTree, leaf_size);
+    _onlyMinMax = (FFFF(radius) && _nSect == 1 && !flag_xvalid);
 
     _biPtDist = BiTargetCheckDistance::create(radius, coeffs, angles);
   }
@@ -296,6 +297,7 @@ namespace gstlrn
   void NeighMoving::addBiTargetCheck(ABiTargetCheck* abpc)
   {
     _bipts.push_back(abpc);
+    _onlyMinMax = false;
   }
 
   bool NeighMoving::getFlagSector() const
@@ -535,6 +537,13 @@ namespace gstlrn
     _neighCompress(ranks);
   }
 
+  Id NeighMoving::_movingMinMax(const SpacePoint& pt, VectorInt& ranks)
+  {
+    ranks = getBall().querySpacePoint(_nMaxi, pt, ranks);
+    if (static_cast<Id>(ranks.size()) < _nMini) return 1;
+    return 0;
+  }
+
   /****************************************************************************/
   /*!
    **  Moving neighborhood search
@@ -567,6 +576,11 @@ namespace gstlrn
       _dbgrid->getSampleAsSTInPlace(iech_out, _T1);
     else
       _dbout->getSampleAsSTInPlace(iech_out, _T1);
+
+    if (_onlyMinMax)
+    {
+      return _movingMinMax(_T1, ranks);
+    }
 
     // Parse all samples
     for (Id jech = 0; jech < nech; jech++)

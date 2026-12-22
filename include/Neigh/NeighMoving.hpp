@@ -166,6 +166,7 @@ namespace gstlrn
   private:
     Id _getNBiPts() const { return static_cast<Id>(_bipts.size()); }
 
+    Id _movingMinMax(const SpacePoint& pt, VectorInt& ranks);
     Id _moving(Id iech_out, VectorInt& ranks, double eps = EPSILON9);
     Id _movingSectorDefine(double dx, double dy) const;
     void _movingSectorNsmax(Id nsel, VectorInt& ranks);
@@ -186,6 +187,8 @@ namespace gstlrn
     Id _nSect; /* Number of 2-D angular sectors */
     Id _nSMax; /* Maximum number of points per 2-D sector */
     double _distCont; /* Distance for continuous neighborhood */
+    bool
+      _onlyMinMax; /* True if only the minimum and maximum number of points are used */
 
     BiTargetCheckDistance* _biPtDist;
     std::vector<ABiTargetCheck*> _bipts;
