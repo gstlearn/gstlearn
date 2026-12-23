@@ -7,10 +7,20 @@ project(gstlearn
         DESCRIPTION  "Geostatistics & Machine Learning toolbox"
         HOMEPAGE_URL "https://gstlearn.org"
         LANGUAGES    C CXX) # Enable C language for third party libraries
+
 # Use one of the following lines if you want to deliver a pre-release
-set (PROJECT_VERSION_SUFFIX a1)  # Alpha (new feature not yet stable)
-#set (PROJECT_VERSION_SUFFIX b1)  # Beta (new feature finished to be tested)
-#set (PROJECT_VERSION_SUFFIX rc1) # Release Candidate (only small bugs to be fixed before the release)
+set (GSTLEARN_SUBVERSION a)  # Alpha (new feature not yet stable)
+#set (GSTLEARN_SUBVERSION b)  # Beta (new feature finished to be tested)
+#set (GSTLEARN_SUBVERSION rc) # Release Candidate (only small bugs to be fixed before the release)
+set (GSTLEARN_SUBVERSION_NUMBER 1) # a1, b1 or rc1. Unused if GSTLEARN_SUBVERSION is not defined.
+
+# Version suffix, for pre-releases only.
+if (GSTLEARN_SUBVERSION)
+  set (PROJECT_VERSION_SUFFIX ${GSTLEARN_SUBVERSION}${GSTLEARN_SUBVERSION_NUMBER})
+  if (GSTLEARN_SUBVERSION STREQUAL "rc")
+    set (GSTLEARN_SUBVERSION r) # to allow #if GSTLEARN_SUBVERSION == 'r' ( == "rc" isn't valid)
+  endif()
+endif()
 
 # Build the full version
 set (PROJECT_FULL_VERSION "${PROJECT_VERSION}${PROJECT_VERSION_SUFFIX}")
