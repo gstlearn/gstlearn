@@ -16,38 +16,11 @@ Coor #2 - Min =     483.660 - Max =     513.040 - Ext = 29.38
 
 Data Base Statistics
 --------------------
-1 - Name x1
- Nb of data          =         102
- Nb of active values =         102
- Minimum value       =     109.850
- Maximum value       =     143.010
- Mean value          =     119.802
- Standard Deviation  =       6.516
- Variance            =      42.461
-2 - Name x2
- Nb of data          =         102
- Nb of active values =         102
- Minimum value       =     483.660
- Maximum value       =     513.040
- Mean value          =     498.778
- Standard Deviation  =       7.987
- Variance            =      63.791
-3 - Name z1
- Nb of data          =         102
- Nb of active values =         102
- Minimum value       =       1.090
- Maximum value       =      33.200
- Mean value          =       3.642
- Standard Deviation  =       4.705
- Variance            =      22.137
-4 - Name z2
- Nb of data          =         102
- Nb of active values =         101
- Minimum value       =       3.000
- Maximum value       =      31.600
- Mean value          =       6.104
- Standard Deviation  =       3.594
- Variance            =      12.916
+         Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+x1         102         102     109.850     143.010     119.802       6.516      42.461
+x2         102         102     483.660     513.040     498.778       7.987      63.791
+z1         102         102       1.090      33.200       3.642       4.705      22.137
+z2         102         101       3.000      31.600       6.104       3.594      12.916
 
 Data Base Contents
 ------------------
@@ -138,54 +111,13 @@ Coor #2 - Min =     483.660 - Max =     513.040 - Ext = 29.38
 
 Data Base Statistics
 --------------------
-1 - Name x1
- Nb of data          =         102
- Nb of active values =         102
- Minimum value       =     109.850
- Maximum value       =     143.010
- Mean value          =     119.802
- Standard Deviation  =       6.516
- Variance            =      42.461
-2 - Name x2
- Nb of data          =         102
- Nb of active values =         102
- Minimum value       =     483.660
- Maximum value       =     513.040
- Mean value          =     498.778
- Standard Deviation  =       7.987
- Variance            =      63.791
-3 - Name z1
- Nb of data          =         102
- Nb of active values =         102
- Minimum value       =       1.090
- Maximum value       =      33.200
- Mean value          =       3.642
- Standard Deviation  =       4.705
- Variance            =      22.137
-4 - Name z2
- Nb of data          =         102
- Nb of active values =         101
- Minimum value       =       3.000
- Maximum value       =      31.600
- Mean value          =       6.104
- Standard Deviation  =       3.594
- Variance            =      12.916
-5 - Name Xvalid.z1.esterr
- Nb of data          =         102
- Nb of active values =         102
- Minimum value       =     -30.990
- Maximum value       =       8.872
- Mean value          =       0.165
- Standard Deviation  =       4.841
- Variance            =      23.434
-6 - Name Xvalid.z2.esterr
- Nb of data          =         102
- Nb of active values =         101
- Minimum value       =     -22.014
- Maximum value       =       8.767
- Mean value          =       0.333
- Standard Deviation  =       3.455
- Variance            =      11.940
+                       Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+              x1         102         102     109.850     143.010     119.802       6.516      42.461
+              x2         102         102     483.660     513.040     498.778       7.987      63.791
+              z1         102         102       1.090      33.200       3.642       4.705      22.137
+              z2         102         101       3.000      31.600       6.104       3.594      12.916
+Xvalid.z1.esterr         102         102     -30.990       8.872       0.165       4.841      23.434
+Xvalid.z2.esterr         102         101     -22.014       8.767       0.333       3.455      11.940
 
 Data Base Contents
 ------------------

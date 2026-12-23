@@ -86,22 +86,9 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name PGS-Facies.S1
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       1.000
- Maximum value       =       3.000
- Mean value          =       2.124
- Standard Deviation  =       0.677
- Variance            =       0.458
-2 - Name PGS-Facies.S2
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       1.000
- Maximum value       =       3.000
- Mean value          =       2.014
- Standard Deviation  =       0.719
- Variance            =       0.518
+                    Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+PGS-Facies.S1       10000       10000       1.000       3.000       2.124       0.677       0.458
+PGS-Facies.S2       10000       10000       1.000       3.000       2.014       0.719       0.518
 
 Lithotype Rule
 ==============
@@ -122,22 +109,9 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name BiPGS-Facies.S1
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       1.000
- Maximum value       =       3.000
- Mean value          =       2.024
- Standard Deviation  =       0.824
- Variance            =       0.678
-2 - Name BiPGS-Facies.S2
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       1.000
- Maximum value       =       3.000
- Mean value          =       1.889
- Standard Deviation  =       0.811
- Variance            =       0.657
+                      Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+BiPGS-Facies.S1       10000       10000       1.000       3.000       2.024       0.824       0.678
+BiPGS-Facies.S2       10000       10000       1.000       3.000       1.889       0.811       0.657
 
 Lithotype Rule
 ==============
@@ -165,22 +139,9 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name PGS-Shift-Facies.S1
- Nb of data          =       10000
- Nb of active values =        5200
- Minimum value       =       1.000
- Maximum value       =       4.000
- Mean value          =       3.028
- Standard Deviation  =       0.965
- Variance            =       0.931
-2 - Name PGS-Shift-Facies.S2
- Nb of data          =       10000
- Nb of active values =        5200
- Minimum value       =       1.000
- Maximum value       =       4.000
- Mean value          =       2.725
- Standard Deviation  =       1.132
- Variance            =       1.281
+                          Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+PGS-Shift-Facies.S1       10000        5200       1.000       4.000       3.028       0.965       0.931
+PGS-Shift-Facies.S2       10000        5200       1.000       4.000       2.725       1.132       1.281
 
 Lithotype Rule
 ==============
@@ -215,19 +176,6 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name PGS-Shadow-Facies.S1
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       1.000
- Maximum value       =       3.000
- Mean value          =       2.274
- Standard Deviation  =       0.892
- Variance            =       0.796
-2 - Name PGS-Shadow-Facies.S2
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       1.000
- Maximum value       =       3.000
- Mean value          =       2.252
- Standard Deviation  =       0.849
- Variance            =       0.720
+                           Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+PGS-Shadow-Facies.S1       10000       10000       1.000       3.000       2.274       0.892       0.796
+PGS-Shadow-Facies.S2       10000       10000       1.000       3.000       2.252       0.849       0.720

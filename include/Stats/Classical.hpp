@@ -54,6 +54,11 @@ namespace gstlrn
     double vmin = TEST,
     double vmax = TEST,
     const String& title = "");
+  Table dbStatisticsCategoryMono(
+    const Db* db,
+    const VectorString& names,
+    const String& title = "",
+    Id maxNClass = 10);
   GSTLEARN_EXPORT Table dbStatisticsCorrel(
     const Db* db,
     const VectorString& names,

@@ -16,30 +16,10 @@ Coor #2 - Min =       1.354 - Max =      94.996 - Ext = 93.6414
 
 Data Base Statistics
 --------------------
-1 - Name x1
- Nb of data          =          10
- Nb of active values =          10
- Minimum value       =       5.055
- Maximum value       =      90.004
- Mean value          =      41.520
- Standard Deviation  =      23.518
- Variance            =     553.079
-2 - Name x2
- Nb of data          =          10
- Nb of active values =          10
- Minimum value       =       1.354
- Maximum value       =      94.996
- Mean value          =      35.921
- Standard Deviation  =      33.053
- Variance            =    1092.518
-3 - Name z1
- Nb of data          =          10
- Nb of active values =          10
- Minimum value       =       0.616
- Maximum value       =       8.390
- Mean value          =       5.187
- Standard Deviation  =       2.651
- Variance            =       7.027
+         Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+x1          10          10       5.055      90.004      41.520      23.518     553.079
+x2          10          10       1.354      94.996      35.921      33.053    1092.518
+z1          10          10       0.616       8.390       5.187       2.651       7.027
 
 Data Base Contents
 ------------------
@@ -76,46 +56,12 @@ Coor #2 - Min =       0.000 - Max =      99.000 - Ext = 99
 
 Data Base Statistics
 --------------------
-1 - Name Simu.z1.S1
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       0.809
- Maximum value       =       8.897
- Mean value          =       5.327
- Standard Deviation  =       1.034
- Variance            =       1.070
-2 - Name Simu.z1.S2
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       0.560
- Maximum value       =       8.835
- Mean value          =       5.065
- Standard Deviation  =       1.073
- Variance            =       1.152
-3 - Name Simu.z1.S3
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       1.370
- Maximum value       =       8.938
- Mean value          =       5.222
- Standard Deviation  =       1.015
- Variance            =       1.029
-4 - Name Simu.z1.S4
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       0.621
- Maximum value       =       9.234
- Mean value          =       5.193
- Standard Deviation  =       1.056
- Variance            =       1.114
-5 - Name Simu.z1.S5
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       0.530
- Maximum value       =       9.255
- Mean value          =       5.444
- Standard Deviation  =       1.079
- Variance            =       1.165
+                 Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Simu.z1.S1       10000       10000       0.809       8.897       5.327       1.034       1.070
+Simu.z1.S2       10000       10000       0.560       8.835       5.065       1.073       1.152
+Simu.z1.S3       10000       10000       1.370       8.938       5.222       1.015       1.029
+Simu.z1.S4       10000       10000       0.621       9.234       5.193       1.056       1.114
+Simu.z1.S5       10000       10000       0.530       9.255       5.444       1.079       1.165
 
 Data Base Contents
 ------------------

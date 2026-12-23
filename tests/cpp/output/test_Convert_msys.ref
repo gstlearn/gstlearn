@@ -4,38 +4,11 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name rank 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =       1.000
- Maximum value       =     750.000
- Mean value          =     375.500
- Standard Deviation  =     216.506
- Variance            =   46874.917
-2 - Name x1 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =       0.000
- Maximum value       =      29.000
- Mean value          =      14.500
- Standard Deviation  =       8.655
- Variance            =      74.917
-3 - Name x2 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =       0.000
- Maximum value       =      24.000
- Mean value          =      12.000
- Standard Deviation  =       7.211
- Variance            =      52.000
-4 - Name Simu 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =      -2.987
- Maximum value       =       3.238
- Mean value          =       0.066
- Standard Deviation  =       1.169
- Variance            =       1.368
+           Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+rank         750         750       1.000     750.000     375.500     216.506   46874.917
+  x1         750         750       0.000      29.000      14.500       8.655      74.917
+  x2         750         750       0.000      24.000      12.000       7.211      52.000
+Simu         750         750      -2.987       3.238       0.066       1.169       1.368
 
 Writing VTK Grid
 ----------------
@@ -51,38 +24,11 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =       1.000
- Maximum value       =     750.000
- Mean value          =     375.500
- Standard Deviation  =     216.506
- Variance            =   46874.917
-2 - Name x1 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =       0.000
- Maximum value       =      29.000
- Mean value          =      14.500
- Standard Deviation  =       8.655
- Variance            =      74.917
-3 - Name x2 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =       0.000
- Maximum value       =      24.000
- Mean value          =      12.000
- Standard Deviation  =       7.211
- Variance            =      52.000
-4 - Name New.1 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =      -2.987
- Maximum value       =       3.238
- Mean value          =       0.066
- Standard Deviation  =       1.169
- Variance            =       1.368
+            Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+ rank         750         750       1.000     750.000     375.500     216.506   46874.917
+   x1         750         750       0.000      29.000      14.500       8.655      74.917
+   x2         750         750       0.000      24.000      12.000       7.211      52.000
+New.1         750         750      -2.987       3.238       0.066       1.169       1.368
 
 Writing BMP Grid
 ----------------
@@ -95,38 +41,11 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name rank 
- Nb of data          =       75000
- Nb of active values =       75000
- Minimum value       =       1.000
- Maximum value       =   75000.000
- Mean value          =   37500.500
- Standard Deviation  =   21650.635
- Variance            = 468749999.917
-2 - Name x1
- Nb of data          =       75000
- Nb of active values =       75000
- Minimum value       =       0.000
- Maximum value       =     299.000
- Mean value          =     149.500
- Standard Deviation  =      86.602
- Variance            =    7499.917
-3 - Name x2
- Nb of data          =       75000
- Nb of active values =       75000
- Minimum value       =       0.000
- Maximum value       =     249.000
- Mean value          =     124.500
- Standard Deviation  =      72.168
- Variance            =    5208.250
-4 - Name New.1
- Nb of data          =       75000
- Nb of active values =       75000
- Minimum value       =       9.000
- Maximum value       =     255.000
- Mean value          =     246.445
- Standard Deviation  =      34.811
- Variance            =    1211.806
+            Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+ rank       75000       75000       1.000   75000.000   37500.500   21650.635 468749999.917
+   x1       75000       75000       0.000     299.000     149.500      86.602    7499.917
+   x2       75000       75000       0.000     249.000     124.500      72.168    5208.250
+New.1       75000       75000       9.000     255.000     246.445      34.811    1211.806
 
 Writing Irap Grid
 -----------------
@@ -142,46 +61,12 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name rank 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =       1.000
- Maximum value       =     750.000
- Mean value          =     375.500
- Standard Deviation  =     216.506
- Variance            =   46874.917
-2 - Name x1 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =       0.000
- Maximum value       =      29.000
- Mean value          =      14.500
- Standard Deviation  =       8.655
- Variance            =      74.917
-3 - Name x2 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =       0.000
- Maximum value       =      24.000
- Mean value          =      12.000
- Standard Deviation  =       7.211
- Variance            =      52.000
-4 - Name x3 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =       0.000
- Maximum value       =       0.000
- Mean value          =       0.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-5 - Name IfpEn-1 
- Nb of data          =         750
- Nb of active values =         750
- Minimum value       =      -2.987
- Maximum value       =       3.238
- Mean value          =       0.066
- Standard Deviation  =       1.169
- Variance            =       1.368
+              Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+   rank         750         750       1.000     750.000     375.500     216.506   46874.917
+     x1         750         750       0.000      29.000      14.500       8.655      74.917
+     x2         750         750       0.000      24.000      12.000       7.211      52.000
+     x3         750         750       0.000       0.000       0.000       0.000       0.000
+IfpEn-1         750         750      -2.987       3.238       0.066       1.169       1.368
 
 Writing Eclipse Grid
 --------------------

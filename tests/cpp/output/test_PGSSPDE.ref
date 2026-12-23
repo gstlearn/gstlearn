@@ -11,10 +11,10 @@ Total number of samples      = 100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = Data - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = Data - Role = z1 - Storage = Double
 
 Model characteristics
 =====================
@@ -62,51 +62,10 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       1.000
- Maximum value       =   10201.000
- Mean value          =    5101.000
- Standard Deviation  =    2944.775
- Variance            = 8671700.000
-2 - Name x1
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       0.000
- Maximum value       =       1.000
- Mean value          =       0.500
- Standard Deviation  =       0.292
- Variance            =       0.085
-3 - Name x2
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       0.000
- Maximum value       =       1.000
- Mean value          =       0.500
- Standard Deviation  =       0.292
- Variance            =       0.085
-4 - Name SimPGSSPDE.S1
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       1.000
- Maximum value       =       3.000
- Mean value          =       2.192
- Standard Deviation  =       0.690
- Variance            =       0.476
-5 - Name SimPGSSPDE.S2
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       1.000
- Maximum value       =       3.000
- Mean value          =       2.187
- Standard Deviation  =       0.727
- Variance            =       0.529
-6 - Name SimPGSSPDE.S3
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =       1.000
- Maximum value       =       3.000
- Mean value          =       2.188
- Standard Deviation  =       0.735
- Variance            =       0.540
+                    Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+         rank       10201       10201       1.000   10201.000    5101.000    2944.775 8671700.000
+           x1       10201       10201       0.000       1.000       0.500       0.292       0.085
+           x2       10201       10201       0.000       1.000       0.500       0.292       0.085
+SimPGSSPDE.S1       10201       10201       1.000       3.000       2.192       0.690       0.476
+SimPGSSPDE.S2       10201       10201       1.000       3.000       2.187       0.727       0.529
+SimPGSSPDE.S3       10201       10201       1.000       3.000       2.188       0.735       0.540

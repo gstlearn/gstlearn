@@ -18,78 +18,16 @@ Coor #4 - Min =      61.000 - Max =      64.000 - Ext = 3
 
 Data Base Statistics
 --------------------
-1 - Name x1
- Nb of data          =           4
- Nb of active values =           4
- Minimum value       =       1.000
- Maximum value       =       4.000
- Mean value          =       2.500
- Standard Deviation  =       1.118
- Variance            =       1.250
-2 - Name x2
- Nb of data          =           4
- Nb of active values =           4
- Minimum value       =      11.000
- Maximum value       =      14.000
- Mean value          =      12.500
- Standard Deviation  =       1.118
- Variance            =       1.250
-3 - Name z1
- Nb of data          =           4
- Nb of active values =           4
- Minimum value       =      21.000
- Maximum value       =      24.000
- Mean value          =      22.500
- Standard Deviation  =       1.118
- Variance            =       1.250
-4 - Name z2
- Nb of data          =           4
- Nb of active values =           4
- Minimum value       =      31.000
- Maximum value       =      34.000
- Mean value          =      32.500
- Standard Deviation  =       1.118
- Variance            =       1.250
-5 - Name z3
- Nb of data          =           4
- Nb of active values =           4
- Minimum value       =      41.000
- Maximum value       =      44.000
- Mean value          =      42.500
- Standard Deviation  =       1.118
- Variance            =       1.250
-6 - Name x3
- Nb of data          =           4
- Nb of active values =           4
- Minimum value       =      51.000
- Maximum value       =      54.000
- Mean value          =      52.500
- Standard Deviation  =       1.118
- Variance            =       1.250
-7 - Name x4
- Nb of data          =           4
- Nb of active values =           4
- Minimum value       =      61.000
- Maximum value       =      64.000
- Mean value          =      62.500
- Standard Deviation  =       1.118
- Variance            =       1.250
-8 - Name f1
- Nb of data          =           4
- Nb of active values =           4
- Minimum value       =      71.000
- Maximum value       =      74.000
- Mean value          =      72.500
- Standard Deviation  =       1.118
- Variance            =       1.250
-9 - Name f2
- Nb of data          =           4
- Nb of active values =           4
- Minimum value       =      81.000
- Maximum value       =      84.000
- Mean value          =      82.500
- Standard Deviation  =       1.118
- Variance            =       1.250
+         Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+x1           4           4       1.000       4.000       2.500       1.118       1.250
+x2           4           4      11.000      14.000      12.500       1.118       1.250
+z1           4           4      21.000      24.000      22.500       1.118       1.250
+z2           4           4      31.000      34.000      32.500       1.118       1.250
+z3           4           4      41.000      44.000      42.500       1.118       1.250
+x3           4           4      51.000      54.000      52.500       1.118       1.250
+x4           4           4      61.000      64.000      62.500       1.118       1.250
+f1           4           4      71.000      74.000      72.500       1.118       1.250
+f2           4           4      81.000      84.000      82.500       1.118       1.250
 
 Data Base Contents
 ------------------

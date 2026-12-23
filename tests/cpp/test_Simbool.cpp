@@ -86,10 +86,7 @@ int main(int argc, char* argv[])
 
   grid->getStatsAsTable().display();
 
-  if (flagConditional)
-  {
-    data->display();
-  }
+  if (flagConditional) data->display();
 
   (void)grid->dumpToNF("grid.NF");
 

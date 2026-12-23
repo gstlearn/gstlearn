@@ -20,9 +20,9 @@ Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = x1 - Role =x1 - Storage = Double
+Column = 2 - Name = x2 - Role =x2 - Storage = Double
 
 Simulating Structure #1 (Nugget)
 --------------------------------
@@ -54,12 +54,12 @@ Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = U1 - Locator = NA
-Column = 4 - Name = U2 - Locator = NA
-Column = 5 - Name = U3 - Locator = z1
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = x1 - Role =x1 - Storage = Double
+Column = 2 - Name = x2 - Role =x2 - Storage = Double
+Column = 3 - Name = U1 - Role =NA - Storage = Double
+Column = 4 - Name = U2 - Role =NA - Storage = Double
+Column = 5 - Name = U3 - Role =z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -79,15 +79,15 @@ Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = U1 - Locator = NA
-Column = 4 - Name = U2 - Locator = NA
-Column = 5 - Name = U3 - Locator = z1
-Column = 6 - Name = Z1 - Locator = NA
-Column = 7 - Name = Z2 - Locator = NA
-Column = 8 - Name = Z3 - Locator = NA
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = x1 - Role =x1 - Storage = Double
+Column = 2 - Name = x2 - Role =x2 - Storage = Double
+Column = 3 - Name = U1 - Role =NA - Storage = Double
+Column = 4 - Name = U2 - Role =NA - Storage = Double
+Column = 5 - Name = U3 - Role =z1 - Storage = Double
+Column = 6 - Name = Z1 - Role =NA - Storage = Double
+Column = 7 - Name = Z2 - Role =NA - Storage = Double
+Column = 8 - Name = Z3 - Role =NA - Storage = Double
 
 Extracting data samples
 -----------------------
@@ -107,12 +107,12 @@ Total number of samples      = 500
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Z1 - Locator = z1
-Column = 4 - Name = Z2 - Locator = z2
-Column = 5 - Name = Z3 - Locator = z3
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = x1 - Role =x1 - Storage = Double
+Column = 2 - Name = x2 - Role =x2 - Storage = Double
+Column = 3 - Name = Z1 - Role =z1 - Storage = Double
+Column = 4 - Name = Z2 - Role =z2 - Storage = Double
+Column = 5 - Name = Z3 - Role =z3 - Storage = Double
 
 Computing experimental variogram on raw data
 --------------------------------------------

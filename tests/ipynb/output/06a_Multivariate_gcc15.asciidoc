@@ -25,10 +25,10 @@ Number :               81             137
 
 Variables
 ---------
-Column = 0 - Name = Longitude - Locator = x1
-Column = 1 - Name = Latitude - Locator = x2
-Column = 2 - Name = Elevation - Locator = f1
-Column = 3 - Name = inshore - Locator = sel----
+Column = 0 - Name = Longitude - Role =x1 - Storage = Double
+Column = 1 - Name = Latitude - Role =x2 - Storage = Double
+Column = 2 - Name = Elevation - Role =f1 - Storage = Double
+Column = 3 - Name = inshore - Role =sel - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -51,11 +51,11 @@ Total number of samples      = 236
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = Longitude - Locator = x1
-Column = 2 - Name = Latitude - Locator = x2
-Column = 3 - Name = Elevation - Locator = NA
-Column = 4 - Name = Temperature - Locator = z1----
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = Longitude - Role =x1 - Storage = Double
+Column = 2 - Name = Latitude - Role =x2 - Storage = Double
+Column = 3 - Name = Elevation - Role =NA - Storage = Double
+Column = 4 - Name = Temperature - Role =z1 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -157,13 +157,13 @@ Total number of samples      = 236
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = Longitude - Locator = x1
-Column = 2 - Name = Latitude - Locator = x2
-Column = 3 - Name = Elevation - Locator = z2
-Column = 4 - Name = Temperature - Locator = z1
-Column = 5 - Name = CV_OK.Temperature.esterr - Locator = NA
-Column = 6 - Name = CV_OK.Temperature.stderr - Locator = NA----
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = Longitude - Role =x1 - Storage = Double
+Column = 2 - Name = Latitude - Role =x2 - Storage = Double
+Column = 3 - Name = Elevation - Role =z2 - Storage = Double
+Column = 4 - Name = Temperature - Role =z1 - Storage = Double
+Column = 5 - Name = CV_OK.Temperature.esterr - Role =NA - Storage = Double
+Column = 6 - Name = CV_OK.Temperature.stderr - Role =NA - Storage = Double----
 
 
 #NO_DIFF#XXX

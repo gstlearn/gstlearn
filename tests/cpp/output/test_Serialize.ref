@@ -11,11 +11,11 @@ Total number of samples      = 20
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = myvar1 - Locator = z1
-Column = 4 - Name = myvar2 - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = myvar1 - Role = z1 - Storage = Double
+Column = 4 - Name = myvar2 - Role = NA - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -29,11 +29,11 @@ Total number of samples      = 20
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = myvar1 - Locator = z1
-Column = 4 - Name = myvar2 - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = myvar1 - Role = z1 - Storage = Double
+Column = 4 - Name = myvar2 - Role = NA - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -53,11 +53,11 @@ Number :          12         10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = myvar1 - Locator = z1
-Column = 4 - Name = myvar2 - Locator = z2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = myvar1 - Role = z1 - Storage = Double
+Column = 4 - Name = myvar2 - Role = z2 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -77,11 +77,11 @@ Number :          12         10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = myvar1 - Locator = z1
-Column = 4 - Name = myvar2 - Locator = z2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = myvar1 - Role = z1 - Storage = Double
+Column = 4 - Name = myvar2 - Role = z2 - Storage = Double
 
 Polygons
 --------

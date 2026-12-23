@@ -11,13 +11,13 @@ Total number of samples      = 10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = f-1 - Locator = f1
-Column = 4 - Name = f-2 - Locator = f2
-Column = 5 - Name = z-1 - Locator = z1
-Column = 6 - Name = z-2 - Locator = z2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = f-1 - Role = f1 - Storage = Double
+Column = 4 - Name = f-2 - Role = f2 - Storage = Double
+Column = 5 - Name = z-1 - Role = z1 - Storage = Double
+Column = 6 - Name = z-2 - Role = z2 - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -31,11 +31,11 @@ Total number of samples      = 20
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = f-1 - Locator = f1
-Column = 4 - Name = f-2 - Locator = f2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = f-1 - Role = f1 - Storage = Double
+Column = 4 - Name = f-2 - Role = f2 - Storage = Double
 
 Model characteristics
 =====================

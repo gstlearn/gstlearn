@@ -12,12 +12,12 @@ Number of active samples     = 5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = S - Locator = sel
-Column = 4 - Name = C - Locator = c
-Column = 5 - Name = V - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = S - Role = sel - Storage = Double
+Column = 4 - Name = C - Role = c - Storage = Double
+Column = 5 - Name = V - Role = z1 - Storage = Double
 
 Neigh ranks for each target:
 ============================

@@ -22,10 +22,10 @@ Total number of samples      = 4
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -45,9 +45,9 @@ Number :           1          1
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 Target location
 ---------------
@@ -127,19 +127,6 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Kriging.z.estim
- Nb of data          =           1
- Nb of active values =           1
- Minimum value       =      -0.896
- Maximum value       =      -0.896
- Mean value          =      -0.896
- Standard Deviation  =       0.000
- Variance            =       0.000
-2 - Name Kriging.z.stdev
- Nb of data          =           1
- Nb of active values =           1
- Minimum value       =       0.801
- Maximum value       =       0.801
- Mean value          =       0.801
- Standard Deviation  =       0.000
- Variance            =       0.000
+                      Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Kriging.z.estim           1           1      -0.896      -0.896      -0.896       0.000       0.000
+Kriging.z.stdev           1           1       0.801       0.801       0.801       0.000       0.000

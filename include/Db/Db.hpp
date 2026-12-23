@@ -617,15 +617,16 @@ namespace gstlrn
 
     Table getStatsAsTable(
       const VectorString& names = VectorString(),
-      const std::vector<EStatOption>& opers = EStatOption::fromKeys(
-        {"NUM", "MINI", "MAXI", "MEAN", "STDV", "VAR"})) const;
-    Table getCorrelationAsTable(const VectorString& names) const;
+      const std::vector<EStatOption>& opers =
+        EStatOption::fromKeys({"NUM", "MINI", "MAXI", "MEAN", "STDV", "VAR"}),
+      bool flagCategorical = false) const;
     Table getStatsByCategoryAsTable(
       const String& name,
       const String& category,
       const std::vector<EStatOption>& opers =
         EStatOption::fromKeys({"NUM", "MINI", "MAXI", "MEAN", "STDV", "VAR"}),
       double eps = EPSILON6);
+    Table getCorrelationAsTable(const VectorString& names) const;
     Table getContentsAsTable(
       const VectorString& names = VectorString(),
       bool useSel = false) const;
@@ -949,18 +950,17 @@ namespace gstlrn
       const double* tab,
       bool useSel = false);
 
-    String _summaryVariables(void) const;
+    String _summaryVariables(bool showUID) const;
     String _summaryExtensions(void) const;
-    String _summaryStats(
-      const ColIDs& colidsIn,
-      bool useCategory = false,
-      Id maxNClass = 50) const;
+    String
+      _summaryStats(const ColIDs& colidsIn, bool useCategory = false) const;
     String _summaryLocators(void) const;
     String _summaryArrays(const ColIDs& colidsIn, bool useSel = true) const;
 
     Id _findColumnInLocator(const ELoc& locatorType, Id icol) const;
     Id _findUIDInLocator(const ELoc& locatorType, Id iuid) const;
-    String _getLocatorName(const ColID& colid) const;
+    String _getRoleName(const ColID& colid) const;
+    String _getTypeName(const ColID& colid) const;
 
     VectorDouble
       _getItem(const String& exp_name, bool useSel, const VectorInt& rows)

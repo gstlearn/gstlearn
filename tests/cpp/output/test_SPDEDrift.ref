@@ -12,11 +12,11 @@ Number of active samples     = 151
 
 Variables
 ---------
-Column = 0 - Name = Longitude - Locator = x1
-Column = 1 - Name = Latitude - Locator = x2
-Column = 2 - Name = Elevation - Locator = f1
-Column = 3 - Name = January_temp - Locator = z1
-Column = 4 - Name = sel - Locator = sel
+Column = 0 - Name = Longitude - Role = x1 - Storage = Double
+Column = 1 - Name = Latitude - Role = x2 - Storage = Double
+Column = 2 - Name = Elevation - Role = f1 - Storage = Double
+Column = 3 - Name = January_temp - Role = z1 - Storage = Double
+Column = 4 - Name = sel - Role = sel - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -37,10 +37,10 @@ Number :          81        137
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Elevation - Locator = f1
-Column = 3 - Name = inshore - Locator = sel
+Column = 0 - Name = x1 - Role = x1 - Storage = Double
+Column = 1 - Name = x2 - Role = x2 - Storage = Double
+Column = 2 - Name = Elevation - Role = f1 - Storage = Double
+Column = 3 - Name = inshore - Role = sel - Storage = Double
 
 Model characteristics
 =====================
@@ -135,19 +135,6 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name KrigingSPDE.January_temp.estim
- Nb of data          =      11097
- Nb of active values =       3092
- Minimum value       =     -5.600
- Maximum value       =      4.925
- Mean value          =      1.840
- Standard Deviation  =      1.520
- Variance            =      2.310
-2 - Name Kriging.January_temp.estim
- Nb of data          =      11097
- Nb of active values =       3092
- Minimum value       =     -5.585
- Maximum value       =      4.942
- Mean value          =      1.843
- Standard Deviation  =      1.519
- Variance            =      2.309
+                                     Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+KrigingSPDE.January_temp.estim       11097        3092      -5.600       4.925       1.840       1.520       2.310
+    Kriging.January_temp.estim       11097        3092      -5.585       4.942       1.843       1.519       2.309

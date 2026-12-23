@@ -24,11 +24,11 @@ Coor #2 - Min =     483.660 - Max =     513.040 - Ext = 29.38
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = z1
-Column = 4 - Name = Pb - Locator = NA
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = X - Role =x1 - Storage = Double
+Column = 2 - Name = Y - Role =x2 - Storage = Double
+Column = 3 - Name = Zn - Role =z1 - Storage = Double
+Column = 4 - Name = Pb - Role =NA - Storage = Double
 ----
 
 
@@ -54,63 +54,22 @@ Number of active samples     = 99
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =       1.000
- Maximum value       =     102.000
- Mean value          =      51.808
- Standard Deviation  =      29.114
- Variance            =     847.650
-2 - Name X
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =     109.850
- Maximum value       =     143.010
- Mean value          =     119.924
- Standard Deviation  =       6.549
- Variance            =      42.890
-3 - Name Y
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =     483.660
- Maximum value       =     513.040
- Mean value          =     498.622
- Standard Deviation  =       8.000
- Variance            =      64.001
-4 - Name Zn
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =       1.090
- Maximum value       =      12.100
- Mean value          =       2.881
- Standard Deviation  =       1.667
- Variance            =       2.779
-5 - Name Pb
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =       3.000
- Maximum value       =      12.700
- Mean value          =       5.658
- Standard Deviation  =       1.697
- Variance            =       2.881
-6 - Name sel
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =       1.000
- Maximum value       =       1.000
- Mean value          =       1.000
- Standard Deviation  =       0.000
- Variance            =       0.000
+           Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+rank         102          99       1.000     102.000      51.808      29.114     847.650
+   X         102          99     109.850     143.010     119.924       6.549      42.890
+   Y         102          99     483.660     513.040     498.622       8.000      64.001
+  Zn         102          99       1.090      12.100       2.881       1.667       2.779
+  Pb         102          99       3.000      12.700       5.658       1.697       2.881
+ sel         102          99       1.000       1.000       1.000       0.000       0.000
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = z1
-Column = 5 - Name = sel - Locator = sel
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = X - Role =x1 - Storage = Double
+Column = 2 - Name = Y - Role =x2 - Storage = Double
+Column = 3 - Name = Zn - Role =NA - Storage = Double
+Column = 4 - Name = Pb - Role =z1 - Storage = Double
+Column = 5 - Name = sel - Role =sel - Storage = Double
 ----
 
 
@@ -296,11 +255,11 @@ Number :          41         41
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = VMAP.Pb.Var - Locator = z1
-Column = 4 - Name = VMAP.Pb.Nb - Locator = NA
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = x1 - Role =x1 - Storage = Double
+Column = 2 - Name = x2 - Role =x2 - Storage = Double
+Column = 3 - Name = VMAP.Pb.Var - Role =z1 - Storage = Double
+Column = 4 - Name = VMAP.Pb.Nb - Role =NA - Storage = Double
 ----
 
 
@@ -405,8 +364,8 @@ Number :          75         68
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
+Column = 0 - Name = x1 - Role =x1 - Storage = Double
+Column = 1 - Name = x2 - Role =x2 - Storage = Double
 ----
 
 
@@ -431,13 +390,13 @@ Number :          75         68
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = z1
+Column = 0 - Name = x1 - Role =x1 - Storage = Double
+Column = 1 - Name = x2 - Role =x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role =NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role =NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role =NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role =NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role =z1 - Storage = Double
 ----
 
 
@@ -469,14 +428,14 @@ Number of active samples     = 99
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = NA
-Column = 5 - Name = sel - Locator = sel
-Column = 6 - Name = Xvalid.Pb.esterr - Locator = z1
-Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = X - Role =x1 - Storage = Double
+Column = 2 - Name = Y - Role =x2 - Storage = Double
+Column = 3 - Name = Zn - Role =NA - Storage = Double
+Column = 4 - Name = Pb - Role =NA - Storage = Double
+Column = 5 - Name = sel - Role =sel - Storage = Double
+Column = 6 - Name = Xvalid.Pb.esterr - Role =z1 - Storage = Double
+Column = 7 - Name = Xvalid.Pb.stderr - Role =NA - Storage = Double
 ----
 
 
@@ -507,90 +466,28 @@ Number :          75         68
 
 Data Base Statistics
 --------------------
-1 - Name x1
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =     107.850
- Maximum value       =     144.850
- Mean value          =     126.350
- Standard Deviation  =      10.824
- Variance            =     117.167
-2 - Name x2
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =     481.660
- Maximum value       =     515.160
- Mean value          =     498.410
- Standard Deviation  =       9.814
- Variance            =      96.313
-3 - Name Neigh.Pb.Number
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       1.000
- Maximum value       =       6.000
- Mean value          =       5.381
- Standard Deviation  =       1.538
- Variance            =       2.366
-4 - Name Neigh.Pb.MaxDist
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.935
- Maximum value       =       9.999
- Mean value          =       5.598
- Standard Deviation  =       2.497
- Variance            =       6.233
-5 - Name Neigh.Pb.MinDist
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.014
- Maximum value       =       9.978
- Mean value          =       3.484
- Standard Deviation  =       2.514
- Variance            =       6.320
-6 - Name Neigh.Pb.NbNESect
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       1.000
- Maximum value       =       1.000
- Mean value          =       1.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-7 - Name Neigh.Pb.NbCESect
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.000
- Maximum value       =       0.000
- Mean value          =       0.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-8 - Name Kriging.Pb.estim
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.401
- Maximum value       =      11.540
- Mean value          =       6.113
- Standard Deviation  =       0.641
- Variance            =       0.411
-9 - Name Kriging.Pb.stdev
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       0.235
- Maximum value       =       1.654
- Mean value          =       1.539
- Standard Deviation  =       0.161
- Variance            =       0.026
+                        Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+               x1        5100        5100     107.850     144.850     126.350      10.824     117.167
+               x2        5100        5100     481.660     515.160     498.410       9.814      96.313
+  Neigh.Pb.Number        5100        4596       1.000       6.000       5.381       1.538       2.366
+ Neigh.Pb.MaxDist        5100        4596       0.935       9.999       5.598       2.497       6.233
+ Neigh.Pb.MinDist        5100        4596       0.014       9.978       3.484       2.514       6.320
+Neigh.Pb.NbNESect        5100        4596       1.000       1.000       1.000       0.000       0.000
+Neigh.Pb.NbCESect        5100        4596       0.000       0.000       0.000       0.000       0.000
+ Kriging.Pb.estim        5100        5100       3.401      11.540       6.113       0.641       0.411
+ Kriging.Pb.stdev        5100        5100       0.235       1.654       1.539       0.161       0.026
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = z1
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
+Column = 0 - Name = x1 - Role =x1 - Storage = Double
+Column = 1 - Name = x2 - Role =x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role =NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role =NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role =NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role =NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role =NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role =z1 - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role =NA - Storage = Double
 ----
 
 
@@ -654,15 +551,15 @@ Number of active samples     = 99
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = NA
-Column = 5 - Name = sel - Locator = sel
-Column = 6 - Name = Xvalid.Pb.esterr - Locator = NA
-Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
-Column = 8 - Name = Y.Pb - Locator = z1
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = X - Role =x1 - Storage = Double
+Column = 2 - Name = Y - Role =x2 - Storage = Double
+Column = 3 - Name = Zn - Role =NA - Storage = Double
+Column = 4 - Name = Pb - Role =NA - Storage = Double
+Column = 5 - Name = sel - Role =sel - Storage = Double
+Column = 6 - Name = Xvalid.Pb.esterr - Role =NA - Storage = Double
+Column = 7 - Name = Xvalid.Pb.stderr - Role =NA - Storage = Double
+Column = 8 - Name = Y.Pb - Role =z1 - Storage = Double
 ----
 
 
@@ -693,16 +590,16 @@ Number :          75         68
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = NA
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
-Column = 9 - Name = Simu.Y.Pb - Locator = z1 - Versions = 10
+Column = 0 - Name = x1 - Role =x1 - Storage = Double
+Column = 1 - Name = x2 - Role =x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role =NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role =NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role =NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role =NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role =NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role =NA - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role =NA - Storage = Double
+Column = 9 - Name = Simu.Y.Pb - Role =z1 - Versions = 10 - Storage = Double
 ----
 
 
@@ -727,207 +624,47 @@ Number :          75         68
 
 Data Base Statistics
 --------------------
-1 - Name x1
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =     107.850
- Maximum value       =     144.850
- Mean value          =     126.350
- Standard Deviation  =      10.824
- Variance            =     117.167
-2 - Name x2
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =     481.660
- Maximum value       =     515.160
- Mean value          =     498.410
- Standard Deviation  =       9.814
- Variance            =      96.313
-3 - Name Neigh.Pb.Number
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       1.000
- Maximum value       =       6.000
- Mean value          =       5.381
- Standard Deviation  =       1.538
- Variance            =       2.366
-4 - Name Neigh.Pb.MaxDist
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.935
- Maximum value       =       9.999
- Mean value          =       5.598
- Standard Deviation  =       2.497
- Variance            =       6.233
-5 - Name Neigh.Pb.MinDist
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.014
- Maximum value       =       9.978
- Mean value          =       3.484
- Standard Deviation  =       2.514
- Variance            =       6.320
-6 - Name Neigh.Pb.NbNESect
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       1.000
- Maximum value       =       1.000
- Mean value          =       1.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-7 - Name Neigh.Pb.NbCESect
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.000
- Maximum value       =       0.000
- Mean value          =       0.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-8 - Name Kriging.Pb.estim
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.401
- Maximum value       =      11.540
- Mean value          =       6.113
- Standard Deviation  =       0.641
- Variance            =       0.411
-9 - Name Kriging.Pb.stdev
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       0.235
- Maximum value       =       1.654
- Mean value          =       1.539
- Standard Deviation  =       0.161
- Variance            =       0.026
-10 - Name Simu.Y.Pb.S1
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -4.635
- Maximum value       =       6.333
- Mean value          =       0.268
- Standard Deviation  =       1.557
- Variance            =       2.425
-11 - Name Simu.Y.Pb.S2
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -5.705
- Maximum value       =       5.394
- Mean value          =      -0.154
- Standard Deviation  =       1.535
- Variance            =       2.355
-12 - Name Simu.Y.Pb.S3
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -6.350
- Maximum value       =       5.279
- Mean value          =       0.147
- Standard Deviation  =       1.574
- Variance            =       2.478
-13 - Name Simu.Y.Pb.S4
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -4.483
- Maximum value       =       6.835
- Mean value          =       0.392
- Standard Deviation  =       1.580
- Variance            =       2.496
-14 - Name Simu.Y.Pb.S5
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -6.017
- Maximum value       =       6.234
- Mean value          =       0.194
- Standard Deviation  =       1.576
- Variance            =       2.483
-15 - Name Simu.Y.Pb.S6
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -6.682
- Maximum value       =       6.357
- Mean value          =       0.115
- Standard Deviation  =       1.610
- Variance            =       2.593
-16 - Name Simu.Y.Pb.S7
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -4.786
- Maximum value       =       5.398
- Mean value          =       0.183
- Standard Deviation  =       1.538
- Variance            =       2.367
-17 - Name Simu.Y.Pb.S8
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -5.515
- Maximum value       =       6.949
- Mean value          =      -0.057
- Standard Deviation  =       1.627
- Variance            =       2.647
-18 - Name Simu.Y.Pb.S9
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -4.918
- Maximum value       =       5.629
- Mean value          =       0.428
- Standard Deviation  =       1.496
- Variance            =       2.239
-19 - Name Simu.Y.Pb.S10
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -5.485
- Maximum value       =       5.481
- Mean value          =      -0.049
- Standard Deviation  =       1.504
- Variance            =       2.262
-20 - Name Stats.MINI
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -6.682
- Maximum value       =       1.156
- Mean value          =      -2.179
- Standard Deviation  =       0.945
- Variance            =       0.892
-21 - Name Stats.MAXI
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -1.531
- Maximum value       =       6.949
- Mean value          =       2.536
- Standard Deviation  =       1.028
- Variance            =       1.056
-22 - Name Stats.MEAN
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =      -2.424
- Maximum value       =       2.324
- Mean value          =       0.147
- Standard Deviation  =       0.577
- Variance            =       0.333
-23 - Name Stats.STDV
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       0.215
- Maximum value       =       2.798
- Mean value          =       1.414
- Standard Deviation  =       0.367
- Variance            =       0.135
+                        Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+               x1        5100        5100     107.850     144.850     126.350      10.824     117.167
+               x2        5100        5100     481.660     515.160     498.410       9.814      96.313
+  Neigh.Pb.Number        5100        4596       1.000       6.000       5.381       1.538       2.366
+ Neigh.Pb.MaxDist        5100        4596       0.935       9.999       5.598       2.497       6.233
+ Neigh.Pb.MinDist        5100        4596       0.014       9.978       3.484       2.514       6.320
+Neigh.Pb.NbNESect        5100        4596       1.000       1.000       1.000       0.000       0.000
+Neigh.Pb.NbCESect        5100        4596       0.000       0.000       0.000       0.000       0.000
+ Kriging.Pb.estim        5100        5100       3.401      11.540       6.113       0.641       0.411
+ Kriging.Pb.stdev        5100        5100       0.235       1.654       1.539       0.161       0.026
+     Simu.Y.Pb.S1        5100        5100      -4.635       6.333       0.268       1.557       2.425
+     Simu.Y.Pb.S2        5100        5100      -5.705       5.394      -0.154       1.535       2.355
+     Simu.Y.Pb.S3        5100        5100      -6.350       5.279       0.147       1.574       2.478
+     Simu.Y.Pb.S4        5100        5100      -4.483       6.835       0.392       1.580       2.496
+     Simu.Y.Pb.S5        5100        5100      -6.017       6.234       0.194       1.576       2.483
+     Simu.Y.Pb.S6        5100        5100      -6.682       6.357       0.115       1.610       2.593
+     Simu.Y.Pb.S7        5100        5100      -4.786       5.398       0.183       1.538       2.367
+     Simu.Y.Pb.S8        5100        5100      -5.515       6.949      -0.057       1.627       2.647
+     Simu.Y.Pb.S9        5100        5100      -4.918       5.629       0.428       1.496       2.239
+    Simu.Y.Pb.S10        5100        5100      -5.485       5.481      -0.049       1.504       2.262
+       Stats.MINI        5100        5100      -6.682       1.156      -2.179       0.945       0.892
+       Stats.MAXI        5100        5100      -1.531       6.949       2.536       1.028       1.056
+       Stats.MEAN        5100        5100      -2.424       2.324       0.147       0.577       0.333
+       Stats.STDV        5100        5100       0.215       2.798       1.414       0.367       0.135
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = NA
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
-Column = 9 - Name = Simu.Y.Pb - Locator = NA - Versions = 10
-Column = 10 - Name = Stats.MINI - Locator = NA
-Column = 11 - Name = Stats.MAXI - Locator = NA
-Column = 12 - Name = Stats.MEAN - Locator = NA
-Column = 13 - Name = Stats.STDV - Locator = z1
+Column = 0 - Name = x1 - Role =x1 - Storage = Double
+Column = 1 - Name = x2 - Role =x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role =NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role =NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role =NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role =NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role =NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role =NA - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role =NA - Storage = Double
+Column = 9 - Name = Simu.Y.Pb - Role =NA - Versions = 10 - Storage = Double
+Column = 10 - Name = Stats.MINI - Role =NA - Storage = Double
+Column = 11 - Name = Stats.MAXI - Role =NA - Storage = Double
+Column = 12 - Name = Stats.MEAN - Role =NA - Storage = Double
+Column = 13 - Name = Stats.STDV - Role =z1 - Storage = Double
 ----
 
 
@@ -958,16 +695,16 @@ Number :          75         68
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = NA
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
-Column = 9 - Name = Z.Simu.Y.Pb - Locator = z1 - Versions = 10
+Column = 0 - Name = x1 - Role =x1 - Storage = Double
+Column = 1 - Name = x2 - Role =x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role =NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role =NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role =NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role =NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role =NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role =NA - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role =NA - Storage = Double
+Column = 9 - Name = Z.Simu.Y.Pb - Role =z1 - Versions = 10 - Storage = Double
 ----
 
 
@@ -992,207 +729,47 @@ Number :          75         68
 
 Data Base Statistics
 --------------------
-1 - Name x1
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =     107.850
- Maximum value       =     144.850
- Mean value          =     126.350
- Standard Deviation  =      10.824
- Variance            =     117.167
-2 - Name x2
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =     481.660
- Maximum value       =     515.160
- Mean value          =     498.410
- Standard Deviation  =       9.814
- Variance            =      96.313
-3 - Name Neigh.Pb.Number
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       1.000
- Maximum value       =       6.000
- Mean value          =       5.381
- Standard Deviation  =       1.538
- Variance            =       2.366
-4 - Name Neigh.Pb.MaxDist
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.935
- Maximum value       =       9.999
- Mean value          =       5.598
- Standard Deviation  =       2.497
- Variance            =       6.233
-5 - Name Neigh.Pb.MinDist
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.014
- Maximum value       =       9.978
- Mean value          =       3.484
- Standard Deviation  =       2.514
- Variance            =       6.320
-6 - Name Neigh.Pb.NbNESect
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       1.000
- Maximum value       =       1.000
- Mean value          =       1.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-7 - Name Neigh.Pb.NbCESect
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.000
- Maximum value       =       0.000
- Mean value          =       0.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-8 - Name Kriging.Pb.estim
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.401
- Maximum value       =      11.540
- Mean value          =       6.113
- Standard Deviation  =       0.641
- Variance            =       0.411
-9 - Name Kriging.Pb.stdev
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       0.235
- Maximum value       =       1.654
- Mean value          =       1.539
- Standard Deviation  =       0.161
- Variance            =       0.026
-10 - Name Z.Simu.Y.Pb.S1
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.474
- Standard Deviation  =       2.838
- Variance            =       8.056
-11 - Name Z.Simu.Y.Pb.S2
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.793
- Standard Deviation  =       2.531
- Variance            =       6.406
-12 - Name Z.Simu.Y.Pb.S3
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.298
- Standard Deviation  =       2.796
- Variance            =       7.816
-13 - Name Z.Simu.Y.Pb.S4
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.671
- Standard Deviation  =       2.935
- Variance            =       8.615
-14 - Name Z.Simu.Y.Pb.S5
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.354
- Standard Deviation  =       2.813
- Variance            =       7.915
-15 - Name Z.Simu.Y.Pb.S6
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.276
- Standard Deviation  =       2.797
- Variance            =       7.826
-16 - Name Z.Simu.Y.Pb.S7
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.340
- Standard Deviation  =       2.747
- Variance            =       7.548
-17 - Name Z.Simu.Y.Pb.S8
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.998
- Standard Deviation  =       2.744
- Variance            =       7.529
-18 - Name Z.Simu.Y.Pb.S9
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.713
- Standard Deviation  =       2.811
- Variance            =       7.904
-19 - Name Z.Simu.Y.Pb.S10
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.929
- Standard Deviation  =       2.554
- Variance            =       6.524
-20 - Name Stats.MINI
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =       7.527
- Mean value          =       3.359
- Standard Deviation  =       0.510
- Variance            =       0.260
-21 - Name Stats.MAXI
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.580
- Maximum value       =      12.978
- Mean value          =      11.200
- Standard Deviation  =       2.191
- Variance            =       4.802
-22 - Name Stats.MEAN
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.221
- Maximum value       =      10.658
- Mean value          =       6.285
- Standard Deviation  =       0.993
- Variance            =       0.986
-23 - Name Stats.STDV
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       0.228
- Maximum value       =       4.488
- Mean value          =       2.479
- Standard Deviation  =       0.753
- Variance            =       0.566
+                        Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+               x1        5100        5100     107.850     144.850     126.350      10.824     117.167
+               x2        5100        5100     481.660     515.160     498.410       9.814      96.313
+  Neigh.Pb.Number        5100        4596       1.000       6.000       5.381       1.538       2.366
+ Neigh.Pb.MaxDist        5100        4596       0.935       9.999       5.598       2.497       6.233
+ Neigh.Pb.MinDist        5100        4596       0.014       9.978       3.484       2.514       6.320
+Neigh.Pb.NbNESect        5100        4596       1.000       1.000       1.000       0.000       0.000
+Neigh.Pb.NbCESect        5100        4596       0.000       0.000       0.000       0.000       0.000
+ Kriging.Pb.estim        5100        5100       3.401      11.540       6.113       0.641       0.411
+ Kriging.Pb.stdev        5100        5100       0.235       1.654       1.539       0.161       0.026
+   Z.Simu.Y.Pb.S1        5100        5100       3.003      12.978       6.474       2.838       8.056
+   Z.Simu.Y.Pb.S2        5100        5100       3.003      12.978       5.793       2.531       6.406
+   Z.Simu.Y.Pb.S3        5100        5100       3.003      12.978       6.298       2.796       7.816
+   Z.Simu.Y.Pb.S4        5100        5100       3.003      12.978       6.671       2.935       8.615
+   Z.Simu.Y.Pb.S5        5100        5100       3.003      12.978       6.354       2.813       7.915
+   Z.Simu.Y.Pb.S6        5100        5100       3.003      12.978       6.276       2.797       7.826
+   Z.Simu.Y.Pb.S7        5100        5100       3.003      12.978       6.340       2.747       7.548
+   Z.Simu.Y.Pb.S8        5100        5100       3.003      12.978       5.998       2.744       7.529
+   Z.Simu.Y.Pb.S9        5100        5100       3.003      12.978       6.713       2.811       7.904
+  Z.Simu.Y.Pb.S10        5100        5100       3.003      12.978       5.929       2.554       6.524
+       Stats.MINI        5100        5100       3.003       7.527       3.359       0.510       0.260
+       Stats.MAXI        5100        5100       3.580      12.978      11.200       2.191       4.802
+       Stats.MEAN        5100        5100       3.221      10.658       6.285       0.993       0.986
+       Stats.STDV        5100        5100       0.228       4.488       2.479       0.753       0.566
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = NA
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
-Column = 9 - Name = Z.Simu.Y.Pb - Locator = NA - Versions = 10
-Column = 10 - Name = Stats.MINI - Locator = NA
-Column = 11 - Name = Stats.MAXI - Locator = NA
-Column = 12 - Name = Stats.MEAN - Locator = NA
-Column = 13 - Name = Stats.STDV - Locator = z1
+Column = 0 - Name = x1 - Role =x1 - Storage = Double
+Column = 1 - Name = x2 - Role =x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role =NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role =NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role =NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role =NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role =NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role =NA - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role =NA - Storage = Double
+Column = 9 - Name = Z.Simu.Y.Pb - Role =NA - Versions = 10 - Storage = Double
+Column = 10 - Name = Stats.MINI - Role =NA - Storage = Double
+Column = 11 - Name = Stats.MAXI - Role =NA - Storage = Double
+Column = 12 - Name = Stats.MEAN - Role =NA - Storage = Double
+Column = 13 - Name = Stats.STDV - Role =z1 - Storage = Double
 ----
 
 
@@ -1223,180 +800,41 @@ Number :          75         68
 
 Data Base Statistics
 --------------------
-1 - Name x1
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =     107.850
- Maximum value       =     144.850
- Mean value          =     126.350
- Standard Deviation  =      10.824
- Variance            =     117.167
-2 - Name x2
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =     481.660
- Maximum value       =     515.160
- Mean value          =     498.410
- Standard Deviation  =       9.814
- Variance            =      96.313
-3 - Name Neigh.Pb.Number
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       1.000
- Maximum value       =       6.000
- Mean value          =       5.381
- Standard Deviation  =       1.538
- Variance            =       2.366
-4 - Name Neigh.Pb.MaxDist
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.935
- Maximum value       =       9.999
- Mean value          =       5.598
- Standard Deviation  =       2.497
- Variance            =       6.233
-5 - Name Neigh.Pb.MinDist
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.014
- Maximum value       =       9.978
- Mean value          =       3.484
- Standard Deviation  =       2.514
- Variance            =       6.320
-6 - Name Neigh.Pb.NbNESect
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       1.000
- Maximum value       =       1.000
- Mean value          =       1.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-7 - Name Neigh.Pb.NbCESect
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.000
- Maximum value       =       0.000
- Mean value          =       0.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-8 - Name Kriging.Pb.estim
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.401
- Maximum value       =      11.540
- Mean value          =       6.113
- Standard Deviation  =       0.641
- Variance            =       0.411
-9 - Name Kriging.Pb.stdev
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       0.235
- Maximum value       =       1.654
- Mean value          =       1.539
- Standard Deviation  =       0.161
- Variance            =       0.026
-10 - Name Z.Simu.Y.Pb.S1
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.474
- Standard Deviation  =       2.838
- Variance            =       8.056
-11 - Name Z.Simu.Y.Pb.S2
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.793
- Standard Deviation  =       2.531
- Variance            =       6.406
-12 - Name Z.Simu.Y.Pb.S3
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.298
- Standard Deviation  =       2.796
- Variance            =       7.816
-13 - Name Z.Simu.Y.Pb.S4
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.671
- Standard Deviation  =       2.935
- Variance            =       8.615
-14 - Name Z.Simu.Y.Pb.S5
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.354
- Standard Deviation  =       2.813
- Variance            =       7.915
-15 - Name Z.Simu.Y.Pb.S6
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.276
- Standard Deviation  =       2.797
- Variance            =       7.826
-16 - Name Z.Simu.Y.Pb.S7
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.340
- Standard Deviation  =       2.747
- Variance            =       7.548
-17 - Name Z.Simu.Y.Pb.S8
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.998
- Standard Deviation  =       2.744
- Variance            =       7.529
-18 - Name Z.Simu.Y.Pb.S9
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       6.713
- Standard Deviation  =       2.811
- Variance            =       7.904
-19 - Name Z.Simu.Y.Pb.S10
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.929
- Standard Deviation  =       2.554
- Variance            =       6.524
-20 - Name Stats.MEAN
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.221
- Maximum value       =      10.658
- Mean value          =       6.285
- Standard Deviation  =       0.993
- Variance            =       0.986
-
+                        Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+               x1        5100        5100     107.850     144.850     126.350      10.824     117.167
+               x2        5100        5100     481.660     515.160     498.410       9.814      96.313
+  Neigh.Pb.Number        5100        4596       1.000       6.000       5.381       1.538       2.366
+ Neigh.Pb.MaxDist        5100        4596       0.935       9.999       5.598       2.497       6.233
+ Neigh.Pb.MinDist        5100        4596       0.014       9.978       3.484       2.514       6.320
+Neigh.Pb.NbNESect        5100        4596       1.000       1.000       1.000       0.000       0.000
+Neigh.Pb.NbCESect        5100        4596       0.000       0.000       0.000       0.000       0.000
+ Kriging.Pb.estim        5100        5100       3.401      11.540       6.113       0.641       0.411
+ Kriging.Pb.stdev        5100        5100       0.235       1.654       1.539       0.161       0.026
+   Z.Simu.Y.Pb.S1        5100        5100       3.003      12.978       6.474       2.838       8.056
+   Z.Simu.Y.Pb.S2        5100        5100       3.003      12.978       5.793       2.531       6.406
+   Z.Simu.Y.Pb.S3        5100        5100       3.003      12.978       6.298       2.796       7.816
+   Z.Simu.Y.Pb.S4        5100        5100       3.003      12.978       6.671       2.935       8.615
+   Z.Simu.Y.Pb.S5        5100        5100       3.003      12.978       6.354       2.813       7.915
+   Z.Simu.Y.Pb.S6        5100        5100       3.003      12.978       6.276       2.797       7.826
+   Z.Simu.Y.Pb.S7        5100        5100       3.003      12.978       6.340       2.747       7.548
+   Z.Simu.Y.Pb.S8        5100        5100       3.003      12.978       5.998       2.744       7.529
+   Z.Simu.Y.Pb.S9        5100        5100       3.003      12.978       6.713       2.811       7.904
+  Z.Simu.Y.Pb.S10        5100        5100       3.003      12.978       5.929       2.554       6.524
+       Stats.MEAN        5100        5100       3.221      10.658       6.285       0.993       0.986
+ 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = NA
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
-Column = 9 - Name = Z.Simu.Y.Pb - Locator = NA - Versions = 10
-Column = 10 - Name = Stats.MEAN - Locator = z1
+Column = 0 - Name = x1 - Role =x1 - Storage = Double
+Column = 1 - Name = x2 - Role =x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role =NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role =NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role =NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role =NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role =NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role =NA - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role =NA - Storage = Double
+Column = 9 - Name = Z.Simu.Y.Pb - Role =NA - Versions = 10 - Storage = Double
+Column = 10 - Name = Stats.MEAN - Role =z1 - Storage = Double
 ----
 
 
@@ -1454,16 +892,16 @@ Number of active samples     = 99
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = NA
-Column = 5 - Name = sel - Locator = sel
-Column = 6 - Name = Xvalid.Pb.esterr - Locator = NA
-Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
-Column = 8 - Name = Y.Pb - Locator = NA
-Column = 9 - Name = Y.Zn - Locator = z1
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = X - Role =x1 - Storage = Double
+Column = 2 - Name = Y - Role =x2 - Storage = Double
+Column = 3 - Name = Zn - Role =NA - Storage = Double
+Column = 4 - Name = Pb - Role =NA - Storage = Double
+Column = 5 - Name = sel - Role =sel - Storage = Double
+Column = 6 - Name = Xvalid.Pb.esterr - Role =NA - Storage = Double
+Column = 7 - Name = Xvalid.Pb.stderr - Role =NA - Storage = Double
+Column = 8 - Name = Y.Pb - Role =NA - Storage = Double
+Column = 9 - Name = Y.Zn - Role =z1 - Storage = Double
 ----
 
 
@@ -1494,18 +932,18 @@ Number :          75         68
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = NA
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
-Column = 9 - Name = Stats.MEAN - Locator = NA
-Column = 10 - Name = Simu.Y.Pb - Locator = z1 - Versions = 10
-Column = 11 - Name = Simu.Y.Zn - Locator = z2 - Versions = 10
+Column = 0 - Name = x1 - Role =x1 - Storage = Double
+Column = 1 - Name = x2 - Role =x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role =NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role =NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role =NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role =NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role =NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role =NA - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role =NA - Storage = Double
+Column = 9 - Name = Stats.MEAN - Role =NA - Storage = Double
+Column = 10 - Name = Simu.Y.Pb - Role =z1 - Versions = 10 - Storage = Double
+Column = 11 - Name = Simu.Y.Zn - Role =z2 - Versions = 10 - Storage = Double
 ----
 
 
@@ -1530,288 +968,58 @@ Number :          75         68
 
 Data Base Statistics
 --------------------
-1 - Name x1
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =     107.850
- Maximum value       =     144.850
- Mean value          =     126.350
- Standard Deviation  =      10.824
- Variance            =     117.167
-2 - Name x2
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =     481.660
- Maximum value       =     515.160
- Mean value          =     498.410
- Standard Deviation  =       9.814
- Variance            =      96.313
-3 - Name Neigh.Pb.Number
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       1.000
- Maximum value       =       6.000
- Mean value          =       5.381
- Standard Deviation  =       1.538
- Variance            =       2.366
-4 - Name Neigh.Pb.MaxDist
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.935
- Maximum value       =       9.999
- Mean value          =       5.598
- Standard Deviation  =       2.497
- Variance            =       6.233
-5 - Name Neigh.Pb.MinDist
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.014
- Maximum value       =       9.978
- Mean value          =       3.484
- Standard Deviation  =       2.514
- Variance            =       6.320
-6 - Name Neigh.Pb.NbNESect
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       1.000
- Maximum value       =       1.000
- Mean value          =       1.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-7 - Name Neigh.Pb.NbCESect
- Nb of data          =        5100
- Nb of active values =        4596
- Minimum value       =       0.000
- Maximum value       =       0.000
- Mean value          =       0.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-8 - Name Kriging.Pb.estim
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.401
- Maximum value       =      11.540
- Mean value          =       6.113
- Standard Deviation  =       0.641
- Variance            =       0.411
-9 - Name Kriging.Pb.stdev
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       0.235
- Maximum value       =       1.654
- Mean value          =       1.539
- Standard Deviation  =       0.161
- Variance            =       0.026
-10 - Name Z.Simu.Y.Zn.S1
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       1.147
- Maximum value       =      12.128
- Mean value          =       2.775
- Standard Deviation  =       1.509
- Variance            =       2.276
-11 - Name Z.Simu.Y.Zn.S2
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       1.147
- Maximum value       =      12.128
- Mean value          =       2.931
- Standard Deviation  =       1.737
- Variance            =       3.016
-12 - Name Z.Simu.Y.Zn.S3
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       1.147
- Maximum value       =      12.128
- Mean value          =       2.984
- Standard Deviation  =       1.780
- Variance            =       3.169
-13 - Name Z.Simu.Y.Zn.S4
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       1.147
- Maximum value       =      12.128
- Mean value          =       2.830
- Standard Deviation  =       1.567
- Variance            =       2.455
-14 - Name Z.Simu.Y.Zn.S5
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       1.147
- Maximum value       =      12.128
- Mean value          =       2.845
- Standard Deviation  =       1.598
- Variance            =       2.555
-15 - Name Z.Simu.Y.Zn.S6
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       1.147
- Maximum value       =      12.128
- Mean value          =       2.883
- Standard Deviation  =       1.752
- Variance            =       3.071
-16 - Name Z.Simu.Y.Zn.S7
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       1.147
- Maximum value       =      12.128
- Mean value          =       2.991
- Standard Deviation  =       1.769
- Variance            =       3.130
-17 - Name Z.Simu.Y.Zn.S8
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       1.147
- Maximum value       =      12.128
- Mean value          =       2.871
- Standard Deviation  =       1.660
- Variance            =       2.756
-18 - Name Z.Simu.Y.Zn.S9
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       1.147
- Maximum value       =      12.128
- Mean value          =       2.925
- Standard Deviation  =       1.686
- Variance            =       2.843
-19 - Name Z.Simu.Y.Zn.S10
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       1.147
- Maximum value       =      12.128
- Mean value          =       2.829
- Standard Deviation  =       1.511
- Variance            =       2.283
-20 - Name Z.Simu.Y.Pb.S1
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.724
- Standard Deviation  =       1.762
- Variance            =       3.106
-21 - Name Z.Simu.Y.Pb.S2
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.793
- Standard Deviation  =       1.811
- Variance            =       3.281
-22 - Name Z.Simu.Y.Pb.S3
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.833
- Standard Deviation  =       1.721
- Variance            =       2.961
-23 - Name Z.Simu.Y.Pb.S4
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.842
- Standard Deviation  =       1.732
- Variance            =       2.999
-24 - Name Z.Simu.Y.Pb.S5
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.730
- Standard Deviation  =       1.784
- Variance            =       3.183
-25 - Name Z.Simu.Y.Pb.S6
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.535
- Standard Deviation  =       1.602
- Variance            =       2.566
-26 - Name Z.Simu.Y.Pb.S7
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.788
- Standard Deviation  =       1.783
- Variance            =       3.179
-27 - Name Z.Simu.Y.Pb.S8
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.848
- Standard Deviation  =       1.941
- Variance            =       3.767
-28 - Name Z.Simu.Y.Pb.S9
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.887
- Standard Deviation  =       1.814
- Variance            =       3.291
-29 - Name Z.Simu.Y.Pb.S10
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.003
- Maximum value       =      12.978
- Mean value          =       5.840
- Standard Deviation  =       1.791
- Variance            =       3.208
-30 - Name Stats.MINI
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       1.147
- Maximum value       =       4.178
- Mean value          =       1.835
- Standard Deviation  =       0.286
- Variance            =       0.082
-31 - Name Stats.MAXI
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       3.445
- Maximum value       =      12.978
- Mean value          =       9.193
- Standard Deviation  =       2.062
- Variance            =       4.252
-32 - Name Stats.MEAN
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       2.376
- Maximum value       =       9.400
- Mean value          =       4.334
- Standard Deviation  =       0.595
- Variance            =       0.354
-33 - Name Stats.STDV
- Nb of data          =        5100
- Nb of active values =        5100
- Minimum value       =       0.579
- Maximum value       =       3.887
- Mean value          =       2.116
- Standard Deviation  =       0.477
- Variance            =       0.227
+                        Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+               x1        5100        5100     107.850     144.850     126.350      10.824     117.167
+               x2        5100        5100     481.660     515.160     498.410       9.814      96.313
+  Neigh.Pb.Number        5100        4596       1.000       6.000       5.381       1.538       2.366
+ Neigh.Pb.MaxDist        5100        4596       0.935       9.999       5.598       2.497       6.233
+ Neigh.Pb.MinDist        5100        4596       0.014       9.978       3.484       2.514       6.320
+Neigh.Pb.NbNESect        5100        4596       1.000       1.000       1.000       0.000       0.000
+Neigh.Pb.NbCESect        5100        4596       0.000       0.000       0.000       0.000       0.000
+ Kriging.Pb.estim        5100        5100       3.401      11.540       6.113       0.641       0.411
+ Kriging.Pb.stdev        5100        5100       0.235       1.654       1.539       0.161       0.026 
+   Z.Simu.Y.Zn.S1        5100        5100       1.147      12.128       2.775       1.509       2.276
+   Z.Simu.Y.Zn.S2        5100        5100       1.147      12.128       2.931       1.737       3.016
+   Z.Simu.Y.Zn.S3        5100        5100       1.147      12.128       2.984       1.780       3.169
+   Z.Simu.Y.Zn.S4        5100        5100       1.147      12.128       2.830       1.567       2.455
+   Z.Simu.Y.Zn.S5        5100        5100       1.147      12.128       2.845       1.598       2.555
+   Z.Simu.Y.Zn.S6        5100        5100       1.147      12.128       2.883       1.752       3.071
+   Z.Simu.Y.Zn.S7        5100        5100       1.147      12.128       2.991       1.769       3.130
+   Z.Simu.Y.Zn.S8        5100        5100       1.147      12.128       2.871       1.660       2.756
+   Z.Simu.Y.Zn.S9        5100        5100       1.147      12.128       2.925       1.686       2.843
+  Z.Simu.Y.Zn.S10        5100        5100       1.147      12.128       2.829       1.511       2.283
+   Z.Simu.Y.Pb.S1        5100        5100       3.003      12.978       5.724       1.762       3.106
+   Z.Simu.Y.Pb.S2        5100        5100       3.003      12.978       5.793       1.811       3.281
+   Z.Simu.Y.Pb.S3        5100        5100       3.003      12.978       5.833       1.721       2.961
+   Z.Simu.Y.Pb.S4        5100        5100       3.003      12.978       5.842       1.732       2.999
+   Z.Simu.Y.Pb.S5        5100        5100       3.003      12.978       5.730       1.784       3.183
+   Z.Simu.Y.Pb.S6        5100        5100       3.003      12.978       5.535       1.602       2.566
+   Z.Simu.Y.Pb.S7        5100        5100       3.003      12.978       5.788       1.783       3.179
+   Z.Simu.Y.Pb.S8        5100        5100       3.003      12.978       5.848       1.941       3.767
+   Z.Simu.Y.Pb.S9        5100        5100       3.003      12.978       5.887       1.814       3.291
+  Z.Simu.Y.Pb.S10        5100        5100       3.003      12.978       5.840       1.791       3.208
+       Stats.MINI        5100        5100       1.147       4.178       1.835       0.286       0.082
+       Stats.MAXI        5100        5100       3.445      12.978       9.193       2.062       4.252
+       Stats.MEAN        5100        5100       2.376       9.400       4.334       0.595       0.354
+       Stats.STDV        5100        5100       0.579       3.887       2.116       0.477       0.227
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = NA
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
-Column = 9 - Name = Z.Simu.Y.Zn - Locator = NA - Versions = 10
-Column = 10 - Name = Z.Simu.Y.Pb - Locator = NA - Versions = 10
-Column = 11 - Name = Stats.MINI - Locator = NA
-Column = 12 - Name = Stats.MAXI - Locator = NA
-Column = 13 - Name = Stats.MEAN - Locator = NA
-Column = 14 - Name = Stats.STDV - Locator = z1
+Column = 0 - Name = x1 - Role =x1 - Storage = Double
+Column = 1 - Name = x2 - Role =x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role =NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role =NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role =NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role =NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role =NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role =NA - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role =NA - Storage = Double
+Column = 9 - Name = Z.Simu.Y.Zn - Role =NA - Versions = 10 - Storage = Double
+Column = 10 - Name = Z.Simu.Y.Pb - Role =NA - Versions = 10 - Storage = Double
+Column = 11 - Name = Stats.MINI - Role =NA - Storage = Double
+Column = 12 - Name = Stats.MAXI - Role =NA - Storage = Double
+Column = 13 - Name = Stats.MEAN - Role =NA - Storage = Double
+Column = 14 - Name = Stats.STDV - Role =z1 - Storage = Double
 ----
 
 
@@ -1839,19 +1047,19 @@ Number of active samples     = 99
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = NA
-Column = 5 - Name = sel - Locator = sel
-Column = 6 - Name = Xvalid.Pb.esterr - Locator = NA
-Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
-Column = 8 - Name = Y.Pb - Locator = NA
-Column = 9 - Name = Y.Zn - Locator = NA
-Column = 10 - Name = Indicator.Pb.Class.S1 - Locator = z1
-Column = 11 - Name = Indicator.Pb.Class.S2 - Locator = z2
-Column = 12 - Name = Indicator.Pb.Class.S3 - Locator = z3
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = X - Role =x1 - Storage = Double
+Column = 2 - Name = Y - Role =x2 - Storage = Double
+Column = 3 - Name = Zn - Role =NA - Storage = Double
+Column = 4 - Name = Pb - Role =NA - Storage = Double
+Column = 5 - Name = sel - Role =sel - Storage = Double
+Column = 6 - Name = Xvalid.Pb.esterr - Role =NA - Storage = Double
+Column = 7 - Name = Xvalid.Pb.stderr - Role =NA - Storage = Double
+Column = 8 - Name = Y.Pb - Role =NA - Storage = Double
+Column = 9 - Name = Y.Zn - Role =NA - Storage = Double
+Column = 10 - Name = Indicator.Pb.Class.S1 - Role =z1 - Storage = Double
+Column = 11 - Name = Indicator.Pb.Class.S2 - Role =z2 - Storage = Double
+Column = 12 - Name = Indicator.Pb.Class.S3 - Role =z3 - Storage = Double
 ----
 
 
@@ -1982,27 +1190,25 @@ Number of active samples     = 99
 
 Data Base Statistics
 --------------------
-1 - Name Category.Pb
- Nb of data          =         102
- Nb of active values =          99
- Class          1 =          12 (     12.121%)
- Class          2 =          51 (     51.515%)
- Class          3 =          36 (     36.364%)
+                  Lower       Upper      NTotal     NbClass       Nb(%)
+Category.Pb       1.000       2.000     102.000      12.000      12.121
+Category.Pb       2.000       3.000     102.000      51.000      51.515
+Category.Pb       3.000       4.000     102.000      36.000      36.364
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = NA
-Column = 5 - Name = sel - Locator = sel
-Column = 6 - Name = Xvalid.Pb.esterr - Locator = NA
-Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
-Column = 8 - Name = Y.Pb - Locator = NA
-Column = 9 - Name = Y.Zn - Locator = NA
-Column = 10 - Name = Indicator.Pb.Class.S1 - Locator = NA
-Column = 11 - Name = Indicator.Pb.Class.S2 - Locator = NA
-Column = 12 - Name = Indicator.Pb.Class.S3 - Locator = NA
-Column = 13 - Name = Category.Pb - Locator = z1
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = X - Role =x1 - Storage = Double
+Column = 2 - Name = Y - Role =x2 - Storage = Double
+Column = 3 - Name = Zn - Role =NA - Storage = Double
+Column = 4 - Name = Pb - Role =NA - Storage = Double
+Column = 5 - Name = sel - Role =sel - Storage = Double
+Column = 6 - Name = Xvalid.Pb.esterr - Role =NA - Storage = Double
+Column = 7 - Name = Xvalid.Pb.stderr - Role =NA - Storage = Double
+Column = 8 - Name = Y.Pb - Role =NA - Storage = Double
+Column = 9 - Name = Y.Zn - Role =NA - Storage = Double
+Column = 10 - Name = Indicator.Pb.Class.S1 - Role =NA - Storage = Double
+Column = 11 - Name = Indicator.Pb.Class.S2 - Role =NA - Storage = Double
+Column = 12 - Name = Indicator.Pb.Class.S3 - Role =NA - Storage = Double
+Column = 13 - Name = Category.Pb - Role =z1 - Storage = Double
 ----

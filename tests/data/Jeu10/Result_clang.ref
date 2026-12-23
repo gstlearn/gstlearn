@@ -16,38 +16,11 @@ Coor #2 - Min = 6622949.000 - Max = 6624963.000 - Ext = 2014
 
 Data Base Statistics
 --------------------
-1 - Name x1 
- Nb of data          =          13
- Nb of active values =          13
- Minimum value       =  422626.800
- Maximum value       =  424583.900
- Mean value          =  423577.977
- Standard Deviation  =     605.441
- Variance            =  366559.372
-2 - Name x2 
- Nb of data          =          13
- Nb of active values =          13
- Minimum value       = 6622949.000
- Maximum value       = 6624963.000
- Mean value          = 6624113.385
- Standard Deviation  =     586.240
- Variance            =  343677.153
-3 - Name z1 
- Nb of data          =          13
- Nb of active values =          13
- Minimum value       =    3234.000
- Maximum value       =    3403.000
- Mean value          =    3317.191
- Standard Deviation  =      41.126
- Variance            =    1691.381
-4 - Name f1 
- Nb of data          =          13
- Nb of active values =          13
- Minimum value       =    2690.737
- Maximum value       =    2764.898
- Mean value          =    2739.565
- Standard Deviation  =      21.510
- Variance            =     462.682
+         Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+x1          13          13  422626.800  424583.900  423577.977     605.441  366559.372
+x2          13          13 6622949.000 6624963.000 6624113.385     586.240  343677.153
+z1          13          13    3234.000    3403.000    3317.191      41.126    1691.381
+f1          13          13    2690.737    2764.898    2739.565      21.510     462.682
 
 Data Base Contents
 ------------------
@@ -84,22 +57,9 @@ Coor #2 - Min = 6622920.000 - Max = 6625132.500 - Ext = 2212.5
 
 Data Base Statistics
 --------------------
-1 - Name f1 
- Nb of data          =       30616
- Nb of active values =       30616
- Minimum value       =    2677.968
- Maximum value       =    2792.425
- Mean value          =    2740.171
- Standard Deviation  =      23.619
- Variance            =     557.871
-2 - Name Simu.z1 
- Nb of data          =       30616
- Nb of active values =       30616
- Minimum value       =    3209.963
- Maximum value       =    3416.355
- Mean value          =    3323.445
- Standard Deviation  =      38.236
- Variance            =    1462.008
+              Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+     f1       30616       30616    2677.968    2792.425    2740.171      23.619     557.871
+Simu.z1       30616       30616    3209.963    3416.355    3323.445      38.236    1462.008
 
 Data Base Contents
 ------------------

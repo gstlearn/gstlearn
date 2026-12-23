@@ -17,37 +17,37 @@ Total number of samples      = 11316
 
 Grid characteristics:
 ---------------------
-Origin :     65.000   530.000
-Mesh   :      4.940     4.960
-Number :         82       138
+Origin :      65.000    530.000
+Mesh   :       4.940      4.960
+Number :          82        138
 
 Data Base Extension
 -------------------
-Coor #1 - Min =     65.000 - Max =    465.140 - Ext = 400.14
-Coor #2 - Min =    530.000 - Max =   1209.520 - Ext = 679.52
+Coor #1 - Min =      65.000 - Max =     465.140 - Ext = 400.14
+Coor #2 - Min =     530.000 - Max =    1209.520 - Ext = 679.52
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 NULL
 <style>md-block { color:gray; background-color:white; }</style>
 <md-block>
 
-# Kriging 
+# Kriging
 
-Let suppose that 
+Let suppose that
 
 $Z(s_i) = X_i\beta + Y(s_i)$
 
 where $Y$ is a second order stationary random field with mean 0 and covariance function $C$.
 
-If $Z$ is a vector of observations, we denote 
+If $Z$ is a vector of observations, we denote
 $Z = X\beta + Y$ with $\Sigma$ the covariance of Y
 
-## Simple Kriging 
-If $\beta$ is known, we can obtain the simple kriging 
+## Simple Kriging
+If $\beta$ is known, we can obtain the simple kriging
 
 $Z_0^{SK} = X_0\beta + \Sigma_0^t\Sigma^{-1}(Z-X\beta) = X_0\beta + \lambda_{SK}^t(Z-X\beta)$
 
@@ -55,7 +55,7 @@ with:
 
 - the simple kriging weights
 
-$\lambda_{SK}=\Sigma^{-1}\Sigma_0$ 
+$\lambda_{SK}=\Sigma^{-1}\Sigma_0$
 
 - the variance of the estimator
 
@@ -85,7 +85,7 @@ $$
 
 Estimation
 
-$$  
+$$
   Z_0^{SK} =
      \begin{bmatrix}
 	    Z
@@ -148,11 +148,11 @@ Total number of samples      = 236
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = Longitude - Locator = x1
-Column = 2 - Name = Latitude - Locator = x2
-Column = 3 - Name = Elevation - Locator = NA
-Column = 4 - Name = January_temp - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = Longitude - Role = x1 - Storage = Double
+Column = 2 - Name = Latitude - Role = x2 - Storage = Double
+Column = 3 - Name = Elevation - Role = NA - Storage = Double
+Column = 4 - Name = January_temp - Role = z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -166,17 +166,17 @@ Total number of samples      = 11316
 
 Grid characteristics:
 ---------------------
-Origin :     65.000   530.000
-Mesh   :      4.940     4.960
-Number :         82       138
+Origin :      65.000    530.000
+Mesh   :       4.940      4.960
+Number :          82        138
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = SK.January_temp.estim - Locator = z1
-Column = 4 - Name = SK.January_temp.stdev - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = SK.January_temp.estim - Role = z1 - Storage = Double
+Column = 4 - Name = SK.January_temp.stdev - Role = NA - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -191,21 +191,21 @@ Number of active samples     = 3092
 
 Grid characteristics:
 ---------------------
-Origin :     65.000   535.000
-Mesh   :      4.938     4.963
-Number :         81       137
+Origin :      65.000    535.000
+Mesh   :       4.938      4.963
+Number :          81        137
 
 Data Base Extension
 -------------------
-Coor #1 - Min =     65.000 - Max =    455.123 - Ext = 390.123
-Coor #2 - Min =    535.000 - Max =   1200.109 - Ext = 665.109
+Coor #1 - Min =      65.000 - Max =     455.123 - Ext = 390.123
+Coor #2 - Min =     535.000 - Max =    1200.109 - Ext = 665.109
 
 Variables
 ---------
-Column = 0 - Name = Longitude - Locator = x1
-Column = 1 - Name = Latitude - Locator = x2
-Column = 2 - Name = Elevation - Locator = f1
-Column = 3 - Name = inshore - Locator = sel
+Column = 0 - Name = Longitude - Role = x1 - Storage = Double
+Column = 1 - Name = Latitude - Role = x2 - Storage = Double
+Column = 2 - Name = Elevation - Role = f1 - Storage = Double
+Column = 3 - Name = inshore - Role = sel - Storage = Double
 NULL
 [1] "Mean cross-validation error:" "-0.00417"                    
 [1] "Mean squared cross-validation error:"

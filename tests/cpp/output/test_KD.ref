@@ -17,9 +17,9 @@ Number :           1          1
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -39,9 +39,9 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -61,102 +61,34 @@ Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Y - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Y - Role = z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       1.000
- Maximum value       =   10000.000
- Mean value          =    5000.500
- Standard Deviation  =    2886.751
- Variance            = 8333333.250
-2 - Name x1
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       0.000
- Maximum value       =       0.990
- Mean value          =       0.495
- Standard Deviation  =       0.289
- Variance            =       0.083
-3 - Name x2
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       0.000
- Maximum value       =       0.990
- Mean value          =       0.495
- Standard Deviation  =       0.289
- Variance            =       0.083
-4 - Name Y
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =      -3.258
- Maximum value       =       3.635
- Mean value          =      -0.007
- Standard Deviation  =       0.988
- Variance            =       0.976
-5 - Name Z
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       0.260
- Maximum value       =       8.152
- Mean value          =       1.493
- Standard Deviation  =       0.798
- Variance            =       0.636
+           Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+rank       10000       10000       1.000   10000.000    5000.500    2886.751 8333333.250
+  x1       10000       10000       0.000       0.990       0.495       0.289       0.083
+  x2       10000       10000       0.000       0.990       0.495       0.289       0.083
+   Y       10000       10000      -3.258       3.635      -0.007       0.988       0.976
+   Z       10000       10000       0.260       8.152       1.493       0.798       0.636
 
 Data Base Characteristics
 =========================
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =         500
- Nb of active values =         500
- Minimum value       =       1.000
- Maximum value       =     500.000
- Mean value          =     250.500
- Standard Deviation  =     144.337
- Variance            =   20833.250
-2 - Name x1
- Nb of data          =         500
- Nb of active values =         500
- Minimum value       =       0.000
- Maximum value       =       0.990
- Mean value          =       0.494
- Standard Deviation  =       0.293
- Variance            =       0.086
-3 - Name x2
- Nb of data          =         500
- Nb of active values =         500
- Minimum value       =       0.000
- Maximum value       =       0.990
- Mean value          =       0.494
- Standard Deviation  =       0.282
- Variance            =       0.079
-4 - Name Y
- Nb of data          =         500
- Nb of active values =         500
- Minimum value       =      -2.690
- Maximum value       =       3.130
- Mean value          =       0.017
- Standard Deviation  =       0.959
- Variance            =       0.920
-5 - Name Z
- Nb of data          =         500
- Nb of active values =         500
- Minimum value       =       0.345
- Maximum value       =       6.332
- Mean value          =       1.501
- Standard Deviation  =       0.789
- Variance            =       0.623
+           Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+rank         500         500       1.000     500.000     250.500     144.337   20833.250
+  x1         500         500       0.000       0.990       0.494       0.293       0.086
+  x2         500         500       0.000       0.990       0.494       0.282       0.079
+   Y         500         500      -2.690       3.130       0.017       0.959       0.920
+   Z         500         500       0.345       6.332       1.501       0.789       0.623
 
 Hermitian Anamorphosis
 ----------------------
@@ -189,11 +121,11 @@ Total number of samples      = 500
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Y - Locator = NA
-Column = 4 - Name = Z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Y - Role = NA - Storage = Double
+Column = 4 - Name = Z - Role = z1 - Storage = Double
 
 Selectivity
 -----------
@@ -266,12 +198,12 @@ Total number of samples      = 500
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Y - Locator = NA
-Column = 4 - Name = Z - Locator = NA
-Column = 5 - Name = Gauss.Z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Y - Role = NA - Storage = Double
+Column = 4 - Name = Z - Role = NA - Storage = Double
+Column = 5 - Name = Gauss.Z - Role = z1 - Storage = Double
 
 Variogram characteristics
 =========================
@@ -343,12 +275,12 @@ Total number of samples      = 500
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Y - Locator = NA
-Column = 4 - Name = Z - Locator = NA
-Column = 5 - Name = Gauss.Z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Y - Role = NA - Storage = Double
+Column = 4 - Name = Z - Role = NA - Storage = Double
+Column = 5 - Name = Gauss.Z - Role = z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -368,19 +300,19 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = G_PTS.Gauss.Z.estim - Locator = NA
-Column = 4 - Name = G_PTS.Gauss.Z.stdev - Locator = NA
-Column = 5 - Name = PTS_Recovery.T-estim-0 - Locator = NA
-Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Locator = NA
-Column = 7 - Name = PTS_Recovery.T-stdev-0 - Locator = NA
-Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Locator = NA
-Column = 9 - Name = PTS_Recovery.Q-estim-0 - Locator = NA
-Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Locator = NA
-Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Locator = NA
-Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = G_PTS.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 4 - Name = G_PTS.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 5 - Name = PTS_Recovery.T-estim-0 - Role = NA - Storage = Double
+Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Role = NA - Storage = Double
+Column = 7 - Name = PTS_Recovery.T-stdev-0 - Role = NA - Storage = Double
+Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 9 - Name = PTS_Recovery.Q-estim-0 - Role = NA - Storage = Double
+Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Role = NA - Storage = Double
+Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Role = z1 - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -394,15 +326,15 @@ Total number of samples      = 500
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Y - Locator = NA
-Column = 4 - Name = Z - Locator = NA
-Column = 5 - Name = Gauss.Z - Locator = NA
-Column = 6 - Name = Factor.Gauss.Z.S1 - Locator = z1
-Column = 7 - Name = Factor.Gauss.Z.S2 - Locator = z2
-Column = 8 - Name = Factor.Gauss.Z.S3 - Locator = z3
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Y - Role = NA - Storage = Double
+Column = 4 - Name = Z - Role = NA - Storage = Double
+Column = 5 - Name = Gauss.Z - Role = NA - Storage = Double
+Column = 6 - Name = Factor.Gauss.Z.S1 - Role = z1 - Storage = Double
+Column = 7 - Name = Factor.Gauss.Z.S2 - Role = z2 - Storage = Double
+Column = 8 - Name = Factor.Gauss.Z.S3 - Role = z3 - Storage = Double
 
 Processing Factor 1 / 3
 
@@ -617,25 +549,25 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = G_PTS.Gauss.Z.estim - Locator = NA
-Column = 4 - Name = G_PTS.Gauss.Z.stdev - Locator = NA
-Column = 5 - Name = PTS_Recovery.T-estim-0 - Locator = NA
-Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Locator = NA
-Column = 7 - Name = PTS_Recovery.T-stdev-0 - Locator = NA
-Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Locator = NA
-Column = 9 - Name = PTS_Recovery.Q-estim-0 - Locator = NA
-Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Locator = NA
-Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Locator = NA
-Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Locator = NA
-Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Locator = z1
-Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Locator = z2
-Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Locator = z3
-Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = G_PTS.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 4 - Name = G_PTS.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 5 - Name = PTS_Recovery.T-estim-0 - Role = NA - Storage = Double
+Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Role = NA - Storage = Double
+Column = 7 - Name = PTS_Recovery.T-stdev-0 - Role = NA - Storage = Double
+Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 9 - Name = PTS_Recovery.Q-estim-0 - Role = NA - Storage = Double
+Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Role = NA - Storage = Double
+Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Role = NA - Storage = Double
+Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Role = z1 - Storage = Double
+Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Role = z2 - Storage = Double
+Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Role = z3 - Storage = Double
+Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
 
 Processing Factor 1 / 3
 
@@ -850,31 +782,31 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = G_PTS.Gauss.Z.estim - Locator = NA
-Column = 4 - Name = G_PTS.Gauss.Z.stdev - Locator = NA
-Column = 5 - Name = PTS_Recovery.T-estim-0 - Locator = NA
-Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Locator = NA
-Column = 7 - Name = PTS_Recovery.T-stdev-0 - Locator = NA
-Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Locator = NA
-Column = 9 - Name = PTS_Recovery.Q-estim-0 - Locator = NA
-Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Locator = NA
-Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Locator = NA
-Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Locator = NA
-Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Locator = z1
-Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Locator = z2
-Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Locator = z3
-Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = G_PTS.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 4 - Name = G_PTS.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 5 - Name = PTS_Recovery.T-estim-0 - Role = NA - Storage = Double
+Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Role = NA - Storage = Double
+Column = 7 - Name = PTS_Recovery.T-stdev-0 - Role = NA - Storage = Double
+Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 9 - Name = PTS_Recovery.Q-estim-0 - Role = NA - Storage = Double
+Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Role = NA - Storage = Double
+Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Role = NA - Storage = Double
+Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Role = z1 - Storage = Double
+Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Role = z2 - Storage = Double
+Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Role = z3 - Storage = Double
+Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
 
 Processing Factor 1 / 3
 
@@ -1089,15 +1021,15 @@ Number :           1          1
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Locator = z1
-Column = 4 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Locator = z2
-Column = 5 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Locator = z3
-Column = 6 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 7 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 8 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Role = z1 - Storage = Double
+Column = 4 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Role = z2 - Storage = Double
+Column = 5 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Role = z3 - Storage = Double
+Column = 6 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 7 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 8 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -1111,15 +1043,15 @@ Total number of samples      = 500
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Y - Locator = NA
-Column = 4 - Name = Z - Locator = z1
-Column = 5 - Name = Gauss.Z - Locator = NA
-Column = 6 - Name = Factor.Gauss.Z.S1 - Locator = NA
-Column = 7 - Name = Factor.Gauss.Z.S2 - Locator = NA
-Column = 8 - Name = Factor.Gauss.Z.S3 - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Y - Role = NA - Storage = Double
+Column = 4 - Name = Z - Role = z1 - Storage = Double
+Column = 5 - Name = Gauss.Z - Role = NA - Storage = Double
+Column = 6 - Name = Factor.Gauss.Z.S1 - Role = NA - Storage = Double
+Column = 7 - Name = Factor.Gauss.Z.S2 - Role = NA - Storage = Double
+Column = 8 - Name = Factor.Gauss.Z.S3 - Role = NA - Storage = Double
 
 Target location
 ---------------
@@ -1202,33 +1134,33 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = G_PTS.Gauss.Z.estim - Locator = NA
-Column = 4 - Name = G_PTS.Gauss.Z.stdev - Locator = NA
-Column = 5 - Name = PTS_Recovery.T-estim-0 - Locator = NA
-Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Locator = NA
-Column = 7 - Name = PTS_Recovery.T-stdev-0 - Locator = NA
-Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Locator = NA
-Column = 9 - Name = PTS_Recovery.Q-estim-0 - Locator = NA
-Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Locator = NA
-Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Locator = NA
-Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Locator = NA
-Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 25 - Name = Z_PTS.Z.estim - Locator = z1
-Column = 26 - Name = Z_PTS.Z.stdev - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = G_PTS.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 4 - Name = G_PTS.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 5 - Name = PTS_Recovery.T-estim-0 - Role = NA - Storage = Double
+Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Role = NA - Storage = Double
+Column = 7 - Name = PTS_Recovery.T-stdev-0 - Role = NA - Storage = Double
+Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 9 - Name = PTS_Recovery.Q-estim-0 - Role = NA - Storage = Double
+Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Role = NA - Storage = Double
+Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Role = NA - Storage = Double
+Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 25 - Name = Z_PTS.Z.estim - Role = z1 - Storage = Double
+Column = 26 - Name = Z_PTS.Z.stdev - Role = NA - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -1248,41 +1180,41 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = G_PTS.Gauss.Z.estim - Locator = NA
-Column = 4 - Name = G_PTS.Gauss.Z.stdev - Locator = NA
-Column = 5 - Name = PTS_Recovery.T-estim-0 - Locator = NA
-Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Locator = NA
-Column = 7 - Name = PTS_Recovery.T-stdev-0 - Locator = NA
-Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Locator = NA
-Column = 9 - Name = PTS_Recovery.Q-estim-0 - Locator = NA
-Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Locator = NA
-Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Locator = NA
-Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Locator = NA
-Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 25 - Name = Z_PTS.Z.estim - Locator = NA
-Column = 26 - Name = Z_PTS.Z.stdev - Locator = NA
-Column = 27 - Name = UC.T-estim-0 - Locator = NA
-Column = 28 - Name = UC.T-estim-0.5 - Locator = NA
-Column = 29 - Name = UC.T-stdev-0 - Locator = NA
-Column = 30 - Name = UC.T-stdev-0.5 - Locator = NA
-Column = 31 - Name = UC.Q-estim-0 - Locator = NA
-Column = 32 - Name = UC.Q-estim-0.5 - Locator = NA
-Column = 33 - Name = UC.Q-stdev-0 - Locator = NA
-Column = 34 - Name = UC.Q-stdev-0.5 - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = G_PTS.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 4 - Name = G_PTS.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 5 - Name = PTS_Recovery.T-estim-0 - Role = NA - Storage = Double
+Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Role = NA - Storage = Double
+Column = 7 - Name = PTS_Recovery.T-stdev-0 - Role = NA - Storage = Double
+Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 9 - Name = PTS_Recovery.Q-estim-0 - Role = NA - Storage = Double
+Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Role = NA - Storage = Double
+Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Role = NA - Storage = Double
+Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 25 - Name = Z_PTS.Z.estim - Role = NA - Storage = Double
+Column = 26 - Name = Z_PTS.Z.stdev - Role = NA - Storage = Double
+Column = 27 - Name = UC.T-estim-0 - Role = NA - Storage = Double
+Column = 28 - Name = UC.T-estim-0.5 - Role = NA - Storage = Double
+Column = 29 - Name = UC.T-stdev-0 - Role = NA - Storage = Double
+Column = 30 - Name = UC.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 31 - Name = UC.Q-estim-0 - Role = NA - Storage = Double
+Column = 32 - Name = UC.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 33 - Name = UC.Q-stdev-0 - Role = NA - Storage = Double
+Column = 34 - Name = UC.Q-stdev-0.5 - Role = z1 - Storage = Double
 Change of Support coefficient (DGM-1) =  0.703
 
 Model characteristics
@@ -1405,43 +1337,43 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = G_PTS.Gauss.Z.estim - Locator = NA
-Column = 4 - Name = G_PTS.Gauss.Z.stdev - Locator = NA
-Column = 5 - Name = PTS_Recovery.T-estim-0 - Locator = NA
-Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Locator = NA
-Column = 7 - Name = PTS_Recovery.T-stdev-0 - Locator = NA
-Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Locator = NA
-Column = 9 - Name = PTS_Recovery.Q-estim-0 - Locator = NA
-Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Locator = NA
-Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Locator = NA
-Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Locator = NA
-Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 25 - Name = Z_PTS.Z.estim - Locator = NA
-Column = 26 - Name = Z_PTS.Z.stdev - Locator = NA
-Column = 27 - Name = UC.T-estim-0 - Locator = NA
-Column = 28 - Name = UC.T-estim-0.5 - Locator = NA
-Column = 29 - Name = UC.T-stdev-0 - Locator = NA
-Column = 30 - Name = UC.T-stdev-0.5 - Locator = NA
-Column = 31 - Name = UC.Q-estim-0 - Locator = NA
-Column = 32 - Name = UC.Q-estim-0.5 - Locator = NA
-Column = 33 - Name = UC.Q-stdev-0 - Locator = NA
-Column = 34 - Name = UC.Q-stdev-0.5 - Locator = NA
-Column = 35 - Name = DK_DGM1.Gauss.Z.estim - Locator = z1
-Column = 36 - Name = DK_DGM1.Gauss.Z.stdev - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = G_PTS.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 4 - Name = G_PTS.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 5 - Name = PTS_Recovery.T-estim-0 - Role = NA - Storage = Double
+Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Role = NA - Storage = Double
+Column = 7 - Name = PTS_Recovery.T-stdev-0 - Role = NA - Storage = Double
+Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 9 - Name = PTS_Recovery.Q-estim-0 - Role = NA - Storage = Double
+Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Role = NA - Storage = Double
+Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Role = NA - Storage = Double
+Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 25 - Name = Z_PTS.Z.estim - Role = NA - Storage = Double
+Column = 26 - Name = Z_PTS.Z.stdev - Role = NA - Storage = Double
+Column = 27 - Name = UC.T-estim-0 - Role = NA - Storage = Double
+Column = 28 - Name = UC.T-estim-0.5 - Role = NA - Storage = Double
+Column = 29 - Name = UC.T-stdev-0 - Role = NA - Storage = Double
+Column = 30 - Name = UC.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 31 - Name = UC.Q-estim-0 - Role = NA - Storage = Double
+Column = 32 - Name = UC.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 33 - Name = UC.Q-stdev-0 - Role = NA - Storage = Double
+Column = 34 - Name = UC.Q-stdev-0.5 - Role = NA - Storage = Double
+Column = 35 - Name = DK_DGM1.Gauss.Z.estim - Role = z1 - Storage = Double
+Column = 36 - Name = DK_DGM1.Gauss.Z.stdev - Role = NA - Storage = Double
 
 Processing Factor 1 / 1
 
@@ -1526,17 +1458,17 @@ Number :           1          1
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 4 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 5 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 6 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 7 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 8 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 9 - Name = DK_DGM1.Gauss.Z.estim - Locator = z1
-Column = 10 - Name = DK_DGM1.Gauss.Z.stdev - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 4 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 5 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 6 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 7 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 8 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 9 - Name = DK_DGM1.Gauss.Z.estim - Role = z1 - Storage = Double
+Column = 10 - Name = DK_DGM1.Gauss.Z.stdev - Role = NA - Storage = Double
 Change of Support coefficient (DGM-2) =  0.700
 
 Model characteristics
@@ -1676,45 +1608,45 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = G_PTS.Gauss.Z.estim - Locator = NA
-Column = 4 - Name = G_PTS.Gauss.Z.stdev - Locator = NA
-Column = 5 - Name = PTS_Recovery.T-estim-0 - Locator = NA
-Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Locator = NA
-Column = 7 - Name = PTS_Recovery.T-stdev-0 - Locator = NA
-Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Locator = NA
-Column = 9 - Name = PTS_Recovery.Q-estim-0 - Locator = NA
-Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Locator = NA
-Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Locator = NA
-Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Locator = NA
-Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 25 - Name = Z_PTS.Z.estim - Locator = NA
-Column = 26 - Name = Z_PTS.Z.stdev - Locator = NA
-Column = 27 - Name = UC.T-estim-0 - Locator = NA
-Column = 28 - Name = UC.T-estim-0.5 - Locator = NA
-Column = 29 - Name = UC.T-stdev-0 - Locator = NA
-Column = 30 - Name = UC.T-stdev-0.5 - Locator = NA
-Column = 31 - Name = UC.Q-estim-0 - Locator = NA
-Column = 32 - Name = UC.Q-estim-0.5 - Locator = NA
-Column = 33 - Name = UC.Q-stdev-0 - Locator = NA
-Column = 34 - Name = UC.Q-stdev-0.5 - Locator = NA
-Column = 35 - Name = DK_DGM1.Gauss.Z.estim - Locator = NA
-Column = 36 - Name = DK_DGM1.Gauss.Z.stdev - Locator = NA
-Column = 37 - Name = DK_DGM2.Gauss.Z.estim - Locator = z1
-Column = 38 - Name = DK_DGM2.Gauss.Z.stdev - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = G_PTS.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 4 - Name = G_PTS.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 5 - Name = PTS_Recovery.T-estim-0 - Role = NA - Storage = Double
+Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Role = NA - Storage = Double
+Column = 7 - Name = PTS_Recovery.T-stdev-0 - Role = NA - Storage = Double
+Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 9 - Name = PTS_Recovery.Q-estim-0 - Role = NA - Storage = Double
+Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Role = NA - Storage = Double
+Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Role = NA - Storage = Double
+Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 25 - Name = Z_PTS.Z.estim - Role = NA - Storage = Double
+Column = 26 - Name = Z_PTS.Z.stdev - Role = NA - Storage = Double
+Column = 27 - Name = UC.T-estim-0 - Role = NA - Storage = Double
+Column = 28 - Name = UC.T-estim-0.5 - Role = NA - Storage = Double
+Column = 29 - Name = UC.T-stdev-0 - Role = NA - Storage = Double
+Column = 30 - Name = UC.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 31 - Name = UC.Q-estim-0 - Role = NA - Storage = Double
+Column = 32 - Name = UC.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 33 - Name = UC.Q-stdev-0 - Role = NA - Storage = Double
+Column = 34 - Name = UC.Q-stdev-0.5 - Role = NA - Storage = Double
+Column = 35 - Name = DK_DGM1.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 36 - Name = DK_DGM1.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 37 - Name = DK_DGM2.Gauss.Z.estim - Role = z1 - Storage = Double
+Column = 38 - Name = DK_DGM2.Gauss.Z.stdev - Role = NA - Storage = Double
 
 Processing Factor 1 / 1
 
@@ -1799,19 +1731,19 @@ Number :           1          1
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 4 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 5 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 6 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 7 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 8 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 9 - Name = DK_DGM1.Gauss.Z.estim - Locator = NA
-Column = 10 - Name = DK_DGM1.Gauss.Z.stdev - Locator = NA
-Column = 11 - Name = DK_DGM2.Gauss.Z.estim - Locator = z1
-Column = 12 - Name = DK_DGM2.Gauss.Z.stdev - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 4 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 5 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 6 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 7 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 8 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 9 - Name = DK_DGM1.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 10 - Name = DK_DGM1.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 11 - Name = DK_DGM2.Gauss.Z.estim - Role = z1 - Storage = Double
+Column = 12 - Name = DK_DGM2.Gauss.Z.stdev - Role = NA - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -1831,50 +1763,50 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = G_PTS.Gauss.Z.estim - Locator = NA
-Column = 4 - Name = G_PTS.Gauss.Z.stdev - Locator = NA
-Column = 5 - Name = PTS_Recovery.T-estim-0 - Locator = NA
-Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Locator = NA
-Column = 7 - Name = PTS_Recovery.T-stdev-0 - Locator = NA
-Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Locator = NA
-Column = 9 - Name = PTS_Recovery.Q-estim-0 - Locator = NA
-Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Locator = NA
-Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Locator = NA
-Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Locator = NA
-Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Locator = NA
-Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Locator = NA
-Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Locator = NA
-Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Locator = NA
-Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Locator = NA
-Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Locator = NA
-Column = 25 - Name = Z_PTS.Z.estim - Locator = NA
-Column = 26 - Name = Z_PTS.Z.stdev - Locator = NA
-Column = 27 - Name = UC.T-estim-0 - Locator = NA
-Column = 28 - Name = UC.T-estim-0.5 - Locator = NA
-Column = 29 - Name = UC.T-stdev-0 - Locator = NA
-Column = 30 - Name = UC.T-stdev-0.5 - Locator = NA
-Column = 31 - Name = UC.Q-estim-0 - Locator = NA
-Column = 32 - Name = UC.Q-estim-0.5 - Locator = NA
-Column = 33 - Name = UC.Q-stdev-0 - Locator = NA
-Column = 34 - Name = UC.Q-stdev-0.5 - Locator = NA
-Column = 35 - Name = DK_DGM1.Gauss.Z.estim - Locator = NA
-Column = 36 - Name = DK_DGM1.Gauss.Z.stdev - Locator = NA
-Column = 37 - Name = DK_DGM2.Gauss.Z.estim - Locator = NA
-Column = 38 - Name = DK_DGM2.Gauss.Z.stdev - Locator = NA
-Column = 39 - Name = QT.T-estim-0 - Locator = NA
-Column = 40 - Name = QT.T-estim-0.5 - Locator = NA
-Column = 41 - Name = QT.T-stdev-0 - Locator = NA
-Column = 42 - Name = QT.T-stdev-0.5 - Locator = NA
-Column = 43 - Name = QT.Q-estim-0 - Locator = NA
-Column = 44 - Name = QT.Q-estim-0.5 - Locator = NA
-Column = 45 - Name = QT.Q-stdev-0 - Locator = NA
-Column = 46 - Name = QT.Q-stdev-0.5 - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = G_PTS.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 4 - Name = G_PTS.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 5 - Name = PTS_Recovery.T-estim-0 - Role = NA - Storage = Double
+Column = 6 - Name = PTS_Recovery.T-estim-0.5 - Role = NA - Storage = Double
+Column = 7 - Name = PTS_Recovery.T-stdev-0 - Role = NA - Storage = Double
+Column = 8 - Name = PTS_Recovery.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 9 - Name = PTS_Recovery.Q-estim-0 - Role = NA - Storage = Double
+Column = 10 - Name = PTS_Recovery.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 11 - Name = PTS_Recovery.Q-stdev-0 - Role = NA - Storage = Double
+Column = 12 - Name = PTS_Recovery.Q-stdev-0.5 - Role = NA - Storage = Double
+Column = 13 - Name = DK_Pts.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 14 - Name = DK_Pts.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 15 - Name = DK_Pts.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 16 - Name = DK_Pts.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 17 - Name = DK_Pts.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 18 - Name = DK_Pts.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 19 - Name = DK_Blk.Factor.Gauss.Z.S1.estim - Role = NA - Storage = Double
+Column = 20 - Name = DK_Blk.Factor.Gauss.Z.S2.estim - Role = NA - Storage = Double
+Column = 21 - Name = DK_Blk.Factor.Gauss.Z.S3.estim - Role = NA - Storage = Double
+Column = 22 - Name = DK_Blk.Factor.Gauss.Z.S1.stdev - Role = NA - Storage = Double
+Column = 23 - Name = DK_Blk.Factor.Gauss.Z.S2.stdev - Role = NA - Storage = Double
+Column = 24 - Name = DK_Blk.Factor.Gauss.Z.S3.stdev - Role = NA - Storage = Double
+Column = 25 - Name = Z_PTS.Z.estim - Role = NA - Storage = Double
+Column = 26 - Name = Z_PTS.Z.stdev - Role = NA - Storage = Double
+Column = 27 - Name = UC.T-estim-0 - Role = NA - Storage = Double
+Column = 28 - Name = UC.T-estim-0.5 - Role = NA - Storage = Double
+Column = 29 - Name = UC.T-stdev-0 - Role = NA - Storage = Double
+Column = 30 - Name = UC.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 31 - Name = UC.Q-estim-0 - Role = NA - Storage = Double
+Column = 32 - Name = UC.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 33 - Name = UC.Q-stdev-0 - Role = NA - Storage = Double
+Column = 34 - Name = UC.Q-stdev-0.5 - Role = NA - Storage = Double
+Column = 35 - Name = DK_DGM1.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 36 - Name = DK_DGM1.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 37 - Name = DK_DGM2.Gauss.Z.estim - Role = NA - Storage = Double
+Column = 38 - Name = DK_DGM2.Gauss.Z.stdev - Role = NA - Storage = Double
+Column = 39 - Name = QT.T-estim-0 - Role = NA - Storage = Double
+Column = 40 - Name = QT.T-estim-0.5 - Role = NA - Storage = Double
+Column = 41 - Name = QT.T-stdev-0 - Role = NA - Storage = Double
+Column = 42 - Name = QT.T-stdev-0.5 - Role = NA - Storage = Double
+Column = 43 - Name = QT.Q-estim-0 - Role = NA - Storage = Double
+Column = 44 - Name = QT.Q-estim-0.5 - Role = NA - Storage = Double
+Column = 45 - Name = QT.Q-stdev-0 - Role = NA - Storage = Double
+Column = 46 - Name = QT.Q-stdev-0.5 - Role = z1 - Storage = Double

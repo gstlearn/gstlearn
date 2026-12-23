@@ -17,9 +17,9 @@ Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -39,8 +39,8 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
+Column = 0 - Name = x1 - Role = x1 - Storage = Double
+Column = 1 - Name = x2 - Role = x2 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -60,8 +60,8 @@ Number :          21         21
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
+Column = 0 - Name = x1 - Role = x1 - Storage = Double
+Column = 1 - Name = x2 - Role = x2 - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -75,11 +75,11 @@ Total number of samples      = 500
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Y - Locator = NA
-Column = 4 - Name = Z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Y - Role = NA - Storage = Double
+Column = 4 - Name = Z - Role = z1 - Storage = Double
 
 Hermitian Anamorphosis
 ----------------------

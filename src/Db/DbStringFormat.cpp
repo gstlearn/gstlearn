@@ -26,6 +26,8 @@ namespace gstlrn
     , _names(names)
     , _useSel(useSel)
     , _useCategory(useCategory)
+    , _mode(1)
+    , _showUID(false)
   {
   }
 
@@ -37,6 +39,8 @@ namespace gstlrn
     , _names(r._names)
     , _useSel(r._useSel)
     , _useCategory(r._useCategory)
+    , _mode(r._mode)
+    , _showUID(r._showUID)
   {
   }
 
@@ -51,6 +55,8 @@ namespace gstlrn
       _names = r._names;
       _useSel = r._useSel;
       _useCategory = r._useCategory;
+      _mode = r._mode;
+      _showUID = r._showUID;
     }
     return *this;
   }

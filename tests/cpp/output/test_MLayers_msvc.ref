@@ -11,12 +11,12 @@ Total number of samples      = 14
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = z1 - Locator = z1
-Column = 4 - Name = layer - Locator = layer
-Column = 5 - Name = well - Locator = NA
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = x1 - Role =x1 - Storage = Double
+Column = 2 - Name = x2 - Role =x2 - Storage = Double
+Column = 3 - Name = z1 - Role =z1 - Storage = Double
+Column = 4 - Name = layer - Role =layer - Storage = Double
+Column = 5 - Name = well - Role =NA - Storage = Double
 
 Unique Neighborhood
 ===================
@@ -66,15 +66,15 @@ Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = reference - Locator = NA
-Column = 4 - Name = bottom - Locator = NA
-Column = 5 - Name = Time1000 - Locator = time1
-Column = 6 - Name = Time1200 - Locator = time2
-Column = 7 - Name = Time1400 - Locator = time3
-Column = 8 - Name = Time1600 - Locator = time4
+Column = 0 - Name = rank - Role =NA - Storage = Double
+Column = 1 - Name = x1 - Role =x1 - Storage = Double
+Column = 2 - Name = x2 - Role =x2 - Storage = Double
+Column = 3 - Name = reference - Role =NA - Storage = Double
+Column = 4 - Name = bottom - Role =NA - Storage = Double
+Column = 5 - Name = Time1000 - Role =time1 - Storage = Double
+Column = 6 - Name = Time1200 - Role =time2 - Storage = Double
+Column = 7 - Name = Time1400 - Role =time3 - Storage = Double
+Column = 8 - Name = Time1600 - Role =time4 - Storage = Double
 Number of parameters = 4
 Means
       3.033      0.667      0.900      1.300

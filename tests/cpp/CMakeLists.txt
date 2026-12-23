@@ -111,21 +111,21 @@ foreach(TARGET_EXE ${TARGETS_EXE})
           set(REF_FILE ${REF_FILE_MSVC})
         endif()
       endif()
-      # Use maybe a specific output log for MinGW
+      # Use maybe a specific output log for MINGW
       if (MINGW)
         set(REF_FILE_MSYS ${CMAKE_CURRENT_SOURCE_DIR}/output/${TARGET_EXE}_msys.ref)
         if(EXISTS ${REF_FILE_MSYS})
           set(REF_FILE ${REF_FILE_MSYS})
         endif()
       endif()
-      # Use maybe a specific output log for clang
+      # Use maybe a specific output log for CLANG
       if (CLANG)
         set(REF_FILE_CLANG ${CMAKE_CURRENT_SOURCE_DIR}/output/${TARGET_EXE}_clang.ref)
         if(EXISTS ${REF_FILE_CLANG})
           set(REF_FILE ${REF_FILE_CLANG})
         endif()
       endif()
-      # Use maybe a specific output log for gcc15
+      # Use maybe a specific output log for GCC15
       if (GCC15)
         set(REF_FILE_GCC15 ${CMAKE_CURRENT_SOURCE_DIR}/output/${TARGET_EXE}_gcc15.ref)
         if(EXISTS ${REF_FILE_GCC15})

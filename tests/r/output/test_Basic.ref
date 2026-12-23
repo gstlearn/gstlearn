@@ -39,10 +39,10 @@ Number :         100        150
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Data - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Data - Role = z1 - Storage = Double
 NULL
 
 Data Base Characteristics
@@ -57,11 +57,11 @@ Total number of samples      = 100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = rank.1 - Locator = NA
-Column = 2 - Name = x1 - Locator = x1
-Column = 3 - Name = x2 - Locator = x2
-Column = 4 - Name = Data - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = rank.1 - Role = NA - Storage = Double
+Column = 2 - Name = x1 - Role = x1 - Storage = Double
+Column = 3 - Name = x2 - Role = x2 - Storage = Double
+Column = 4 - Name = Data - Role = z1 - Storage = Double
 NULL
 
 Variogram characteristics
@@ -164,12 +164,12 @@ Number :         100        150
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Data - Locator = NA
-Column = 4 - Name = Kriging.Data.estim - Locator = z1
-Column = 5 - Name = Kriging.Data.stdev - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Data - Role = NA - Storage = Double
+Column = 4 - Name = Kriging.Data.estim - Role = z1 - Storage = Double
+Column = 5 - Name = Kriging.Data.stdev - Role = NA - Storage = Double
 NULL
 
 Data Base Grid Characteristics
@@ -190,11 +190,11 @@ Number :         100        150
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Data - Locator = NA
-Column = 4 - Name = Kriging.Data.estim - Locator = NA
-Column = 5 - Name = Kriging.Data.stdev - Locator = NA
-Column = 6 - Name = Simu.Data - Locator = z1 - Versions = 2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Data - Role = NA - Storage = Double
+Column = 4 - Name = Kriging.Data.estim - Role = NA - Storage = Double
+Column = 5 - Name = Kriging.Data.stdev - Role = NA - Storage = Double
+Column = 6 - Name = Simu.Data - Role = z1 - Versions = 2 - Storage = Double
 NULL

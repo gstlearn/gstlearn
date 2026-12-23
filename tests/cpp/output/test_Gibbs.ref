@@ -17,10 +17,10 @@ Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = SimuSPDE - Locator = z1 - Versions = 2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = SimuSPDE - Role = z1 - Versions = 2 - Storage = Double
 consmin
                  [,  0]
       [  0,]   0.934575
@@ -91,75 +91,13 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =    1.000000
- Maximum value       = 10000.000000
- Mean value          = 5000.500000
- Standard Deviation  = 2886.751332
- Variance            = 8333333.250000
-2 - Name x1
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =    0.000000
- Maximum value       =   99.000000
- Mean value          =   49.500000
- Standard Deviation  =   28.866070
- Variance            =  833.250000
-3 - Name x2
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =    0.000000
- Maximum value       =   99.000000
- Mean value          =   49.500000
- Standard Deviation  =   28.866070
- Variance            =  833.250000
-4 - Name SimuSPDE.S1
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =   -2.208432
- Maximum value       =    2.280843
- Mean value          =    0.056239
- Standard Deviation  =    0.786283
- Variance            =    0.618241
-5 - Name SimuSPDE.S2
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =   -2.287530
- Maximum value       =    2.334130
- Mean value          =    0.211059
- Standard Deviation  =    0.639021
- Variance            =    0.408348
-6 - Name l1
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =   -2.287530
- Maximum value       =    2.158297
- Mean value          =   -0.210434
- Standard Deviation  =    0.695913
- Variance            =    0.484295
-7 - Name u1
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =   -0.708047
- Maximum value       =    2.334130
- Mean value          =    0.477732
- Standard Deviation  =    0.563464
- Variance            =    0.317492
-8 - Name Color
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =    1.000000
- Maximum value       =    7.000000
- Mean value          =    3.607400
- Standard Deviation  =    1.904696
- Variance            =    3.627865
-9 - Name z1
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =   -0.720975
- Maximum value       =    2.160286
- Mean value          =    0.123284
- Standard Deviation  =    0.399823
- Variance            =    0.159859
+                  Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+       rank       10000       10000    1.000000 10000.000000 5000.500000 2886.751332 8333333.250000
+         x1       10000       10000    0.000000   99.000000   49.500000   28.866070  833.250000
+         x2       10000       10000    0.000000   99.000000   49.500000   28.866070  833.250000
+SimuSPDE.S1       10000       10000   -2.208432    2.280843    0.056239    0.786283    0.618241
+SimuSPDE.S2       10000       10000   -2.287530    2.334130    0.211059    0.639021    0.408348
+         l1       10000       10000   -2.287530    2.158297   -0.210434    0.695913    0.484295
+         u1       10000       10000   -0.708047    2.334130    0.477732    0.563464    0.317492
+      Color       10000       10000    1.000000    7.000000    3.607400    1.904696    3.627865
+         z1       10000       10000   -0.720975    2.160286    0.123284    0.399823    0.159859

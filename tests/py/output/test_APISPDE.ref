@@ -11,57 +11,23 @@ Total number of samples      = 10201
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      1.000     1.000
-Number :        101       101
+Origin :       0.000      0.000
+Mesh   :       1.000      1.000
+Number :         101        101
 
 Data Base Statistics
 --------------------
-1 - Name rank 
- Nb of data          =      10201
- Nb of active values =      10201
- Minimum value       =      1.000
- Maximum value       =  10201.000
- Mean value          =   5101.000
- Standard Deviation  =   2944.775
- Variance            = 8671700.000
-2 - Name x1 
- Nb of data          =      10201
- Nb of active values =      10201
- Minimum value       =      0.000
- Maximum value       =    100.000
- Mean value          =     50.000
- Standard Deviation  =     29.155
- Variance            =    850.000
-3 - Name x2
- Nb of data          =      10201
- Nb of active values =      10201
- Minimum value       =      0.000
- Maximum value       =    100.000
- Mean value          =     50.000
- Standard Deviation  =     29.155
- Variance            =    850.000
-4 - Name Simu 
- Nb of data          =      10201
- Nb of active values =      10201
- Minimum value       =     -3.474
- Maximum value       =      5.862
- Mean value          =      0.158
- Standard Deviation  =      1.119
- Variance            =      1.253
-5 - Name SimuSPDE
- Nb of data          =      10201
- Nb of active values =      10201
- Minimum value       =     -5.851
- Maximum value       =      4.101
- Mean value          =      0.040
- Standard Deviation  =      0.940
- Variance            =      0.884
+               Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+    rank       10201       10201       1.000   10201.000    5101.000    2944.775 8671700.000
+      x1       10201       10201       0.000     100.000      50.000      29.155     850.000
+      x2       10201       10201       0.000     100.000      50.000      29.155     850.000
+    Simu       10201       10201      -3.474       5.862       0.158       1.119       1.253
+SimuSPDE       10201       10201      -5.851       4.101       0.040       0.940       0.884
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu - Locator = NA
-Column = 4 - Name = SimuSPDE - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = NA - Storage = Double
+Column = 4 - Name = SimuSPDE - Role = z1 - Storage = Double

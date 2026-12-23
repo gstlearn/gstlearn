@@ -18,11 +18,11 @@ Total number of samples      = 2470
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = NA
-Column = 3 - Name = Z - Locator = z1
-Column = 4 - Name = Z_1 - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = NA - Storage = Double
+Column = 3 - Name = Z - Role = z1 - Storage = Double
+Column = 4 - Name = Z_1 - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -40,13 +40,13 @@ Number of active samples     = 2470
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Z - Locator = l1
-Column = 4 - Name = Z_1 - Locator = u1
-Column = 5 - Name = Elev - Locator = z1
-Column = 6 - Name = Duplicate - Locator = sel----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Z - Role = l1 - Storage = Double
+Column = 4 - Name = Z_1 - Role = u1 - Storage = Double
+Column = 5 - Name = Elev - Role = z1 - Storage = Double
+Column = 6 - Name = Duplicate - Role = sel - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -103,10 +103,10 @@ Inverse Rotation Matrix
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Polygon - Locator = sel----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Polygon - Role = sel - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -130,9 +130,9 @@ Total number of samples      = 4802560
 
 Variables
 ---------
-Column = 0 - Name = xx - Locator = x1
-Column = 1 - Name = yy - Locator = x2
-Column = 2 - Name = angles_interp - Locator = z1
+Column = 0 - Name = xx - Role = x1 - Storage = Double
+Column = 1 - Name = yy - Role = x2 - Storage = Double
+Column = 2 - Name = angles_interp - Role = z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -161,10 +161,10 @@ Inverse Rotation Matrix
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Polygon - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Polygon - Role = NA - Storage = Double
 ----
 
 
@@ -198,11 +198,11 @@ Inverse Rotation Matrix
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Polygon - Locator = NA
-Column = 4 - Name = Migrate.angles_interp - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Polygon - Role = NA - Storage = Double
+Column = 4 - Name = Migrate.angles_interp - Role = z1 - Storage = Double
 ----
 
 
@@ -236,13 +236,13 @@ Inverse Rotation Matrix
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Polygon - Locator = NA
-Column = 4 - Name = Migrate.angles_interp - Locator = z1
-Column = 5 - Name = angle_define - Locator = NA
-Column = 6 - Name = res - Locator = sel----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Polygon - Role = NA - Storage = Double
+Column = 4 - Name = Migrate.angles_interp - Role = z1 - Storage = Double
+Column = 5 - Name = angle_define - Role = NA - Storage = Double
+Column = 6 - Name = res - Role = sel - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -281,13 +281,13 @@ Inverse Rotation Matrix
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Polygon - Locator = NA
-Column = 4 - Name = Migrate.angles_interp - Locator = z1
-Column = 5 - Name = angle_define - Locator = NA
-Column = 6 - Name = res - Locator = sel----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Polygon - Role = NA - Storage = Double
+Column = 4 - Name = Migrate.angles_interp - Role = z1 - Storage = Double
+Column = 5 - Name = angle_define - Role = NA - Storage = Double
+Column = 6 - Name = res - Role = sel - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -305,13 +305,13 @@ Number of active samples     = 2319
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Thickness - Locator = l1
-Column = 4 - Name = Thickness_1 - Locator = u1
-Column = 5 - Name = ThicknessSides - Locator = z1
-Column = 6 - Name = Duplicate - Locator = sel----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Thickness - Role = l1 - Storage = Double
+Column = 4 - Name = Thickness_1 - Role = u1 - Storage = Double
+Column = 5 - Name = ThicknessSides - Role = z1 - Storage = Double
+Column = 6 - Name = Duplicate - Role = sel - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -329,14 +329,14 @@ Number of active samples     = 1010
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Thickness - Locator = l1
-Column = 4 - Name = Thickness_1 - Locator = u1
-Column = 5 - Name = ThicknessSides - Locator = z1
-Column = 6 - Name = Duplicate - Locator = NA
-Column = 7 - Name = selVario - Locator = sel----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Thickness - Role = l1 - Storage = Double
+Column = 4 - Name = Thickness_1 - Role = u1 - Storage = Double
+Column = 5 - Name = ThicknessSides - Role = z1 - Storage = Double
+Column = 6 - Name = Duplicate - Role = NA - Storage = Double
+Column = 7 - Name = selVario - Role = sel - Storage = Double----
 
 
 #NO_DIFF#XXX

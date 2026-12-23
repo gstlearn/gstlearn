@@ -185,47 +185,20 @@ Number :          50         50
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 Data Base Characteristics
 =========================
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =       1.000
- Maximum value       =     100.000
- Mean value          =      50.500
- Standard Deviation  =      28.866
- Variance            =     833.250
-2 - Name x1
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =       0.132
- Maximum value       =      48.934
- Mean value          =      24.459
- Standard Deviation  =      14.653
- Variance            =     214.725
-3 - Name x2
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =       0.711
- Maximum value       =      49.414
- Mean value          =      26.034
- Standard Deviation  =      14.238
- Variance            =     202.713
-4 - Name Var
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =      -1.945
- Maximum value       =       2.786
- Mean value          =       0.122
- Standard Deviation  =       0.956
- Variance            =       0.914
+           Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+rank         100         100       1.000     100.000      50.500      28.866     833.250
+  x1         100         100       0.132      48.934      24.459      14.653     214.725
+  x2         100         100       0.711      49.414      26.034      14.238     202.713
+ Var         100         100      -1.945       2.786       0.122       0.956       0.914
 
 Model characteristics
 =====================
@@ -258,30 +231,10 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Simu.Var.S1
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -2.677
- Maximum value       =       3.207
- Mean value          =       0.184
- Standard Deviation  =       0.949
- Variance            =       0.901
-2 - Name Simu.Var.S2
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -2.780
- Maximum value       =       3.264
- Mean value          =       0.182
- Standard Deviation  =       0.967
- Variance            =       0.935
-3 - Name Simu.Var.S3
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -2.895
- Maximum value       =       3.363
- Mean value          =       0.110
- Standard Deviation  =       0.901
- Variance            =       0.812
+                  Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Simu.Var.S1        2500        2500      -2.677       3.207       0.184       0.949       0.901
+Simu.Var.S2        2500        2500      -2.780       3.264       0.182       0.967       0.935
+Simu.Var.S3        2500        2500      -2.895       3.363       0.110       0.901       0.812
 
 <----- Simulation (Unique Neighborhood) ----->
 
@@ -290,28 +243,8 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Simu.Var.S1
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -2.667
- Maximum value       =       3.228
- Mean value          =       0.184
- Standard Deviation  =       0.948
- Variance            =       0.898
-2 - Name Simu.Var.S2
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -2.772
- Maximum value       =       3.264
- Mean value          =       0.184
- Standard Deviation  =       0.965
- Variance            =       0.931
-3 - Name Simu.Var.S3
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -2.894
- Maximum value       =       3.343
- Mean value          =       0.114
- Standard Deviation  =       0.902
- Variance            =       0.814
-#NO_DIFF# Turning Band Simulations: 672 ms. (Ref = 773 ms.)
+                  Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Simu.Var.S1        2500        2500      -2.667       3.228       0.184       0.948       0.898
+Simu.Var.S2        2500        2500      -2.772       3.264       0.184       0.965       0.931
+Simu.Var.S3        2500        2500      -2.894       3.343       0.114       0.902       0.814
+#NO_DIFF# Turning Band Simulations: 619 ms. (Ref = 773 ms.)

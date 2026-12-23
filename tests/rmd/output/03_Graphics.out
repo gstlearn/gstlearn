@@ -17,10 +17,10 @@ Number :          70         25
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu - Locator = z1 - Versions = 2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = z1 - Versions = 2 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -41,11 +41,11 @@ Number :          70         25
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu - Locator = z1 - Versions = 2
-Column = 4 - Name = sel - Locator = sel
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = z1 - Versions = 2 - Storage = Double
+Column = 4 - Name = sel - Role = sel - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -74,10 +74,10 @@ Inverse Rotation Matrix
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu - Locator = z1 - Versions = 2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = z1 - Versions = 2 - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -91,11 +91,11 @@ Total number of samples      = 17
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = rank.1 - Locator = NA
-Column = 2 - Name = x1 - Locator = x1
-Column = 3 - Name = x2 - Locator = x2
-Column = 4 - Name = Simu - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = rank.1 - Role = NA - Storage = Double
+Column = 2 - Name = x1 - Role = x1 - Storage = Double
+Column = 3 - Name = x2 - Role = x2 - Storage = Double
+Column = 4 - Name = Simu - Role = z1 - Storage = Double
 NULL
 
 Data Base Grid Characteristics
@@ -116,7 +116,7 @@ Number :          10         15         20
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = x3 - Locator = x3
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = x3 - Role = x3 - Storage = Double

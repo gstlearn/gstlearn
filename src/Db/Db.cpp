@@ -45,7 +45,7 @@
 
 namespace gstlrn
 {
-  static String UIDString = "TempVar";
+  static String ColString = "TempVar";
 
   // Default value for the Style used for Variable encoding
   bool Db::Old_Style_status = false;
@@ -376,7 +376,7 @@ namespace gstlrn
         (void)getLocator(icol, &type, &item, &mult);
         if (type != locatorType) continue;
       }
-      String string = _getLocatorName(icol);
+      String string = _getRoleName(icol);
       retval.push_back(string);
     }
     return retval;
@@ -418,7 +418,7 @@ namespace gstlrn
 
     if (nech * ncol > 0)
     {
-      auto colNames = generateMultipleNames(UIDString, ncol);
+      auto colNames = generateMultipleNames(ColString, ncol);
       for (Id icol = 0; icol < ncol; ++icol)
       {
         auto nversion =
@@ -1035,7 +1035,7 @@ namespace gstlrn
     _data.setRoleID(colid, RoleID(role, locatorIndex));
   }
 
-  String Db::_getLocatorName(const ColID& colid) const
+  String Db::_getRoleName(const ColID& colid) const
   {
     ELoc locatorType;
     Id locatorIndex;
@@ -3030,6 +3030,11 @@ namespace gstlrn
     return _data.getName(colid, withVersion);
   }
 
+  String Db::_getTypeName(const ColID& colid) const
+  {
+    return _data.getTypeName(colid);
+  }
+
   ColIDs Db::getColIDs(const MultID& multid) const
   {
     return _data.resolveMultID(multid);
@@ -3162,7 +3167,7 @@ namespace gstlrn
     return sstr.str();
   }
 
-  String Db::_summaryVariables(void) const
+  String Db::_summaryVariables(bool showUID) const
   {
     std::stringstream sstr;
 
@@ -3171,11 +3176,14 @@ namespace gstlrn
 
     for (Id icol = 0; icol < getNColumn(); icol++)
     {
-      auto nversion = getNVersions(icol);
+      auto colid = resolveColID(icol);
+      auto nversion = getNVersions(colid);
       sstr << "Column = " << icol;
-      sstr << " - Name = " << getName(icol);
-      sstr << " - Locator = " << _getLocatorName(icol);
+      sstr << " - Name = " << getName(colid);
+      sstr << " - Role = " << _getRoleName(colid);
       if (nversion > 1) sstr << " - Versions = " << nversion;
+      sstr << " - Storage = " << _getTypeName(icol);
+      if (showUID) sstr << " (UID = " << getUID(colid) << ")";
       sstr << std::endl;
     }
     return sstr.str();
@@ -3185,88 +3193,23 @@ namespace gstlrn
    * Print statistics on the variable
    * @param colidsIn List of Columns of target variable (all if empty)
    * @param useCategory True for class statistics; False for basic statistics
-   * @param maxNClass Maximum number of printed classes
    * @return
    */
-  String
-    Db::_summaryStats(const ColIDs& colidsIn, bool useCategory, Id maxNClass)
-      const
+  String Db::_summaryStats(const ColIDs& colidsIn, bool useCategory) const
   {
     std::stringstream sstr;
 
-    ColIDs colids = colidsIn;
-    if (colids.empty()) colids = getAllColIDs();
-    Id ncol = static_cast<Id>(colids.size());
-    if (ncol <= 0) return sstr.str();
-
     sstr << toStrTitle(1, "Data Base Statistics");
 
-    Id nmask, ntest, nout;
-    auto nech = getNSample(false);
-    VectorDouble tab, wgt;
+    VectorString names = getNames(colidsIn);
 
-    // Loop on the columns
-
-    auto ecr = 0;
-    for (Id icol = 0; icol < ncol; icol++)
-    {
-      auto nversion = getNVersions(colids[icol]);
-      for (Id version = 0; version < nversion; version++, ecr++)
-      {
-        tab = getColumn(colids[icol].setVersion(version), true, true);
-        wgt = getWeights(true);
-        StatResults stats = ut_statistics(
-          static_cast<Id>(tab.size()), tab.data(), NULL, wgt.data());
-
-        // Note: the Locator is no longer printed here
-        // as it does not make sense for multi-version variables
-        // where the locator is repeated for each version.
-        sstr << ecr + 1 << " - Name "
-             << getName(colids[icol].setVersion(version), true) << std::endl;
-        sstr << " Nb of data          = " << toStr(nech) << std::endl;
-        sstr << " Nb of active values = " << toStr(stats.nvalid) << std::endl;
-        if (stats.nvalid <= 0) continue;
-
-        /* Dispatch */
-
-        if (!useCategory)
-        {
-          sstr << " Minimum value       = " << toStr(stats.mini) << std::endl;
-          sstr << " Maximum value       = " << toStr(stats.maxi) << std::endl;
-          sstr << " Mean value          = " << toStr(stats.mean) << std::endl;
-          sstr << " Standard Deviation  = " << toStr(stats.stdv) << std::endl;
-          sstr << " Variance            = " << toStr(stats.stdv * stats.stdv)
-               << std::endl;
-        }
-        else
-        {
-          double vmin = floor(stats.mini - 0.5);
-          double vmax = ceil(stats.maxi + 0.5);
-          Id nclass = static_cast<Id>(vmax - vmin) + 1;
-          if (nclass > maxNClass)
-            sstr << " Number of classes is truncated to " << maxNClass
-                 << std::endl;
-          nclass = MIN(maxNClass, nclass);
-          VectorInt classe(nclass);
-          ut_classify(
-            static_cast<Id>(tab.size()), tab.data(), NULL, nclass, vmin, 1.,
-            &nmask, &ntest, &nout, classe.data());
-          if (ntest > 0)
-            sstr << " Unknown values      = " << toStr(ntest) << std::endl;
-          if (nout > 0)
-            sstr << " Outside classes     = " << toStr(nout) << std::endl;
-
-          for (Id iclass = 0; iclass < nclass; iclass++)
-          {
-            if (classe[iclass] <= 0) continue;
-            sstr << " Class" << toStr(static_cast<Id>(vmin) + iclass);
-            sstr << " = " << toStr(classe[iclass]);
-            sstr << " (" << toStr(100. * classe[iclass] / stats.nvalid) << "%)";
-            sstr << std::endl;
-          }
-        }
-      }
-    }
+    auto table = getStatsAsTable(
+      names,
+      {EStatOption::TOTAL, EStatOption::NUM, EStatOption::MINI,
+       EStatOption::MAXI, EStatOption::MEAN, EStatOption::STDV,
+       EStatOption::VAR},
+      useCategory);
+    sstr << table.toString();
     return sstr.str();
   }
 
@@ -3307,7 +3250,6 @@ namespace gstlrn
   String Db::_toStringCommon(const AStringFormat* strfmt) const
   {
     std::stringstream sstr;
-    static Id MAX_NCLASS = 50;
 
     const auto* dbfmt = dynamic_cast<const DbStringFormat*>(strfmt);
     DbStringFormat dsf;
@@ -3325,8 +3267,7 @@ namespace gstlrn
 
     /* Print the statistics */
 
-    if (dsf.matchStats())
-      sstr << _summaryStats(colids, dsf.getUseCategory(), MAX_NCLASS);
+    if (dsf.matchStats()) sstr << _summaryStats(colids, dsf.getUseCategory());
 
     /* Print the contents of the Data Base */
 
@@ -3334,14 +3275,12 @@ namespace gstlrn
 
     /* Print the list of variables */
 
-    if (dsf.matchVars()) sstr << _summaryVariables();
+    if (dsf.matchVars()) sstr << _summaryVariables(dsf.getShowUID());
 
     /* Print the locators */
 
-    if (dsf.matchLocator())
-    {
-      sstr << _summaryLocators() << std::endl;
-    }
+    if (dsf.matchLocator()) sstr << _summaryLocators() << std::endl;
+
     return sstr.str();
   }
 
@@ -3953,7 +3892,10 @@ namespace gstlrn
     Id current = static_cast<Id>(exp_names.size());
     if (current > expectedVarCount)
     {
-      messerr("Mismatch between dimension of 'values'(%d) and variable list");
+      messerr(
+        "Mismatch between dimension of "
+        "'values'(%d) and variable "
+        "list");
       for (Id i = 0; i < current; i++) messerr("- %s", exp_names[i].c_str());
       return VectorString();
     }
@@ -4070,9 +4012,14 @@ namespace gstlrn
     if (tab.empty()) return;
     if (!isMultiple(static_cast<Id>(tab.size()), getNSample()))
     {
-      messerr("The Dimension of the array (%d) is inconsistent", tab.size());
       messerr(
-        "It should be a multiple of the number of samples (%d)", getNSample());
+        "The Dimension of the array "
+        "(%d) is inconsistent",
+        tab.size());
+      messerr(
+        "It should be a multiple of the "
+        "number of samples (%d)",
+        getNSample());
       return;
     }
     auto nech = getNSamples();
@@ -4128,7 +4075,8 @@ namespace gstlrn
     if (getNColumn() > 0 || getNSample() > 0)
     {
       messerr(
-        "Error: the Db should be empty in order to call _addRank. "
+        "Error: the Db should be empty "
+        "in order to call _addRank. "
         "Nothing is done");
       return;
     }
@@ -4144,7 +4092,9 @@ namespace gstlrn
       if (static_cast<Id>(names.size()) != ncol)
       {
         messerr(
-          "Argument 'names'(%d) must match the variables in 'tab'(%d)",
+          "Argument 'names'(%d) must "
+          "match the variables in "
+          "'tab'(%d)",
           static_cast<Id>(names.size()), ncol);
         messerr("Variables are not renamed");
       }
@@ -4167,9 +4117,13 @@ namespace gstlrn
     if (static_cast<Id>(locatorNames.size()) != ncol)
     {
       messerr(
-        "Argument 'locatorNames'(%d) must match the variables in 'tab'(%d)",
+        "Argument 'locatorNames'(%d) "
+        "must match the variables in "
+        "'tab'(%d)",
         static_cast<Id>(locatorNames.size()), ncol);
-      messerr("Variables are not set to their default locators");
+      messerr(
+        "Variables are not set to their "
+        "default locators");
       return;
     }
 
@@ -4552,7 +4506,8 @@ namespace gstlrn
     if (getNLoc(ELoc::Z) != 1)
     {
       messerr(
-        "This function requires the number of variables (%d) to be "
+        "This function requires the "
+        "number of variables (%d) to be "
         "equal to 1",
         getNLoc(ELoc::Z));
       return ITEST;
@@ -4581,7 +4536,8 @@ namespace gstlrn
     if (getNLoc(locatorType) != 1)
     {
       messerr(
-        "This function requires the number of locators (%d) to be "
+        "This function requires the "
+        "number of locators (%d) to be "
         "equal to 1",
         getNLoc(locatorType));
       return 0;
@@ -4716,7 +4672,9 @@ namespace gstlrn
   {
     if (proportion <= 0. && number <= 0)
     {
-      messerr("You must specify either 'proportion' or 'number'");
+      messerr(
+        "You must specify either "
+        "'proportion' or 'number'");
       return 1;
     }
     _clear();
@@ -4728,7 +4686,10 @@ namespace gstlrn
     auto nech = static_cast<Id>(ranks.size());
     if (verbose)
       message(
-        "From %d samples, the extraction concerns %d samples\n", nfrom, nech);
+        "From %d samples, the "
+        "extraction concerns %d "
+        "samples\n",
+        nfrom, nech);
 
     // Creating the vector of variables
 
@@ -4861,7 +4822,9 @@ namespace gstlrn
     bool flagMask = (nech != dbin->getNSample());
     if (verbose)
       message(
-        "From %d samples, the extraction concerns %d samples\n",
+        "From %d samples, the "
+        "extraction concerns %d "
+        "samples\n",
         dbin->getNSample(), nech);
 
     // Create the (empty) architecture
@@ -4996,7 +4959,9 @@ namespace gstlrn
     Db* db = new Db;
     if (db->resetFromGridRandomized(dbgrid, randperc, flagAddSampleRank) != 0)
     {
-      messerr("Error when creating Db from Randomized Grid");
+      messerr(
+        "Error when creating Db from "
+        "Randomized Grid");
       delete db;
       return nullptr;
     }
@@ -5011,7 +4976,9 @@ namespace gstlrn
     if (db2 != nullptr) ndef++;
     if (ndef == 0)
     {
-      messerr("One of the Dbs must be defined at least");
+      messerr(
+        "One of the Dbs must be defined "
+        "at least");
       return nullptr;
     }
 
@@ -5025,7 +4992,9 @@ namespace gstlrn
     // Check that the two Dbs share the same space dimensions
     if (db1->getNDim() != db2->getNDim())
     {
-      messerr("Both Dbs should share the same space dimension");
+      messerr(
+        "Both Dbs should share the same "
+        "space dimension");
       return nullptr;
     }
     Id ndim = db1->getNDim();
@@ -5112,17 +5081,26 @@ namespace gstlrn
     // The 'combine' argument is not valid
 
     messerr(
-      "Error in 'combine' argument. It should be one of the following ones:");
+      "Error in 'combine' argument. It "
+      "should be one of the following "
+      "ones:");
     messerr(
-      "('sel' is the current selection and 'oldsel' the already "
+      "('sel' is the current selection "
+      "and 'oldsel' the already "
       "existing one)");
-    messerr("'set': Do not combine with previous selection");
+    messerr(
+      "'set': Do not combine with "
+      "previous selection");
     messerr("'not': sel = 1 - sel");
     messerr("'or' : sel = sel || oldsel");
     messerr("'and': sel = sel && oldsel");
     messerr("'xor': sel = sel != oldsel");
-    messerr("'notor': sel = (1 - sel) || oldsel");
-    messerr("'notand': sel = (1 - sel) && oldsel");
+    messerr(
+      "'notor': sel = (1 - sel) || "
+      "oldsel");
+    messerr(
+      "'notand': sel = (1 - sel) && "
+      "oldsel");
   }
 
   Db* Db::create()
@@ -5143,7 +5121,9 @@ namespace gstlrn
           nech, order, tab, names, locatorNames, flagAddSampleRank)
         != 0)
     {
-      messerr("Error when creating Db from Samples");
+      messerr(
+        "Error when creating Db from "
+        "Samples");
       delete db;
       return nullptr;
     }
@@ -5163,7 +5143,9 @@ namespace gstlrn
           filename, verbose, csv, ncol_max, nrow_max, flagAddSampleRank)
         != 0)
     {
-      messerr("Error when creating Db from Grid");
+      messerr(
+        "Error when creating Db from "
+        "Grid");
       delete db;
       return nullptr;
     }
@@ -5193,7 +5175,9 @@ namespace gstlrn
     Db* db = new Db;
     if (db->resetFromOnePoint(tab, flagAddSampleRank) != 0)
     {
-      messerr("Error when creating Db from One Point");
+      messerr(
+        "Error when creating Db from "
+        "One Point");
       delete db;
       return nullptr;
     }
@@ -5214,7 +5198,9 @@ namespace gstlrn
           dbin, proportion, number, names, seed, verbose, flagAddSampleRank)
         != 0)
     {
-      messerr("Error when clearing Db by Sampling another Db");
+      messerr(
+        "Error when clearing Db by "
+        "Sampling another Db");
       delete db;
       return nullptr;
     }
@@ -5266,7 +5252,9 @@ namespace gstlrn
         ndiff++;
         if (verbose)
           message(
-            "Sample #%d: V1=%lf V2=%lf\n", iech + 1, tab1[iech], tab2[iech]);
+            "Sample #%d: V1=%lf "
+            "V2=%lf\n",
+            iech + 1, tab1[iech], tab2[iech]);
       }
     }
 
@@ -5275,12 +5263,14 @@ namespace gstlrn
     String name2loc = getName({name2, version2}, true);
     if (ndiff > 0)
       message(
-        "Differences between %s and %s (eps = %lf) = %d / %d\n",
+        "Differences between %s and %s "
+        "(eps = %lf) = %d / %d\n",
         name1loc.c_str(), name2loc.c_str(), eps, ndiff, nech);
     else
       message(
-        "Variables %s and %s are similar (eps=%lf)\n", name1loc.c_str(),
-        name2loc.c_str(), eps);
+        "Variables %s and %s are "
+        "similar (eps=%lf)\n",
+        name1loc.c_str(), name2loc.c_str(), eps);
     return (ndiff > 0);
   }
 
@@ -5582,19 +5572,30 @@ namespace gstlrn
    *
    * @param names Vector of variable names (empty: all variables)
    * @param opers Vector of statistical operations to perform
+   * @param flagCategorical When True, the categorical variables are processed
    * @return Table Output table
    *
    * @remarks This table can easily be printed using the display() facility
    */
   Table Db::getStatsAsTable(
     const VectorString& names,
-    const std::vector<EStatOption>& opers) const
+    const std::vector<EStatOption>& opers,
+    bool flagCategorical) const
   {
     auto namesArg = names;
     if (namesArg.empty()) namesArg = getAllNames(false);
     VectorString namesLoc = expandNameList(namesArg);
 
-    Table table = dbStatisticsMono(this, namesLoc, opers, false);
+    Table table;
+    if (flagCategorical)
+    {
+      table = dbStatisticsCategoryMono(this, namesLoc);
+    }
+    else
+    {
+
+      table = dbStatisticsMono(this, namesLoc, opers, false);
+    }
     return table;
   }
 

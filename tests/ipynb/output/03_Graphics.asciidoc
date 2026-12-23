@@ -18,12 +18,12 @@ Total number of samples      = 30
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z-1 - Locator = z1
-Column = 4 - Name = z-2 - Locator = z2
-Column = 5 - Name = z-3 - Locator = z3----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z-1 - Role = z1 - Storage = Double
+Column = 4 - Name = z-2 - Role = z2 - Storage = Double
+Column = 5 - Name = z-3 - Role = z3 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -118,12 +118,12 @@ Number of active samples     = 17
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = rank.1 - Locator = NA
-Column = 2 - Name = x1 - Locator = x1
-Column = 3 - Name = x2 - Locator = x2
-Column = 4 - Name = Simu - Locator = z1
-Column = 5 - Name = sel - Locator = sel
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = rank.1 - Role = NA - Storage = Double
+Column = 2 - Name = x1 - Role = x1 - Storage = Double
+Column = 3 - Name = x2 - Role = x2 - Storage = Double
+Column = 4 - Name = Simu - Role = z1 - Storage = Double
+Column = 5 - Name = sel - Role = sel - Storage = Double
 ----
 
 
@@ -179,10 +179,10 @@ Data Base Contents
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x - Locator = x1
-Column = 2 - Name = y - Locator = x2
-Column = 3 - Name = z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x - Role = x1 - Storage = Double
+Column = 2 - Name = y - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = z1 - Storage = Double
 ----
 
 

@@ -14,43 +14,9 @@ Data Base Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =           1
- Nb of active values =           1
- Minimum value       =       1.000
- Maximum value       =       1.000
- Mean value          =       1.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-2 - Name x-1
- Nb of data          =           1
- Nb of active values =           1
- Minimum value       =       0.652
- Maximum value       =       0.652
- Mean value          =       0.652
- Standard Deviation  =       0.000
- Variance            =       0.000
-3 - Name x-2
- Nb of data          =           1
- Nb of active values =           1
- Minimum value       =       0.483
- Maximum value       =       0.483
- Mean value          =       0.483
- Standard Deviation  =       0.000
- Variance            =       0.000
-4 - Name Bayes.z.estim
- Nb of data          =           1
- Nb of active values =           1
- Minimum value       =       0.957
- Maximum value       =       0.957
- Mean value          =       0.957
- Standard Deviation  =       0.000
- Variance            =       0.000
-5 - Name Bayes.z.stdev
- Nb of data          =           1
- Nb of active values =           1
- Minimum value       =       0.805
- Maximum value       =       0.805
- Mean value          =       0.805
- Standard Deviation  =       0.000
- Variance            =       0.000
+                    Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+         rank           1           1       1.000       1.000       1.000       0.000       0.000
+          x-1           1           1       0.652       0.652       0.652       0.000       0.000
+          x-2           1           1       0.483       0.483       0.483       0.000       0.000
+Bayes.z.estim           1           1       0.957       0.957       0.957       0.000       0.000
+Bayes.z.stdev           1           1       0.805       0.805       0.805       0.000       0.000

@@ -12,14 +12,8 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name P 
- Nb of data          =          262144
- Nb of active values =          242306
- Minimum value       =           0.000
- Maximum value       =         314.000
- Mean value          =          31.767
- Standard Deviation  =          21.759
- Variance            =         473.457
+             Total           Number          Minimum          Maximum             Mean         St. Dev.         Variance
+P           262144           242306            0.000          314.000           31.767           21.759          473.457
 ----
 
 
@@ -38,28 +32,15 @@ Total number of samples      = 262144
 
 Grid characteristics:
 ---------------------
-Origin :           0.000          0.000
-Mesh   :           1.000          1.000
-Number :             512            512
+Origin :            0.000           0.000
+Mesh   :            1.000           1.000
+Number :              512             512
 
 Data Base Statistics
 --------------------
-1 - Name Cr 
- Nb of data          =          262144
- Nb of active values =          262144
- Minimum value       =        2591.000
- Maximum value       =       24982.000
- Mean value          =       16800.231
- Standard Deviation  =         936.213
- Variance            =      876495.558
-2 - Name Ni
- Nb of data          =          262144
- Nb of active values =          262144
- Minimum value       =        1840.000
- Maximum value       =       12593.000
- Mean value          =       10111.444
- Standard Deviation  =         884.996
- Variance            =      783217.898
+              Total           Number          Minimum          Maximum             Mean         St. Dev.         Variance
+Cr           262144           262144         2591.000        24982.000        16800.231          936.213       876495.558
+Ni           262144           262144         1840.000        12593.000        10111.444          884.996       783217.898
 ----
 
 
@@ -100,12 +81,12 @@ Number of drift equation(s)  = 1
 Covariance Part
 ---------------
 Nugget Effect
-- Sill         =         356.005
+- Sill         =          356.005
   (This component is Filtered)
 Spherical
-- Sill         =          75.980
-- Range        =           5.703
-Total Sill     =         431.985
+- Sill         =           75.980
+- Range        =            5.703
+Total Sill     =          431.985
 
 Drift Part
 ----------
@@ -123,8 +104,8 @@ Universality_Condition----
 
 Convolution Pattern
 -------------------
-                             Minimum         Maximum
-Weight of Z1 for Z*1          -0.002           0.100
+                              Minimum          Maximum
+Weight of Z1 for Z*1           -0.002            0.100
 ----
 
 
@@ -160,23 +141,23 @@ Covariance Part
 ---------------
 Nugget Effect
 - Sill matrix:
-                         [,  0]         [,  1]         [,  2]
-          [  0,]        374.142       -300.529        235.236
-          [  1,]       -300.529     119376.532      12715.586
-          [  2,]        235.236      12715.586     167294.878
+                           [,  0]          [,  1]          [,  2]
+           [  0,]         374.142        -300.529         235.236
+           [  1,]        -300.529      119376.532       12715.586
+           [  2,]         235.236       12715.586      167294.878
   (This component is Filtered)
 Spherical
 - Sill matrix:
-                         [,  0]         [,  1]         [,  2]
-          [  0,]         61.992      -4483.615       5144.024
-          [  1,]      -4483.615     633134.809    -594837.311
-          [  2,]       5144.024    -594837.311     651982.517
-- Range        =          10.597
+                           [,  0]          [,  1]          [,  2]
+           [  0,]          61.992       -4483.615        5144.024
+           [  1,]       -4483.615      633134.809     -594837.311
+           [  2,]        5144.024     -594837.311      651982.517
+- Range        =           10.597
 Total Sill
-                         [,  0]         [,  1]         [,  2]
-          [  0,]        436.135      -4784.145       5379.260
-          [  1,]      -4784.145     752511.341    -582121.725
-          [  2,]       5379.260    -582121.725     819277.395
+                           [,  0]          [,  1]          [,  2]
+           [  0,]         436.135       -4784.145        5379.260
+           [  1,]       -4784.145      752511.341     -582121.725
+           [  2,]        5379.260     -582121.725      819277.395
 
 
 Drift Part
@@ -195,16 +176,16 @@ Universality_Condition----
 
 Convolution Pattern
 -------------------
-                             Minimum         Maximum
-Weight of Z1 for Z*1           0.002           0.033
-Weight of Z2 for Z*1          -0.002           0.000
-Weight of Z3 for Z*1           0.000           0.002
-Weight of Z1 for Z*2          -0.149           0.045
-Weight of Z2 for Z*2          -0.002           0.356
-Weight of Z3 for Z*2          -0.202           0.009
-Weight of Z1 for Z*3          -0.026           0.527
-Weight of Z2 for Z*3          -0.275           0.012
-Weight of Z3 for Z*3          -0.002           0.283
+                              Minimum          Maximum
+Weight of Z1 for Z*1            0.002            0.033
+Weight of Z2 for Z*1           -0.002            0.000
+Weight of Z3 for Z*1            0.000            0.002
+Weight of Z1 for Z*2           -0.149            0.045
+Weight of Z2 for Z*2           -0.002            0.356
+Weight of Z3 for Z*2           -0.202            0.009
+Weight of Z1 for Z*3           -0.026            0.527
+Weight of Z2 for Z*3           -0.275            0.012
+Weight of Z3 for Z*3           -0.002            0.283
 ----
 
 

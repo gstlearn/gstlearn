@@ -17,12 +17,12 @@ Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = z-1 - Locator = z1
-Column = 4 - Name = z-2 - Locator = z2
-Column = 5 - Name = z-3 - Locator = z3
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = z-1 - Role = z1 - Storage = Double
+Column = 4 - Name = z-2 - Role = z2 - Storage = Double
+Column = 5 - Name = z-3 - Role = z3 - Storage = Double
 
 Model characteristics
 =====================
@@ -79,27 +79,7 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Filtering.z-1
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =      -0.560
- Maximum value       =       0.572
- Mean value          =      -0.005
- Standard Deviation  =       0.156
- Variance            =       0.024
-2 - Name Filtering.z-2
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =      97.975
- Maximum value       =     102.073
- Mean value          =     100.010
- Standard Deviation  =       0.467
- Variance            =       0.218
-3 - Name Filtering.z-3
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =     -55.791
- Maximum value       =     -44.411
- Mean value          =     -50.021
- Standard Deviation  =       1.299
- Variance            =       1.688
+                    Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Filtering.z-1       10000       10000      -0.560       0.572      -0.005       0.156       0.024
+Filtering.z-2       10000       10000      97.975     102.073     100.010       0.467       0.218
+Filtering.z-3       10000       10000     -55.791     -44.411     -50.021       1.299       1.688
