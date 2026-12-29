@@ -57,22 +57,16 @@ Number :         150        100         30
 
 Data Base Statistics
 --------------------
-1 - Name Interpolation 
- Nb of data          =      450000
- Nb of active values =      141816
- Minimum value       =      -5.863
- Maximum value       =       8.816
- Mean value          =       0.739
- Standard Deviation  =       2.255
- Variance            =       5.083
+                    Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Interpolation      450000      141816      -5.863       8.816       0.739       2.255       5.083
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = x3 - Locator = x3
-Column = 4 - Name = Interpolation - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = x3 - Role = x3 - Storage = Double
+Column = 4 - Name = Interpolation - Role = z1 - Storage = Double
 ----
 
 

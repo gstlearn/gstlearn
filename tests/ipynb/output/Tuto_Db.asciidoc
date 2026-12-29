@@ -18,9 +18,9 @@ Total number of samples      = 500
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -33,10 +33,10 @@ Column = 2 - Name = x-2 - Locator = x2----
 ----
 Statistics on the Selection vector
 - Number of samples = 500 / 500
-- Minimum  =      0.000
-- Maximum  =      1.000
-- Mean     =      0.186
-- St. Dev. =      0.389
+- Minimum  =       0.000
+- Maximum  =       1.000
+- Mean     =       0.186
+- St. Dev. =       0.389
 ----
 
 
@@ -55,21 +55,15 @@ Total number of samples      = 500
 
 Data Base Statistics
 --------------------
-1 - Name sel 
- Nb of data          =        500
- Nb of active values =        500
- Minimum value       =      0.000
- Maximum value       =      1.000
- Mean value          =      0.186
- Standard Deviation  =      0.389
- Variance            =      0.151
+          Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+sel         500         500       0.000       1.000       0.186       0.389       0.151
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = sel - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = sel - Role = NA - Storage = Double
 ----
 
 
@@ -106,10 +100,10 @@ Number of active samples     = 93
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = sel - Locator = sel----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = sel - Role = sel - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -129,9 +123,9 @@ Line length = 24 / 29 / 30 / 26 / 26 / 22 / 23 / 35 / 23 / 36
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
 ----
 
 
@@ -149,10 +143,10 @@ Data Base Oriented Graph Characteristics
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = z1 - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = z1 - Role = z1 - Storage = Double
 
 Data Base Summary
 -----------------
@@ -163,73 +157,72 @@ Total number of samples      = 21
 - Number of rows    = 21
 - Number of columns = 21
 - Sparse Format
-               [,  0]    [,  1]    [,  2]    [,  3]    [,  4]    [,  5]    [,  6]
-     [  0,]         .     0.066         .         .         .         .         .
-     [  1,]         .         .     0.956         .         .         .         .
-     [  2,]         .         .         .     0.423         .         .         .
-     [  3,]         .         .         .         .     0.420         .         .
-     [  4,]         .         .         .         .         .     0.064         .
-     [  5,]         .         .         .         .         .         .     0.758
-     [  6,]         .         .         .         .         .         .         .
-     [  7,]         .         .         .         .         .         .         .
-     [  8,]         .         .         .         .         .         .         .
-     [  9,]         .         .         .         .         .         .         .
-     [ 10,]         .         .         .         .         .         .         .
-     [ 11,]         .         .         .         .         .         .         .
-     [ 12,]         .         .         .         .         .         .         .
-     [ 13,]         .         .         .         .         .         .         .
-     [ 14,]         .         .         .         .         .         .         .
-     [ 15,]         .         .         .         .         .         .         .
-     [ 16,]         .         .         .         .         .         .         .
-     [ 17,]         .         .         .         .         .         .         .
-     [ 18,]         .         .         .         .         .         .         .
-     [ 19,]         .         .         .         .         .         .         .
-     [ 20,]         .         .         .         .         .         .         .
-               [,  7]    [,  8]    [,  9]    [, 10]    [, 11]    [, 12]    [, 13]
-     [  0,]         .         .         .         .         .         .         .
-     [  1,]         .         .         .         .         .         .         .
-     [  2,]     0.618         .         .         .         .         .         .
-     [  3,]         .         .         .         .         .         .         .
-     [  4,]         .         .         .         .         .         .         .
-     [  5,]         .         .         .         .         .         .         .
-     [  6,]         .         .         .         .         .         .         .
-     [  7,]         .     0.883         .         .         .         .         .
-     [  8,]         .         .     0.703         .         .         .     0.520
-     [  9,]         .         .         .     0.864         .         .         .
-     [ 10,]         .         .         .         .     0.746         .         .
-     [ 11,]         .         .         .         .         .     0.310         .
-     [ 12,]         .         .         .         .         .         .         .
-     [ 13,]         .         .         .         .         .         .         .
-     [ 14,]         .         .         .         .     0.202         .         .
-     [ 15,]         .         .         .         .         .         .         .
-     [ 16,]         .         .         .         .         .         .         .
-     [ 17,]         .         .         .         .         .         .         .
-     [ 18,]         .         .         .         .         .         .         .
-     [ 19,]         .         .         .         .         .         .         .
-     [ 20,]         .         .         .         .         .         .         .
-               [, 14]    [, 15]    [, 16]    [, 17]    [, 18]    [, 19]    [, 20]
-     [  0,]         .         .         .         .         .         .         .
-     [  1,]         .         .         .         .         .         .         .
-     [  2,]         .         .         .         .         .         .         .
-     [  3,]         .         .         .         .         .         .         .
-     [  4,]         .         .         .         .         .         .         .
-     [  5,]         .         .         .         .         .         .         .
-     [  6,]         .         .         .         .         .         .         .
-     [  7,]         .     0.194         .         .         .         .         .
-     [  8,]         .         .         .         .         .         .         .
-     [  9,]         .         .         .         .         .         .         .
-     [ 10,]         .         .         .         .         .         .         .
-     [ 11,]         .         .         .         .         .         .         .
-     [ 12,]         .         .         .         .         .         .         .
-     [ 13,]     0.621         .         .         .         .         .         .
-     [ 14,]         .         .         .         .         .         .         .
-     [ 15,]         .         .     0.412         .         .         .         .
-     [ 16,]         .         .         .     0.221         .         .         .
-     [ 17,]         .         .         .         .         .         .         .
-     [ 18,]         .         .         .         .         .         .         .
-     [ 19,]         .         .         .         .         .         .         .
-     [ 20,]         .         .         .         .         .         .         .
-
+                 [,  0]     [,  1]     [,  2]     [,  3]     [,  4]     [,  5]     [,  6]
+      [  0,]          .      0.066          .          .          .          .          .
+      [  1,]          .          .      0.956          .          .          .          .
+      [  2,]          .          .          .      0.423          .          .          .
+      [  3,]          .          .          .          .      0.420          .          .
+      [  4,]          .          .          .          .          .      0.064          .
+      [  5,]          .          .          .          .          .          .      0.758
+      [  6,]          .          .          .          .          .          .          .
+      [  7,]          .          .          .          .          .          .          .
+      [  8,]          .          .          .          .          .          .          .
+      [  9,]          .          .          .          .          .          .          .
+      [ 10,]          .          .          .          .          .          .          .
+      [ 11,]          .          .          .          .          .          .          .
+      [ 12,]          .          .          .          .          .          .          .
+      [ 13,]          .          .          .          .          .          .          .
+      [ 14,]          .          .          .          .          .          .          .
+      [ 15,]          .          .          .          .          .          .          .
+      [ 16,]          .          .          .          .          .          .          .
+      [ 17,]          .          .          .          .          .          .          .
+      [ 18,]          .          .          .          .          .          .          .
+      [ 19,]          .          .          .          .          .          .          .
+      [ 20,]          .          .          .          .          .          .          .
+                 [,  7]     [,  8]     [,  9]     [, 10]     [, 11]     [, 12]     [, 13]
+      [  0,]          .          .          .          .          .          .          .
+      [  1,]          .          .          .          .          .          .          .
+      [  2,]      0.618          .          .          .          .          .          .
+      [  3,]          .          .          .          .          .          .          .
+      [  4,]          .          .          .          .          .          .          .
+      [  5,]          .          .          .          .          .          .          .
+      [  6,]          .          .          .          .          .          .          .
+      [  7,]          .      0.883          .          .          .          .          .
+      [  8,]          .          .      0.703          .          .          .      0.520
+      [  9,]          .          .          .      0.864          .          .          .
+      [ 10,]          .          .          .          .      0.746          .          .
+      [ 11,]          .          .          .          .          .      0.310          .
+      [ 12,]          .          .          .          .          .          .          .
+      [ 13,]          .          .          .          .          .          .          .
+      [ 14,]          .          .          .          .      0.202          .          .
+      [ 15,]          .          .          .          .          .          .          .
+      [ 16,]          .          .          .          .          .          .          .
+      [ 17,]          .          .          .          .          .          .          .
+      [ 18,]          .          .          .          .          .          .          .
+      [ 19,]          .          .          .          .          .          .          .
+      [ 20,]          .          .          .          .          .          .          .
+                 [, 14]     [, 15]     [, 16]     [, 17]     [, 18]     [, 19]     [, 20]
+      [  0,]          .          .          .          .          .          .          .
+      [  1,]          .          .          .          .          .          .          .
+      [  2,]          .          .          .          .          .          .          .
+      [  3,]          .          .          .          .          .          .          .
+      [  4,]          .          .          .          .          .          .          .
+      [  5,]          .          .          .          .          .          .          .
+      [  6,]          .          .          .          .          .          .          .
+      [  7,]          .      0.194          .          .          .          .          .
+      [  8,]          .          .          .          .          .          .          .
+      [  9,]          .          .          .          .          .          .          .
+      [ 10,]          .          .          .          .          .          .          .
+      [ 11,]          .          .          .          .          .          .          .
+      [ 12,]          .          .          .          .          .          .          .
+      [ 13,]      0.621          .          .          .          .          .          .
+      [ 14,]          .          .          .          .          .          .          .
+      [ 15,]          .          .      0.412          .          .          .          .
+      [ 16,]          .          .          .      0.221          .          .          .
+      [ 17,]          .          .          .          .          .          .          .
+      [ 18,]          .          .          .          .          .          .          .
+      [ 19,]          .          .          .          .          .          .          .
+      [ 20,]          .          .          .          .          .          .          .
 ----
 
 
@@ -246,8 +239,8 @@ Data Base for Turbo Meshing
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = var - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = var - Role = z1 - Storage = Double
 
 Data Base Summary
 -----------------
@@ -261,9 +254,9 @@ Turbo Meshing
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      1.300     1.100
-Number :         12        15
+Origin :       0.000      0.000
+Mesh   :       1.300      1.100
+Number :          12         15
 Euclidean Geometry
 Space Dimension           = 2
 Number of Apices per Mesh = 3
@@ -289,9 +282,9 @@ Data Base for Turbo Meshing
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = var - Locator = z1
-Column = 2 - Name = NewVar - Locator = v1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = var - Role = z1 - Storage = Double
+Column = 2 - Name = NewVar - Role = v1 - Storage = Double
 
 Data Base Summary
 -----------------
@@ -305,9 +298,9 @@ Turbo Meshing
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      1.300     1.100
-Number :         12        15
+Origin :       0.000      0.000
+Mesh   :       1.300      1.100
+Number :          12         15
 Euclidean Geometry
 Space Dimension           = 2
 Number of Apices per Mesh = 3
@@ -327,8 +320,8 @@ Data Base for Standard Meshing
 
 Variables
 ---------
-Column = 0 - Name = x-1 - Locator = x1
-Column = 1 - Name = x-2 - Locator = x2
+Column = 0 - Name = x-1 - Role = x1 - Storage = Double
+Column = 1 - Name = x-2 - Role = x2 - Storage = Double
 
 Data Base Summary
 -----------------

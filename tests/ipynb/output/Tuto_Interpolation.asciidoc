@@ -13,16 +13,16 @@ Total number of samples      = 10000
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      0.010     0.010
-Number :        100       100
+Origin :       0.000      0.000
+Mesh   :       0.010      0.010
+Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = z1 - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -36,10 +36,10 @@ Total number of samples      = 100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = z1 - Storage = Double
 ----
 
 
@@ -75,17 +75,17 @@ Total number of samples      = 10000
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      0.010     0.010
-Number :        100       100
+Origin :       0.000      0.000
+Mesh   :       0.010      0.010
+Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu - Locator = NA
-Column = 4 - Name = MovAve.Simu.estim - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = NA - Storage = Double
+Column = 4 - Name = MovAve.Simu.estim - Role = z1 - Storage = Double
 ----
 
 
@@ -110,18 +110,18 @@ Total number of samples      = 10000
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      0.010     0.010
-Number :        100       100
+Origin :       0.000      0.000
+Mesh   :       0.010      0.010
+Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu - Locator = NA
-Column = 4 - Name = MovAve.Simu.estim - Locator = NA
-Column = 5 - Name = InvDist.Simu.estim - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = NA - Storage = Double
+Column = 4 - Name = MovAve.Simu.estim - Role = NA - Storage = Double
+Column = 5 - Name = InvDist.Simu.estim - Role = z1 - Storage = Double
 ----
 
 
@@ -157,19 +157,19 @@ Total number of samples      = 10000
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      0.010     0.010
-Number :        100       100
+Origin :       0.000      0.000
+Mesh   :       0.010      0.010
+Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu - Locator = NA
-Column = 4 - Name = MovAve.Simu.estim - Locator = NA
-Column = 5 - Name = InvDist.Simu.estim - Locator = NA
-Column = 6 - Name = LstSqr.Simu.estim - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = NA - Storage = Double
+Column = 4 - Name = MovAve.Simu.estim - Role = NA - Storage = Double
+Column = 5 - Name = InvDist.Simu.estim - Role = NA - Storage = Double
+Column = 6 - Name = LstSqr.Simu.estim - Role = z1 - Storage = Double
 ----
 
 

@@ -18,9 +18,9 @@ Number :           2          2
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -40,10 +40,10 @@ Number :           2          2
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = var1 - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = var1 - Role = NA - Storage = Double
 [ 0.28847906 -0.46295408 -1.33800442  2.31701567]
 [-1.46737593 -0.74854769 -1.01752136  1.6350668 ]
 
@@ -65,11 +65,11 @@ Number :           2          2
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = var1 - Locator = NA
-Column = 4 - Name = var2 - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = var1 - Role = NA - Storage = Double
+Column = 4 - Name = var2 - Role = NA - Storage = Double
 [[-1.46737593  0.92254561]
  [-0.74854769 -0.71988132]
  [-1.01752136 -0.96488339]
@@ -97,12 +97,12 @@ Number :           2          2
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = var1 - Locator = NA
-Column = 4 - Name = var2 - Locator = NA
-Column = 5 - Name = newvar - Locator = NA - Versions = 3
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = var1 - Role = NA - Storage = Double
+Column = 4 - Name = var2 - Role = NA - Storage = Double
+Column = 5 - Name = newvar - Role = NA - Versions = 3 - Storage = Double
 [[ 0.3080074  -0.071606   -1.13548051]
  [-0.1022454   0.80818623  0.23199239]
  [-1.40035848  0.71590778 -2.12456763]
@@ -130,11 +130,11 @@ Total number of samples      = 10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = z1
-Column = 4 - Name = y - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = z1 - Storage = Double
+Column = 4 - Name = y - Role = NA - Storage = Double
 [[ 1.          0.65222331  0.40810306  0.08        0.        ]
  [ 2.          0.48344806  0.85082084  0.32        1.        ]
  [ 3.          0.76204594  0.33618778  0.92        2.        ]

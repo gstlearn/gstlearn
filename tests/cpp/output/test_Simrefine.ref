@@ -11,15 +11,15 @@ Total number of samples      = 25
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      1.000     1.000
-Number :          5         5
+Origin :       0.000      0.000
+Mesh   :       1.000      1.000
+Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 Model characteristics
 =====================
@@ -32,10 +32,10 @@ Number of drift equation(s)  = 0
 Covariance Part
 ---------------
 Spherical
-- Sill         =      1.000
-- Range        =     10.000
-Total Sill     =      1.000
-Known Mean(s)     0.000
+- Sill         =       1.000
+- Range        =      10.000
+Total Sill     =       1.000
+Known Mean(s)      0.000
 
 <----- Creating Reference Simulation ----->
 

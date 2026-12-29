@@ -20,11 +20,11 @@ Number of active samples     = 16
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = z1
-Column = 4 - Name = NewSel - Locator = sel
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = z1 - Storage = Double
+Column = 4 - Name = NewSel - Role = sel - Storage = Double
 ----
 
 
@@ -56,10 +56,10 @@ Number :          50         50
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Hull - Locator = sel
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Hull - Role = sel - Storage = Double
 ----
 
 

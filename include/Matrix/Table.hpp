@@ -74,6 +74,7 @@ namespace gstlrn
     void setColumnName(Id icol, const String& name);
     void setRowNames(const VectorString& rowNames);
     void setRowName(Id irow, const String& name);
+    void setColumnIdType(Id icol, bool status);
 
     VectorString getColumnNames() const { return _colNames; }
 
@@ -104,6 +105,7 @@ namespace gstlrn
     String _title;
     VectorString _rowNames;
     VectorString _colNames;
+    VectorBool _colIdType;
     bool _skipTitle;
     bool _skipDescription;
   };

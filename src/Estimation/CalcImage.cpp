@@ -288,6 +288,7 @@ namespace gstlrn
         DbStringFormat* dbfmt =
           DbStringFormat::create(FLAG_ARRAY, {"Weights*"});
         dbgrid->display(dbfmt);
+        delete dbfmt;
       }
     }
     return dbgrid;

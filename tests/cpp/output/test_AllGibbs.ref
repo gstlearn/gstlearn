@@ -17,11 +17,11 @@ Number :          10         10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Bounds - Locator = l1
-Column = 4 - Name = Bounds.1 - Locator = u1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Bounds - Role = l1 - Storage = Double
+Column = 4 - Name = Bounds.1 - Role = u1 - Storage = Double
 
 Model characteristics
 =====================
@@ -55,11 +55,5 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Gibbs
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =      -1.895
- Maximum value       =       1.837
- Mean value          =      -0.187
- Standard Deviation  =       0.745
- Variance            =       0.556
+            Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Gibbs         100         100      -1.895       1.837      -0.187       0.745       0.556

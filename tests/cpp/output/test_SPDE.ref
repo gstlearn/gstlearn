@@ -22,110 +22,20 @@ Coor #2 - Min =       0.000 - Max =     299.000 - Ext = 299
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =       1.000
- Maximum value       =  120000.000
- Mean value          =   60000.500
- Standard Deviation  =   34641.016
- Variance            = 1199999999.917
-2 - Name x1
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =       0.000
- Maximum value       =     399.000
- Mean value          =     199.500
- Standard Deviation  =     115.470
- Variance            =   13333.250
-3 - Name x2
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =       0.000
- Maximum value       =     299.000
- Mean value          =     149.500
- Standard Deviation  =      86.602
- Variance            =    7499.917
-4 - Name SimuSPDE.S1
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =      -3.171
- Maximum value       =       2.968
- Mean value          =      -0.030
- Standard Deviation  =       0.980
- Variance            =       0.960
-5 - Name SimuSPDE.S2
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =      -3.347
- Maximum value       =       3.070
- Mean value          =      -0.332
- Standard Deviation  =       0.858
- Variance            =       0.737
-6 - Name SimuSPDE.S3
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =      -3.051
- Maximum value       =       2.551
- Mean value          =       0.271
- Standard Deviation  =       0.816
- Variance            =       0.666
-7 - Name SimuSPDE.S4
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =      -3.567
- Maximum value       =       3.269
- Mean value          =       0.148
- Standard Deviation  =       1.067
- Variance            =       1.139
-8 - Name SimuSPDE.S5
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =      -2.895
- Maximum value       =       3.002
- Mean value          =       0.197
- Standard Deviation  =       0.969
- Variance            =       0.938
-9 - Name SimuSPDE.S6
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =      -3.735
- Maximum value       =       2.775
- Mean value          =      -0.097
- Standard Deviation  =       1.043
- Variance            =       1.087
-10 - Name SimuSPDE.S7
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =      -2.959
- Maximum value       =       3.616
- Mean value          =       0.519
- Standard Deviation  =       0.995
- Variance            =       0.990
-11 - Name SimuSPDE.S8
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =      -2.629
- Maximum value       =       3.288
- Mean value          =       0.410
- Standard Deviation  =       0.963
- Variance            =       0.928
-12 - Name SimuSPDE.S9
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =      -3.734
- Maximum value       =       2.430
- Mean value          =      -0.171
- Standard Deviation  =       0.869
- Variance            =       0.755
-13 - Name SimuSPDE.S10
- Nb of data          =      120000
- Nb of active values =      120000
- Minimum value       =      -4.301
- Maximum value       =       3.287
- Mean value          =       0.025
- Standard Deviation  =       1.204
- Variance            =       1.449
+                   Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+        rank      120000      120000       1.000  120000.000   60000.500   34641.016 1199999999.917
+          x1      120000      120000       0.000     399.000     199.500     115.470   13333.250
+          x2      120000      120000       0.000     299.000     149.500      86.602    7499.917
+ SimuSPDE.S1      120000      120000      -3.171       2.968      -0.030       0.980       0.960
+ SimuSPDE.S2      120000      120000      -3.347       3.070      -0.332       0.858       0.737
+ SimuSPDE.S3      120000      120000      -3.051       2.551       0.271       0.816       0.666
+ SimuSPDE.S4      120000      120000      -3.567       3.269       0.148       1.067       1.139
+ SimuSPDE.S5      120000      120000      -2.895       3.002       0.197       0.969       0.938
+ SimuSPDE.S6      120000      120000      -3.735       2.775      -0.097       1.043       1.087
+ SimuSPDE.S7      120000      120000      -2.959       3.616       0.519       0.995       0.990
+ SimuSPDE.S8      120000      120000      -2.629       3.288       0.410       0.963       0.928
+ SimuSPDE.S9      120000      120000      -3.734       2.430      -0.171       0.869       0.755
+SimuSPDE.S10      120000      120000      -4.301       3.287       0.025       1.204       1.449
 
 Data Base Contents
 ------------------
@@ -141,7 +51,7 @@ Data Base Contents
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = SimuSPDE - Locator = z1 - Versions = 10
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = SimuSPDE - Role = z1 - Versions = 10 - Storage = Double

@@ -96,67 +96,12 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Simu.z-1.S1
- Nb of data          =         400
- Nb of active values =         400
- Minimum value       =      -8.003
- Maximum value       =       3.786
- Mean value          =      -1.885
- Standard Deviation  =       2.076
- Variance            =       4.310
-2 - Name Simu.z-1.S2
- Nb of data          =         400
- Nb of active values =         400
- Minimum value       =      -5.789
- Maximum value       =       4.720
- Mean value          =      -0.174
- Standard Deviation  =       1.718
- Variance            =       2.952
-3 - Name Simu.z-1.S3
- Nb of data          =         400
- Nb of active values =         400
- Minimum value       =      -4.542
- Maximum value       =       6.649
- Mean value          =       0.987
- Standard Deviation  =       1.842
- Variance            =       3.391
-4 - Name Simu.z-1.S4
- Nb of data          =         400
- Nb of active values =         400
- Minimum value       =      -5.017
- Maximum value       =       7.465
- Mean value          =       1.325
- Standard Deviation  =       2.161
- Variance            =       4.669
-5 - Name Simu.z-2.S1
- Nb of data          =         400
- Nb of active values =         400
- Minimum value       =      -3.040
- Maximum value       =       5.572
- Mean value          =       1.156
- Standard Deviation  =       1.626
- Variance            =       2.645
-6 - Name Simu.z-2.S2
- Nb of data          =         400
- Nb of active values =         400
- Minimum value       =      -2.765
- Maximum value       =       5.206
- Mean value          =       0.830
- Standard Deviation  =       1.333
- Variance            =       1.777
-7 - Name Simu.z-2.S3
- Nb of data          =         400
- Nb of active values =         400
- Minimum value       =      -4.507
- Maximum value       =       2.786
- Mean value          =      -0.966
- Standard Deviation  =       1.443
- Variance            =       2.081
-8 - Name Simu.z-2.S4
- Nb of data          =         400
- Nb of active values =         400
- Minimum value       =      -5.731
- Maximum value       =       4.456
- Mean value          =      -0.877
- Standard Deviation  =       1.742
- Variance            =       3.034
+                  Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Simu.z-1.S1         400         400      -8.003       3.786      -1.885       2.076       4.310
+Simu.z-1.S2         400         400      -5.789       4.720      -0.174       1.718       2.952
+Simu.z-1.S3         400         400      -4.542       6.649       0.987       1.842       3.391
+Simu.z-1.S4         400         400      -5.017       7.465       1.325       2.161       4.669
+Simu.z-2.S1         400         400      -3.040       5.572       1.156       1.626       2.645
+Simu.z-2.S2         400         400      -2.765       5.206       0.830       1.333       1.777
+Simu.z-2.S3         400         400      -4.507       2.786      -0.966       1.443       2.081
+Simu.z-2.S4         400         400      -5.731       4.456      -0.877       1.742       3.034

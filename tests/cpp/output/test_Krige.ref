@@ -17,49 +17,22 @@ Number :          50         50
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Extend-1 - Locator = blex1
-Column = 4 - Name = Extend-2 - Locator = blex2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Extend-1 - Role = blex1 - Storage = Double
+Column = 4 - Name = Extend-2 - Role = blex2 - Storage = Double
 
 Data Base Characteristics
 =========================
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =       1.000
- Maximum value       =     100.000
- Mean value          =      50.500
- Standard Deviation  =      28.866
- Variance            =     833.250
-2 - Name x1
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =    -125.499
- Maximum value       =     107.194
- Mean value          =      -1.079
- Standard Deviation  =      44.459
- Variance            =    1976.595
-3 - Name x2
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =    -111.314
- Maximum value       =     132.575
- Mean value          =       2.316
- Standard Deviation  =      49.469
- Variance            =    2447.157
-4 - Name Var
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =      -2.168
- Maximum value       =       2.214
- Mean value          =       0.003
- Standard Deviation  =       0.986
- Variance            =       0.972
+           Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+rank         100         100       1.000     100.000      50.500      28.866     833.250
+  x1         100         100    -125.499     107.194      -1.079      44.459    1976.595
+  x2         100         100    -111.314     132.575       2.316      49.469    2447.157
+ Var         100         100      -2.168       2.214       0.003       0.986       0.972
 
 Model characteristics
 =====================
@@ -102,86 +75,17 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       1.000
- Maximum value       =    2500.000
- Mean value          =    1250.500
- Standard Deviation  =     721.688
- Variance            =  520833.250
-2 - Name x1
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       0.000
- Maximum value       =      49.000
- Mean value          =      24.500
- Standard Deviation  =      14.431
- Variance            =     208.250
-3 - Name x2
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       0.000
- Maximum value       =      49.000
- Mean value          =      24.500
- Standard Deviation  =      14.431
- Variance            =     208.250
-4 - Name Extend-1
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       1.000
- Maximum value       =       1.000
- Mean value          =       1.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-5 - Name Extend-2
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       1.000
- Maximum value       =       1.000
- Mean value          =       1.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-6 - Name Neigh.Var.Number
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      25.000
- Maximum value       =      25.000
- Mean value          =      25.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-7 - Name Neigh.Var.MaxDist
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      35.453
- Maximum value       =      53.389
- Mean value          =      43.790
- Standard Deviation  =       4.025
- Variance            =      16.197
-8 - Name Neigh.Var.MinDist
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       0.163
- Maximum value       =      17.333
- Mean value          =       7.019
- Standard Deviation  =       3.235
- Variance            =      10.464
-9 - Name Neigh.Var.NbNESect
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       1.000
- Maximum value       =       1.000
- Mean value          =       1.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-10 - Name Neigh.Var.NbCESect
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       0.000
- Maximum value       =       0.000
- Mean value          =       0.000
- Standard Deviation  =       0.000
- Variance            =       0.000
+                         Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+              rank        2500        2500       1.000    2500.000    1250.500     721.688  520833.250
+                x1        2500        2500       0.000      49.000      24.500      14.431     208.250
+                x2        2500        2500       0.000      49.000      24.500      14.431     208.250
+          Extend-1        2500        2500       1.000       1.000       1.000       0.000       0.000
+          Extend-2        2500        2500       1.000       1.000       1.000       0.000       0.000
+  Neigh.Var.Number        2500        2500      25.000      25.000      25.000       0.000       0.000
+ Neigh.Var.MaxDist        2500        2500      35.453      53.389      43.790       4.025      16.197
+ Neigh.Var.MinDist        2500        2500       0.163      17.333       7.019       3.235      10.464
+Neigh.Var.NbNESect        2500        2500       1.000       1.000       1.000       0.000       0.000
+Neigh.Var.NbCESect        2500        2500       0.000       0.000       0.000       0.000       0.000
 
 <----- Cross-Validation in Moving Neighborhood ----->
 
@@ -190,22 +94,9 @@ Data Base Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Xvalid.Var.estim
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =      -1.142
- Maximum value       =       1.404
- Mean value          =       0.004
- Standard Deviation  =       0.501
- Variance            =       0.251
-2 - Name Xvalid.Var.stdev
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =       4.280
- Maximum value       =       7.952
- Mean value          =       5.963
- Standard Deviation  =       0.912
- Variance            =       0.831
+                       Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Xvalid.Var.estim         100         100      -1.142       1.404       0.004       0.501       0.251
+Xvalid.Var.stdev         100         100       4.280       7.952       5.963       0.912       0.831
 
 <----- Kriging in Moving Neighborhood ----->
 
@@ -214,22 +105,9 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Kriging.Var.estim
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -1.140
- Maximum value       =       0.644
- Mean value          =      -0.087
- Standard Deviation  =       0.382
- Variance            =       0.146
-2 - Name Kriging.Var.stdev
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       4.273
- Maximum value       =       6.465
- Mean value          =       5.453
- Standard Deviation  =       0.410
- Variance            =       0.168
+                        Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Kriging.Var.estim        2500        2500      -1.140       0.644      -0.087       0.382       0.146
+Kriging.Var.stdev        2500        2500       4.273       6.465       5.453       0.410       0.168
 
 <----- Declustering in Moving Neighborhood ----->
 
@@ -268,22 +146,9 @@ Data Base Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Xvalid.Var.estim
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =      -1.070
- Maximum value       =       1.330
- Mean value          =       0.000
- Standard Deviation  =       0.470
- Variance            =       0.221
-2 - Name Xvalid.Var.stdev
- Nb of data          =         100
- Nb of active values =         100
- Minimum value       =       4.277
- Maximum value       =       7.654
- Mean value          =       5.917
- Standard Deviation  =       0.857
- Variance            =       0.734
+                       Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Xvalid.Var.estim         100         100      -1.070       1.330       0.000       0.470       0.221
+Xvalid.Var.stdev         100         100       4.277       7.654       5.917       0.857       0.734
 
 <----- Kriging in Unique Neighborhood ----->
 
@@ -292,22 +157,9 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Kriging.Var.estim
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -1.146
- Maximum value       =       0.691
- Mean value          =      -0.076
- Standard Deviation  =       0.392
- Variance            =       0.154
-2 - Name Kriging.Var.stdev
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       4.272
- Maximum value       =       6.389
- Mean value          =       5.437
- Standard Deviation  =       0.400
- Variance            =       0.160
+                        Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Kriging.Var.estim        2500        2500      -1.146       0.691      -0.076       0.392       0.154
+Kriging.Var.stdev        2500        2500       4.272       6.389       5.437       0.400       0.160
 
 <----- Simulations in Unique Neighborhood ----->
 
@@ -316,30 +168,10 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Simu.Var.S1
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =     -17.190
- Maximum value       =      16.274
- Mean value          =       0.578
- Standard Deviation  =       4.701
- Variance            =      22.099
-2 - Name Simu.Var.S2
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =     -16.071
- Maximum value       =      20.200
- Mean value          =      -1.794
- Standard Deviation  =       4.787
- Variance            =      22.914
-3 - Name Simu.Var.S3
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =     -18.591
- Maximum value       =      16.748
- Mean value          =      -0.868
- Standard Deviation  =       5.626
- Variance            =      31.651
+                  Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Simu.Var.S1        2500        2500     -17.190      16.274       0.578       4.701      22.099
+Simu.Var.S2        2500        2500     -16.071      20.200      -1.794       4.787      22.914
+Simu.Var.S3        2500        2500     -18.591      16.748      -0.868       5.626      31.651
 
 <----- Bayesian Simulations in Unique Neighborhood ----->
 
@@ -348,30 +180,10 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name SimBayes.Var.S1
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =     -17.245
- Maximum value       =      16.225
- Mean value          =       0.511
- Standard Deviation  =       4.701
- Variance            =      22.098
-2 - Name SimBayes.Var.S2
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =     -14.949
- Maximum value       =      21.314
- Mean value          =      -0.670
- Standard Deviation  =       4.786
- Variance            =      22.907
-3 - Name SimBayes.Var.S3
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =     -19.279
- Maximum value       =      16.134
- Mean value          =      -1.523
- Standard Deviation  =       5.626
- Variance            =      31.648
+                      Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+SimBayes.Var.S1        2500        2500     -17.245      16.225       0.511       4.701      22.098
+SimBayes.Var.S2        2500        2500     -14.949      21.314      -0.670       4.786      22.907
+SimBayes.Var.S3        2500        2500     -19.279      16.134      -1.523       5.626      31.648
 
 <----- Declustering in Unique Neighborhood ----->
 
@@ -430,22 +242,9 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Kriging.Var.estim
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -1.139
- Maximum value       =       0.689
- Mean value          =      -0.076
- Standard Deviation  =       0.392
- Variance            =       0.153
-2 - Name Kriging.Var.stdev
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       2.356
- Maximum value       =       5.289
- Mean value          =       4.074
- Standard Deviation  =       0.540
- Variance            =       0.291
+                        Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Kriging.Var.estim        2500        2500      -1.139       0.689      -0.076       0.392       0.153
+Kriging.Var.stdev        2500        2500       2.356       5.289       4.074       0.540       0.291
 
 <----- Block Kriging (variable size) ----->
 
@@ -454,22 +253,9 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name KrigCell.Var.estim
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -1.139
- Maximum value       =       0.689
- Mean value          =      -0.076
- Standard Deviation  =       0.392
- Variance            =       0.153
-2 - Name KrigCell.Var.stdev
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       2.356
- Maximum value       =       5.289
- Mean value          =       4.074
- Standard Deviation  =       0.540
- Variance            =       0.291
+                         Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+KrigCell.Var.estim        2500        2500      -1.139       0.689      -0.076       0.392       0.153
+KrigCell.Var.stdev        2500        2500       2.356       5.289       4.074       0.540       0.291
 
 Data Base Grid Characteristics
 ==============================
@@ -489,10 +275,10 @@ Number :          50         50
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = z1 - Storage = Double
 
 Model characteristics
 =====================
@@ -523,14 +309,8 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Filtering.Simu
- Nb of data          =        2500
- Nb of active values =        2116
- Minimum value       =     -11.638
- Maximum value       =      16.466
- Mean value          =       2.331
- Standard Deviation  =       5.791
- Variance            =      33.537
+                     Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Filtering.Simu        2500        2116     -11.638      16.466       2.331       5.791      33.537
 
 Model characteristics
 =====================
@@ -570,22 +350,9 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Bayes.Var.estim
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -1.745
- Maximum value       =       0.975
- Mean value          =      -0.088
- Standard Deviation  =       0.454
- Variance            =       0.206
-2 - Name Bayes.Var.stdev
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       0.564
- Maximum value       =       3.770
- Mean value          =       2.772
- Standard Deviation  =       0.522
- Variance            =       0.272
+                      Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Bayes.Var.estim        2500        2500      -1.745       0.975      -0.088       0.454       0.206
+Bayes.Var.stdev        2500        2500       0.564       3.770       2.772       0.522       0.272
 
 <----- Test Kriging Printout ----->
 
@@ -744,30 +511,10 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name KrigSum.Var.1.estim
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       1.195
- Maximum value       =       4.585
- Mean value          =       3.014
- Standard Deviation  =       0.687
- Variance            =       0.471
-2 - Name KrigSum.Var.2.estim
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       5.654
- Maximum value       =      11.977
- Mean value          =       8.694
- Standard Deviation  =       1.578
- Variance            =       2.489
-3 - Name KrigSum.Var.3.estim
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       1.726
- Maximum value       =       4.836
- Mean value          =       3.244
- Standard Deviation  =       0.766
- Variance            =       0.587
+                          Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+KrigSum.Var.1.estim        2500        2500       1.195       4.585       3.014       0.687       0.471
+KrigSum.Var.2.estim        2500        2500       5.654      11.977       8.694       1.578       2.489
+KrigSum.Var.3.estim        2500        2500       1.726       4.836       3.244       0.766       0.587
 
 <----- Test Kriging Anamorphosed Gaussian ----->
 
@@ -776,22 +523,9 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name KrigGam.Y.Var.estim
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -1.182
- Maximum value       =       1.135
- Mean value          =      -0.405
- Standard Deviation  =       0.495
- Variance            =       0.245
-2 - Name KrigGam.Y.Var.stdev
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =       0.100
- Maximum value       =       0.624
- Mean value          =       0.464
- Standard Deviation  =       0.093
- Variance            =       0.009
+                          Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+KrigGam.Y.Var.estim        2500        2500      -1.182       1.135      -0.405       0.495       0.245
+KrigGam.Y.Var.stdev        2500        2500       0.100       0.624       0.464       0.093       0.009
 
 <----- Test Kriging Multiple Variables with matLC ----->
 
@@ -800,35 +534,8 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Kriging.LC-1.estim
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -0.028
- Maximum value       =       0.843
- Mean value          =       0.631
- Standard Deviation  =       0.148
- Variance            =       0.022
-2 - Name Kriging.LC-2.estim
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -0.120
- Maximum value       =       0.698
- Mean value          =       0.611
- Standard Deviation  =       0.153
- Variance            =       0.023
-3 - Name Kriging.LC-1.stdev
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      13.947
- Maximum value       =      16.882
- Mean value          =      16.675
- Standard Deviation  =       0.418
- Variance            =       0.175
-4 - Name Kriging.LC-2.stdev
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      15.278
- Maximum value       =      18.493
- Mean value          =      18.267
- Standard Deviation  =       0.458
- Variance            =       0.210
+                         Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Kriging.LC-1.estim        2500        2500      -0.028       0.843       0.631       0.148       0.022
+Kriging.LC-2.estim        2500        2500      -0.120       0.698       0.611       0.153       0.023
+Kriging.LC-1.stdev        2500        2500      13.947      16.882      16.675       0.418       0.175
+Kriging.LC-2.stdev        2500        2500      15.278      18.493      18.267       0.458       0.210

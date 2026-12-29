@@ -54,21 +54,15 @@ Number :          50         50
 
 Data Base Statistics
 --------------------
-1 - Name SimuSPDE 
- Nb of data          =        2500
- Nb of active values =        2500
- Minimum value       =      -3.342
- Maximum value       =       3.300
- Mean value          =      -0.121
- Standard Deviation  =       1.007
- Variance            =       1.014
+               Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+SimuSPDE        2500        2500      -3.342       3.300      -0.121       1.007       1.014
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = SimuSPDE - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = SimuSPDE - Role = z1 - Storage = Double
 ----
 
 
@@ -93,20 +87,14 @@ Total number of samples      = 1000
 
 Data Base Statistics
 --------------------
-1 - Name SimuSPDE 
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =      -2.990
- Maximum value       =       2.941
- Mean value          =       0.079
- Standard Deviation  =       0.969
- Variance            =       0.939
+               Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+SimuSPDE        1000        1000      -2.990       2.941       0.079       0.969       0.939
 
 Variables
 ---------
-Column = 0 - Name = x - Locator = x1
-Column = 1 - Name = y - Locator = x2
-Column = 2 - Name = SimuSPDE - Locator = z1
+Column = 0 - Name = x - Role = x1 - Storage = Double
+Column = 1 - Name = y - Role = x2 - Storage = Double
+Column = 2 - Name = SimuSPDE - Role = z1 - Storage = Double
 ----
 
 
@@ -144,63 +132,22 @@ Number :          75         75
 
 Data Base Statistics
 --------------------
-1 - Name rank 
- Nb of data          =        5625
- Nb of active values =        2500
- Minimum value       =     989.000
- Maximum value       =    4713.000
- Mean value          =    2851.000
- Standard Deviation  =    1082.411
- Variance            = 1171614.500
-2 - Name x1 
- Nb of data          =        5625
- Nb of active values =        2500
- Minimum value       =       0.010
- Maximum value       =       0.990
- Mean value          =       0.500
- Standard Deviation  =       0.289
- Variance            =       0.083
-3 - Name x2 
- Nb of data          =        5625
- Nb of active values =        2500
- Minimum value       =       0.010
- Maximum value       =       0.990
- Mean value          =       0.500
- Standard Deviation  =       0.289
- Variance            =       0.083
-4 - Name NewSel 
- Nb of data          =        5625
- Nb of active values =        2500
- Minimum value       =       1.000
- Maximum value       =       1.000
- Mean value          =       1.000
- Standard Deviation  =       0.000
- Variance            =       0.000
-5 - Name KrigingSPDE-Free.SimuSPDE.estim 
- Nb of data          =        5625
- Nb of active values =        2500
- Minimum value       =      -2.550
- Maximum value       =       2.549
- Mean value          =       0.108
- Standard Deviation  =       0.867
- Variance            =       0.752
-6 - Name KrigingSPDE-Chol.SimuSPDE.estim 
- Nb of data          =        5625
- Nb of active values =        2500
- Minimum value       =      -2.550
- Maximum value       =       2.549
- Mean value          =       0.108
- Standard Deviation  =       0.867
- Variance            =       0.752
+                                      Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+                           rank        5625        2500     989.000    4713.000    2851.000    1082.411 1171614.500
+                             x1        5625        2500       0.010       0.990       0.500       0.289       0.083
+                             x2        5625        2500       0.010       0.990       0.500       0.289       0.083
+                         NewSel        5625        2500       1.000       1.000       1.000       0.000       0.000
+KrigingSPDE-Free.SimuSPDE.estim        5625        2500      -2.550       2.549       0.108       0.867       0.752
+KrigingSPDE-Chol.SimuSPDE.estim        5625        2500      -2.550       2.549       0.108       0.867       0.752
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = NewSel - Locator = sel
-Column = 4 - Name = KrigingSPDE-Free.SimuSPDE.estim - Locator = NA
-Column = 5 - Name = KrigingSPDE-Chol.SimuSPDE.estim - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = NewSel - Role = sel - Storage = Double
+Column = 4 - Name = KrigingSPDE-Free.SimuSPDE.estim - Role = NA - Storage = Double
+Column = 5 - Name = KrigingSPDE-Chol.SimuSPDE.estim - Role = z1 - Storage = Double
 ----
 
 
@@ -341,7 +288,6 @@ Drift coefficients =
 LogDet of Q + ADA': 11568.583760
 LogDet of Q: 11585.782711
 LogDet of InvNoise: 2302.585093
-
 Likelihood calculation:
 Nb. active samples = 1000
 Nb. Monte-Carlo    = 100

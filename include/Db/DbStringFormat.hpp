@@ -75,6 +75,8 @@ namespace gstlrn
 
     bool getUseCategory() const { return _useCategory; }
 
+    bool getShowUID() const { return _showUID; }
+
     const VectorString& getNames() const { return _names; }
 
     bool matchSummary() const { return _matchFlag(FLAG_SUMMARY); }
@@ -98,5 +100,7 @@ namespace gstlrn
     VectorString _names;
     bool _useSel;
     bool _useCategory;
+    Id _mode;
+    bool _showUID;
   };
 } // namespace gstlrn

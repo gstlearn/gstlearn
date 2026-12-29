@@ -17,9 +17,9 @@ Number :         301        101
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 
 Geometry
 ========
@@ -498,35 +498,8 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =       30401
- Nb of active values =       30401
- Minimum value       =       1.000
- Maximum value       =   30401.000
- Mean value          =   15201.000
- Standard Deviation  =    8776.013
- Variance            = 77018400.000
-2 - Name x1
- Nb of data          =       30401
- Nb of active values =       30401
- Minimum value       =       0.000
- Maximum value       =     300.000
- Mean value          =     150.000
- Standard Deviation  =      86.891
- Variance            =    7550.000
-3 - Name x2
- Nb of data          =       30401
- Nb of active values =       30401
- Minimum value       =       0.000
- Maximum value       =     100.000
- Mean value          =      50.000
- Standard Deviation  =      29.155
- Variance            =     850.000
-4 - Name Fractures
- Nb of data          =       30401
- Nb of active values =       30401
- Minimum value       =       0.000
- Maximum value       =      20.000
- Mean value          =       0.908
- Standard Deviation  =       2.994
- Variance            =       8.964
+                Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+     rank       30401       30401       1.000   30401.000   15201.000    8776.013 77018400.000
+       x1       30401       30401       0.000     300.000     150.000      86.891    7550.000
+       x2       30401       30401       0.000     100.000      50.000      29.155     850.000
+Fractures       30401       30401       0.000      20.000       0.908       2.994       8.964

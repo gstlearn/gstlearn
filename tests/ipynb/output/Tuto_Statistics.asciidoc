@@ -24,12 +24,12 @@ Number :         150        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = SG1 - Locator = NA
-Column = 4 - Name = SG2 - Locator = NA
-Column = 5 - Name = SG3 - Locator = z1----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = SG1 - Role = NA - Storage = Double
+Column = 4 - Name = SG2 - Role = NA - Storage = Double
+Column = 5 - Name = SG3 - Role = z1 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -46,12 +46,12 @@ Total number of samples      = 100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = SD1 - Locator = NA
-Column = 4 - Name = SD2 - Locator = NA
-Column = 5 - Name = SD3 - Locator = z1----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = SD1 - Role = NA - Storage = Double
+Column = 4 - Name = SD2 - Role = NA - Storage = Double
+Column = 5 - Name = SD3 - Role = z1 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -62,9 +62,9 @@ Column = 5 - Name = SD3 - Locator = z1----
 
 #NO_DIFF#XXX
 ----         Number        Mean    St. Dev.
-SD1     100.000       0.161       1.028
-SD2     100.000      -0.293       1.020
-SD3     100.000       0.118       0.910----
+SD1         100       0.161       1.028
+SD2         100      -0.293       1.020
+SD3         100       0.118       0.910----
 
 
 #NO_DIFF#XXX
@@ -80,7 +80,6 @@ SD3      -0.186       0.002       1.000----
 SD1        100      0.161      1.028
 SD2        100     -0.293      1.020
 SD3        100      0.118      0.910
-
 Number of isotopic active samples = 100
 Correlation matrix
                  [,  0]     [,  1]     [,  2]
@@ -130,12 +129,12 @@ Number :          30         20
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = SG1 - Locator = NA
-Column = 4 - Name = SG2 - Locator = NA
-Column = 5 - Name = SG3 - Locator = z1----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = SG1 - Role = NA - Storage = Double
+Column = 4 - Name = SG2 - Role = NA - Storage = Double
+Column = 5 - Name = SG3 - Role = z1 - Storage = Double----
 
 
 #NO_DIFF#XXX

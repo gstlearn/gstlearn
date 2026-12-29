@@ -19,10 +19,10 @@ Total number of samples      = 300
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = z1 - Storage = Double
 ----
 
 
@@ -57,9 +57,9 @@ Column = 3 - Name = z - Locator = z1
 #NO_DIFF#XXX
 ----
          Number     Minimum     Maximum        Mean    St. Dev.    Variance
-  z     242.000      -1.096      11.375       5.155       3.267      10.672
-Top      58.000      14.000      14.000      14.000       0.000       0.000
-Bot      58.000      13.000      13.000      13.000       0.000       0.000
+  z         242      -1.096      11.375       5.155       3.267      10.672
+Top          58      14.000      14.000      14.000       0.000       0.000
+Bot          58      13.000      13.000      13.000       0.000       0.000
 ----
 
 
@@ -89,15 +89,15 @@ Total number of samples      = 300
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = NA
-Column = 4 - Name = Band - Locator = NA
-Column = 5 - Name = Bot - Locator = l1
-Column = 6 - Name = Top - Locator = u1
-Column = 7 - Name = Gibbs.CE - Locator = z1
-Column = 8 - Name = Gibbs.STD - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = NA - Storage = Double
+Column = 4 - Name = Band - Role = NA - Storage = Double
+Column = 5 - Name = Bot - Role = l1 - Storage = Double
+Column = 6 - Name = Top - Role = u1 - Storage = Double
+Column = 7 - Name = Gibbs.CE - Role = z1 - Storage = Double
+Column = 8 - Name = Gibbs.STD - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX

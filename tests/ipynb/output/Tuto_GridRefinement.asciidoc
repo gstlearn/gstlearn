@@ -19,19 +19,19 @@ Total number of samples      = 10000
 
 Grid characteristics:
 ---------------------
-Origin :      0.000     0.000
-Mesh   :      0.010     0.010
-Number :        100       100
+Origin :       0.000      0.000
+Mesh   :       0.010      0.010
+Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Bidon1 - Locator = NA
-Column = 4 - Name = Simu - Locator = z1
-Column = 5 - Name = Bidon2-1 - Locator = NA
-Column = 6 - Name = Bidon2-2 - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Bidon1 - Role = NA - Storage = Double
+Column = 4 - Name = Simu - Role = z1 - Storage = Double
+Column = 5 - Name = Bidon2-1 - Role = NA - Storage = Double
+Column = 6 - Name = Bidon2-2 - Role = NA - Storage = Double
 ----
 
 
@@ -55,19 +55,19 @@ Total number of samples      = 1089
 
 Grid characteristics:
 ---------------------
-Origin :      0.010     0.010
-Mesh   :      0.030     0.030
-Number :         33        33
+Origin :       0.010      0.010
+Mesh   :       0.030      0.030
+Number :          33         33
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Bidon1 - Locator = NA
-Column = 4 - Name = Simu - Locator = z1
-Column = 5 - Name = Bidon2-1 - Locator = NA
-Column = 6 - Name = Bidon2-2 - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Bidon1 - Role = NA - Storage = Double
+Column = 4 - Name = Simu - Role = z1 - Storage = Double
+Column = 5 - Name = Bidon2-1 - Role = NA - Storage = Double
+Column = 6 - Name = Bidon2-2 - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -90,19 +90,19 @@ Total number of samples      = 9409
 
 Grid characteristics:
 ---------------------
-Origin :      0.010     0.010
-Mesh   :      0.010     0.010
-Number :         97        97
+Origin :       0.010      0.010
+Mesh   :       0.010      0.010
+Number :          97         97
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Bidon1 - Locator = NA
-Column = 4 - Name = Simu - Locator = z1
-Column = 5 - Name = Bidon2-1 - Locator = NA
-Column = 6 - Name = Bidon2-2 - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Bidon1 - Role = NA - Storage = Double
+Column = 4 - Name = Simu - Role = z1 - Storage = Double
+Column = 5 - Name = Bidon2-1 - Role = NA - Storage = Double
+Column = 6 - Name = Bidon2-2 - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX

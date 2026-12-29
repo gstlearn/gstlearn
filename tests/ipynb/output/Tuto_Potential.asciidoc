@@ -35,12 +35,12 @@ Total number of samples      = 9
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x - Locator = x1
-Column = 2 - Name = y - Locator = x2
-Column = 3 - Name = z - Locator = x3
-Column = 4 - Name = iso - Locator = layer
-Column = 5 - Name = Potential - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x - Role = x1 - Storage = Double
+Column = 2 - Name = y - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = x3 - Storage = Double
+Column = 4 - Name = iso - Role = layer - Storage = Double
+Column = 5 - Name = Potential - Role = z1 - Storage = Double
 ----
 
 

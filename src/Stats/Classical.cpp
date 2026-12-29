@@ -601,7 +601,9 @@ namespace gstlrn
         {
           if (neff > 0)
           {
-            if (opers[i] == EStatOption::NUM)
+            if (opers[i] == EStatOption::TOTAL)
+              tab.push_back(static_cast<double>(nech));
+            else if (opers[i] == EStatOption::NUM)
               tab.push_back(static_cast<double>(neff));
             else if (opers[i] == EStatOption::MEAN)
               tab.push_back(mean);
@@ -681,7 +683,96 @@ namespace gstlrn
           irow, db->getName(colids[icol].setVersion(version), true));
     }
     for (Id icol = 0; icol < noper; icol++)
+    {
       table.setColumnName(icol, String{opers[icol].getDescr()});
+      if (opers[icol] == EStatOption::NUM || opers[icol] == EStatOption::TOTAL)
+        table.setColumnIdType(icol, true);
+    }
+
+    return table;
+  }
+
+  Table dbStatisticsCategoryMono(
+    const Db* db,
+    const VectorString& names,
+    const String& title,
+    Id maxNClass)
+  {
+    Table table;
+
+    if (names.empty()) return table;
+    auto colids = db->resolveMultID(names);
+    if (colids.empty()) return table;
+    Id ncol = static_cast<Id>(colids.size());
+    auto ntot = db->getSumNVersions(colids);
+    if (ntot <= 0) return table;
+    Id nech = db->getNSample();
+    std::stringstream sstr;
+
+    // Loop on the columns
+
+    Id nmask, ntest, nout;
+    VectorDouble tab, wgt;
+    VectorString rowNames;
+    VectorDouble tabval;
+    for (Id icol = 0; icol < ncol; icol++)
+    {
+      auto nversion = db->getNVersions(colids[icol]);
+      for (Id version = 0; version < nversion; version++)
+      {
+        tab = db->getColumn(colids[icol].setVersion(version), true, true);
+        wgt = db->getWeights(true);
+        StatResults stats = ut_statistics(
+          static_cast<Id>(tab.size()), tab.data(), NULL, wgt.data());
+
+        auto nameRadix = db->getName(colids[icol].setVersion(version), true);
+
+        if (stats.nvalid <= 0) continue;
+        {
+          double vmin = floor(stats.mini - 0.5);
+          double vmax = ceil(stats.maxi + 0.5);
+          Id nclass = MIN(maxNClass, static_cast<Id>(vmax - vmin) + 1);
+          VectorInt classe(nclass);
+          ut_classify(
+            static_cast<Id>(tab.size()), tab.data(), NULL, nclass, vmin, 1.,
+            &nmask, &ntest, &nout, classe.data());
+
+          for (Id iclass = 0; iclass < nclass; iclass++)
+          {
+            if (classe[iclass] <= 0) continue;
+            double vlow = vmin + iclass;
+            double vhigh = vmin + iclass + 1;
+            rowNames.push_back(nameRadix);
+
+            tabval.push_back(vlow);
+            tabval.push_back(vhigh);
+            tabval.push_back(nech);
+            tabval.push_back(static_cast<double>(classe[iclass]));
+            tabval.push_back(100. * classe[iclass] / stats.nvalid);
+          }
+        }
+      }
+    }
+
+    // Title for the Table and set the column names
+
+    auto ncolTable = 5;
+    if (title.empty())
+      table.setSkipTitle(true);
+    else
+      table.setTitle(title);
+    auto nrow = static_cast<Id>(rowNames.size());
+    table.resetFromVD(nrow, ncolTable, tabval, false);
+    table.setSkipDescription(true);
+
+    table.setColumnName(0, "Lower");
+    table.setColumnName(1, "Upper");
+    table.setColumnName(2, "NTotal");
+    table.setColumnName(3, "NbClass");
+    table.setColumnName(4, "Nb(%)");
+
+    for (Id irow = 0; irow < nrow; irow++)
+      table.setRowName(irow, rowNames[irow]);
 
     return table;
   }
@@ -703,7 +794,8 @@ namespace gstlrn
     if (db->getNLoc(ELoc::Z) != 1)
     {
       messerr(
-        "This function requires the number of variables (%d) to be equal to 1",
+        "This function requires the number of variables (%d) to be equal to "
+        "1",
         db->getNLoc(ELoc::Z));
       return props;
     }
@@ -748,7 +840,8 @@ namespace gstlrn
     if (db->getNLoc(ELoc::Z) != 1)
     {
       messerr(
-        "This function requires the number of variables (%d) to be equal to 1",
+        "This function requires the number of variables (%d) to be equal to "
+        "1",
         db->getNLoc(ELoc::Z));
       return TEST;
     }

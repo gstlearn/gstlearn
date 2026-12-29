@@ -17,10 +17,10 @@ Number :          50         40         20
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = x3 - Locator = x3
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = x3 - Role = x3 - Storage = Double
 
 Model characteristics
 =====================
@@ -56,30 +56,17 @@ Number :          50         40         20
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = x3 - Locator = x3
-Column = 4 - Name = Simu - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = x3 - Role = x3 - Storage = Double
+Column = 4 - Name = Simu - Role = z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
 
 Data Base Statistics
 --------------------
-1 - Name VMAP.Simu.Var
- Nb of data          =        3087
- Nb of active values =        3087
- Minimum value       =       0.000
- Maximum value       =       1.075
- Mean value          =       1.017
- Standard Deviation  =       0.023
- Variance            =       0.001
-2 - Name VMAP.Simu.Nb
- Nb of data          =        3087
- Nb of active values =        3087
- Minimum value       =   20400.000
- Maximum value       =   40000.000
- Mean value          =   28452.737
- Standard Deviation  =    3541.376
- Variance            = 12541344.856
+                    Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+VMAP.Simu.Var        3087        3087       0.000       1.075       1.017       0.023       0.001
+ VMAP.Simu.Nb        3087        3087   20400.000   40000.000   28452.737    3541.376 12541344.856

@@ -11,18 +11,18 @@ Total number of samples      = 500
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Z1 - Locator = NA
-Column = 4 - Name = Z2 - Locator = NA
-Column = 5 - Name = Z3 - Locator = NA
-Column = 6 - Name = U1 - Locator = NA
-Column = 7 - Name = U2 - Locator = NA
-Column = 8 - Name = U3 - Locator = NA
-Column = 9 - Name = F1 - Locator = z1
-Column = 10 - Name = F2 - Locator = z2
-Column = 11 - Name = F3 - Locator = z3
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Z1 - Role = NA - Storage = Double
+Column = 4 - Name = Z2 - Role = NA - Storage = Double
+Column = 5 - Name = Z3 - Role = NA - Storage = Double
+Column = 6 - Name = U1 - Role = NA - Storage = Double
+Column = 7 - Name = U2 - Role = NA - Storage = Double
+Column = 8 - Name = U3 - Role = NA - Storage = Double
+Column = 9 - Name = F1 - Role = z1 - Storage = Double
+Column = 10 - Name = F2 - Role = z2 - Storage = Double
+Column = 11 - Name = F3 - Role = z3 - Storage = Double
 
 Variogram characteristics
 =========================

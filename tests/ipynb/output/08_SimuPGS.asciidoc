@@ -19,13 +19,13 @@ Number of active samples     = 99
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Simu.V1.S1 - Locator = NA
-Column = 4 - Name = facies - Locator = z1
-Column = 5 - Name = sel - Locator = sel
-Column = 6 - Name = connect - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu.V1.S1 - Role = NA - Storage = Double
+Column = 4 - Name = facies - Role = z1 - Storage = Double
+Column = 5 - Name = sel - Role = sel - Storage = Double
+Column = 6 - Name = connect - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX

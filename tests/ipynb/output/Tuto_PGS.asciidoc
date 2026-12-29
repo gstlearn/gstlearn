@@ -39,9 +39,9 @@ Total number of samples      = 1691
 
 Variables
 ---------
-Column = 0 - Name = X - Locator = x1
-Column = 1 - Name = Y - Locator = x2
-Column = 2 - Name = LANU - Locator = z1----
+Column = 0 - Name = X - Role = x1 - Storage = Double
+Column = 1 - Name = Y - Role = x2 - Storage = Double
+Column = 2 - Name = LANU - Role = z1 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -93,9 +93,9 @@ Total number of samples      = 1691
 
 Variables
 ---------
-Column = 0 - Name = X - Locator = x1
-Column = 1 - Name = Y - Locator = x2
-Column = 2 - Name = LANU - Locator = z1----
+Column = 0 - Name = X - Role = x1 - Storage = Double
+Column = 1 - Name = Y - Role = x2 - Storage = Double
+Column = 2 - Name = LANU - Role = z1 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -116,11 +116,11 @@ Proportion of facies 5 = 0.007
 
 #NO_DIFF#XXX
 ----             Number     Minimum     Maximum        Mean    St. Dev.    Variance
-Prop.V1     752.000       0.014       0.867       0.267       0.153       0.023
-Prop.V2     752.000       0.002       0.937       0.481       0.211       0.044
-Prop.V3     752.000       0.000       0.427       0.053       0.052       0.003
-Prop.V4     752.000       0.002       0.975       0.193       0.184       0.034
-Prop.V5     752.000       0.000       0.129       0.007       0.014       0.000----
+Prop.V1         752       0.014       0.867       0.267       0.153       0.023
+Prop.V2         752       0.002       0.937       0.481       0.211       0.044
+Prop.V3         752       0.000       0.427       0.053       0.052       0.003
+Prop.V4         752       0.002       0.975       0.193       0.184       0.034
+Prop.V5         752       0.000       0.129       0.007       0.014       0.000----
 
 
 #NO_DIFF#XXX

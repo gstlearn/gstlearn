@@ -30,10 +30,10 @@ Number :         101        101
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = SimuSPDE - Locator = z1 - Versions = 4----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = SimuSPDE - Role = z1 - Versions = 4 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -56,10 +56,10 @@ Total number of samples      = 100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = data - Locator = z1----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = data - Role = z1 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -88,11 +88,11 @@ Number :         101        101
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = SimuSPDE - Locator = NA - Versions = 4
-Column = 4 - Name = KrigingSPDE.data.estim - Locator = z1----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = SimuSPDE - Role = NA - Versions = 4 - Storage = Double
+Column = 4 - Name = KrigingSPDE.data.estim - Role = z1 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -121,12 +121,12 @@ Number :         101        101
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = SimuSPDE - Locator = NA - Versions = 4
-Column = 4 - Name = KrigingSPDE.data.estim - Locator = NA
-Column = 5 - Name = CondSimu.data - Locator = z1 - Versions = 4----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = SimuSPDE - Role = NA - Versions = 4 - Storage = Double
+Column = 4 - Name = KrigingSPDE.data.estim - Role = NA - Storage = Double
+Column = 5 - Name = CondSimu.data - Role = z1 - Versions = 4 - Storage = Double----
 
 
 #NO_DIFF#XXX

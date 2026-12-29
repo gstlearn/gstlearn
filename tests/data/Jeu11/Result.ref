@@ -16,46 +16,12 @@ Coor #2 - Min =       1.354 - Max =      94.996 - Ext = 93.6414
 
 Data Base Statistics
 --------------------
-1 - Name x1
- Nb of data          =          10
- Nb of active values =          10
- Minimum value       =       5.055
- Maximum value       =      90.004
- Mean value          =      41.520
- Standard Deviation  =      23.518
- Variance            =     553.079
-2 - Name x2
- Nb of data          =          10
- Nb of active values =          10
- Minimum value       =       1.354
- Maximum value       =      94.996
- Mean value          =      35.921
- Standard Deviation  =      33.053
- Variance            =    1092.518
-3 - Name z1
- Nb of data          =          10
- Nb of active values =          10
- Minimum value       =       0.616
- Maximum value       =       8.390
- Mean value          =       5.187
- Standard Deviation  =       2.651
- Variance            =       7.027
-4 - Name lower1
- Nb of data          =          10
- Nb of active values =           9
- Minimum value       =       0.616
- Maximum value       =       8.390
- Mean value          =       5.390
- Standard Deviation  =       2.467
- Variance            =       6.084
-5 - Name upper1
- Nb of data          =          10
- Nb of active values =          10
- Minimum value       =       0.616
- Maximum value       =       8.390
- Mean value          =       5.351
- Standard Deviation  =       2.547
- Variance            =       6.489
+             Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+    x1          10          10       5.055      90.004      41.520      23.518     553.079
+    x2          10          10       1.354      94.996      35.921      33.053    1092.518
+    z1          10          10       0.616       8.390       5.187       2.651       7.027
+lower1          10           9       0.616       8.390       5.390       2.467       6.084
+upper1          10          10       0.616       8.390       5.351       2.547       6.489
 
 Data Base Contents
 ------------------
@@ -92,22 +58,9 @@ Coor #2 - Min =       0.000 - Max =      99.000 - Ext = 99
 
 Data Base Statistics
 --------------------
-1 - Name Kriging.z1.estim
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       0.650
- Maximum value       =       8.354
- Mean value          =       5.306
- Standard Deviation  =       1.154
- Variance            =       1.332
-2 - Name Kriging.z1.stdev
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =       0.055
- Maximum value       =       1.064
- Mean value          =       0.926
- Standard Deviation  =       0.163
- Variance            =       0.027
+                       Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Kriging.z1.estim       10000       10000       0.650       8.354       5.306       1.154       1.332
+Kriging.z1.stdev       10000       10000       0.055       1.064       0.926       0.163       0.027
 
 Data Base Contents
 ------------------

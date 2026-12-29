@@ -14045,6 +14045,7 @@ Step 5 : Node (50/54, 10/24)
 ..-----.......--..------    -------       ----  ----..
 ......................................................
 ......................................................
+
 Spill'#' Queue'?'(32) Unknown' '(582) Out'.'(346) In'*'(25) Below'-'(309) Heap(0)
 
 Step 5 : Node (51/54, 10/24)
@@ -18923,7 +18924,6 @@ Step 5 : Node (14/54, 15/24)
 ..---   --------------------     ---  --------------..
 ..--------  ------- ---------    --   ------ -------..
 ..---------  ----------------   ---- -------  ------..
-
 ..----------------------------  -       ----   -----..
 ..-----------#.----.-------------       ----- ------..
 ..----------...---...------  ---        ------------..
@@ -25824,20 +25824,7 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Topo 
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =      -3.276
- Maximum value       =       2.429
- Mean value          =      -0.084
- Standard Deviation  =       0.983
- Variance            =       0.966
-2 - Name Spill 
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =       0.000
- Maximum value       =       3.000
- Mean value          =       2.333
- Standard Deviation  =       1.185
- Variance            =       1.404
+            Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+ Topo        1000        1000      -3.276       2.429      -0.084       0.983       0.966
+Spill        1000        1000       0.000       3.000       2.333       1.185       1.404
 ----

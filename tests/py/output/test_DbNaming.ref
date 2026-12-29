@@ -30,13 +30,13 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = first - Locator = NA
-Column = 4 - Name = second-1 - Locator = z1
-Column = 5 - Name = first.1 - Locator = z2
-Column = 6 - Name = first.2 - Locator = z3
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = first - Role = NA - Storage = Double
+Column = 4 - Name = second-1 - Role = z1 - Storage = Double
+Column = 5 - Name = first.1 - Role = z2 - Storage = Double
+Column = 6 - Name = first.2 - Role = z3 - Storage = Double
 
 List of Roles
 -------------
@@ -62,12 +62,12 @@ Number :           5          5
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x2 - Locator = x1
-Column = 2 - Name = first - Locator = NA
-Column = 3 - Name = second-1 - Locator = z1
-Column = 4 - Name = first.1 - Locator = z2
-Column = 5 - Name = first.2 - Locator = z3
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x2 - Role = x1 - Storage = Double
+Column = 2 - Name = first - Role = NA - Storage = Double
+Column = 3 - Name = second-1 - Role = z1 - Storage = Double
+Column = 4 - Name = first.1 - Role = z2 - Storage = Double
+Column = 5 - Name = first.2 - Role = z3 - Storage = Double
 
 List of Roles
 -------------
@@ -119,12 +119,12 @@ Data Base Contents
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x2 - Locator = NA
-Column = 2 - Name = first - Locator = NA
-Column = 3 - Name = second-1 - Locator = z1
-Column = 4 - Name = first.1 - Locator = z2
-Column = 5 - Name = first.2 - Locator = z3
-Column = 6 - Name = X-1 - Locator = x1
-Column = 7 - Name = X-2 - Locator = x2
-Column = 8 - Name = RANK - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x2 - Role = NA - Storage = Double
+Column = 2 - Name = first - Role = NA - Storage = Double
+Column = 3 - Name = second-1 - Role = z1 - Storage = Double
+Column = 4 - Name = first.1 - Role = z2 - Storage = Double
+Column = 5 - Name = first.2 - Role = z3 - Storage = Double
+Column = 6 - Name = X-1 - Role = x1 - Storage = Double
+Column = 7 - Name = X-2 - Role = x2 - Storage = Double
+Column = 8 - Name = RANK - Role = NA - Storage = Double

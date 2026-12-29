@@ -16,11 +16,11 @@ Data Base Contents
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = z1
-Column = 4 - Name = sel - Locator = sel
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = z1 - Storage = Double
+Column = 4 - Name = sel - Role = sel - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -37,11 +37,11 @@ Data Base Contents
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = z1
-Column = 4 - Name = sel - Locator = sel
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = z1 - Storage = Double
+Column = 4 - Name = sel - Role = sel - Storage = Double
 
 Ball Tree
 =========
@@ -148,14 +148,8 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Vecchia.z.estim
- Nb of data          =           4
- Nb of active values =           4
- Minimum value       =       0.000
- Maximum value       =       0.006
- Mean value          =       0.002
- Standard Deviation  =       0.002
- Variance            =       0.000
+                      Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Vecchia.z.estim           4           4       0.000       0.006       0.002       0.002       0.000
 
 Log-Likelihood
 ==============
@@ -169,22 +163,9 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Vecchia.z-1.estim
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =      -0.710
- Maximum value       =       1.409
- Mean value          =       0.084
- Standard Deviation  =       0.160
- Variance            =       0.026
-2 - Name Vecchia.z-2.estim
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =      -1.071
- Maximum value       =       0.543
- Mean value          =      -0.063
- Standard Deviation  =       0.122
- Variance            =       0.015
+                        Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Vecchia.z-1.estim       10000       10000      -0.710       1.409       0.084       0.160       0.026
+Vecchia.z-2.estim       10000       10000      -1.071       0.543      -0.063       0.122       0.015
 
 Comparing Log-Likelihood with Vecchia approximation when all neighbors are used
 ===============================================================================

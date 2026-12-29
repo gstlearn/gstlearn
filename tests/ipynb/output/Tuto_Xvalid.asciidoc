@@ -30,14 +30,14 @@ Total number of samples      = 10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = data - Locator = z1
-Column = 4 - Name = Xvalid.data.esterr - Locator = NA
-Column = 5 - Name = Xvalid.data.stderr - Locator = NA
-Column = 6 - Name = Xvalid2.data.estim - Locator = NA
-Column = 7 - Name = Xvalid2.data.stdev - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = data - Role = z1 - Storage = Double
+Column = 4 - Name = Xvalid.data.esterr - Role = NA - Storage = Double
+Column = 5 - Name = Xvalid.data.stderr - Role = NA - Storage = Double
+Column = 6 - Name = Xvalid2.data.estim - Role = NA - Storage = Double
+Column = 7 - Name = Xvalid2.data.stdev - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -400,21 +400,21 @@ Total number of samples      = 10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = data - Locator = z1
-Column = 4 - Name = Xvalid.data.esterr - Locator = NA
-Column = 5 - Name = Xvalid.data.stderr - Locator = NA
-Column = 6 - Name = Xvalid2.data.estim - Locator = NA
-Column = 7 - Name = Xvalid2.data.stdev - Locator = NA
-Column = 8 - Name = Xvalid3.data.esterr - Locator = NA
-Column = 9 - Name = Xvalid3.data.stderr - Locator = NA
-Column = 10 - Name = Xvalid4.data.esterr - Locator = NA
-Column = 11 - Name = Xvalid4.data.stderr - Locator = NA
-Column = 12 - Name = Kriging.data.estim - Locator = NA
-Column = 13 - Name = Kriging.data.stdev - Locator = NA
-Column = 14 - Name = Kriging.data.varz - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = data - Role = z1 - Storage = Double
+Column = 4 - Name = Xvalid.data.esterr - Role = NA - Storage = Double
+Column = 5 - Name = Xvalid.data.stderr - Role = NA - Storage = Double
+Column = 6 - Name = Xvalid2.data.estim - Role = NA - Storage = Double
+Column = 7 - Name = Xvalid2.data.stdev - Role = NA - Storage = Double
+Column = 8 - Name = Xvalid3.data.esterr - Role = NA - Storage = Double
+Column = 9 - Name = Xvalid3.data.stderr - Role = NA - Storage = Double
+Column = 10 - Name = Xvalid4.data.esterr - Role = NA - Storage = Double
+Column = 11 - Name = Xvalid4.data.stderr - Role = NA - Storage = Double
+Column = 12 - Name = Kriging.data.estim - Role = NA - Storage = Double
+Column = 13 - Name = Kriging.data.stdev - Role = NA - Storage = Double
+Column = 14 - Name = Kriging.data.varz - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -576,24 +576,24 @@ Total number of samples      = 10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = data - Locator = z1
-Column = 4 - Name = Xvalid.data.esterr - Locator = NA
-Column = 5 - Name = Xvalid.data.stderr - Locator = NA
-Column = 6 - Name = Xvalid2.data.estim - Locator = NA
-Column = 7 - Name = Xvalid2.data.stdev - Locator = NA
-Column = 8 - Name = Xvalid3.data.esterr - Locator = NA
-Column = 9 - Name = Xvalid3.data.stderr - Locator = NA
-Column = 10 - Name = Xvalid4.data.esterr - Locator = NA
-Column = 11 - Name = Xvalid4.data.stderr - Locator = NA
-Column = 12 - Name = Kriging.data.estim - Locator = NA
-Column = 13 - Name = Kriging.data.stdev - Locator = NA
-Column = 14 - Name = Kriging.data.varz - Locator = NA
-Column = 15 - Name = Kriging2.data.estim - Locator = NA
-Column = 16 - Name = Kriging2.data.stdev - Locator = NA
-Column = 17 - Name = Kriging2.data.varz - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = data - Role = z1 - Storage = Double
+Column = 4 - Name = Xvalid.data.esterr - Role = NA - Storage = Double
+Column = 5 - Name = Xvalid.data.stderr - Role = NA - Storage = Double
+Column = 6 - Name = Xvalid2.data.estim - Role = NA - Storage = Double
+Column = 7 - Name = Xvalid2.data.stdev - Role = NA - Storage = Double
+Column = 8 - Name = Xvalid3.data.esterr - Role = NA - Storage = Double
+Column = 9 - Name = Xvalid3.data.stderr - Role = NA - Storage = Double
+Column = 10 - Name = Xvalid4.data.esterr - Role = NA - Storage = Double
+Column = 11 - Name = Xvalid4.data.stderr - Role = NA - Storage = Double
+Column = 12 - Name = Kriging.data.estim - Role = NA - Storage = Double
+Column = 13 - Name = Kriging.data.stdev - Role = NA - Storage = Double
+Column = 14 - Name = Kriging.data.varz - Role = NA - Storage = Double
+Column = 15 - Name = Kriging2.data.estim - Role = NA - Storage = Double
+Column = 16 - Name = Kriging2.data.stdev - Role = NA - Storage = Double
+Column = 17 - Name = Kriging2.data.varz - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX

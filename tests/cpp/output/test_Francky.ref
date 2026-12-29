@@ -4,20 +4,7 @@ Data Base Grid Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Kriging.Data.estim
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =      -2.877
- Maximum value       =       1.974
- Mean value          =      -0.224
- Standard Deviation  =       0.713
- Variance            =       0.509
-2 - Name KrigingSPDE.Data.estim
- Nb of data          =       10201
- Nb of active values =       10201
- Minimum value       =      -2.944
- Maximum value       =       1.948
- Mean value          =      -0.232
- Standard Deviation  =       0.751
- Variance            =       0.565
+                             Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+    Kriging.Data.estim       10201       10201      -2.877       1.974      -0.224       0.713       0.509
+KrigingSPDE.Data.estim       10201       10201      -2.944       1.948      -0.232       0.751       0.565
 Test performed successfully

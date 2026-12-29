@@ -10,11 +10,11 @@ Number of drift equation(s)  = 0
 Covariance Part
 ---------------
 Matern (Third Parameter = 1)
-- Sill         =      3.000
-- Range        =      0.300
-- Theo. Range  =      0.087
-Total Sill     =      3.000
-Known Mean(s)     0.000
+- Sill         =       3.000
+- Range        =       0.300
+- Theo. Range  =       0.087
+Total Sill     =       3.000
+Known Mean(s)      0.000
 [[ 1.          0.65222331  0.40810306  0.08007801]
  [ 2.          0.48344806  0.85082084  0.31853151]
  [ 3.          0.76204594  0.33618778  0.9224694 ]
@@ -39,10 +39,10 @@ Total number of samples      = 10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = z1 - Storage = Double
 [[ 1.          0.65222331  0.40810306  0.08007801]
  [ 2.          0.48344806  0.85082084  0.31853151]
  [ 3.          0.76204594  0.33618778         nan]
@@ -68,11 +68,11 @@ Number of active samples     = 8
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = sel - Locator = sel
-Column = 4 - Name = z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = sel - Role = sel - Storage = Double
+Column = 4 - Name = z - Role = z1 - Storage = Double
 [[ 1.          0.65222331  0.40810306  1.         -2.07125452]
  [ 2.          0.48344806  0.85082084  1.         -0.06281758]
  [ 3.          0.76204594  0.33618778  1.                 nan]
@@ -98,11 +98,11 @@ Number of active samples     = 8
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = sel - Locator = sel
-Column = 4 - Name = z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = sel - Role = sel - Storage = Double
+Column = 4 - Name = z - Role = z1 - Storage = Double
 [[ 1.          0.65222331  0.40810306  1.         -2.07125452]
  [ 2.          0.48344806  0.85082084  1.         -0.06281758]
  [ 3.          0.76204594  0.33618778  1.                 nan]
@@ -127,10 +127,10 @@ Total number of samples      = 10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = z1 - Storage = Double
 [[ 1.          0.65222331  0.40810306  0.08007801]
  [ 2.          0.48344806  0.85082084  0.31853151]
  [ 3.          1.5         0.33618778  0.9224694 ]
@@ -155,10 +155,10 @@ Total number of samples      = 10
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = z - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = z - Role = z1 - Storage = Double
 [[ 1.          0.65222331  0.40810306  0.08007801]
  [ 2.          0.48344806  0.85082084  0.31853151]
  [ 3.          0.76204594  0.33618778         nan]

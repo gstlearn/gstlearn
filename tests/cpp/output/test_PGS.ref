@@ -4,30 +4,10 @@ Data Base Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =       1.000
- Maximum value       =    1000.000
- Mean value          =     500.500
- Standard Deviation  =     288.675
- Variance            =   83333.250
-2 - Name x-1
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =       0.001
- Maximum value       =       1.000
- Mean value          =       0.492
- Standard Deviation  =       0.290
- Variance            =       0.084
-3 - Name x-2
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =       0.000
- Maximum value       =       1.000
- Mean value          =       0.502
- Standard Deviation  =       0.290
- Variance            =       0.084
+           Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+rank        1000        1000       1.000    1000.000     500.500     288.675   83333.250
+ x-1        1000        1000       0.001       1.000       0.492       0.290       0.084
+ x-2        1000        1000       0.000       1.000       0.502       0.290       0.084
 
 Data Base Grid Characteristics
 ==============================
@@ -47,12 +27,12 @@ Number :         100        100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Props-1 - Locator = p1
-Column = 4 - Name = Props-2 - Locator = p2
-Column = 5 - Name = Props-3 - Locator = p3
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Props-1 - Role = p1 - Storage = Double
+Column = 4 - Name = Props-2 - Role = p2 - Storage = Double
+Column = 5 - Name = Props-3 - Role = p3 - Storage = Double
 
 Model characteristics
 =====================
@@ -111,38 +91,11 @@ Data Base Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name rank
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =       1.000
- Maximum value       =    1000.000
- Mean value          =     500.500
- Standard Deviation  =     288.675
- Variance            =   83333.250
-2 - Name x-1
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =       0.001
- Maximum value       =       1.000
- Mean value          =       0.492
- Standard Deviation  =       0.290
- Variance            =       0.084
-3 - Name x-2
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =       0.000
- Maximum value       =       1.000
- Mean value          =       0.502
- Standard Deviation  =       0.290
- Variance            =       0.084
-4 - Name Facies
- Nb of data          =        1000
- Nb of active values =        1000
- Minimum value       =       1.000
- Maximum value       =       3.000
- Mean value          =       2.200
- Standard Deviation  =       0.607
- Variance            =       0.368
+             Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+  rank        1000        1000       1.000    1000.000     500.500     288.675   83333.250
+   x-1        1000        1000       0.001       1.000       0.492       0.290       0.084
+   x-2        1000        1000       0.000       1.000       0.502       0.290       0.084
+Facies        1000        1000       1.000       3.000       2.200       0.607       0.368
 
 Determination of the variogram of the Underlying GRF
 ----------------------------------------------------

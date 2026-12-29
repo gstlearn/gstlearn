@@ -24,9 +24,9 @@ Number :          20         15
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -43,10 +43,10 @@ Total number of samples      = 100
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x-1 - Locator = x1
-Column = 2 - Name = x-2 - Locator = x2
-Column = 3 - Name = Simu - Locator = z1----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x-1 - Role = x1 - Storage = Double
+Column = 2 - Name = x-2 - Role = x2 - Storage = Double
+Column = 3 - Name = Simu - Role = z1 - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -80,11 +80,11 @@ Number :          20         15
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Point_Kriging.Simu.estim - Locator = z1
-Column = 4 - Name = Point_Kriging.Simu.stdev - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Point_Kriging.Simu.estim - Role = z1 - Storage = Double
+Column = 4 - Name = Point_Kriging.Simu.stdev - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -219,13 +219,13 @@ Number :          20         15
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Point_Kriging.Simu.estim - Locator = NA
-Column = 4 - Name = Point_Kriging.Simu.stdev - Locator = NA
-Column = 5 - Name = Block_Kriging.Simu.estim - Locator = z1
-Column = 6 - Name = Block_Kriging.Simu.stdev - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Point_Kriging.Simu.estim - Role = NA - Storage = Double
+Column = 4 - Name = Point_Kriging.Simu.stdev - Role = NA - Storage = Double
+Column = 5 - Name = Block_Kriging.Simu.estim - Role = z1 - Storage = Double
+Column = 6 - Name = Block_Kriging.Simu.stdev - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX
@@ -372,17 +372,17 @@ Number :          20         15
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = Point_Kriging.Simu.estim - Locator = NA
-Column = 4 - Name = Point_Kriging.Simu.stdev - Locator = NA
-Column = 5 - Name = Block_Kriging.Simu.estim - Locator = NA
-Column = 6 - Name = Block_Kriging.Simu.stdev - Locator = NA
-Column = 7 - Name = X-ext - Locator = blex1
-Column = 8 - Name = Y-ext - Locator = blex2
-Column = 9 - Name = Irregular_Kriging.Simu.estim - Locator = z1
-Column = 10 - Name = Irregular_Kriging.Simu.stdev - Locator = NA----
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = Point_Kriging.Simu.estim - Role = NA - Storage = Double
+Column = 4 - Name = Point_Kriging.Simu.stdev - Role = NA - Storage = Double
+Column = 5 - Name = Block_Kriging.Simu.estim - Role = NA - Storage = Double
+Column = 6 - Name = Block_Kriging.Simu.stdev - Role = NA - Storage = Double
+Column = 7 - Name = X-ext - Role = blex1 - Storage = Double
+Column = 8 - Name = Y-ext - Role = blex2 - Storage = Double
+Column = 9 - Name = Irregular_Kriging.Simu.estim - Role = z1 - Storage = Double
+Column = 10 - Name = Irregular_Kriging.Simu.stdev - Role = NA - Storage = Double----
 
 
 #NO_DIFF#XXX

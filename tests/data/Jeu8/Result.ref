@@ -16,46 +16,12 @@ Coor #2 - Min =       0.000 - Max =       3.000 - Ext = 3
 
 Data Base Statistics
 --------------------
-1 - Name x1
- Nb of data          =           5
- Nb of active values =           5
- Minimum value       =       0.000
- Maximum value       =       3.000
- Mean value          =       1.400
- Standard Deviation  =       1.020
- Variance            =       1.040
-2 - Name x2
- Nb of data          =           5
- Nb of active values =           5
- Minimum value       =       0.000
- Maximum value       =       3.000
- Mean value          =       0.600
- Standard Deviation  =       1.200
- Variance            =       1.440
-3 - Name z1
- Nb of data          =           5
- Nb of active values =           5
- Minimum value       =       0.000
- Maximum value       =       3.000
- Mean value          =       1.200
- Standard Deviation  =       1.166
- Variance            =       1.360
-4 - Name g1
- Nb of data          =           5
- Nb of active values =           5
- Minimum value       =      -1.000
- Maximum value       =       2.000
- Mean value          =       0.600
- Standard Deviation  =       1.020
- Variance            =       1.040
-5 - Name g2
- Nb of data          =           5
- Nb of active values =           5
- Minimum value       =      -1.000
- Maximum value       =       2.000
- Mean value          =       0.600
- Standard Deviation  =       1.020
- Variance            =       1.040
+         Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+x1           5           5       0.000       3.000       1.400       1.020       1.040
+x2           5           5       0.000       3.000       0.600       1.200       1.440
+z1           5           5       0.000       3.000       1.200       1.166       1.360
+g1           5           5      -1.000       2.000       0.600       1.020       1.040
+g2           5           5      -1.000       2.000       0.600       1.020       1.040
 
 Data Base Contents
 ------------------
@@ -1518,54 +1484,13 @@ Coor #2 - Min =       0.000 - Max =       3.000 - Ext = 3
 
 Data Base Statistics
 --------------------
-1 - Name KrigGradient.z1.estim
- Nb of data          =          16
- Nb of active values =          16
- Minimum value       =       0.000
- Maximum value       =       3.045
- Mean value          =       1.304
- Standard Deviation  =       0.973
- Variance            =       0.946
-2 - Name KrigGradient.g1.estim
- Nb of data          =          16
- Nb of active values =          16
- Minimum value       =      -1.000
- Maximum value       =       2.000
- Mean value          =       0.606
- Standard Deviation  =       0.667
- Variance            =       0.445
-3 - Name KrigGradient.g2.estim
- Nb of data          =          16
- Nb of active values =          16
- Minimum value       =      -1.518
- Maximum value       =       2.000
- Mean value          =      -0.211
- Standard Deviation  =       0.887
- Variance            =       0.787
-4 - Name KrigGradient.z1.stdev
- Nb of data          =          16
- Nb of active values =          16
- Minimum value       =       0.000
- Maximum value       =       1.449
- Mean value          =       0.635
- Standard Deviation  =       0.472
- Variance            =       0.223
-5 - Name KrigGradient.g1.stdev
- Nb of data          =          16
- Nb of active values =          16
- Minimum value       =       0.000
- Maximum value       =       1.258
- Mean value          =       0.758
- Standard Deviation  =       0.523
- Variance            =       0.274
-6 - Name KrigGradient.g2.stdev
- Nb of data          =          16
- Nb of active values =          16
- Minimum value       =       0.000
- Maximum value       =       1.265
- Mean value          =       0.744
- Standard Deviation  =       0.508
- Variance            =       0.258
+                            Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+KrigGradient.z1.estim          16          16       0.000       3.045       1.304       0.973       0.946
+KrigGradient.g1.estim          16          16      -1.000       2.000       0.606       0.667       0.445
+KrigGradient.g2.estim          16          16      -1.518       2.000      -0.211       0.887       0.787
+KrigGradient.z1.stdev          16          16       0.000       1.449       0.635       0.472       0.223
+KrigGradient.g1.stdev          16          16       0.000       1.258       0.758       0.523       0.274
+KrigGradient.g2.stdev          16          16       0.000       1.265       0.744       0.508       0.258
 
 Data Base Contents
 ------------------

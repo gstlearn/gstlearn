@@ -18,9 +18,9 @@ Number :           2          2
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
 NULL
 
 Data Base Grid Characteristics
@@ -41,10 +41,10 @@ Number :           2          2
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = var1 - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = var1 - Role = NA - Storage = Double
 NULL
 [1] -0.6833277 -1.1301354 -2.4392946  0.7419877
 [1] 1.2251098 0.8211658 0.1537982 0.7252239
@@ -67,11 +67,11 @@ Number :           2          2
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = var1 - Locator = NA
-Column = 4 - Name = var2 - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = var1 - Role = NA - Storage = Double
+Column = 4 - Name = var2 - Role = NA - Storage = Double
 NULL
        var1        var2
 0 1.2251098 -0.28178531
@@ -102,12 +102,12 @@ Number :           2          2
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = var1 - Locator = NA
-Column = 4 - Name = var2 - Locator = NA
-Column = 5 - Name = newvar - Locator = NA - Versions = 2
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = var1 - Role = NA - Storage = Double
+Column = 4 - Name = var2 - Role = NA - Storage = Double
+Column = 5 - Name = newvar - Role = NA - Versions = 2 - Storage = Double
 NULL
    newvar.0   newvar.1
 0 0.4734910  0.1617478

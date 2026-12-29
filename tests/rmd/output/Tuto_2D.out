@@ -16,11 +16,11 @@ Coor #2 - Min =     483.660 - Max =     513.040 - Ext = 29.38
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = z1
-Column = 4 - Name = Pb - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Zn - Role = z1 - Storage = Double
+Column = 4 - Name = Pb - Role = NA - Storage = Double
 NULL
 List of all variable names = rank X Y Zn Pb 
 NULL
@@ -38,12 +38,12 @@ Number of active samples     = 99
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = z1
-Column = 5 - Name = sel - Locator = sel
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Zn - Role = NA - Storage = Double
+Column = 4 - Name = Pb - Role = z1 - Storage = Double
+Column = 5 - Name = sel - Role = sel - Storage = Double
 NULL
 
 Variogram characteristics
@@ -193,11 +193,11 @@ Number :          41         41
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = x1 - Locator = x1
-Column = 2 - Name = x2 - Locator = x2
-Column = 3 - Name = VMAP.Pb.Var - Locator = z1
-Column = 4 - Name = VMAP.Pb.Nb - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = x1 - Role = x1 - Storage = Double
+Column = 2 - Name = x2 - Role = x2 - Storage = Double
+Column = 3 - Name = VMAP.Pb.Var - Role = z1 - Storage = Double
+Column = 4 - Name = VMAP.Pb.Nb - Role = NA - Storage = Double
 NULL
 
 Model characteristics
@@ -277,8 +277,8 @@ Number :          81         73
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
+Column = 0 - Name = x1 - Role = x1 - Storage = Double
+Column = 1 - Name = x2 - Role = x2 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -298,13 +298,13 @@ Number :          81         73
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = z1
+Column = 0 - Name = x1 - Role = x1 - Storage = Double
+Column = 1 - Name = x2 - Role = x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role = NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role = NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role = NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role = NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role = z1 - Storage = Double
 
 Data Base Characteristics
 =========================
@@ -319,14 +319,14 @@ Number of active samples     = 99
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = NA
-Column = 5 - Name = sel - Locator = sel
-Column = 6 - Name = Xvalid.Pb.esterr - Locator = z1
-Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Zn - Role = NA - Storage = Double
+Column = 4 - Name = Pb - Role = NA - Storage = Double
+Column = 5 - Name = sel - Role = sel - Storage = Double
+Column = 6 - Name = Xvalid.Pb.esterr - Role = z1 - Storage = Double
+Column = 7 - Name = Xvalid.Pb.stderr - Role = NA - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -346,15 +346,15 @@ Number :          81         73
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = z1
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
+Column = 0 - Name = x1 - Role = x1 - Storage = Double
+Column = 1 - Name = x2 - Role = x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role = NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role = NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role = NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role = NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role = NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role = z1 - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role = NA - Storage = Double
 
 Hermitian Anamorphosis
 ----------------------
@@ -390,15 +390,15 @@ Number of active samples     = 99
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = NA
-Column = 5 - Name = sel - Locator = sel
-Column = 6 - Name = Xvalid.Pb.esterr - Locator = NA
-Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
-Column = 8 - Name = Y.Pb - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Zn - Role = NA - Storage = Double
+Column = 4 - Name = Pb - Role = NA - Storage = Double
+Column = 5 - Name = sel - Role = sel - Storage = Double
+Column = 6 - Name = Xvalid.Pb.esterr - Role = NA - Storage = Double
+Column = 7 - Name = Xvalid.Pb.stderr - Role = NA - Storage = Double
+Column = 8 - Name = Y.Pb - Role = z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -418,16 +418,16 @@ Number :          81         73
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = NA
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
-Column = 9 - Name = Simu.Y.Pb - Locator = z1 - Versions = 10
+Column = 0 - Name = x1 - Role = x1 - Storage = Double
+Column = 1 - Name = x2 - Role = x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role = NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role = NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role = NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role = NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role = NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role = NA - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role = NA - Storage = Double
+Column = 9 - Name = Simu.Y.Pb - Role = z1 - Versions = 10 - Storage = Double
                      Mean    St. Dev.     Minimum     Maximum
  Simu.Y.Pb.S1       0.754       1.601      -4.909       6.334
  Simu.Y.Pb.S2       0.206       1.558      -4.840       5.738
@@ -458,16 +458,16 @@ Number :          81         73
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = NA
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
-Column = 9 - Name = Z.Simu.Y.Pb - Locator = z1 - Versions = 10
+Column = 0 - Name = x1 - Role = x1 - Storage = Double
+Column = 1 - Name = x2 - Role = x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role = NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role = NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role = NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role = NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role = NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role = NA - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role = NA - Storage = Double
+Column = 9 - Name = Z.Simu.Y.Pb - Role = z1 - Versions = 10 - Storage = Double
                        Mean    St. Dev.     Minimum     Maximum
  Z.Simu.Y.Pb.S1       7.407       3.150       3.003      12.978
  Z.Simu.Y.Pb.S2       6.398       2.827       3.003      12.978
@@ -498,17 +498,17 @@ Number :          81         73
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = NA
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
-Column = 9 - Name = Z.Simu.Y.Pb - Locator = NA - Versions = 10
-Column = 10 - Name = Stats.MEAN - Locator = z1
+Column = 0 - Name = x1 - Role = x1 - Storage = Double
+Column = 1 - Name = x2 - Role = x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role = NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role = NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role = NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role = NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role = NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role = NA - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role = NA - Storage = Double
+Column = 9 - Name = Z.Simu.Y.Pb - Role = NA - Versions = 10 - Storage = Double
+Column = 10 - Name = Stats.MEAN - Role = z1 - Storage = Double
 
 Hermitian Anamorphosis
 ----------------------
@@ -544,16 +544,16 @@ Number of active samples     = 99
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = NA
-Column = 5 - Name = sel - Locator = sel
-Column = 6 - Name = Xvalid.Pb.esterr - Locator = NA
-Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
-Column = 8 - Name = Y.Pb - Locator = NA
-Column = 9 - Name = Y.Zn - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Zn - Role = NA - Storage = Double
+Column = 4 - Name = Pb - Role = NA - Storage = Double
+Column = 5 - Name = sel - Role = sel - Storage = Double
+Column = 6 - Name = Xvalid.Pb.esterr - Role = NA - Storage = Double
+Column = 7 - Name = Xvalid.Pb.stderr - Role = NA - Storage = Double
+Column = 8 - Name = Y.Pb - Role = NA - Storage = Double
+Column = 9 - Name = Y.Zn - Role = z1 - Storage = Double
 
 Data Base Grid Characteristics
 ==============================
@@ -573,18 +573,18 @@ Number :          81         73
 
 Variables
 ---------
-Column = 0 - Name = x1 - Locator = x1
-Column = 1 - Name = x2 - Locator = x2
-Column = 2 - Name = Neigh.Pb.Number - Locator = NA
-Column = 3 - Name = Neigh.Pb.MaxDist - Locator = NA
-Column = 4 - Name = Neigh.Pb.MinDist - Locator = NA
-Column = 5 - Name = Neigh.Pb.NbNESect - Locator = NA
-Column = 6 - Name = Neigh.Pb.NbCESect - Locator = NA
-Column = 7 - Name = Kriging.Pb.estim - Locator = NA
-Column = 8 - Name = Kriging.Pb.stdev - Locator = NA
-Column = 9 - Name = Stats.MEAN - Locator = NA
-Column = 10 - Name = Simu.Y.Pb - Locator = z1 - Versions = 10
-Column = 11 - Name = Simu.Y.Zn - Locator = z2 - Versions = 10
+Column = 0 - Name = x1 - Role = x1 - Storage = Double
+Column = 1 - Name = x2 - Role = x2 - Storage = Double
+Column = 2 - Name = Neigh.Pb.Number - Role = NA - Storage = Double
+Column = 3 - Name = Neigh.Pb.MaxDist - Role = NA - Storage = Double
+Column = 4 - Name = Neigh.Pb.MinDist - Role = NA - Storage = Double
+Column = 5 - Name = Neigh.Pb.NbNESect - Role = NA - Storage = Double
+Column = 6 - Name = Neigh.Pb.NbCESect - Role = NA - Storage = Double
+Column = 7 - Name = Kriging.Pb.estim - Role = NA - Storage = Double
+Column = 8 - Name = Kriging.Pb.stdev - Role = NA - Storage = Double
+Column = 9 - Name = Stats.MEAN - Role = NA - Storage = Double
+Column = 10 - Name = Simu.Y.Pb - Role = z1 - Versions = 10 - Storage = Double
+Column = 11 - Name = Simu.Y.Zn - Role = z2 - Versions = 10 - Storage = Double
                        Mean    St. Dev.     Minimum     Maximum
  Z.Simu.Y.Pb.S1       5.718       1.680       3.003      12.978
  Z.Simu.Y.Pb.S2       5.764       1.700       3.003      12.978
@@ -613,19 +613,19 @@ Number of active samples     = 99
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = NA
-Column = 5 - Name = sel - Locator = sel
-Column = 6 - Name = Xvalid.Pb.esterr - Locator = NA
-Column = 7 - Name = Xvalid.Pb.stderr - Locator = NA
-Column = 8 - Name = Y.Pb - Locator = NA
-Column = 9 - Name = Y.Zn - Locator = NA
-Column = 10 - Name = Indicator.Pb.Class.S1 - Locator = z1
-Column = 11 - Name = Indicator.Pb.Class.S2 - Locator = z2
-Column = 12 - Name = Indicator.Pb.Class.S3 - Locator = z3
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Zn - Role = NA - Storage = Double
+Column = 4 - Name = Pb - Role = NA - Storage = Double
+Column = 5 - Name = sel - Role = sel - Storage = Double
+Column = 6 - Name = Xvalid.Pb.esterr - Role = NA - Storage = Double
+Column = 7 - Name = Xvalid.Pb.stderr - Role = NA - Storage = Double
+Column = 8 - Name = Y.Pb - Role = NA - Storage = Double
+Column = 9 - Name = Y.Zn - Role = NA - Storage = Double
+Column = 10 - Name = Indicator.Pb.Class.S1 - Role = z1 - Storage = Double
+Column = 11 - Name = Indicator.Pb.Class.S2 - Role = z2 - Storage = Double
+Column = 12 - Name = Indicator.Pb.Class.S3 - Role = z3 - Storage = Double
 
 Variogram characteristics
 =========================
@@ -732,9 +732,7 @@ Data Base Characteristics
 
 Data Base Statistics
 --------------------
-1 - Name Category.Pb
- Nb of data          =         102
- Nb of active values =          99
- Class          1 =          12 (     12.121%)
- Class          2 =          51 (     51.515%)
- Class          3 =          36 (     36.364%)
+                  Lower       Upper      NTotal     NbClass       Nb(%)
+Category.Pb       1.000       2.000     102.000      12.000      12.121
+Category.Pb       2.000       3.000     102.000      51.000      51.515
+Category.Pb       3.000       4.000     102.000      36.000      36.364

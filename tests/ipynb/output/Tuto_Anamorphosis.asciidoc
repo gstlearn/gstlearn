@@ -24,22 +24,16 @@ Coor #2 - Min =     483.660 - Max =     513.040 - Ext = 29.38
 
 Data Base Statistics
 --------------------
-1 - Name Pb
- Nb of data          =         102
- Nb of active values =         101
- Minimum value       =       3.000
- Maximum value       =      31.600
- Mean value          =       6.104
- Standard Deviation  =       3.594
- Variance            =      12.916
+         Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Pb         102         101       3.000      31.600       6.104       3.594      12.916
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Zn - Role = NA - Storage = Double
+Column = 4 - Name = Pb - Role = z1 - Storage = Double
 ----
 
 
@@ -76,23 +70,17 @@ Coor #2 - Min =     483.660 - Max =     513.040 - Ext = 29.38
 
 Data Base Statistics
 --------------------
-1 - Name Pb
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =       3.000
- Maximum value       =      12.700
- Mean value          =       5.658
- Standard Deviation  =       1.697
- Variance            =       2.881
+         Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Pb         102          99       3.000      12.700       5.658       1.697       2.881
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = z1
-Column = 5 - Name = NewSel - Locator = sel
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Zn - Role = NA - Storage = Double
+Column = 4 - Name = Pb - Role = z1 - Storage = Double
+Column = 5 - Name = NewSel - Role = sel - Storage = Double
 ----
 
 
@@ -219,32 +207,19 @@ Coor #2 - Min =     483.660 - Max =     513.040 - Ext = 29.38
 
 Data Base Statistics
 --------------------
-1 - Name Pb
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =       3.000
- Maximum value       =      12.700
- Mean value          =       5.658
- Standard Deviation  =       1.697
- Variance            =       2.881
-2 - Name Y.Pb
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =      -2.700
- Maximum value       =       2.513
- Mean value          =      -0.005
- Standard Deviation  =       1.007
- Variance            =       1.014
+           Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+  Pb         102          99       3.000      12.700       5.658       1.697       2.881
+Y.Pb         102          99      -2.700       2.513      -0.005       1.007       1.014
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = NA
-Column = 5 - Name = NewSel - Locator = sel
-Column = 6 - Name = Y.Pb - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Zn - Role = NA - Storage = Double
+Column = 4 - Name = Pb - Role = NA - Storage = Double
+Column = 5 - Name = NewSel - Role = sel - Storage = Double
+Column = 6 - Name = Y.Pb - Role = z1 - Storage = Double
 ----
 
 
@@ -281,41 +256,21 @@ Coor #2 - Min =     483.660 - Max =     513.040 - Ext = 29.38
 
 Data Base Statistics
 --------------------
-1 - Name Pb
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =       3.000
- Maximum value       =      12.700
- Mean value          =       5.658
- Standard Deviation  =       1.697
- Variance            =       2.881
-2 - Name Y.Pb
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =      -2.700
- Maximum value       =       2.513
- Mean value          =      -0.005
- Standard Deviation  =       1.007
- Variance            =       1.014
-3 - Name Z.Y.Pb
- Nb of data          =         102
- Nb of active values =          99
- Minimum value       =       3.003
- Maximum value       =      12.700
- Mean value          =       5.658
- Standard Deviation  =       1.697
- Variance            =       2.881
+             Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+    Pb         102          99       3.000      12.700       5.658       1.697       2.881
+  Y.Pb         102          99      -2.700       2.513      -0.005       1.007       1.014
+Z.Y.Pb         102          99       3.003      12.700       5.658       1.697       2.881
 
 Variables
 ---------
-Column = 0 - Name = rank - Locator = NA
-Column = 1 - Name = X - Locator = x1
-Column = 2 - Name = Y - Locator = x2
-Column = 3 - Name = Zn - Locator = NA
-Column = 4 - Name = Pb - Locator = NA
-Column = 5 - Name = NewSel - Locator = sel
-Column = 6 - Name = Y.Pb - Locator = NA
-Column = 7 - Name = Z.Y.Pb - Locator = z1
+Column = 0 - Name = rank - Role = NA - Storage = Double
+Column = 1 - Name = X - Role = x1 - Storage = Double
+Column = 2 - Name = Y - Role = x2 - Storage = Double
+Column = 3 - Name = Zn - Role = NA - Storage = Double
+Column = 4 - Name = Pb - Role = NA - Storage = Double
+Column = 5 - Name = NewSel - Role = sel - Storage = Double
+Column = 6 - Name = Y.Pb - Role = NA - Storage = Double
+Column = 7 - Name = Z.Y.Pb - Role = z1 - Storage = Double
 ----
 
 

@@ -36,11 +36,11 @@ Number :          81        137
 
 Variables
 ---------
-Column = 0 - Name = Longitude - Locator = x1
-Column = 1 - Name = Latitude - Locator = x2
-Column = 2 - Name = Elevation - Locator = f1
-Column = 3 - Name = inshore - Locator = sel
-Column = 4 - Name = Simu1 - Locator = z1
+Column = 0 - Name = Longitude - Role = x1 - Storage = Double
+Column = 1 - Name = Latitude - Role = x2 - Storage = Double
+Column = 2 - Name = Elevation - Role = f1 - Storage = Double
+Column = 3 - Name = inshore - Role = sel - Storage = Double
+Column = 4 - Name = Simu1 - Role = z1 - Storage = Double
 Mean of observed temperatures: 2.815
 Model characteristics
 =====================

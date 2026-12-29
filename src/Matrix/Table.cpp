@@ -23,6 +23,7 @@ namespace gstlrn
     , _title()
     , _rowNames()
     , _colNames()
+    , _colIdType()
     , _skipTitle(skip_title)
     , _skipDescription(skip_description)
   {
@@ -35,6 +36,7 @@ namespace gstlrn
     , _title(m._title)
     , _rowNames(m._rowNames)
     , _colNames(m._colNames)
+    , _colIdType(m._colIdType)
     , _skipTitle(m._skipTitle)
     , _skipDescription(m._skipDescription)
   {
@@ -49,6 +51,7 @@ namespace gstlrn
       _title = m._title;
       _rowNames = m._rowNames;
       _colNames = m._colNames;
+      _colIdType = m._colIdType;
       _skipTitle = m._skipTitle;
       _skipDescription = m._skipDescription;
     }
@@ -67,6 +70,7 @@ namespace gstlrn
   {
     _rowNames.clear();
     _colNames.clear();
+    _colIdType.clear();
   }
 
   Table* Table::create(Id nrow, Id ncol)
@@ -240,7 +244,10 @@ namespace gstlrn
       if (!_rowNames.empty()) sstr << toStr(_rowNames[irow], 1, rowLengthMax);
       for (Id icol = 0; icol < ncols; icol++)
       {
-        sstr << " " << toStr(getValue(irow, icol));
+        if (!_colIdType.empty() && _colIdType[icol])
+          sstr << " " << toStr(static_cast<Id>(getValue(irow, icol)));
+        else
+          sstr << " " << toStr(getValue(irow, icol));
       }
       sstr << std::endl;
     }
@@ -267,14 +274,31 @@ namespace gstlrn
       return;
     }
     _colNames = colNames;
+    _colIdType.resize(static_cast<size_t>(colNames.size()), false);
   }
 
   void Table::setColumnName(Id icol, const String& name)
   {
     if (!_isColumnValid(icol)) return;
     auto ncols = getNCols();
-    if (_colNames.empty()) _colNames.resize(ncols, "  ");
+    if (_colNames.empty())
+    {
+      _colNames.resize(ncols, "  ");
+      _colIdType.resize(static_cast<size_t>(ncols), false);
+    }
     _colNames[icol] = name;
+  }
+
+  void Table::setColumnIdType(Id icol, bool status)
+  {
+    if (!_isColumnValid(icol)) return;
+    auto ncols = getNCols();
+    if (_colNames.empty())
+    {
+      _colNames.resize(ncols, "  ");
+      _colIdType.resize(static_cast<size_t>(ncols), false);
+    }
+    _colIdType[icol] = status;
   }
 
   void Table::setRowName(Id irow, const String& name)

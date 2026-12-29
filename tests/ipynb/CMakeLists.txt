@@ -94,14 +94,14 @@ foreach(TEST_SOURCE_FILE ${TEST_SOURCES})
         set(REF_FILE ${REF_FILE_MSYS})
       endif()
     endif()
-    # Use maybe a specific output log for clang
+    # Use maybe a specific output log for CLANG
     if (CLANG)
       set(REF_FILE_CLANG ${CMAKE_CURRENT_SOURCE_DIR}/output/${TEST_NAME}_clang.asciidoc)
       if(EXISTS ${REF_FILE_CLANG})
         set(REF_FILE ${REF_FILE_CLANG})
       endif()
     endif()
-    # Use maybe a specific output log for gcc15
+    # Use maybe a specific output log for GCC15
     if (GCC15)
       set(REF_FILE_GCC15 ${CMAKE_CURRENT_SOURCE_DIR}/output/${TEST_NAME}_gcc15.asciidoc)
       if(EXISTS ${REF_FILE_GCC15})

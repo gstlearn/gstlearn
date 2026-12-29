@@ -3,18 +3,12 @@ This test is meant to test Kriging using Moving Neighborhood
 - the Output Grid contains 10000 nodes
 - the Bench Neighborhood is required:
   . Bench width = 0.500000
-#NO_DIFF# Kriging in Bench Neighborhood: 2715 ms. (Ref = 1800 ms.)
+#NO_DIFF# Kriging in Bench Neighborhood: 2730 ms. (Ref = 1800 ms.)
 
 Data Base Grid Characteristics
 ==============================
 
 Data Base Statistics
 --------------------
-1 - Name Kriging.z.estim
- Nb of data          =       10000
- Nb of active values =       10000
- Minimum value       =      -2.201
- Maximum value       =       2.604
- Mean value          =       0.011
- Standard Deviation  =       0.486
- Variance            =       0.237
+                      Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Kriging.z.estim       10000       10000      -2.201       2.604       0.011       0.486       0.237

@@ -40,7 +40,8 @@
   PLUS, 21, "Count of positive values",                                \
   MOINS, 22, "Count of negative values",                               \
   ORE, 23, "Ore",                                                      \
-  METAL, 24, "Metal"
+  METAL, 24, "Metal",                                                  \
+  TOTAL, 25, "Total"
 // clang-format on
 
 ENUM_DECLARE(ENUM_STATOPTION)

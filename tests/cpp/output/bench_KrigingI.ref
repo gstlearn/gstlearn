@@ -1,15 +1,9 @@
-#NO_DIFF# Kriging in Image Neighborhood: 61 ms. (Ref = 1200 ms.)
+#NO_DIFF# Kriging in Image Neighborhood: 81 ms. (Ref = 1200 ms.)
 
 Data Base Grid Characteristics
 ==============================
 
 Data Base Statistics
 --------------------
-1 - Name Filtering.Var
- Nb of data          =       86400
- Nb of active values =       86400
- Minimum value       =       1.200
- Maximum value       =       1.200
- Mean value          =       1.200
- Standard Deviation  =       0.000
- Variance            =       0.000
+                    Total      Number     Minimum     Maximum        Mean    St. Dev.    Variance
+Filtering.Var       86400       86400       1.200       1.200       1.200       0.000       0.000
