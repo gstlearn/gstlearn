@@ -50,7 +50,8 @@ namespace gstlrn
     virtual ~CalcSimuBoolean();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     const SimuBooleanParam& getBoolparam() const { return _boolparam; }
 

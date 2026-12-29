@@ -199,8 +199,7 @@ int main(int argc, char* argv[])
     _clearModels(models);
   }
 
-  DbStringFormat dbfmt(FLAG_STATS);
-  grid->display(&dbfmt);
+  grid->display(DbStringFormat(FLAG_STATS));
   (void)grid->dumpToNF("pgs.NF");
 
   delete grid;

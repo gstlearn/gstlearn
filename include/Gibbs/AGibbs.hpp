@@ -38,7 +38,8 @@ namespace gstlrn
     virtual ~AGibbs();
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// Interface for AGibbs
     virtual Id calculInitialize(VectorVectorDouble& y, Id isimu, Id ipgs) = 0;

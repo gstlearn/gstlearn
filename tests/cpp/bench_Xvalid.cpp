@@ -52,8 +52,7 @@ int main(int argc, char* argv[])
   // Generate the data base
   Db* data = Db::createFillRandom(nech, ndim, nvar, 0);
   data->setValue(RoleID(ERole::Z, 0), 1, TEST);
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_ARRAY);
-  data->display(dbfmt);
+  data->display(DbStringFormat(FLAG_ARRAY));
 
   // Create the Model
   double scale = 0.7;
@@ -92,8 +91,7 @@ int main(int argc, char* argv[])
   xvalid(data, model, neigh, false, -1, -1);
 
   // Produce some statistics for comparison
-  dbfmt = DbStringFormat::create(FLAG_ARRAY, {"Xvalid.*"});
-  data->display(dbfmt);
+  data->display(DbStringFormat(FLAG_ARRAY, {"Xvalid.*"}));
 
   // Free pointers
 
@@ -101,7 +99,6 @@ int main(int argc, char* argv[])
   delete neigh;
   delete data;
   delete model;
-  delete dbfmt;
 
   return (0);
 }

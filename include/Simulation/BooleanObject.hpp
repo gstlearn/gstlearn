@@ -35,7 +35,8 @@ namespace gstlrn
     virtual ~BooleanObject();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void setMode(Id mode) { _mode = mode; }
 

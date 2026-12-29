@@ -83,8 +83,7 @@ int main(int argc, char* argv[])
 
   (void)grid->dumpToNF("Grid.ascii", EFormatNF::DEFAULT);
 
-  DbStringFormat dbfmt(FLAG_STATS, {"*estim"});
-  grid->display(&dbfmt);
+  grid->display(DbStringFormat(FLAG_STATS, {"*estim"}));
 
   delete temperatures;
   delete grid;

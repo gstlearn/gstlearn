@@ -32,7 +32,8 @@ namespace gstlrn
     virtual ~SpatialIndices();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     Id computeCGI(const String& name);
     void spatial(const String& name);

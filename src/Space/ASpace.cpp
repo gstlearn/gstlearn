@@ -56,11 +56,11 @@ namespace gstlrn
   ASpace::~ASpace() {}
 
   /// Interface for AStringable
-  String ASpace::toString(const AStringFormat* strfmt) const
+  String ASpace::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     sstr << toStringIdx(strfmt, -1);
-    if (strfmt != nullptr && strfmt->getLevel() == 0) sstr << std::endl;
+    if (strfmt.getLevel() == 0) sstr << std::endl;
     return sstr.str();
   }
 
@@ -117,10 +117,10 @@ namespace gstlrn
   }
 
   /// Dump a space in a string (given the space index)
-  String ASpace::toStringIdx(const AStringFormat* strfmt, Id ispace) const
+  String ASpace::toStringIdx(const AStringFormat& strfmt, Id ispace) const
   {
     std::stringstream sstr;
-    if (strfmt != nullptr && strfmt->getLevel() == 0)
+    if (strfmt.getLevel() == 0)
     {
       sstr << getType().getKey() << "(" << getNDim() << ")";
     }

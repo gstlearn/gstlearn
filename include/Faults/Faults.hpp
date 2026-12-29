@@ -29,7 +29,8 @@ namespace gstlrn
     virtual ~Faults();
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// Aserializable Interface
     String getNFName() const override { return "Faults"; }

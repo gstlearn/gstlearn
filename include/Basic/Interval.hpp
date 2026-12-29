@@ -29,7 +29,8 @@ namespace gstlrn
     virtual ~Interval();
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void init(
       double vmin = TEST,

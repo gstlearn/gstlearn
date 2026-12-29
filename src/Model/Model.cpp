@@ -238,7 +238,7 @@ namespace gstlrn
     return model;
   }
 
-  String Model::toString(const AStringFormat* /*strfmt*/) const
+  String Model::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     auto ncov = getNCov();

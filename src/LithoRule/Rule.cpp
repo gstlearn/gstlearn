@@ -312,14 +312,14 @@ namespace gstlrn
     return 0;
   }
 
-  String Rule::toString(const AStringFormat* strfmt) const
+  String Rule::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     if (_mainNode == nullptr) return sstr.str();
     Id node_tot, nfac_tot, nmax_tot, ny1_tot, ny2_tot;
     double prop_tot;
 
-    const auto* rulefmt = dynamic_cast<const RuleStringFormat*>(strfmt);
+    const auto* rulefmt = dynamic_cast<const RuleStringFormat*>(&strfmt);
     RuleStringFormat dsf;
     if (rulefmt != nullptr) dsf = *rulefmt;
 
@@ -722,7 +722,7 @@ namespace gstlrn
     if (OptDbg::query(EDbg::PROPS))
     {
       RuleStringFormat rulefmt(1);
-      display(&rulefmt);
+      display(rulefmt);
     }
 
     return (0);

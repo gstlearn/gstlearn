@@ -231,7 +231,7 @@ namespace gstlrn
     }
   }
 
-  String AVario::_elemString(const AStringFormat* strfmt) const
+  String AVario::_elemString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

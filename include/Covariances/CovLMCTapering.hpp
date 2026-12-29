@@ -57,7 +57,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(CovLMCTapering)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ACov interface
     double eval0(Id ivar = 0, Id jvar = 0, const CovCalcMode* mode = nullptr)

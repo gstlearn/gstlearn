@@ -91,7 +91,7 @@ namespace gstlrn
     return 0;
   }
 
-  String ConsItem::toString(const AStringFormat* strfmt) const
+  String ConsItem::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 

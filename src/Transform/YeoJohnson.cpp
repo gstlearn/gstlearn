@@ -54,7 +54,7 @@ namespace gstlrn
 
   void YeoJohnson::_printParams(
     std::stringstream& sstr,
-    const AStringFormat* strfmt) const
+    const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     sstr << "Parameters:\n";

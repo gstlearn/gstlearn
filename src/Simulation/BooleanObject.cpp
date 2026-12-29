@@ -70,7 +70,7 @@ namespace gstlrn
 
   BooleanObject::~BooleanObject() {}
 
-  String BooleanObject::toString(const AStringFormat* /*strfmt*/) const
+  String BooleanObject::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

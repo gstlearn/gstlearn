@@ -94,7 +94,7 @@ namespace gstlrn
       ndim, codir, tolang, bench, cylrad, flagasym, benchdir);
   }
 
-  String BiTargetCheckGeometry::toString(const AStringFormat* /*strfmt*/) const
+  String BiTargetCheckGeometry::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

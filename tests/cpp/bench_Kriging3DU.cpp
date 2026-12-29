@@ -67,9 +67,7 @@ int main(int argc, char* argv[])
   timer.displayIntervalMilliseconds("Kriging in Unique Neighborhood", 2400);
 
   // Produce some statistics for comparison
-  DbStringFormat* gridfmt = DbStringFormat::create(FLAG_STATS, {"*estim"});
-  grid->display(gridfmt);
-  delete gridfmt;
+  grid->display(DbStringFormat(FLAG_STATS, {"*estim"}));
 
   if (graphic) (void)grid->dumpToNF("Grid.NF");
 

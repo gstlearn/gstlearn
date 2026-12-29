@@ -65,7 +65,7 @@ namespace gstlrn
     return 0;
   }
 
-  String ParamId::toString(const AStringFormat* /*strfmt*/) const
+  String ParamId::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

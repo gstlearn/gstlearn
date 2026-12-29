@@ -49,7 +49,7 @@ namespace gstlrn
 
   GaussianProcess::~GaussianProcess() {}
 
-  String GaussianProcess::toString(const AStringFormat* strfmt) const
+  String GaussianProcess::toString(const AStringFormat& strfmt) const
   {
     String sstr = "Gaussian Process Model:\n";
     const auto* modelderived = dynamic_cast<const Model*>(_model.get());

@@ -52,8 +52,6 @@ int main(int argc, char* argv[])
   static int niter = 100;
   static int nboot = 10;
   static bool verbose = false;
-  auto dbfmt =
-    DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_ARRAY);
 
   /* Initializations */
 
@@ -97,7 +95,8 @@ int main(int argc, char* argv[])
   dbin = Db::createFromNF(filename, verbose);
   if (dbin == nullptr) goto label_end;
   colid_z = dbin->resolveColID(ERole::Z);
-  dbin->display(&dbfmt);
+  dbin->display(
+    DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_ARRAY));
 
   /* Define the Default Space according to the Dimension of the Input Db */
 
@@ -209,7 +208,8 @@ int main(int argc, char* argv[])
             1))
         goto label_end;
     }
-    dbout->display(&dbfmt);
+    dbout->display(
+      DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_ARRAY));
   }
 
   /* Serialization of results (for visual check) */

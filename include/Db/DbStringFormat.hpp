@@ -60,7 +60,8 @@ namespace gstlrn
     virtual ~DbStringFormat();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static DbStringFormat* create(
       unsigned char params = FLAG_SUMMARY | FLAG_VARS,

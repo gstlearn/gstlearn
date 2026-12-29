@@ -80,9 +80,7 @@ int main(int argc, char* argv[])
   timer.displayIntervalMilliseconds("Non-conditional Simulation on Grid", 6800);
 
   // Produce some statistics for comparison
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_STATS, {"Simu.*"});
-  grid->display(dbfmt);
-  delete dbfmt;
+  grid->display(DbStringFormat(FLAG_STATS, {"Simu.*"}));
 
   delete data;
   delete grid;

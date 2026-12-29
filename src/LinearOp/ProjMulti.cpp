@@ -245,7 +245,7 @@ namespace gstlrn
     return _projs[i][j];
   }
 
-  String ProjMulti::toString(const AStringFormat* /*strfmt*/) const
+  String ProjMulti::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

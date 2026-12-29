@@ -43,7 +43,7 @@ namespace gstlrn
     return new BiTargetCheckFaults(faults);
   }
 
-  String BiTargetCheckFaults::toString(const AStringFormat* /*strfmt*/) const
+  String BiTargetCheckFaults::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

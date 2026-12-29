@@ -29,7 +29,8 @@ namespace gstlrn
     bool isDefinedForVariance() const;
     Id getNSills() const;
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
   private:
     bool _isValid(const EConsElem& econs) const override;

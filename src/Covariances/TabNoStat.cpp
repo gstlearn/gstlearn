@@ -100,12 +100,12 @@ namespace gstlrn
     return _items[conselem];
   }
 
-  String TabNoStat::toString(const AStringFormat* strfmt) const
+  String TabNoStat::toString(const AStringFormat& strfmt) const
   {
     return toStringInside(strfmt, 0);
   }
 
-  String TabNoStat::toStringInside(const AStringFormat* strfmt, Id i) const
+  String TabNoStat::toStringInside(const AStringFormat& strfmt, Id i) const
   {
     std::stringstream sstr;
     if (_items.empty()) return sstr.str();

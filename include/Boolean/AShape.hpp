@@ -35,7 +35,8 @@ namespace gstlrn
     virtual ~AShape();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// Interface for AShape
     virtual EShape getType() const = 0;

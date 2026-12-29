@@ -48,7 +48,7 @@ namespace gstlrn
 
   Interval::~Interval() {}
 
-  String Interval::toString(const AStringFormat* /*strfmt*/) const
+  String Interval::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     if (FFFF(_vmin))

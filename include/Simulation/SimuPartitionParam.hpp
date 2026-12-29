@@ -29,7 +29,8 @@ namespace gstlrn
     virtual ~SimuPartitionParam();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     VectorDouble getDilate() const { return _dilate; }
 

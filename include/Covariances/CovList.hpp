@@ -66,7 +66,8 @@ namespace gstlrn
       updateCovByPoints(Id icas1, Id iech1, Id icas2, Id iech2) const override;
 
     /// Interface for AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// Interface to ASerializable
     String getNFName() const override { return "Covariance List"; }

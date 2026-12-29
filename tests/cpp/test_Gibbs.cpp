@@ -378,8 +378,7 @@ int main(int argc, char* argv[])
   if (flag_save)
   {
     (void)st_save(dbgrid, colors, consmin, consmax, z);
-    DbStringFormat dbfmt(FLAG_STATS);
-    dbgrid->display(&dbfmt);
+    dbgrid->display(DbStringFormat(FLAG_STATS));
   }
 
   for (Id icol = 0; icol < ncolor; icol++) delete Qcols[icol];

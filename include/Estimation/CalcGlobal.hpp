@@ -29,7 +29,8 @@ namespace gstlrn
   {
   public:
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
   public:
     Id ntot; // Total Number of Data

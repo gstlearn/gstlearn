@@ -65,7 +65,8 @@ namespace gstlrn
       const override;
 
     /// Interface for AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// CovAnisoList Interface
     void addCov(const CovBase& cov) override;

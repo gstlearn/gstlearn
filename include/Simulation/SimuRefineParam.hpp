@@ -25,7 +25,8 @@ namespace gstlrn
     virtual ~SimuRefineParam();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     bool isFlagSK() const { return _flagSK; }
 

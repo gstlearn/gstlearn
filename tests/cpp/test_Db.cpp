@@ -67,16 +67,14 @@ int main(int argc, char* argv[])
     printVector(sel3, "sel1 && sel2", true, true);
 
     // Testing Filters on Db printout (only Statistics on the variables "Sel*")
-    DbStringFormat dbfmt(FLAG_VARS | FLAG_STATS, {"Sel*"});
-    grid->display(&dbfmt);
+    grid->display(DbStringFormat(FLAG_VARS | FLAG_STATS, {"Sel*"}));
 
     // Creating a Selection by setting individual values
     OptCst::define(ECst::NTROW, -1);
-    DbStringFormat dbfmt2(FLAG_VARS | FLAG_ARRAY);
     (void)grid->addSelection("mySel");
     grid->setValue("mySel", 12, 0.);
     grid->setValue("mySel", 19, 0.);
-    grid->display(&dbfmt2);
+    grid->display(DbStringFormat(FLAG_VARS | FLAG_ARRAY));
 
     delete grid;
     delete model;
@@ -92,8 +90,7 @@ int main(int argc, char* argv[])
     Id ndim = 2;
     Id ndat = 15;
     auto* db = Db::createFillRandom(ndat, ndim, 0, 0, 0, 0., 0.3);
-    auto dbfmt = DbStringFormat(FLAG_ARRAY, VectorString(), VectorInt(), false);
-    db->display(&dbfmt);
+    db->display(DbStringFormat(FLAG_ARRAY, VectorString(), VectorInt(), false));
 
     printVector(
       db->getRankAbsoluteToRelativeVec(),
@@ -115,10 +112,9 @@ int main(int argc, char* argv[])
     Id nvar = 3;
     Id ndim = 2;
     Id ndat = 15;
-    auto dbfmt = DbStringFormat(FLAG_ARRAY, VectorString(), VectorInt(), false);
     VectorDouble hetero(nvar, 0.1);
     auto* db = Db::createFillRandom(ndat, ndim, nvar, 0, 0, 0., 0.1, hetero);
-    db->display(&dbfmt);
+    db->display(DbStringFormat(FLAG_ARRAY, VectorString(), VectorInt(), false));
     VectorString names = {"z-1", "z-3"};
     VectorInt ranks = VH::sequence(5., 3, 1);
     Db* dbaux;
@@ -127,7 +123,8 @@ int main(int argc, char* argv[])
     message(" - selecting some variables (z-1 and z-3)\n");
     message(" - suppressing masked samples\n");
     dbaux = Db::createReduce(db, names);
-    dbaux->display(&dbfmt);
+    dbaux->display(
+      DbStringFormat(FLAG_ARRAY, VectorString(), VectorInt(), false));
     delete dbaux;
 
     message("\n---> Reducing by:\n");
@@ -135,14 +132,16 @@ int main(int argc, char* argv[])
     message(
       " - selecting some sample ranks (5 samples starting from rank 3)\n");
     dbaux = Db::createReduce(db, names, ranks);
-    dbaux->display(&dbfmt);
+    dbaux->display(
+      DbStringFormat(FLAG_ARRAY, VectorString(), VectorInt(), false));
     delete dbaux;
 
     message("\n---> Reducing by:\n");
     message(" - selecting some variables (z-1 and z-3)\n");
     message(" - selecting only samples where all variables are defined\n");
     dbaux = Db::createReduce(db, names, VectorInt(), true);
-    dbaux->display(&dbfmt);
+    dbaux->display(
+      DbStringFormat(FLAG_ARRAY, VectorString(), VectorInt(), false));
     delete dbaux;
 
     delete db;
@@ -157,15 +156,14 @@ int main(int argc, char* argv[])
     Id nvar = 3;
     Id ndim = 2;
     Id ndat = 15;
-    auto dbfmt = DbStringFormat(FLAG_ARRAY, VectorString(), VectorInt(), false);
     VectorDouble hetero(nvar, 0.1);
     auto* db = Db::createFillRandom(ndat, ndim, nvar, 0, 0, 0., 0.1, hetero);
     VectorString names = {"z-1", "z-3"};
-    db->display(&dbfmt);
+    db->display(DbStringFormat(FLAG_ARRAY, VectorString(), VectorInt(), false));
     double value = (*db)(3, "z-1");
     message("Initial Value = %f\n", value);
     (*db)(3, "z-1") = 12.;
-    db->display(&dbfmt);
+    db->display(DbStringFormat(FLAG_ARRAY, VectorString(), VectorInt(), false));
 
     // Testing invalid answers
     value = (*db)(3000, "z-1");

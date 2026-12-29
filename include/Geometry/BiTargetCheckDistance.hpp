@@ -38,7 +38,8 @@ namespace gstlrn
       const VectorDouble& angles = VectorDouble());
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     Id getNDim() const { return _ndim; }
 

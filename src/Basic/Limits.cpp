@@ -167,7 +167,7 @@ namespace gstlrn
     return limits;
   }
 
-  String Limits::toString(const AStringFormat* /*strfmt*/) const
+  String Limits::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

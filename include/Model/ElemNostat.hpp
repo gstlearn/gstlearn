@@ -26,7 +26,8 @@ namespace gstlrn
     ElemNostat& operator=(const ElemNostat& m);
     virtual ~ElemNostat();
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void init(
       const EConsElem& loctype,

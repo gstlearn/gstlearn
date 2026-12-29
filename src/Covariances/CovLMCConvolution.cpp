@@ -228,7 +228,7 @@ namespace gstlrn
     return (dp);
   }
 
-  String CovLMCConvolution::toString(const AStringFormat* strfmt) const
+  String CovLMCConvolution::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 

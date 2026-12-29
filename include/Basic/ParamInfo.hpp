@@ -67,7 +67,8 @@ namespace gstlrn
 
     size_t getAddress() const { return _address; };
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
   private:
     String _name;

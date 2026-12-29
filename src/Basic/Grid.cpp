@@ -306,7 +306,7 @@ namespace gstlrn
     return size;
   }
 
-  String Grid::toString(const AStringFormat* strfmt) const
+  String Grid::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     if (_nDim <= 0) return sstr.str();

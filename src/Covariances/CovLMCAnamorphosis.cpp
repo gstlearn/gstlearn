@@ -132,7 +132,7 @@ namespace gstlrn
     return 0;
   }
 
-  String CovLMCAnamorphosis::toString(const AStringFormat* strfmt) const
+  String CovLMCAnamorphosis::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 

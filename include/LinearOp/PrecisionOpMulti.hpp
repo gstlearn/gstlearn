@@ -55,7 +55,8 @@ namespace gstlrn
     virtual ~PrecisionOpMulti() = default;
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     Id getSize() const override;
 

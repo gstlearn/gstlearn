@@ -105,7 +105,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(Rule)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASerializable Interface
     String getNFName() const override { return "Rule"; }

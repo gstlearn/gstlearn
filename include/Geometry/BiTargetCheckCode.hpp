@@ -30,7 +30,8 @@ namespace gstlrn
     bool isOK(const SpaceTarget& T1, const SpaceTarget& T2) const override;
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static BiTargetCheckCode* create(Id optcode = 1, double tolcode = EPSILON6);
 

@@ -88,13 +88,14 @@ namespace gstlrn
     _values[_divide(i, j, k)] |= getOffset(i, j, k);
   }
 
-  String BImage::toString(const AStringFormat* strfmt) const
+  String BImage::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 
     sstr << AArray::toString(strfmt);
 
-    const auto* bstrfmt = dynamic_cast<const BImageStringFormat*>(strfmt);
+    const auto* bstrfmt = dynamic_cast<const BImageStringFormat*>(&strfmt);
+
     if (getNDim() <= 3)
     {
       // Default values
@@ -107,7 +108,7 @@ namespace gstlrn
       auto ixmax = getNDims(0);
       char zero = '0';
       char one = '1';
-      if (strfmt != nullptr)
+      if (bstrfmt != nullptr)
       {
         izmin = bstrfmt->getIndMin(2);
         iymin = bstrfmt->getIndMin(1);

@@ -68,7 +68,7 @@ namespace gstlrn
     return 0;
   }
 
-  String NeighCell::toString(const AStringFormat* strfmt) const
+  String NeighCell::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

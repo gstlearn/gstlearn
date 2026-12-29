@@ -25,7 +25,8 @@ namespace gstlrn
     TestInheritance& operator=(const TestInheritance& r) = delete;
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void setIproj(IProj* ipr) { _iproj = ipr; }
 

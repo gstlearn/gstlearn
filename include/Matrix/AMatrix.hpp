@@ -119,7 +119,8 @@ namespace gstlrn
     virtual ~AMatrix();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /*! Returns if the current matrix is Sparse */
     virtual bool isSparse() const = 0;

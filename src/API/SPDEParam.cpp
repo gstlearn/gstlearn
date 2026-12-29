@@ -90,7 +90,7 @@ namespace gstlrn
       nMC, seedMC, cgparams);
   }
 
-  String SPDEParam::toString(const AStringFormat* strfmt) const
+  String SPDEParam::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

@@ -34,7 +34,8 @@ namespace gstlrn
     Limits& operator=(const Limits& m);
     virtual ~Limits();
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static Limits* create(
       const VectorDouble& mini,

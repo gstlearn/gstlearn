@@ -421,7 +421,7 @@ namespace gstlrn
     if (_orient == THRESH_IDLE) _prop /= scale;
   }
 
-  String Node::toString(const AStringFormat* /*strfmt*/) const
+  String Node::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     sstr << nodePrint(false, false);

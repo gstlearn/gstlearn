@@ -66,7 +66,7 @@ namespace gstlrn
     return _tabmesh[imesh];
   }
 
-  String ANoStat::toString(const AStringFormat* strfmt) const
+  String ANoStat::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt)
     std::stringstream sstr;

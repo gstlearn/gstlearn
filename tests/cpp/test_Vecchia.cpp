@@ -96,13 +96,13 @@ int main(int argc, char* argv[])
     Db* db1 = _createDb(1, 5, 3261);
     db1->setValue("z", indNa, TEST);
     if (flagAddSelection) db1->setValue("sel", indNa, 0.);
-    db1->display(&dbfmt);
+    db1->display(dbfmt);
 
     indNa = 2;
     Db* db2 = _createDb(1, 6, 4204);
     db2->setValue("z", indNa, TEST);
     if (flagAddSelection) db2->setValue("sel", indNa, 0.);
-    db2->display(&dbfmt);
+    db2->display(dbfmt);
 
     Model* model = _createModel(1);
     Vecchia V(model, nbVecchia, db2, db1);
@@ -123,7 +123,7 @@ int main(int argc, char* argv[])
     Model* model = _createModel(1);
     DbGrid* grid = _createGrid();
     krigingVecchia(db, grid, model, nbVecchia);
-    grid->display(&dbfmt);
+    grid->display(dbfmt);
     delete db;
     delete model;
     delete grid;
@@ -150,7 +150,7 @@ int main(int argc, char* argv[])
     Model* model = _createModel(2);
     DbGrid* grid = _createGrid(100);
     krigingVecchia(db, grid, model, nbVecchia, false);
-    grid->display(&dbfmt);
+    grid->display(dbfmt);
     (void)db->dumpToNF("Data.dat");
     (void)grid->dumpToNF("Grid.dat");
     delete db;

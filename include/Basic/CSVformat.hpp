@@ -32,7 +32,8 @@ namespace gstlrn
     virtual ~CSVformat();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     char getCharDec() const { return _charDec; }
 

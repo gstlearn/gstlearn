@@ -57,7 +57,7 @@ namespace gstlrn
     return result;
   }
 
-  String APolynomial::toString(const AStringFormat* /*strfmt*/) const
+  String APolynomial::toString(const AStringFormat& /*strfmt*/) const
   {
     String str;
     if (_coeffs.size() <= 0) return str;

@@ -63,7 +63,7 @@ namespace gstlrn
 
   CalcSimuEden::~CalcSimuEden() {}
 
-  String CalcSimuEden::toString(const AStringFormat* /*strfmt*/) const
+  String CalcSimuEden::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

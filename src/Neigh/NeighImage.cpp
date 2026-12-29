@@ -50,7 +50,7 @@ namespace gstlrn
 
   NeighImage::~NeighImage() {}
 
-  String NeighImage::toString(const AStringFormat* strfmt) const
+  String NeighImage::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

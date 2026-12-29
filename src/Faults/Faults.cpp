@@ -45,7 +45,7 @@ namespace gstlrn
 
   Faults::~Faults() {}
 
-  String Faults::toString(const AStringFormat* strfmt) const
+  String Faults::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     auto nfaults = getNFaults();

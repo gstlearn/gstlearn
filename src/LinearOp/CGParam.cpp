@@ -68,7 +68,7 @@ namespace gstlrn
     if (precond == nullptr) _precondStatus = 0;
   }
 
-  String CGParam::toString(const AStringFormat* strfmt) const
+  String CGParam::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

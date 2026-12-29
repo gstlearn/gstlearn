@@ -794,7 +794,7 @@ namespace gstlrn
   ** \param[in] strfmt    Format for printout
   **
   *****************************************************************************/
-  String MeshETurbo::toString(const AStringFormat* strfmt) const
+  String MeshETurbo::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     sstr << toStrTitle(0, "Turbo Meshing");

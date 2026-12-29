@@ -21,7 +21,8 @@ namespace gstlrn
     ListParams& operator=(const ListParams& other) = delete;
     virtual ~ListParams() = default;
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void addParam(ParamInfo& param);
     void addParams(std::vector<ParamInfo>& params);

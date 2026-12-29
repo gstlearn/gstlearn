@@ -321,7 +321,7 @@ namespace gstlrn
     }
   }
 
-  String CovList::toString(const AStringFormat* /*strfmt*/) const
+  String CovList::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     if (getNCov() <= 0) return sstr.str();

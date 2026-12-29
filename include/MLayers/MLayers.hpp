@@ -32,7 +32,8 @@ namespace gstlrn
     virtual ~MLayers();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void setGeneral(
       Db* dbin,

@@ -55,10 +55,8 @@ int main(int argc, char* argv[])
   timer.displayIntervalMilliseconds("Kriging in Unique Neighborhood", 310);
 
   // Produce some statistics for comparison
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_STATS, {"z"});
-  data->display(dbfmt);
+  data->display(DbStringFormat(FLAG_STATS, {"z"}));
 
-  delete dbfmt;
   delete data;
 
   return (0);

@@ -43,7 +43,7 @@ namespace gstlrn
     return new BiTargetCheckCell(dbgrid);
   }
 
-  String BiTargetCheckCell::toString(const AStringFormat* /*strfmt*/) const
+  String BiTargetCheckCell::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

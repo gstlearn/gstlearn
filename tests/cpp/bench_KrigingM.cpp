@@ -107,14 +107,12 @@ int main(int argc, char* argv[])
     false, nmaxi, radius, nmini, nsect, nsmax, VectorDouble(), VectorDouble(),
     true, leaf_size);
   kriging(data, grid, model, neighM, true, false);
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_STATS, {"Kriging*estim"});
-  grid->display(dbfmt);
+  grid->display(DbStringFormat(FLAG_STATS, {"Kriging*estim"}));
 
   delete data;
   delete neighM;
   delete grid;
   delete model;
-  delete dbfmt;
 
   return (0);
 }

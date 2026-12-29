@@ -1146,7 +1146,7 @@ namespace gstlrn
     return names;
   }
 
-  String Selectivity::toString(const AStringFormat* /*strfmt*/) const
+  String Selectivity::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     auto ncut = getNCuts();

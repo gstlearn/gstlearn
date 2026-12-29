@@ -133,7 +133,7 @@ namespace gstlrn
     return _evaluateSpectrumOnSphere(n, scale, flagScale);
   }
 
-  String AKernel::toString(const AStringFormat* /*strfmt*/) const
+  String AKernel::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     sstr << getCovName();

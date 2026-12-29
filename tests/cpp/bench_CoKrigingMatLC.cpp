@@ -55,8 +55,7 @@ int main(int argc, char* argv[])
   // Generate the data base
   Db* data = Db::createFillRandom(nech, ndim, nvar, 0);
   data->setValue(RoleID(ERole::Z, 0), 1, TEST);
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_ARRAY);
-  data->display(dbfmt);
+  data->display(DbStringFormat(FLAG_ARRAY));
 
   // Generate the target file
   Db* target = Db::createFillRandom(1, ndim, 0, 0);
@@ -82,7 +81,7 @@ int main(int argc, char* argv[])
   // Test on Collocated CoKriging in Unique Neighborhood
   mestitle(0, "Without MATLC");
   kriging(data, target, model, neigh, true, true, false);
-  target->display(dbfmt);
+  target->display(DbStringFormat(FLAG_ARRAY));
 
   mestitle(0, "With MATLC");
   MatrixDense* matLC = MatrixDense::createFromVD({1, -3.}, 1, nvar);
@@ -90,7 +89,7 @@ int main(int argc, char* argv[])
   KrigOpt krigopt;
   krigopt.setMatLC(matLC);
   kriging(data, target, model, neigh, true, true, false, krigopt);
-  target->display(dbfmt);
+  target->display(DbStringFormat(FLAG_ARRAY));
 
   // Free pointers
 

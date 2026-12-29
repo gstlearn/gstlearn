@@ -133,7 +133,7 @@ namespace gstlrn
       ndir, flagPreprocessing, methodDir, methodTrans, nbpoly, alpha);
   }
 
-  String PPMT::toString(const AStringFormat* strfmt) const
+  String PPMT::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
 

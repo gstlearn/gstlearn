@@ -31,7 +31,8 @@ namespace gstlrn
     virtual ~Regression();
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void setCoeffs(const VectorDouble& coeffs) { _coeffs = coeffs; }
 

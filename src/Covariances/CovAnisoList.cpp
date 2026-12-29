@@ -119,7 +119,7 @@ namespace gstlrn
     return cov;
   }
 
-  String CovAnisoList::toString(const AStringFormat* /*strfmt*/) const
+  String CovAnisoList::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     if (getNCov() <= 0) return sstr.str();

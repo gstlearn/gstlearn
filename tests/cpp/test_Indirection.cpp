@@ -8,13 +8,11 @@
 /* License: BSD 3-clause                                                      */
 /*                                                                            */
 /******************************************************************************/
-#include "Enum/ELoc.hpp"
 
 #include "Basic/File.hpp"
 #include "Basic/Indirection.hpp"
 #include "Db/Db.hpp"
 #include "Db/DbGrid.hpp"
-#include "Db/DbStringFormat.hpp"
 #include "Mesh/MeshETurbo.hpp"
 
 using namespace gstlrn;
@@ -33,8 +31,6 @@ int main(int argc, char* argv[])
   std::stringstream sfn;
   sfn << gslBaseName(__FILE__) << ".out";
   StdoutRedirect sr(sfn.str(), argc, argv);
-
-  DbStringFormat dbfmt(FLAG_STATS);
 
   ASerializable::setPrefixName("test_Indirection-");
 

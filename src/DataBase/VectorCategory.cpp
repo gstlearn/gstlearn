@@ -222,7 +222,7 @@ namespace gstlrn
     return true;
   }
 
-  String VectorCategory::toString(const AStringFormat* strfmt) const
+  String VectorCategory::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::ostringstream os;

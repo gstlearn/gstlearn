@@ -14,7 +14,7 @@
 
 namespace gstlrn
 {
-  String Dictionary::toString(const AStringFormat* strfmt) const
+  String Dictionary::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::ostringstream os;

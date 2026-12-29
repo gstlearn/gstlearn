@@ -29,7 +29,8 @@ namespace gstlrn
     virtual ~ModelBoolean();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     Id getNbTokens() const { return static_cast<Id>(_shapes.size()); }
 

@@ -26,7 +26,8 @@ namespace gstlrn
     virtual ~FracFault();
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASerializable Interface
     String getNFName() const override { return "FracFault"; }

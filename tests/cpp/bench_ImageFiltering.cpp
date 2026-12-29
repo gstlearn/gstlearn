@@ -36,7 +36,6 @@ int main(int argc, char* argv[])
   Id ndim = 2;
   law_set_random_seed(32131);
   defineDefaultSpace(ESpaceType::RN, ndim);
-  DbStringFormat* dbfmt;
   OptCst::define(ECst::NTROW, -1);
 
   // Parameters
@@ -74,14 +73,12 @@ int main(int argc, char* argv[])
 
   // Test on Image Filtering in Unique Neighborhood
   (void)krimage(db, model, neigh, flagFFT, verbose);
-  dbfmt = DbStringFormat::create(FLAG_STATS, {"Filtering*"});
-  db->display(dbfmt);
+  db->display(DbStringFormat(FLAG_STATS, {"Filtering*"}));
 
   // Free pointers
 
   delete neigh;
   delete db;
-  delete dbfmt;
   delete model;
 
   return (0);

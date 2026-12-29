@@ -46,8 +46,7 @@ int main(int argc, char* argv[])
   VectorDouble heteroRatio = {0.3, 0.2, 0.1};
   Db* db =
     Db::createFillRandom(ndat, ndim, nvar, 0, 0, 0., selRatio, heteroRatio);
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_SUMMARY | FLAG_ARRAY);
-  db->display(dbfmt);
+  db->display(DbStringFormat(FLAG_SUMMARY | FLAG_ARRAY));
 
   // Instanciate the RankHandler
   auto* rkhd = new RankHandler(db, true, true, true, true);
@@ -75,7 +74,6 @@ int main(int argc, char* argv[])
   rkhd->dump(true);
 
   delete db;
-  delete dbfmt;
   delete rkhd;
 
   return 0;

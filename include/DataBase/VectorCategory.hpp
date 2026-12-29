@@ -54,7 +54,8 @@ namespace gstlrn
     }
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASerializable interface
     String getNFName() const override { return "VectorCategory"; }

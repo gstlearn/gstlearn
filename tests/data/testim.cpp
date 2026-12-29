@@ -45,8 +45,6 @@ int main(int argc, char* argv[])
   static int nboot = 10;
   static int niter = 10;
   static bool verbose = false;
-  auto dbfmt =
-    DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_ARRAY);
 
   /* Initializations */
 
@@ -85,7 +83,8 @@ int main(int argc, char* argv[])
   ascii_filename("Data", 0, 0, filename);
   dbin = Db::createFromNF(filename, verbose);
   if (dbin == nullptr) goto label_end;
-  dbin->display(&dbfmt);
+  dbin->display(
+    DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_ARRAY));
 
   /* Define the Default Space according to the Dimension of the Input Db */
 
@@ -95,7 +94,6 @@ int main(int argc, char* argv[])
 
   ascii_filename("Grid", 0, 0, filename);
   dbout = DbGrid::createFromNF(filename, verbose);
-  //  if (dbout != nullptr) dbout->display(&dbfmt);
 
   /* Define the variogram */
 
@@ -161,7 +159,8 @@ int main(int argc, char* argv[])
       if (verbose) message("Performing Simulations");
       if (simtub(dbin, dbout, model, neigh, nbsimu, seed, nbtuba))
         messageAbort("Simulations");
-      dbout->display(&dbfmt);
+      dbout->display(
+        DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_ARRAY));
       dbout->dumpToNF("Simu.out", EFormatNF::DEFAULT);
     }
     else
@@ -172,7 +171,8 @@ int main(int argc, char* argv[])
         /* Cross-validation */
         if (verbose) message("Performing Cross-validation\n");
         if (xvalid(dbin, model, neigh, false, 1, 0, 0)) messageAbort("xvalid");
-        dbin->display(&dbfmt);
+        dbin->display(
+          DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_ARRAY));
       }
       else
       {
@@ -192,7 +192,8 @@ int main(int argc, char* argv[])
           if (kriging(dbin, dbout, model, neigh, true, true, false))
             messageAbort("kriging");
         }
-        dbout->display(&dbfmt);
+        dbout->display(
+          DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_ARRAY));
         dbout->dumpToNF("Krige.out", EFormatNF::DEFAULT);
       }
     }

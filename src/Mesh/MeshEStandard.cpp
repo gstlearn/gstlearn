@@ -250,7 +250,7 @@ namespace gstlrn
   ** \param[in] strfmt    Format for printout
   **
   *****************************************************************************/
-  String MeshEStandard::toString(const AStringFormat* strfmt) const
+  String MeshEStandard::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     sstr << toStrTitle(0, "Standard Meshing");

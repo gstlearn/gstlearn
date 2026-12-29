@@ -68,7 +68,8 @@ namespace gstlrn
     bool checkDate() const { return _checkDate; }
 
     /// Convert space point to string
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
   private:
     void _initialize();

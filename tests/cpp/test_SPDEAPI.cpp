@@ -80,10 +80,9 @@ int main(int argc, char* argv[])
     nullptr, nullptr, SPDEParam(), verbose, NamingConvention("CDS-spirale"));
 
   (void)grid->dumpToNF("grid.NF");
-  DbStringFormat dbfmt(FLAG_STATS, {"spde*"});
   // To prevent diff between some platforms (round to 10^-2)
   OptCst::define(ECst::NTDEC, 2);
-  grid->display(&dbfmt);
+  grid->display(DbStringFormat(FLAG_STATS, {"spde*"}));
 
   delete dat;
   delete grid;

@@ -49,7 +49,6 @@ int main(int argc, char* argv[])
   Id ndim = 2;
   law_set_random_seed(32131);
   defineDefaultSpace(ESpaceType::RN, ndim);
-  DbStringFormat dbfmt(FLAG_STATS);
 
   // General parameters
   bool verbose = true;
@@ -83,13 +82,13 @@ int main(int argc, char* argv[])
   for (Id i = 0; i < static_cast<Id>(Zval.size()); i++)
     Zval[i] = m_Z * exp(s_Z * Zval[i] - 0.5 * s_Z * s_Z);
   grid->addOneColumn("Z", 0., Zval);
-  grid->display(&dbfmt);
+  grid->display(DbStringFormat(FLAG_STATS));
 
   // Data extraction
   Id np = 500;
   Db* data = Db::createSamplingDb(grid, 0., np, {"x1", "x2", "Y", "Z"});
   data->setLocator("Z", ELoc::Z, 0);
-  data->display(&dbfmt);
+  data->display(DbStringFormat(FLAG_STATS));
 
   // Gaussian Anamorphosis with 10 coefficients
   AnamHermite* anam = AnamHermite::create(20);

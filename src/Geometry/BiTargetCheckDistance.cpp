@@ -108,7 +108,7 @@ namespace gstlrn
     return new BiTargetCheckDistance(radius, coeffs, angles);
   }
 
-  String BiTargetCheckDistance::toString(const AStringFormat* /*strfmt*/) const
+  String BiTargetCheckDistance::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

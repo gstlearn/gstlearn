@@ -45,7 +45,7 @@ namespace gstlrn
     return new BiTargetCheckBench(idim_bench, width);
   }
 
-  String BiTargetCheckBench::toString(const AStringFormat* /*strfmt*/) const
+  String BiTargetCheckBench::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

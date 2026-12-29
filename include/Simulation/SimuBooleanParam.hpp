@@ -31,7 +31,8 @@ namespace gstlrn
     virtual ~SimuBooleanParam();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     double getBackground() const { return _background; }
 

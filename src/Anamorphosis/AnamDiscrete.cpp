@@ -69,7 +69,7 @@ namespace gstlrn
     _stats.resetFromValue(nclass, nelem, 0.);
   }
 
-  String AnamDiscrete::toString(const AStringFormat* /*strfmt*/) const
+  String AnamDiscrete::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

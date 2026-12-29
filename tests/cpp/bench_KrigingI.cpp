@@ -61,9 +61,7 @@ int main(int argc, char* argv[])
   timer.displayIntervalMilliseconds("Kriging in Image Neighborhood", 1200);
 
   // Produce some stats for comparison
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_STATS, {"Filtering*"});
-  image->display(dbfmt);
-  delete dbfmt;
+  image->display(DbStringFormat(FLAG_STATS, {"Filtering*"}));
 
   delete neighI;
   delete image;

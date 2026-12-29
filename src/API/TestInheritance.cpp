@@ -21,7 +21,7 @@ namespace gstlrn
 
   TestInheritance::~TestInheritance() {}
 
-  String TestInheritance::toString(const AStringFormat* strfmt) const
+  String TestInheritance::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

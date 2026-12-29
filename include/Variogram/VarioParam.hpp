@@ -89,7 +89,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(VarioParam)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// Shortcuts
     static VarioParam* createOmniDirection(
@@ -195,7 +196,7 @@ namespace gstlrn
     void setDPas(Id idir, const DbGrid* db);
     void setGrincr(Id idir, const VectorInt& grincr);
 
-    String toStringMain(const AStringFormat* strfmt = nullptr) const;
+    String toStringMain(const AStringFormat& strfmt = AStringFormat()) const;
 
     const Faults* getFaults() const { return _faults; }
 

@@ -201,11 +201,7 @@ int main(int argc, char* argv[])
     dbStatisticsPrint(
       grid, {"Kriging*", "Simu*"},
       EStatOption::fromKeys({"MINI", "MAXI", "MEAN", "STDV"}));
-  if (flagExhaustiveTest)
-  {
-    DbStringFormat* dbfmt = DbStringFormat::create(FLAG_ARRAY);
-    grid->display(dbfmt);
-  }
+  if (flagExhaustiveTest) grid->display(DbStringFormat(FLAG_ARRAY));
   (void)grid->dumpToNF("Grid.NF");
 
   delete dat;

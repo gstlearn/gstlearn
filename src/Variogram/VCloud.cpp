@@ -409,7 +409,7 @@ namespace gstlrn
     return _dbcloud->indiceToRank(indg);
   }
 
-  String VCloud::toString(const AStringFormat* strfmt) const
+  String VCloud::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 

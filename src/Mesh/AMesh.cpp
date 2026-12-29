@@ -69,7 +69,7 @@ namespace gstlrn
     return (0);
   }
 
-  String AMesh::toString(const AStringFormat* strfmt) const
+  String AMesh::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     if (_nDim <= 0) return sstr.str();
@@ -92,9 +92,7 @@ namespace gstlrn
              << " - Max:" << _extendMax[idim] << std::endl;
     }
 
-    AStringFormat sf;
-    if (strfmt != nullptr) sf = *strfmt;
-    if (sf.getLevel() > 1)
+    if (strfmt.getLevel() > 1)
     {
       MatrixDense apices;
       MatrixInt meshes;

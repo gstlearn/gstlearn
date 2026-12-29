@@ -44,7 +44,8 @@ namespace gstlrn
     virtual ~PPMT();
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ICloneable Interface
     IMPLEMENT_CLONING(PPMT)

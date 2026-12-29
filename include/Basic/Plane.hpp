@@ -28,7 +28,8 @@ namespace gstlrn
     Plane& operator=(const Plane& m);
     virtual ~Plane();
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     const VectorDouble& getCoor() const { return _coor; }
 

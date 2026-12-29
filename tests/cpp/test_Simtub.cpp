@@ -91,8 +91,7 @@ Id st_mini_test()
   z2 += means[1];
   db->setColumn("z-2", z2);
 
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_ARRAY);
-  db->display(dbfmt);
+  db->display(DbStringFormat(FLAG_ARRAY));
 
   MatrixSymmetric* sills = MatrixSymmetric::createFromVD({3, 1, 1, 2});
   Model* model =
@@ -117,7 +116,7 @@ Id st_mini_test()
   // Perform conditional simulations
   if (mode == 0 || mode == 3) (void)simtub(db, grid, model, neigh, nbsimu);
 
-  grid->display(dbfmt);
+  grid->display(DbStringFormat(FLAG_ARRAY));
 
   OptDbg::setReference(0);
 
@@ -162,7 +161,7 @@ int main(int argc, char* argv[])
   // Generate the data base
   Id nech = 100;
   Db* data = createLocalDb(nech, ndim, nvar);
-  data->display(&dbfmt);
+  data->display(DbStringFormat(FLAG_STATS, {"Simu*"}));
 
   // Create the Model
   Model* model = Model::createFromParam(ECov::SPHERICAL, 10., 1.);
@@ -182,14 +181,14 @@ int main(int argc, char* argv[])
   delete grid_res;
   grid_res = grid->clone();
   simtub(data, grid_res, model, neighM, nbsimu);
-  grid_res->display(&dbfmt);
+  grid_res->display(DbStringFormat(FLAG_STATS, {"Simu*"}));
   (void)grid_res->dumpToNF("Moving.NF", EFormatNF::DEFAULT);
 
   message("\n<----- Simulation (Unique Neighborhood) ----->\n");
   delete grid_res;
   grid_res = grid->clone();
   simtub(data, grid_res, model, neighU, nbsimu);
-  grid_res->display(&dbfmt);
+  grid_res->display(DbStringFormat(FLAG_STATS, {"Simu*"}));
   (void)grid_res->dumpToNF("Unique.NF", EFormatNF::DEFAULT);
 
   timer.displayIntervalMilliseconds("Turning Band Simulations", 773);

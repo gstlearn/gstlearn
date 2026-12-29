@@ -45,7 +45,8 @@ namespace gstlrn
     Id getDerivativesInPlace(std::vector<MatrixSquare>& res) const;
     std::vector<MatrixSquare> getDerivatives() const;
     void resetFromSpaceDimension(size_t ndim);
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
     Id setMatrixDirect(const MatrixSquare& rotmat);
     Id setMatrixDirectVec(const VectorDouble& rotmat);
     Id setAngles(const VectorDouble& angles);

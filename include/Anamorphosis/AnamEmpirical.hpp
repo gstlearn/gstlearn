@@ -55,7 +55,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(AnamEmpirical)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASerializable Interface
     static AnamEmpirical*

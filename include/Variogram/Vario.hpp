@@ -12,6 +12,7 @@
 
 #include "Anamorphosis/AAnam.hpp"
 #include "Basic/ASerializable.hpp"
+#include "Basic/AStringFormat.hpp"
 #include "Covariances/CovCalcMode.hpp"
 #include "Db/DbGrid.hpp"
 #include "Geometry/ABiTargetCheck.hpp"
@@ -91,7 +92,8 @@ namespace gstlrn
     DECLARE_TOTL;
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASerializable Interface
     String getNFName() const override { return "Vario"; }
@@ -470,7 +472,7 @@ namespace gstlrn
     Id _getNVar(const Db* db);
     VectorInt _getVariableInterval(Id ivar) const;
     VectorInt _getDirectionInterval(Id idir) const;
-    String _toStringByDirection(const AStringFormat* strfmt, Id idir) const;
+    String _toStringByDirection(const AStringFormat& strfmt, Id idir) const;
     void _directionResize(Id idir);
     void _setDPasFromGrid(bool flag_grid);
 

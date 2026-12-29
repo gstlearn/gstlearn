@@ -90,7 +90,7 @@ namespace gstlrn
 
   CovContext::~CovContext() {}
 
-  String CovContext::toString(const AStringFormat* strfmt) const
+  String CovContext::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

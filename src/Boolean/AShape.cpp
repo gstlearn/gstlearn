@@ -53,7 +53,7 @@ namespace gstlrn
 
   AShape::~AShape() {}
 
-  String AShape::toString(const AStringFormat* /*strfmt*/) const
+  String AShape::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

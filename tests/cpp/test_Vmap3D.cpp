@@ -62,8 +62,7 @@ int main(int argc, char* argv[])
 
   DbGrid* vmap =
     vmapFromDb(grid, 0, true, ECalcVario::VARIOGRAM, true, {10, 10, 3});
-  DbStringFormat dbfmt(FLAG_STATS, {"VMAP*"});
-  vmap->display(&dbfmt);
+  vmap->display(DbStringFormat(FLAG_STATS, {"VMAP*"}));
 
   (void)vmap->dumpToNF("vmap.NF");
 

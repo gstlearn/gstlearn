@@ -45,7 +45,8 @@ namespace gstlrn
     DECLARE_TOTL;
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// AVario Interface
     double _getIVAR(const Db* db, Id iech, Id ivar) const override;

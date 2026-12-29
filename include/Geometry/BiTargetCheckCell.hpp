@@ -32,7 +32,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(BiTargetCheckCell)
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static BiTargetCheckCell* create(const DbGrid* dbgrid = nullptr);
 

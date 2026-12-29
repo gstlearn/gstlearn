@@ -118,21 +118,20 @@ namespace gstlrn
   }
 
   String
-    SpaceComposite::toStringIdx(const AStringFormat* strfmt, Id ispace) const
+    SpaceComposite::toStringIdx(const AStringFormat& strfmt, Id ispace) const
   {
     DECLARE_UNUSED(ispace)
     std::stringstream sstr;
     sstr << ASpace::toStringIdx(strfmt, -1);
-    if (strfmt != nullptr && strfmt->getLevel() == 0) sstr << ": ";
+    if (strfmt.getLevel() == 0) sstr << ": ";
     auto nc = static_cast<Id>(getNComponents());
     for (Id idx = 0; idx < nc; idx++)
     {
       const auto c = getComponent(idx);
       sstr << c->toStringIdx(strfmt, idx);
-      if (idx < nc - 1 && strfmt != nullptr && strfmt->getLevel() == 0)
-        sstr << " + ";
+      if (idx < nc - 1 && strfmt.getLevel() == 0) sstr << " + ";
     }
-    if (strfmt != nullptr && strfmt->getLevel() == 0) sstr << std::endl;
+    if (strfmt.getLevel() == 0) sstr << std::endl;
     return sstr.str();
   }
 

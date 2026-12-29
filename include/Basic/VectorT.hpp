@@ -11,6 +11,7 @@
 #pragma once
 
 #include "Basic/AException.hpp"
+#include "Basic/AStringFormat.hpp"
 #include "Basic/Undefined.hpp"
 #include "geoslib_define.h"
 #include "geoslib_io.h"
@@ -261,10 +262,10 @@ namespace gstlrn
       _v.assign(first, last);
     }
 
-    inline String toString(const AStringFormat* strfmt = nullptr) const;
+    inline String toString(const AStringFormat& strfmt = AStringFormat()) const;
     // The next method is to mimic the feature of AStringable... knowing that this
     // class cannot be invoked because of looping inclusion of headers
-    inline void display(const AStringFormat* strfmt = nullptr) const;
+    inline void display(const AStringFormat& strfmt = AStringFormat()) const;
 
     /// Has a specific implementation in the Target language
     // DECLARE_TOTL; // don't know why the macro doesn't work here through SWIG R
@@ -354,7 +355,7 @@ namespace gstlrn
   }
 
   template<typename T>
-  String VectorT<T>::toString(const AStringFormat* strfmt) const
+  String VectorT<T>::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;
@@ -381,7 +382,7 @@ namespace gstlrn
   }
 
   template<typename T>
-  void VectorT<T>::display(const AStringFormat* strfmt) const
+  void VectorT<T>::display(const AStringFormat& strfmt) const
   {
     message_extern(toString(strfmt).c_str());
   }

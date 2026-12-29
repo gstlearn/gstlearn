@@ -45,7 +45,7 @@ namespace gstlrn
     if (!_objlist.empty()) _objlist.clear();
   }
 
-  String CalcSimuBoolean::toString(const AStringFormat* strfmt) const
+  String CalcSimuBoolean::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 

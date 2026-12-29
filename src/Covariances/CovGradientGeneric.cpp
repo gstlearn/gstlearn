@@ -106,7 +106,7 @@ namespace gstlrn
     return -_evalGradientGradientNumeric(p1, p2, idim, jdim, mode);
   }
 
-  String CovGradientGeneric::toString(const AStringFormat* strfmt) const
+  String CovGradientGeneric::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

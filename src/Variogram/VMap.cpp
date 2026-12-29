@@ -1132,7 +1132,7 @@ namespace gstlrn
     }
   }
 
-  String VMap::toString(const AStringFormat* strfmt) const
+  String VMap::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 

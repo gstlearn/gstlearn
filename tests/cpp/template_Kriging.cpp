@@ -80,8 +80,8 @@ int main(int argc, char* argv[])
   // Perform Kriging using the API
   mestitle(0, "Kriging using API");
   (void)kriging(dbin, dbout, model, neigh, true, true, true);
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_ARRAY, {"Kriging*"});
-  dbout->display(dbfmt); // Always print the results at all target sites
+  dbout->display(DbStringFormat(
+    FLAG_ARRAY, {"Kriging*"})); // Always print the results at all target sites
 
   // Perform Kriging 'by hand'
   mestitle(0, "Kriging constructed 'by hand'");
@@ -130,7 +130,6 @@ int main(int argc, char* argv[])
   delete dbout;
   delete model;
   delete neigh;
-  delete dbfmt;
 
   return (0);
 }

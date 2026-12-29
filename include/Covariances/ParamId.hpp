@@ -41,7 +41,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(ParamId)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static ParamId* create(
       const EConsElem& elem = EConsElem::fromKey("RANGE"),

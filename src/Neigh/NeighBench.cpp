@@ -72,7 +72,7 @@ namespace gstlrn
     return 0;
   }
 
-  String NeighBench::toString(const AStringFormat* strfmt) const
+  String NeighBench::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
 

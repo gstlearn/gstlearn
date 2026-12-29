@@ -44,7 +44,7 @@ namespace gstlrn
 
   SimuFFTParam::~SimuFFTParam() {}
 
-  String SimuFFTParam::toString(const AStringFormat* /*strfmt*/) const
+  String SimuFFTParam::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

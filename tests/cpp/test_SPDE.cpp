@@ -76,9 +76,8 @@ int main(int argc, char* argv[])
 
   // Print statistics on the results
 
-  auto dbfmt = DbStringFormat(
-    FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_VARS | FLAG_ARRAY);
-  dbgrid->display(&dbfmt);
+  dbgrid->display(DbStringFormat(
+    FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_VARS | FLAG_ARRAY));
   (void)dbgrid->dumpToNF("grid.NF");
 
   delete dbgrid;

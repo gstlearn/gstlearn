@@ -66,7 +66,7 @@ namespace gstlrn
     return TEST;
   }
 
-  String ShapeParameter::toString(const AStringFormat* /*strfmt*/) const
+  String ShapeParameter::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

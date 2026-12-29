@@ -42,7 +42,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(ConsItem)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static ConsItem* create(
       const CovParamId& paramid,

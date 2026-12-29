@@ -50,8 +50,7 @@ int main(int argc, char* argv[])
 
   // Simulating a variable on the grid
   (void)simtub(nullptr, grid, &model, nullptr);
-  DbStringFormat dbfmt = DbStringFormat(FLAG_STATS, {"Simu"});
-  grid->display(&dbfmt);
+  grid->display(DbStringFormat(FLAG_STATS, {"Simu"}));
 
   // Creating a set of Limits
   Limits limits({-5., -0.5, 0., 0.5, 5.});

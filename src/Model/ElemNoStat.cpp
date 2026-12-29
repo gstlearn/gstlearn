@@ -70,7 +70,7 @@ namespace gstlrn
     _val2 = TEST;
   }
 
-  String ElemNostat::toString(const AStringFormat* /*strfmt*/) const
+  String ElemNostat::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     switch (getLocType().toEnum())
