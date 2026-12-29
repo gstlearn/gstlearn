@@ -98,7 +98,6 @@ int main(int argc, char* argv[])
   delete target;
   delete model;
   delete matLC;
-  delete dbfmt;
 
   return (0);
 }

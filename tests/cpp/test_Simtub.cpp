@@ -123,7 +123,6 @@ Id st_mini_test()
   delete db;
   delete model;
   delete grid;
-  delete dbfmt;
 
   return end_test;
 }

@@ -80,7 +80,6 @@ int main(int argc, char* argv[])
   delete data;
   delete target;
   delete model;
-  delete dbfmt;
 
   return (0);
 }

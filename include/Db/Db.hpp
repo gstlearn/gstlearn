@@ -951,7 +951,7 @@ namespace gstlrn
       const double* tab,
       bool useSel = false);
 
-    String _summaryVariables(bool showUID) const;
+    String _summaryVariables(bool showUID = false) const;
     String _summaryExtensions(void) const;
     String
       _summaryStats(const ColIDs& colidsIn, bool useCategory = false) const;
