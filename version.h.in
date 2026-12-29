@@ -17,3 +17,18 @@
 #define GSTLEARN_DATE           "@gstlearn_DATE@"         // gstlearn git commit date (for acknowledge and identification)
 #define GSTLEARN_COMMIT         "@gstlearn_COMMIT@"       // gstlearn git commit hash (for acknowledge and identification)
 #define GSTLEARN_FULL_VERSION   "@PROJECT_FULL_VERSION@"  // gstlearn full version (including pre-release suffix if so)
+
+/* Pre-release versions (optional) */
+
+#cmakedefine GSTLEARN_SUBVERSION '@GSTLEARN_SUBVERSION@'
+#cmakedefine GSTLEARN_SUBVERSION_NUMBER @GSTLEARN_SUBVERSION_NUMBER@
+/* it is usually easier to use the following rather than the two above: */
+#if defined(GSTLEARN_SUBVERSION) // avoid compilation warning when not defined
+#if GSTLEARN_SUBVERSION == 'a'
+#define GSTLEARN_ALPHA_VERSION  @GSTLEARN_SUBVERSION_NUMBER@
+#elif GSTLEARN_SUBVERSION == 'b'
+#define GSTLEARN_BETA_VERSION  @GSTLEARN_SUBVERSION_NUMBER@
+#elif GSTLEARN_SUBVERSION == 'r'
+#define GSTLEARN_RC_VERSION  @GSTLEARN_SUBVERSION_NUMBER@
+#endif
+#endif
