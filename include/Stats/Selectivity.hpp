@@ -43,7 +43,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(Selectivity)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static Selectivity* create(Id ncut);
     static Selectivity* createByCuts(const VectorDouble& zcut);

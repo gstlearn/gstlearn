@@ -45,7 +45,7 @@ namespace gstlrn
     return new BiTargetCheckCode(optcode, tolcode);
   }
 
-  String BiTargetCheckCode::toString(const AStringFormat* /*strfmt*/) const
+  String BiTargetCheckCode::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

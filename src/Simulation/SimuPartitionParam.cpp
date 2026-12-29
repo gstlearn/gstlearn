@@ -49,7 +49,7 @@ namespace gstlrn
 
   SimuPartitionParam::~SimuPartitionParam() {}
 
-  String SimuPartitionParam::toString(const AStringFormat* /*strfmt*/) const
+  String SimuPartitionParam::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

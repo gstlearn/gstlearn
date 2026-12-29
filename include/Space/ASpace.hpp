@@ -45,7 +45,7 @@ namespace gstlrn
 
   public:
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const final;
+    String toString(const AStringFormat& strfmt = AStringFormat()) const final;
 
     /// Return the concrete space type
     virtual ESpaceType getType() const = 0;
@@ -72,7 +72,7 @@ namespace gstlrn
     virtual std::shared_ptr<const ASpace> getComponent(Id ispace = -1) const;
 
     /// Dump a space in a string (given the space index)
-    virtual String toStringIdx(const AStringFormat* strfmt, Id ispace) const;
+    virtual String toStringIdx(const AStringFormat& strfmt, Id ispace) const;
 
     /// Return true if the given space is equal to me (same dimension and space
     /// definition)

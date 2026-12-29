@@ -59,7 +59,7 @@ namespace gstlrn
 
   FracFault::~FracFault() {}
 
-  String FracFault::toString(const AStringFormat* /*strfmt*/) const
+  String FracFault::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

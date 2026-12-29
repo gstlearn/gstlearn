@@ -565,7 +565,7 @@ namespace gstlrn
     return 0;
   }
 
-  String AGibbs::toString(const AStringFormat* /*strfmt*/) const
+  String AGibbs::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

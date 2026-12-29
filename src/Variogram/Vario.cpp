@@ -19,6 +19,7 @@
 #include "Anamorphosis/AAnam.hpp"
 #include "Anamorphosis/AnamHermite.hpp"
 #include "Basic/AException.hpp"
+#include "Basic/AStringFormat.hpp"
 #include "Basic/Limits.hpp"
 #include "Basic/OptDbg.hpp"
 #include "Basic/Utilities.hpp"
@@ -1056,7 +1057,7 @@ namespace gstlrn
     return vec;
   }
 
-  String Vario::toString(const AStringFormat* strfmt) const
+  String Vario::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 
@@ -1097,7 +1098,7 @@ namespace gstlrn
   }
 
   String
-    Vario::_toStringByDirection(const AStringFormat* /*strfmt*/, Id idir) const
+    Vario::_toStringByDirection(const AStringFormat& /*strfmt*/, Id idir) const
   {
     std::stringstream sstr;
 

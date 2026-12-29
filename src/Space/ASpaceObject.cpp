@@ -52,7 +52,7 @@ namespace gstlrn
   ASpaceObject::~ASpaceObject() {}
 
   /// AStringable interface
-  String ASpaceObject::toString(const AStringFormat* /*strfmt*/) const
+  String ASpaceObject::toString(const AStringFormat& /*strfmt*/) const
   {
     messerr("ASpaceObject: 'toString' not yet implemented");
     return "";

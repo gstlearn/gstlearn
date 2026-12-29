@@ -41,7 +41,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(CovGradientAnalytic)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void setFlagCalculateGG(bool status) { _flagCalculateGG = status; }
 

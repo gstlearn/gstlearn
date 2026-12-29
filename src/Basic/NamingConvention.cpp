@@ -372,7 +372,7 @@ namespace gstlrn
     return outnames;
   }
 
-  String NamingConvention::toString(const AStringFormat* /*strfmt*/) const
+  String NamingConvention::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

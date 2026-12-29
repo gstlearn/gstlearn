@@ -813,7 +813,7 @@ namespace gstlrn
     return vec;
   }
 
-  String CorAniso::toStringParams(const AStringFormat* strfmt) const
+  String CorAniso::toStringParams(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt)
     std::stringstream sstr;
@@ -866,7 +866,7 @@ namespace gstlrn
     return sstr.str();
   }
 
-  String CorAniso::toString(const AStringFormat* strfmt) const
+  String CorAniso::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     // Covariance Name
@@ -1316,7 +1316,7 @@ namespace gstlrn
     return isNoStatForAnisotropy() || isNoStatForParam();
   }
 
-  String CorAniso::toStringNoStat(const AStringFormat* strfmt, Id i) const
+  String CorAniso::toStringNoStat(const AStringFormat& strfmt, Id i) const
   {
     String sstr;
     sstr = getTabNoStatCovAniso().toStringInside(strfmt, i);

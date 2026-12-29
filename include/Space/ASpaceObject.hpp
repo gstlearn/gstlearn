@@ -42,7 +42,8 @@ namespace gstlrn
     virtual ~ASpaceObject();
 
     /// AStringable interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
   public:
     /// Accessor to the current object space context

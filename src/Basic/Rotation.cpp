@@ -149,15 +149,13 @@ namespace gstlrn
     _checkRotForIdentity();
   }
 
-  String Rotation::toString(const AStringFormat* strfmt) const
+  String Rotation::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     if (!_flagRot) return sstr.str();
     sstr << toStrVector("Rotation Angles        = ", _angles);
 
-    AStringFormat sf;
-    if (strfmt != nullptr) sf = *strfmt;
-    if (sf.getLevel() > 0)
+    if (strfmt.getLevel() > 0)
     {
       sstr << toStrMatrix(
         "Direct Rotation Matrix", VectorString(), VectorString(), true,

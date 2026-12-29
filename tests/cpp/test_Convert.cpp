@@ -43,7 +43,6 @@ int main(int argc, char* argv[])
   // Generate the output grid
   VectorInt nx = {30, 25};
   DbGrid* grid = DbGrid::create(nx);
-  DbStringFormat dbfmt(FLAG_STATS);
 
   // Create the Model
   CovContext ctxt(nvar);
@@ -55,7 +54,7 @@ int main(int argc, char* argv[])
 
   // Perform a non-conditional simulation
   simtub(nullptr, grid, model);
-  grid->display(&dbfmt);
+  grid->display(DbStringFormat(FLAG_STATS));
   auto colid = grid->getLastColID();
 
   mestitle(1, "Writing VTK Grid");
@@ -69,7 +68,7 @@ int main(int argc, char* argv[])
   mestitle(1, "Reading Zycor Grid");
   delete gridnew;
   gridnew = db_grid_read_zycor(filename.c_str());
-  gridnew->display(&dbfmt);
+  gridnew->display(DbStringFormat(FLAG_STATS));
 
   mestitle(1, "Writing BMP Grid");
   filename = ASerializable::buildFileName(2, "Bmp.grid");
@@ -78,7 +77,7 @@ int main(int argc, char* argv[])
   mestitle(1, "Reading BMP Grid");
   delete gridnew;
   gridnew = db_grid_read_bmp(filename.c_str());
-  gridnew->display(&dbfmt);
+  gridnew->display(DbStringFormat(FLAG_STATS));
 
   mestitle(1, "Writing Irap Grid");
   filename = ASerializable::buildFileName(2, "Irap.grid");
@@ -91,7 +90,7 @@ int main(int argc, char* argv[])
   mestitle(1, "Reading IfpEn Grid");
   delete gridnew;
   gridnew = db_grid_read_ifpen(filename.c_str());
-  gridnew->display(&dbfmt);
+  gridnew->display(DbStringFormat(FLAG_STATS));
 
   mestitle(1, "Writing Eclipse Grid");
   filename = ASerializable::buildFileName(2, "Eclipse.grid");

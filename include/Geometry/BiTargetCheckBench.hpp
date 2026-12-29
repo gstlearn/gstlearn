@@ -31,7 +31,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(BiTargetCheckBench)
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static BiTargetCheckBench* create(Id idim_bench, double width);
 

@@ -45,7 +45,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(ProjMatrix)
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static ProjMatrix* createFromMatrix(const MatrixSparse& mat);
 

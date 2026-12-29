@@ -56,7 +56,7 @@ namespace gstlrn
 
   Indirection::~Indirection() {}
 
-  String Indirection::toString(const AStringFormat* strfmt) const
+  String Indirection::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
 

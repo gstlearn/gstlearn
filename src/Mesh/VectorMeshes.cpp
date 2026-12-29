@@ -50,7 +50,7 @@ namespace gstlrn
   ** \param[in] strfmt    Format for printout
   **
   *****************************************************************************/
-  String VectorMeshes::toString(const AStringFormat* strfmt) const
+  String VectorMeshes::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
 

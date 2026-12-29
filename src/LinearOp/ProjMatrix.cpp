@@ -129,7 +129,7 @@ namespace gstlrn
     return 0;
   }
 
-  String ProjMatrix::toString(const AStringFormat* strfmt) const
+  String ProjMatrix::toString(const AStringFormat& strfmt) const
   {
     return MatrixSparse::toString(strfmt);
   }

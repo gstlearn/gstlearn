@@ -57,23 +57,24 @@ namespace gstlrn
 
   DbGrid::~DbGrid() {}
 
-  String DbGrid::toString(const AStringFormat* strfmt) const
+  String DbGrid::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 
-    const auto* dbfmt = dynamic_cast<const DbStringFormat*>(strfmt);
-    DbStringFormat dsf;
-    if (dbfmt != nullptr) dsf = *dbfmt;
+    const auto* dbfmt = dynamic_cast<const DbStringFormat*>(&strfmt);
+    DbStringFormat default_dbfmt;
+    const DbStringFormat& active_dbfmt =
+      (dbfmt != nullptr) ? *dbfmt : default_dbfmt;
 
     sstr << toStrTitle(0, "Data Base Grid Characteristics");
 
-    if (dsf.matchSummary())
+    if (active_dbfmt.matchSummary())
     {
       sstr << _summaryString();
       sstr << _grid.toString();
     }
 
-    sstr << _toStringCommon(&dsf);
+    sstr << _toStringCommon(strfmt);
 
     return sstr.str();
   }

@@ -47,7 +47,7 @@ namespace gstlrn
     virtual bool hasParameters() const = 0;
 
     virtual void
-      _printParams(std::stringstream& sstr, const AStringFormat* strfmt) const
+      _printParams(std::stringstream& sstr, const AStringFormat& strfmt) const
     {
       DECLARE_UNUSED(sstr, strfmt);
     }
@@ -58,7 +58,8 @@ namespace gstlrn
      * @return double
      */
     virtual double inverseTransform(double y) const;
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     virtual String getName() const = 0;
 #ifndef SWIG

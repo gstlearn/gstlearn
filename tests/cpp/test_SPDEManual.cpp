@@ -111,9 +111,8 @@ int main(int argc, char* argv[])
   grid->addOneColumn("Kriging", 0., vc);
 
   // Statistics
-  DbStringFormat dsf(FLAG_SUMMARY | FLAG_STATS);
-  dat->display(&dsf);
-  grid->display(&dsf);
+  dat->display(DbStringFormat(FLAG_SUMMARY | FLAG_STATS));
+  grid->display(DbStringFormat(FLAG_SUMMARY | FLAG_STATS));
   (void)grid->dumpToNF("spde.NF");
 
   delete dat;

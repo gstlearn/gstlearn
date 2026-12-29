@@ -67,7 +67,7 @@ namespace gstlrn
       double dist,
       double value) = 0;
 
-    String _elemString(const AStringFormat* strfmt) const;
+    String _elemString(const AStringFormat& strfmt) const;
 
     double _evaluateScaleVariogram(double w1, double w2);
     double _evaluateScalePoisson(double w1, double w2);

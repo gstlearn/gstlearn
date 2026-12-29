@@ -147,7 +147,7 @@ namespace gstlrn
     ASpaceObject::getIncrementInPlace(*this, pt, inc, ispace);
   }
 
-  String SpacePoint::toString(const AStringFormat* /*strfmt*/) const
+  String SpacePoint::toString(const AStringFormat& /*strfmt*/) const
   {
     return toStrVector(String(), _coord);
   }

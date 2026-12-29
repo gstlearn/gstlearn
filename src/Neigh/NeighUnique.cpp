@@ -39,7 +39,7 @@ namespace gstlrn
 
   NeighUnique::~NeighUnique() {}
 
-  String NeighUnique::toString(const AStringFormat* strfmt) const
+  String NeighUnique::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

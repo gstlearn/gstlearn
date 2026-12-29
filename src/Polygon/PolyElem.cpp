@@ -58,7 +58,7 @@ namespace gstlrn
     _zmax = zmax;
   }
 
-  String PolyElem::toString(const AStringFormat* strfmt) const
+  String PolyElem::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 

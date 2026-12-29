@@ -25,8 +25,7 @@ int main(int argc, char* argv[])
   ASerializable::setPrefixName("test_a_template-");
 
   auto* db = Db::createFillRandom(10);
-  auto dbfmt = DbStringFormat(FLAG_STATS, {"z*"}, VectorInt(), true, true);
-  db->display(&dbfmt);
+  db->display(DbStringFormat(FLAG_STATS, {"z*"}, VectorInt(), true, true));
 
   return 0;
 }

@@ -281,7 +281,7 @@ namespace gstlrn
     return true;
   }
 
-  String DirParam::toString(const AStringFormat* /*strfmt*/) const
+  String DirParam::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     auto ndim = getNDim();

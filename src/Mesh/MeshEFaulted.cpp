@@ -48,7 +48,7 @@ namespace gstlrn
   ** \param[in] strfmt    Format for printout
   **
   *****************************************************************************/
-  String MeshEFaulted::toString(const AStringFormat* strfmt) const
+  String MeshEFaulted::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     sstr << toStrTitle(0, "Faulted Meshing");

@@ -53,7 +53,8 @@ namespace gstlrn
     Option_VarioFit& operator=(const Option_VarioFit& m);
     virtual ~Option_VarioFit();
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     bool getAuthAniso() const { return _auth_aniso; }
 

@@ -61,9 +61,7 @@ int main(int argc, char* argv[])
   data->addOneColumn("z1", 0., {0., 0., 1., 2., 3.}, ERole::Z, 0);
   data->addOneColumn("g1", 0., {1., -1., 0., 1., 2.}, ERole::G, 0);
   data->addOneColumn("g2", 0., {1., -1., 0., 2., 1.}, ERole::G, 1);
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_ARRAY);
-  data->display(dbfmt);
-  delete dbfmt;
+  data->display(DbStringFormat(FLAG_ARRAY));
 
   // Define the output Grid
   DbGrid* grid = DbGrid::create({4, 4});

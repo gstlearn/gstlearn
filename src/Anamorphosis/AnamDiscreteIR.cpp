@@ -69,7 +69,7 @@ namespace gstlrn
     calculateMeanAndVariance();
   }
 
-  String AnamDiscreteIR::toString(const AStringFormat* strfmt) const
+  String AnamDiscreteIR::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     if (getNCut() <= 0 && getNElem() <= 0) return sstr.str();

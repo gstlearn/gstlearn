@@ -39,7 +39,7 @@ namespace gstlrn
     return x;
   }
 
-  String ATransform::toString(const AStringFormat* strfmt) const
+  String ATransform::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     sstr << "Type: " << getName() << "\n";

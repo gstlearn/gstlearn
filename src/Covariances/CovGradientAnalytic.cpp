@@ -156,7 +156,7 @@ namespace gstlrn
     return true;
   }
 
-  String CovGradientAnalytic::toString(const AStringFormat* strfmt) const
+  String CovGradientAnalytic::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

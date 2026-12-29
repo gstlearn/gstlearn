@@ -72,7 +72,7 @@ namespace gstlrn
     return 0;
   }
 
-  String CovParamId::toString(const AStringFormat* /*strfmt*/) const
+  String CovParamId::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

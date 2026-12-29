@@ -92,7 +92,7 @@ namespace gstlrn
     calculateMeanAndVariance();
   }
 
-  String AnamDiscreteDD::toString(const AStringFormat* strfmt) const
+  String AnamDiscreteDD::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     if (getNCut() <= 0 && getNElem() <= 0) return sstr.str();

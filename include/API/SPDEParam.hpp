@@ -51,7 +51,8 @@ namespace gstlrn
     virtual ~SPDEParam();
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static SPDEParam* create(
       Id refineK = 11,

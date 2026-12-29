@@ -26,7 +26,8 @@ namespace gstlrn
     NoStatArray(const NoStatArray& m) = delete;
     NoStatArray& operator=(const NoStatArray& m) = delete;
     virtual ~NoStatArray() {};
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     const String& getColName() const { return _colName; }
 

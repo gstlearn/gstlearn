@@ -53,8 +53,7 @@ int main(int argc, char* argv[])
   // Creating a Point Data base in the 1x1 square with 'nech' samples
   Id nech = 1000;
   Db* db = Db::createFromBox(nech, {0., 0.}, {1., 1.}, 432432);
-  DbStringFormat dbfmt(FLAG_STATS);
-  db->display(&dbfmt);
+  db->display(DbStringFormat(FLAG_STATS));
 
   // Create a Grid covering the area
   DbGrid* dbprop = DbGrid::create({100, 100}, {0.01, 0.01});
@@ -97,7 +96,7 @@ int main(int argc, char* argv[])
   error = simpgs(nullptr, db, ruleprop, model1, model2, neighU);
   db->setLocator(db->getLastColID(), ELoc::Z, 0);
   (void)db->dumpToNF("simupgs.NF");
-  db->display(&dbfmt);
+  db->display(DbStringFormat(FLAG_STATS));
 
   // Design of several VarioParams
   Id nlag1 = 19;

@@ -601,7 +601,7 @@ namespace gstlrn
     return _solve(b, x);
   }
 
-  String AMatrix::toString(const AStringFormat* strfmt) const
+  String AMatrix::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

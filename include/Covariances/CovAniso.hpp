@@ -64,7 +64,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(CovAniso)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASpaceObject Interface
 

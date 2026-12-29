@@ -59,7 +59,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(DriftList)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASerializable Interface
     String getNFName() const override { return "DriftList"; }

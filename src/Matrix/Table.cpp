@@ -197,7 +197,7 @@ namespace gstlrn
   /**
    * Print the contents of the statistics
    */
-  String Table::toString(const AStringFormat* /*strfmt*/) const
+  String Table::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     if (empty()) return sstr.str();

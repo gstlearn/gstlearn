@@ -39,7 +39,7 @@ namespace gstlrn
 
   AnamUser::~AnamUser() {}
 
-  String AnamUser::toString(const AStringFormat* /*strfmt*/) const
+  String AnamUser::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

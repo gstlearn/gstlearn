@@ -71,7 +71,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(CorAniso)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASpaceObject Interface
     bool isConsistent(const ASpace* space) const override;
@@ -412,9 +413,10 @@ namespace gstlrn
       optimizationTransformSP(const SpacePoint& ptin, SpacePoint& ptout) const;
     void optimizationTransformSPNew(const SpacePoint& ptin, SpacePoint& ptout)
       const;
-    String toStringParams(const AStringFormat* strfmt = nullptr) const;
-    String
-      toStringNoStat(const AStringFormat* strfmt = nullptr, Id i = 0) const;
+    String toStringParams(const AStringFormat& strfmt = AStringFormat()) const;
+    String toStringNoStat(
+      const AStringFormat& strfmt = AStringFormat(),
+      Id i = 0) const;
     void appendParams(
       ListParams& listParams,
       std::vector<covmaptype>* gradFuncs = nullptr) override;

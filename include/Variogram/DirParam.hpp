@@ -131,7 +131,8 @@ namespace gstlrn
 
   public:
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASpaceObject Interface
     bool isConsistent(const ASpace* space) const override;

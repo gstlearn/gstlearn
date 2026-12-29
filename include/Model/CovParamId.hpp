@@ -40,7 +40,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(CovParamId)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static CovParamId* create(
       Id igrf = 0,

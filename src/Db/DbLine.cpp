@@ -16,7 +16,6 @@
 #include "Basic/VectorNumT.hpp"
 #include "Db/Db.hpp"
 #include "Db/DbGrid.hpp"
-#include "Db/DbStringFormat.hpp"
 #include "Enum/ELoadBy.hpp"
 #include "Enum/ELoc.hpp"
 #include "Polygon/Polygons.hpp"
@@ -123,13 +122,9 @@ namespace gstlrn
     return lengths;
   }
 
-  String DbLine::toString(const AStringFormat* strfmt) const
+  String DbLine::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
-
-    const auto* dbfmt = dynamic_cast<const DbStringFormat*>(strfmt);
-    DbStringFormat dsf;
-    if (dbfmt != nullptr) dsf = *dbfmt;
 
     sstr << toStrTitle(0, "Data Base Line Characteristics");
 
@@ -143,7 +138,7 @@ namespace gstlrn
     }
     sstr << std::endl;
 
-    sstr << _toStringCommon(&dsf);
+    sstr << _toStringCommon(strfmt);
 
     return sstr.str();
   }

@@ -68,7 +68,7 @@ namespace gstlrn
 
   AnamEmpirical::~AnamEmpirical() {}
 
-  String AnamEmpirical::toString(const AStringFormat* /*strfmt*/) const
+  String AnamEmpirical::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

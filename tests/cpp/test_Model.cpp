@@ -173,8 +173,7 @@ int main(int argc, char* argv[])
   workingDbc->addOneColumn("Sel", 0., {1, 1, 1, 0, 1, 0});
   OptCst::define(ECst::NTCOL, -1);
   OptCst::define(ECst::NTROW, -1);
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_VARS | FLAG_ARRAY);
-  workingDbc->display(dbfmt);
+  workingDbc->display(DbStringFormat(FLAG_VARS | FLAG_ARRAY));
 
   // Complete Matrices on the whole grid
   message("Covariance Matrix (complete)\n");
@@ -268,7 +267,6 @@ int main(int argc, char* argv[])
   delete modelSS;
   delete modelS;
   delete modelSph;
-  delete dbfmt;
 
   return 0;
 }

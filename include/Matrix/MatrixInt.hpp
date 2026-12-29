@@ -32,7 +32,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(MatrixInt)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static MatrixInt*
       createFromVI(const VectorInt& X, Id nrow, Id ncol, bool byCol = false);

@@ -41,7 +41,8 @@ namespace gstlrn
     virtual ~FracList();
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     Id getNFracs() const { return static_cast<Id>(_descs.size()); }
 

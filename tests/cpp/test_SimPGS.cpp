@@ -47,7 +47,6 @@ int main(int argc, char* argv[])
   Id nbsimu = 2;
   defineDefaultSpace(ESpaceType::RN, ndim);
   CovContext ctxt(1, 2, 1.); // use default space
-  DbStringFormat dbfmt;
 
   // Creating an output Grid Db
   DbGrid* dbgrid = DbGrid::create({100, 100}, {0.01, 0.01}, {0., 0.});
@@ -88,8 +87,7 @@ int main(int argc, char* argv[])
 
   (void)simpgs(nullptr, dbgrid, ruleprop1, model1, model2, nullptr, nbsimu);
   dbgrid->setName(ERole::FACIES, "PGS-Facies");
-  dbfmt = DbStringFormat(FLAG_STATS, {"PGS-Facies*"});
-  dbgrid->display(&dbfmt);
+  dbgrid->display(DbStringFormat(FLAG_STATS, {"PGS-Facies*"}));
   (void)dbgrid->dumpToNF("simupgs.NF");
 
   // Creating the RuleProp
@@ -104,8 +102,7 @@ int main(int argc, char* argv[])
     nullptr, dbgrid, rulepropbi, model1, model2, model3, model4, nullptr,
     nbsimu);
   dbgrid->setName(ERole::FACIES, "BiPGS-Facies");
-  dbfmt = DbStringFormat(FLAG_STATS, {"BiPGS-Facies*"});
-  dbgrid->display(&dbfmt);
+  dbgrid->display(DbStringFormat(FLAG_STATS, {"BiPGS-Facies*"}));
   (void)dbgrid->dumpToNF("simubipgs.NF");
 
   // Performing a PGS simulation using Shift
@@ -129,8 +126,7 @@ int main(int argc, char* argv[])
   (void)
     simpgs(nullptr, dbgrid, rulepropshift, model1, nullptr, nullptr, nbsimu);
   dbgrid->setName(ERole::FACIES, "PGS-Shift-Facies");
-  dbfmt = DbStringFormat(FLAG_STATS, {"PGS-Shift-Facies*"});
-  dbgrid->display(&dbfmt);
+  dbgrid->display(DbStringFormat(FLAG_STATS, {"PGS-Shift-Facies*"}));
   (void)dbgrid->dumpToNF("simushiftpgs.NF");
 
   // Performing a PGS simulation using Shadow
@@ -148,8 +144,7 @@ int main(int argc, char* argv[])
   (void)
     simpgs(nullptr, dbgrid, rulepropshadow, model1, nullptr, nullptr, nbsimu);
   dbgrid->setName(ERole::FACIES, "PGS-Shadow-Facies");
-  dbfmt = DbStringFormat(FLAG_STATS, {"PGS-Shadow-Facies*"});
-  dbgrid->display(&dbfmt);
+  dbgrid->display(DbStringFormat(FLAG_STATS, {"PGS-Shadow-Facies*"}));
   (void)dbgrid->dumpToNF("simushadowpgs.NF");
 
   delete dbgrid;

@@ -405,7 +405,7 @@ namespace gstlrn
     return _meshes(imesh)->getNApices();
   }
 
-  String PrecisionOpMulti::toString(const AStringFormat* strfmt) const
+  String PrecisionOpMulti::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
 

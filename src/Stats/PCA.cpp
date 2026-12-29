@@ -182,24 +182,26 @@ namespace gstlrn
     return 0;
   }
 
-  String PCA::toString(const AStringFormat* strfmt) const
+  String PCA::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 
-    const auto* pcafmt = dynamic_cast<const PCAStringFormat*>(strfmt);
-    PCAStringFormat dsf;
-    if (pcafmt != nullptr) dsf = *pcafmt;
+    const auto* pcafmt = dynamic_cast<const PCAStringFormat*>(&strfmt);
+    PCAStringFormat default_pcafmt;
+    const PCAStringFormat& active_pcafmt =
+      (pcafmt != nullptr) ? *pcafmt : default_pcafmt;
+
     auto nvar = getNVar();
     if (nvar <= 0) return sstr.str();
 
     sstr << toStrTitle(1, "PCA Contents");
 
-    if (dsf.getflagCenter())
+    if (active_pcafmt.getflagCenter())
     {
       sstr << toStrMatrix(
         "Means", VectorString(), VectorString(), true, nvar, 1, _mean);
     }
-    if (dsf.getflagStats())
+    if (active_pcafmt.getflagStats())
     {
       sstr << toStrMatrix("Covariance Matrix", _c0);
       if (_gh.size() > 0) sstr << toStrMatrix("Variogram Matrix at lag h", _gh);

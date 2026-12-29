@@ -32,9 +32,12 @@ namespace gstlrn
     AStringable& operator=(const AStringable& r);
     virtual ~AStringable();
 
-    virtual String toString(const AStringFormat* strfmt = nullptr) const;
+    virtual String
+      toString(const AStringFormat& strfmt = AStringFormat()) const;
 
-    virtual void display(const AStringFormat* strfmt = nullptr) const final;
+    virtual void
+      display(const AStringFormat& strfmt = AStringFormat()) const final;
+
 #ifndef SWIG // TODO : overload not available in customized SWIG 4.2.3 and more
     virtual void display(Id level) const final;
 #endif

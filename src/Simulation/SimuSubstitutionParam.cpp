@@ -82,7 +82,7 @@ namespace gstlrn
 
   SimuSubstitutionParam::~SimuSubstitutionParam() {}
 
-  String SimuSubstitutionParam::toString(const AStringFormat* /*strfmt*/) const
+  String SimuSubstitutionParam::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

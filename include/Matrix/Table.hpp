@@ -52,7 +52,8 @@ namespace gstlrn
 
     void reset(Id nrows, Id ncols) override;
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static Table* create(Id nrow = 0, Id ncol = 0);
     static Table* createFromNames(

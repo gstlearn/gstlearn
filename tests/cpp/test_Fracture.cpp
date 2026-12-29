@@ -46,7 +46,6 @@ int main(int argc, char* argv[])
   law_set_random_seed(32131);
 
   defineDefaultSpace(ESpaceType::RN, ndim);
-  DbStringFormat dbfmt(FLAG_STATS);
 
   // Generate the output grid
   VectorInt nx = {301, 101};
@@ -102,7 +101,7 @@ int main(int argc, char* argv[])
   (void)flist.fractureToBlock(
     grid, xmax, permtab, perm_mat, perm_bench, ndisc, verbose);
 
-  grid->display(&dbfmt);
+  grid->display(DbStringFormat(FLAG_STATS));
   (void)grid->dumpToNF("Grid.NF");
 
   delete grid;

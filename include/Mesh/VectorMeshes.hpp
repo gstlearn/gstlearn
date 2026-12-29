@@ -31,7 +31,8 @@ namespace gstlrn
     virtual ~VectorMeshes();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     Id size() const { return static_cast<Id>(_meshes.size()); }
 

@@ -86,7 +86,8 @@ namespace gstlrn
     }
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static NeighMoving* create(
       bool flag_xvalid = false,

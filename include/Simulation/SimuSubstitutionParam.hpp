@@ -32,7 +32,8 @@ namespace gstlrn
     virtual ~SimuSubstitutionParam();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     const ColIDs& getColIDsAng() const { return _colidsAng; }
 

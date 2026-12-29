@@ -27,7 +27,8 @@ namespace gstlrn
     NoStatFunctional(const NoStatFunctional& m) = delete;
     NoStatFunctional& operator=(const NoStatFunctional& m) = delete;
     virtual ~NoStatFunctional();
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
   private:
     void _informField(

@@ -76,7 +76,7 @@ namespace gstlrn
 
   MeshCylindrical::~MeshCylindrical() {}
 
-  String MeshCylindrical::toString(const AStringFormat* strfmt) const
+  String MeshCylindrical::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     sstr << "Meshing of a Cylinder (unrolled into Theta-Z coordinates)"

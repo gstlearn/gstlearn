@@ -91,7 +91,7 @@ namespace gstlrn
 
   FracList::~FracList() {}
 
-  String FracList::toString(const AStringFormat* strfmt) const
+  String FracList::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     if (getNFracs() <= 0) return sstr.str();

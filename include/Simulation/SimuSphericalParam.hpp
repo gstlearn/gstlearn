@@ -31,7 +31,8 @@ namespace gstlrn
     virtual ~SimuSphericalParam();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     Id getNbf() const { return _nbf; }
 

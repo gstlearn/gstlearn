@@ -167,7 +167,7 @@ namespace gstlrn
     return (cov);
   }
 
-  String CovLMCTapering::toString(const AStringFormat* strfmt) const
+  String CovLMCTapering::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 

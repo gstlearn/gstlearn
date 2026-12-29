@@ -33,7 +33,8 @@ namespace gstlrn
     Constraints& operator=(const Constraints& m);
     virtual ~Constraints();
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void addItem(const ConsItem* item);
     void addItemFromParamId(

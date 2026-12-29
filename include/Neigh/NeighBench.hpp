@@ -70,7 +70,8 @@ namespace gstlrn
     ENeigh getType() const override { return ENeigh::fromKey("BENCH"); }
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static NeighBench* create(
       bool flag_xvalid = false,

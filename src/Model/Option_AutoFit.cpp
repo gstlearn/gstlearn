@@ -59,7 +59,7 @@ namespace gstlrn
 
   Option_AutoFit::~Option_AutoFit() {}
 
-  String Option_AutoFit::toString(const AStringFormat* /*strfmt*/) const
+  String Option_AutoFit::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

@@ -189,7 +189,7 @@ namespace gstlrn
     return vec;
   }
 
-  String CovAniso::toString(const AStringFormat* strfmt) const
+  String CovAniso::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 

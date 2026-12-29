@@ -31,7 +31,8 @@ namespace gstlrn
       bool silent = false);
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     Id getNApex() const override;
     Id getNPoint() const override;

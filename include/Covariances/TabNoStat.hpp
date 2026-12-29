@@ -85,13 +85,15 @@ namespace gstlrn
       Id iv1,
       Id iv2,
       VectorDouble& result) const;
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
     bool isElemDefined(const EConsElem& econs, Id iv1 = 0, Id iv2 = 0) const;
     std::shared_ptr<ANoStat>
       getElem(const EConsElem& econs, Id iv1 = 0, Id iv2 = 0);
     bool variableExistsInDb(const String& namecol) const;
-    String
-      toStringInside(const AStringFormat* strfmt = nullptr, Id i = 0) const;
+    String toStringInside(
+      const AStringFormat& strfmt = AStringFormat(),
+      Id i = 0) const;
 
   private:
     virtual void _clear() {};

@@ -115,7 +115,7 @@ namespace gstlrn
     _biPtDist = nullptr;
   }
 
-  String NeighMoving::toString(const AStringFormat* strfmt) const
+  String NeighMoving::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 

@@ -31,7 +31,8 @@ namespace gstlrn
     virtual ~MeshSpherical();
 
     /// Interface to AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASeriazable interface
     String getNFName() const override { return "MeshSpherical"; }

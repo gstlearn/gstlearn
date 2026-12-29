@@ -110,7 +110,7 @@ namespace gstlrn
     }
   }
 
-  String DriftList::toString(const AStringFormat* /*strfmt*/) const
+  String DriftList::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     if (getNDrift() <= 0) sstr << toStrVector("Known Mean(s)", getMeans());

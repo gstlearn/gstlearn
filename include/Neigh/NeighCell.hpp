@@ -75,7 +75,8 @@ namespace gstlrn
     ENeigh getType() const override { return ENeigh::fromKey("CELL"); }
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static NeighCell* create(
       bool flag_xvalid = false,

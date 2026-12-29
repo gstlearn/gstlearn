@@ -79,7 +79,7 @@ namespace gstlrn
 
   FracFamily::~FracFamily() {}
 
-  String FracFamily::toString(const AStringFormat* /*strfmt*/) const
+  String FracFamily::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

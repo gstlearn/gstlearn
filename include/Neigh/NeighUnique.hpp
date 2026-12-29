@@ -62,7 +62,8 @@ namespace gstlrn
     ENeigh getType() const override { return ENeigh::fromKey("UNIQUE"); }
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static NeighUnique* create(
       bool flag_xvalid = false,

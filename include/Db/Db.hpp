@@ -105,7 +105,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(Db)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASerializable interface
     String getNFName() const override { return "Db"; }
@@ -924,7 +925,7 @@ namespace gstlrn
       const VectorDouble& tab);
     void _defineDefaultNames(Id shift, const VectorString& names);
     void _defineDefaultLocators(Id shift, const VectorString& locatorNames);
-    String _toStringCommon(const AStringFormat* strfmt) const;
+    String _toStringCommon(const AStringFormat& strfmt) const;
     String _summaryString(void) const;
 
   private:
@@ -950,7 +951,7 @@ namespace gstlrn
       const double* tab,
       bool useSel = false);
 
-    String _summaryVariables(bool showUID) const;
+    String _summaryVariables(bool showUID = false) const;
     String _summaryExtensions(void) const;
     String
       _summaryStats(const ColIDs& colidsIn, bool useCategory = false) const;

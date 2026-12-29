@@ -36,7 +36,7 @@ namespace gstlrn
 
     bool hasParameters() const override { return true; }
 
-    void _printParams(std::stringstream& sstr, const AStringFormat* strfmt)
+    void _printParams(std::stringstream& sstr, const AStringFormat& strfmt)
       const override;
     double inverseTransform(double x) const override;
     VectorDouble getParams() const override;

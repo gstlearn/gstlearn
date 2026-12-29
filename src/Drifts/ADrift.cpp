@@ -34,7 +34,7 @@ namespace gstlrn
 
   ADrift::~ADrift() {}
 
-  String ADrift::toString(const AStringFormat* /*strfmt*/) const
+  String ADrift::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     sstr << getDriftName();

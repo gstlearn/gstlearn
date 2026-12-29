@@ -92,7 +92,7 @@ namespace gstlrn
     _uid = -1;
   }
 
-  String ColID::toString(const AStringFormat* strfmt) const
+  String ColID::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

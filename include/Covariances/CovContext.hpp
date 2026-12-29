@@ -30,7 +30,8 @@ namespace gstlrn
     virtual ~CovContext();
 
     /// AStringable interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// Indicate if I am consistent with the provided space
     // bool isConsistent(const ASpace* space) const override;

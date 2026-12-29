@@ -38,7 +38,8 @@ namespace gstlrn
     Option_AutoFit& operator=(const Option_AutoFit& m);
     virtual ~Option_AutoFit();
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     double getEpsdelta() const { return _epsdelta; }
 

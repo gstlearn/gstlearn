@@ -10,7 +10,6 @@
 /******************************************************************************/
 #include "Fractures/FracDesc.hpp"
 #include "Basic/AStringable.hpp"
-#include "Basic/Utilities.hpp"
 
 #include <cmath>
 
@@ -49,7 +48,7 @@ namespace gstlrn
 
   FracDesc::~FracDesc() {}
 
-  String FracDesc::toString(const AStringFormat* strfmt) const
+  String FracDesc::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     if (getNPoint() <= 0) return sstr.str();
@@ -57,9 +56,7 @@ namespace gstlrn
     sstr << "Fracture: family=" << _family + 1 << " : " << getNPoint() - 1
          << " segment(s) starting at level: " << getYYF(0) << std::endl;
 
-    AStringFormat sf;
-    if (strfmt != nullptr) sf = *strfmt;
-    if (sf.getLevel() > 1)
+    if (strfmt.getLevel() > 1)
     {
       sstr << "     X           Y" << std::endl;
       for (Id j = 0; j < getNPoint(); j++)

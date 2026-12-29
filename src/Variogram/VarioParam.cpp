@@ -357,7 +357,7 @@ namespace gstlrn
     _dirparams.clear();
   }
 
-  String VarioParam::toString(const AStringFormat* strfmt) const
+  String VarioParam::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     if (getNDir() <= 0) return sstr.str();
@@ -377,7 +377,7 @@ namespace gstlrn
     return sstr.str();
   }
 
-  String VarioParam::toStringMain(const AStringFormat* /*strfmt*/) const
+  String VarioParam::toStringMain(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     auto ndir = getNDir();

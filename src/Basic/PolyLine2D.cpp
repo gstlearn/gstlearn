@@ -63,16 +63,14 @@ namespace gstlrn
     return new PolyLine2D(x, y);
   }
 
-  String PolyLine2D::toString(const AStringFormat* strfmt) const
+  String PolyLine2D::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
-    AStringFormat sf;
-    if (strfmt != nullptr) sf = *strfmt;
     auto npoints = getNPoints();
 
     sstr << "Number of Vertices = " << npoints << std::endl;
 
-    if (sf.getLevel() > 2)
+    if (strfmt.getLevel() > 2)
     {
       VectorDouble tab(2 * npoints);
       for (Id i = 0; i < npoints; i++)

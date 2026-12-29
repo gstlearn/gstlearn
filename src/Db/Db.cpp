@@ -9,6 +9,7 @@
 /*                                                                            */
 /******************************************************************************/
 #include "Db/Db.hpp"
+#include "Basic/AStringFormat.hpp"
 #include "Basic/AStringable.hpp"
 #include "Basic/CSVformat.hpp"
 #include "Basic/GlobalEnvironment.hpp"
@@ -3247,56 +3248,62 @@ namespace gstlrn
     return sstr.str();
   }
 
-  String Db::_toStringCommon(const AStringFormat* strfmt) const
+  String Db::_toStringCommon(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 
-    const auto* dbfmt = dynamic_cast<const DbStringFormat*>(strfmt);
-    DbStringFormat dsf;
-    if (dbfmt != nullptr) dsf = *dbfmt;
+    const auto* dbfmt = dynamic_cast<const DbStringFormat*>(&strfmt);
+    DbStringFormat default_dbfmt;
+    const DbStringFormat& active_dbfmt =
+      (dbfmt != nullptr) ? *dbfmt : default_dbfmt;
 
     // Possibly convert 'names' into 'cols'
 
     ColIDs colids;
-    colids = resolveMultID(dsf.getCols());
-    if (colids.empty()) colids = resolveMultID(dsf.getNames());
+    colids = resolveMultID(active_dbfmt.getCols());
+    if (colids.empty()) colids = resolveMultID(active_dbfmt.getNames());
 
     /* Print the Extension */
 
-    if (dsf.matchExtend()) sstr << _summaryExtensions();
+    if (active_dbfmt.matchExtend()) sstr << _summaryExtensions();
 
     /* Print the statistics */
 
-    if (dsf.matchStats()) sstr << _summaryStats(colids, dsf.getUseCategory());
+    if (active_dbfmt.matchStats())
+      sstr << _summaryStats(colids, active_dbfmt.getUseCategory());
 
     /* Print the contents of the Data Base */
 
-    if (dsf.matchArray()) sstr << _summaryArrays(colids, dsf.getUseSel());
+    if (active_dbfmt.matchArray())
+      sstr << _summaryArrays(colids, active_dbfmt.getUseSel());
 
     /* Print the list of variables */
 
-    if (dsf.matchVars()) sstr << _summaryVariables(dsf.getShowUID());
+    if (active_dbfmt.matchVars()) sstr << _summaryVariables();
 
     /* Print the locators */
 
-    if (dsf.matchLocator()) sstr << _summaryLocators() << std::endl;
-
+    if (active_dbfmt.matchLocator())
+    {
+      sstr << _summaryLocators() << std::endl;
+    }
     return sstr.str();
   }
 
-  String Db::toString(const AStringFormat* strfmt) const
+  String Db::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 
-    const auto* dbfmt = dynamic_cast<const DbStringFormat*>(strfmt);
-    DbStringFormat dsf;
-    if (dbfmt != nullptr) dsf = *dbfmt;
+    const auto* dbfmt = dynamic_cast<const DbStringFormat*>(&strfmt);
+    DbStringFormat default_dbfmt;
+    const DbStringFormat& active_dbfmt =
+      (dbfmt != nullptr) ? *dbfmt : default_dbfmt;
 
     sstr << toStrTitle(0, "Data Base Characteristics");
 
-    if (dsf.matchSummary()) sstr << _summaryString();
+    if (active_dbfmt.matchSummary()) sstr << _summaryString();
 
-    sstr << _toStringCommon(&dsf);
+    sstr << _toStringCommon(strfmt);
 
     return sstr.str();
   }

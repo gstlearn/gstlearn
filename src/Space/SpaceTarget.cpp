@@ -81,7 +81,7 @@ namespace gstlrn
     if (_extend.empty()) _extend.fill(0., static_cast<Id>(getNDim()));
   }
 
-  String SpaceTarget::toString(const AStringFormat* /*strfmt*/) const
+  String SpaceTarget::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

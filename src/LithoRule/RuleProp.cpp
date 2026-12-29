@@ -114,7 +114,7 @@ namespace gstlrn
     clearRule();
   }
 
-  String RuleProp::toString(const AStringFormat* strfmt) const
+  String RuleProp::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     if (getNRule() <= 0) return sstr.str();

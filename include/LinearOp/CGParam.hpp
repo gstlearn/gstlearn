@@ -28,7 +28,8 @@ namespace gstlrn
     virtual ~CGParam();
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void setEps(double eps) { _eps = eps; }
 

@@ -96,7 +96,7 @@ namespace gstlrn
     return mop;
   }
 
-  String ModelOptimParam::toString(const AStringFormat* /*strfmt*/) const
+  String ModelOptimParam::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     static const char* NOK[] = {"OFF", "ON"};

@@ -13,6 +13,7 @@
 #include "geoslib_old_f.h"
 
 #include "Basic/ASerializable.hpp"
+#include "Basic/AStringFormat.hpp"
 #include "Basic/AStringable.hpp"
 #include "Basic/CSVformat.hpp"
 #include "Basic/File.hpp"
@@ -299,7 +300,7 @@ namespace gstlrn
     if (polyelem.getNPoints() >= 3) _polyelems.push_back(polyelem);
   }
 
-  String Polygons::toString(const AStringFormat* strfmt) const
+  String Polygons::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 
@@ -307,10 +308,8 @@ namespace gstlrn
 
     sstr << toStrTitle(1, "Polygons");
     sstr << "Number of Polygon Sets = " << npol << std::endl;
-    AStringFormat sf;
-    if (strfmt != nullptr) sf = *strfmt;
 
-    if (sf.getLevel() > 1)
+    if (strfmt.getLevel() > 1)
       for (Id i = 0; i < npol; i++)
       {
         sstr << toStrTitle(2, "PolyElem #%d", i + 1);

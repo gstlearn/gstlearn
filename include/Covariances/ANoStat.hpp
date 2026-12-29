@@ -47,7 +47,8 @@ namespace gstlrn
     void informDbIn(const Db* dbin, bool verbose = false);
     void informDbOout(const Db* dbout, bool verbose = false);
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     ANoStat& operator=(const ANoStat& m) = delete;
     virtual ~ANoStat();

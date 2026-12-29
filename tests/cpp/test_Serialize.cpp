@@ -368,7 +368,7 @@ int main(int argc, char* argv[])
     VectorDouble ypolyline = VH::simulateGaussian(npolyline);
     auto* polyline1 = new PolyLine2D(xpolyline, ypolyline);
     AStringFormat afmt(3);
-    polyline1->display(&afmt);
+    polyline1->display(afmt);
 
     // Serialize
     if (flagNeutral)
@@ -382,7 +382,7 @@ int main(int argc, char* argv[])
       polyline2 = PolyLine2D::createFromNF("Polyline.NF.ascii", verbose);
     else
       polyline2 = PolyLine2D::createFromNF("Polyline.NF.h5", verbose);
-    polyline2->display(&afmt);
+    polyline2->display(afmt);
 
     delete polyline1;
     delete polyline2;

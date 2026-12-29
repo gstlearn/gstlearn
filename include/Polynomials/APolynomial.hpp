@@ -34,7 +34,8 @@ namespace gstlrn
     virtual ~APolynomial();
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void init(const VectorDouble& coeffs);
     virtual double eval(double x) const = 0;

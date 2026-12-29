@@ -63,7 +63,7 @@ namespace gstlrn
 
   DbStringFormat::~DbStringFormat() {}
 
-  String DbStringFormat::toString(const AStringFormat* strfmt) const
+  String DbStringFormat::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
 

@@ -43,7 +43,8 @@ namespace gstlrn
     ModelOptimParam& operator=(const ModelOptimParam& m);
     virtual ~ModelOptimParam();
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     static ModelOptimParam* create(
       bool auth_aniso = true,

@@ -34,8 +34,7 @@ int main(int argc, char* argv[])
   mydb->setLocator("X", ELoc::X, 0);
   mydb->setLocator("Y", ELoc::X, 1);
   mydb->setLocator("Zn", ELoc::Z, 0);
-  DbStringFormat dbfmt(FLAG_SUMMARY | FLAG_EXTEND | FLAG_VARS);
-  mydb->display(&dbfmt);
+  mydb->display(DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_VARS));
 
   // Looking for duplicates
   VectorDouble dist = {0.3, 0.3};

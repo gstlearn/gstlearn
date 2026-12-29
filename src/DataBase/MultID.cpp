@@ -92,7 +92,7 @@ namespace gstlrn
   {
   }
 
-  String MultID::toString(const AStringFormat* strfmt) const
+  String MultID::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

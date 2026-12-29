@@ -60,7 +60,7 @@ namespace gstlrn
   double _facies;
   VectorDouble _dilate;
 
-  String SimuBooleanParam::toString(const AStringFormat* /*strfmt*/) const
+  String SimuBooleanParam::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     sstr << "- Maximum Number of iterations = " << _maxiter << std::endl;

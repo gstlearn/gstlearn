@@ -38,7 +38,8 @@ namespace gstlrn
     Node& operator=(const Node& m);
     virtual ~Node();
 
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     void getStatistics(
       Id* node_tot,

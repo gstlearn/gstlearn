@@ -27,12 +27,10 @@ namespace gstlrn
   {
   }
 
-  String NoStatArray::toString(const AStringFormat* strfmt) const
+  String NoStatArray::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     sstr << ANoStat::toString(strfmt);
-    AStringFormat sf;
-    if (strfmt != nullptr) sf = *strfmt;
     return sstr.str();
   }
 

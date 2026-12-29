@@ -278,7 +278,7 @@ namespace gstlrn
     return true;
   }
 
-  String MatrixInt::toString(const AStringFormat* /* strfmt*/) const
+  String MatrixInt::toString(const AStringFormat& /* strfmt*/) const
   {
     std::stringstream sstr;
 

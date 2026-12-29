@@ -80,14 +80,11 @@ int main(int argc, char* argv[])
   // Line
   Db* db = dbline->createStatToHeader();
 
-  DbStringFormat* dbfmt =
-    DbStringFormat::create(FLAG_SUMMARY | FLAG_VARS | FLAG_ARRAY);
-  db->display(dbfmt);
+  db->display(DbStringFormat(FLAG_SUMMARY | FLAG_VARS | FLAG_ARRAY));
 
   delete dbline;
   delete dbline2;
   delete dbline3;
-  delete dbfmt;
   delete db;
 
   return 0;

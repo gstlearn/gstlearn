@@ -36,7 +36,7 @@ namespace gstlrn
 
   AStringable::~AStringable() {}
 
-  String AStringable::toString(const AStringFormat* /*strfmt*/) const
+  String AStringable::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     sstr << "toString is not yet implemented for " << typeid(*this).name()
@@ -47,15 +47,12 @@ namespace gstlrn
   /**
    * Send the String to the display function
    */
-  void AStringable::display(const AStringFormat* strfmt) const
+  void AStringable::display(const AStringFormat& strfmt) const
   {
-    if (strfmt != nullptr)
+    if (strfmt.hasTitle())
     {
-      if (strfmt->hasTitle())
-      {
-        message_extern(strfmt->getTitle().c_str());
-        message_extern("\n");
-      }
+      message_extern(strfmt.getTitle().c_str());
+      message_extern("\n");
     }
     message_extern(toString(strfmt).c_str());
   }
@@ -63,7 +60,7 @@ namespace gstlrn
   void AStringable::display(Id level) const
   {
     AStringFormat sf(level);
-    display(&sf);
+    display(sf);
   }
 
   void AStringable::printConcreteClassName() const

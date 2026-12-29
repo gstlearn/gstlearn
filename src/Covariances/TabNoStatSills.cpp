@@ -36,7 +36,7 @@ namespace gstlrn
     return (econs == EConsElem::SILL);
   }
 
-  String TabNoStatSills::toString(const AStringFormat* strfmt) const
+  String TabNoStatSills::toString(const AStringFormat& strfmt) const
   {
     return toStringInside(strfmt, 0);
   }

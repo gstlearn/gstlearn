@@ -43,7 +43,7 @@ namespace gstlrn
     _ndims = ndims;
   }
 
-  String AArray::toString(const AStringFormat* /*strfmt*/) const
+  String AArray::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     if (getNDim() <= 0) return sstr.str();

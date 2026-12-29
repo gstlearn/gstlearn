@@ -99,8 +99,7 @@ int main(int argc, char* argv[])
   (void)kriging(data, grid, model, neigh);
 
   // Display a summary of the results
-  DbStringFormat dbfmtKriging(FLAG_STATS);
-  grid->display(&dbfmtKriging);
+  grid->display(DbStringFormat(FLAG_STATS));
 
   delete corT;
   delete corS;

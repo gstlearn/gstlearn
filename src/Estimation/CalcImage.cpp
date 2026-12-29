@@ -285,10 +285,7 @@ namespace gstlrn
       }
       else
       {
-        DbStringFormat* dbfmt =
-          DbStringFormat::create(FLAG_ARRAY, {"Weights*"});
-        dbgrid->display(dbfmt);
-        delete dbfmt;
+        dbgrid->display(DbStringFormat(FLAG_ARRAY, {"Weights*"}));
       }
     }
     return dbgrid;

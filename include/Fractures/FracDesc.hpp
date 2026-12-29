@@ -26,7 +26,8 @@ namespace gstlrn
     virtual ~FracDesc();
 
     /// Interface for AStringable
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     Id getNPoint() const { return static_cast<Id>(_x.size()); }
 

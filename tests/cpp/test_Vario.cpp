@@ -125,8 +125,7 @@ int main(int argc, char* argv[])
 
   mestitle(0, "Variogram Map on Grid");
   Db* vmapG = vmapFromDb(grid);
-  DbStringFormat dbfmt(FLAG_STATS, {"VMAP*"});
-  vmapG->display(&dbfmt);
+  vmapG->display(DbStringFormat(FLAG_STATS, {"VMAP*"}));
   delete vmapG;
 
   delete db;

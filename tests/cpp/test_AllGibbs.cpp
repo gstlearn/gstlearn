@@ -97,8 +97,7 @@ int main(int argc, char* argv[])
         flag_multi_mono, flag_propagation, flag_sym_neigh, 2, 5., false, false,
         verbose))
     return 1;
-  DbStringFormat dbfmt(FLAG_STATS, {"*Gibbs*"});
-  db->display(&dbfmt);
+  db->display(DbStringFormat(FLAG_STATS, {"*Gibbs*"}));
   (void)db->dumpToNF("Result");
 
   // Calculate a variogram on the samples

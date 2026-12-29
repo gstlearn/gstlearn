@@ -106,7 +106,7 @@ namespace gstlrn
 
   MLayers::~MLayers() {}
 
-  String MLayers::toString(const AStringFormat* strfmt) const
+  String MLayers::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     static const char* NOK[] = {"NO", "YES"};

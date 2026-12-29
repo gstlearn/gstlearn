@@ -54,7 +54,8 @@ namespace gstlrn
     virtual ~ADrift();
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// Interface for daughter classes
     virtual VectorInt getPowers() const { return VectorInt(); }

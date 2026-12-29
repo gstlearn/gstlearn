@@ -94,7 +94,8 @@ namespace gstlrn
     void setCoordFromAngle(const VectorDouble& angles);
 
     /// Convert space point to string
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
   protected:
     /// Points coordinates (whatever the space context)

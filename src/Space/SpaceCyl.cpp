@@ -86,11 +86,11 @@ namespace gstlrn
       new SpaceCyl(ndim, axisOrigin, axisDir, radius));
   }
 
-  String SpaceCyl::toStringIdx(const AStringFormat* strfmt, Id idx) const
+  String SpaceCyl::toStringIdx(const AStringFormat& strfmt, Id idx) const
   {
     std::stringstream sstr;
     sstr << ASpace::toStringIdx(strfmt, idx);
-    if (strfmt == nullptr || strfmt->getLevel() == 1)
+    if (strfmt.getLevel() == 1)
     {
       String suffix = (idx < 0) ? "" : (" [" + std::to_string(idx) + "]");
       sstr << "Cylinder Radius " << suffix << " = " << _radius << std::endl;

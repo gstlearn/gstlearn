@@ -72,9 +72,7 @@ int main(int argc, char* argv[])
   kriging(data, grid, model, neighB, true, false);
   timer.displayIntervalMilliseconds("Kriging in Bench Neighborhood", 1800);
   // Produce some stats for comparison
-  DbStringFormat* dbfmt = DbStringFormat::create(FLAG_STATS, {"*estim"});
-  grid->display(dbfmt);
-  delete dbfmt;
+  grid->display(DbStringFormat(FLAG_STATS, {"*estim"}));
 
   if (graphic) (void)grid->dumpToNF("Grid.NF");
   delete neighB;

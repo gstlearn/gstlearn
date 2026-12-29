@@ -46,7 +46,7 @@ namespace gstlrn
     return new BiTargetCheckDate(deltamin, deltamax);
   }
 
-  String BiTargetCheckDate::toString(const AStringFormat* /*strfmt*/) const
+  String BiTargetCheckDate::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

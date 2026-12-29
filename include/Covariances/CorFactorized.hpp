@@ -52,7 +52,8 @@ namespace gstlrn
       const override;
 
     /// Interface for AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// CorFactorized Interface
 

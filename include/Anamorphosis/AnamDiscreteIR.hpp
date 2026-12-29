@@ -34,7 +34,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(AnamDiscreteIR)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     /// ASerializable Interface
     static AnamDiscreteIR*

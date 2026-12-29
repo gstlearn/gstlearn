@@ -149,12 +149,6 @@ int main(int argc, char* argv[])
   law_set_random_seed(32131);
 
   defineDefaultSpace(ESpaceType::RN, ndim);
-  DbStringFormat dbfmt(FLAG_STATS);
-  DbStringFormat dbfmtXvalid(FLAG_STATS, {"Xvalid*"});
-  DbStringFormat dbfmtKriging(FLAG_STATS, {"Krig*"});
-  DbStringFormat dbfmtImage(FLAG_STATS, {"Filter*"});
-  DbStringFormat dbfmtBayes(FLAG_STATS, {"Bayes*"});
-  DbStringFormat dbfmtSimu(FLAG_STATS, {"Sim*"});
 
   // Generate the output grid
   VectorInt nx = {50, 50};
@@ -166,7 +160,7 @@ int main(int argc, char* argv[])
   // Generate the data base
   Id nech = 100;
   Db* data = createLocalDb(nech, ndim, nvar, 342673);
-  data->display(&dbfmt);
+  data->display(DbStringFormat(FLAG_STATS));
 
   // Generate an image file
   DbGrid* image = DbGrid::create(nx);
@@ -197,7 +191,7 @@ int main(int argc, char* argv[])
     delete grid_res;
     grid_res = grid->clone();
     test_neigh(data, grid_res, model, neighM);
-    grid_res->display(&dbfmtKriging);
+    grid_res->display(DbStringFormat(FLAG_STATS, {"Krig*"}));
   }
 
   // ====================== Moving Neighborhood case ===========================
@@ -207,7 +201,7 @@ int main(int argc, char* argv[])
     delete data_res;
     data_res = data->clone();
     xvalid(data_res, model, neighM, false, -1, -1, 0);
-    data_res->display(&dbfmtXvalid);
+    data_res->display(DbStringFormat(FLAG_STATS, {"Xvalid*"}));
   }
 
   if (mode == 0 || mode == 3)
@@ -216,7 +210,7 @@ int main(int argc, char* argv[])
     delete grid_res;
     grid_res = grid->clone();
     kriging(data, grid_res, model, neighM);
-    grid_res->display(&dbfmtKriging);
+    grid_res->display(DbStringFormat(FLAG_STATS, {"Krig*"}));
   }
 
   if (mode == 0 || mode == 4)
@@ -250,7 +244,7 @@ int main(int argc, char* argv[])
     delete data_res;
     data_res = data->clone();
     xvalid(data_res, model, neighU, false, -1, -1, 0);
-    data_res->display(&dbfmtXvalid);
+    data_res->display(DbStringFormat(FLAG_STATS, {"Xvalid*"}));
   }
 
   if (mode == 0 || mode == 7)
@@ -259,7 +253,7 @@ int main(int argc, char* argv[])
     delete grid_res;
     grid_res = grid->clone();
     kriging(data, grid_res, model, neighU);
-    grid_res->display(&dbfmtKriging);
+    grid_res->display(DbStringFormat(FLAG_STATS, {"Krig*"}));
   }
 
   if (mode == 0 || mode == 8)
@@ -268,7 +262,7 @@ int main(int argc, char* argv[])
     delete grid_res;
     grid_res = grid->clone();
     simtub(data, grid_res, model, neighU, 3, 12345);
-    grid_res->display(&dbfmtSimu);
+    grid_res->display(DbStringFormat(FLAG_STATS, {"Sim*"}));
   }
 
   if (mode == 0 || mode == 9)
@@ -277,7 +271,7 @@ int main(int argc, char* argv[])
     delete grid_res;
     grid_res = grid->clone();
     simbayes(data, grid_res, model, neighU, 3, 12345);
-    grid_res->display(&dbfmtSimu);
+    grid_res->display(DbStringFormat(FLAG_STATS, {"Sim*"}));
   }
 
   if (mode == 0 || mode == 10)
@@ -313,7 +307,7 @@ int main(int argc, char* argv[])
     KrigOpt krigopt;
     krigopt.setOptionCalcul(EKrigOpt::BLOCK, ndiscs);
     kriging(data, grid_res, model, neighU, 1, 1, 0, krigopt);
-    grid_res->display(&dbfmtKriging);
+    grid_res->display(DbStringFormat(FLAG_STATS, {"Krig*"}));
   }
 
   if (mode == 0 || mode == 14)
@@ -324,7 +318,7 @@ int main(int argc, char* argv[])
     KrigOpt krigopt;
     krigopt.setOptionCalcul(EKrigOpt::BLOCK, ndiscs, true);
     krigcell(data, grid_res, model, neighU, true, true, krigopt);
-    grid_res->display(&dbfmtKriging);
+    grid_res->display(DbStringFormat(FLAG_STATS, {"Krig*"}));
   }
 
   // ====================== Image Neighborhood case ===========================
@@ -343,7 +337,7 @@ int main(int argc, char* argv[])
     message("\n<----- Image Filtering ----->\n");
     image_res = image->clone();
     krimage(image_res, model_res, neighI);
-    image_res->display(&dbfmtImage);
+    image_res->display(DbStringFormat(FLAG_STATS, {"Filter*"}));
   }
 
   // ====================== Testing Bayesian Kriging ===========================
@@ -359,7 +353,7 @@ int main(int argc, char* argv[])
     OptDbg::define(EDbg::BAYES);
     kribayes(data, grid_res, model, neighU);
     OptDbg::undefine(EDbg::BAYES);
-    grid_res->display(&dbfmtBayes);
+    grid_res->display(DbStringFormat(FLAG_STATS, {"Bayes*"}));
   }
 
   // ====================== Testing Printout ==================================
@@ -402,7 +396,7 @@ int main(int argc, char* argv[])
     tab = VH::simulateUniform(grid->getNSample(), 10., 20.);
     grid_res->addOneColumn("Constraints", 0., tab, ERole::SUM);
     krigsum(data, grid_res, model, neighU, true);
-    grid_res->display(&dbfmtKriging);
+    grid_res->display(DbStringFormat(FLAG_STATS, {"Krig*"}));
   }
 
   // Create the Local Data Base
@@ -422,7 +416,7 @@ int main(int argc, char* argv[])
     delete grid_res;
     grid_res = grid->clone();
     kriggam(data, grid_res, model, neighU, anam);
-    grid_res->display(&dbfmtKriging);
+    grid_res->display(DbStringFormat(FLAG_STATS, {"Krig*"}));
   }
 
   // ====================== Testing Multivariate=======================
@@ -441,7 +435,7 @@ int main(int argc, char* argv[])
     KrigOpt krigopt;
     krigopt.setMatLC(matLC);
     kriging(data, grid_res, model, neighU, true, true, false, krigopt);
-    grid_res->display(&dbfmtKriging);
+    grid_res->display(DbStringFormat(FLAG_STATS, {"Krig*"}));
   }
 
   // ====================== Free pointers ==================================

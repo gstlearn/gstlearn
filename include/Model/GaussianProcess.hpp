@@ -31,7 +31,8 @@ namespace gstlrn
     virtual ~GaussianProcess();
 
     void init(const ModelGeneric* model, const Db* data);
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
     void fit(
       Id nb_neighVecchia = ITEST,
       bool reml = false,

@@ -78,7 +78,7 @@ namespace gstlrn
     _consItems.push_back(item);
   }
 
-  String Constraints::toString(const AStringFormat* strfmt) const
+  String Constraints::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     Id nitem = static_cast<Id>(_consItems.size());

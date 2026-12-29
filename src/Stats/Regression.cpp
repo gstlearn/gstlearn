@@ -53,7 +53,7 @@ namespace gstlrn
 
   Regression::~Regression() {}
 
-  String Regression::toString(const AStringFormat* strfmt) const
+  String Regression::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
 

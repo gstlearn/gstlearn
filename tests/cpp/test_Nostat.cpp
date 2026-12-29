@@ -98,8 +98,7 @@ int main(int argc, char* argv[])
     nullptr, nullptr, nullptr, SPDEParam(), false,
     NamingConvention("Simu", true, false));
 
-  DbStringFormat dbfmt(FLAG_STATS, {"Simu"});
-  workingDbc->display(&dbfmt);
+  workingDbc->display(DbStringFormat(FLAG_STATS, {"Simu"}));
 
   (void)workingDbc->dumpToNF("spirale.NF");
 

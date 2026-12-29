@@ -41,7 +41,8 @@ namespace gstlrn
     IMPLEMENT_CLONING(CovGradientGeneric)
 
     /// AStringable Interface
-    String toString(const AStringFormat* strfmt = nullptr) const override;
+    String
+      toString(const AStringFormat& strfmt = AStringFormat()) const override;
 
     double getBallRadius() const { return _ballRadius; }
 

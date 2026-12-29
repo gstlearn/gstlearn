@@ -60,7 +60,7 @@ namespace gstlrn
 
   AnamHermite::~AnamHermite() {}
 
-  String AnamHermite::toString(const AStringFormat* strfmt) const
+  String AnamHermite::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     auto nbpoly = getNbPoly();

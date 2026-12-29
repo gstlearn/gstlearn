@@ -96,7 +96,7 @@ namespace gstlrn
     return cov;
   }
 
-  String CorFactorized::toString(const AStringFormat* /*strfmt*/) const
+  String CorFactorized::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     if (getNFac() <= 0) return sstr.str();

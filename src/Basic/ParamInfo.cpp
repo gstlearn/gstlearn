@@ -71,7 +71,7 @@ namespace gstlrn
     _currentValue = _value;
   }
 
-  String ParamInfo::toString(const AStringFormat* strfmt) const
+  String ParamInfo::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

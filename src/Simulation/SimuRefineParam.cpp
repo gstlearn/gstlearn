@@ -42,7 +42,7 @@ namespace gstlrn
 
   SimuRefineParam::~SimuRefineParam() {}
 
-  String SimuRefineParam::toString(const AStringFormat* /*strfmt*/) const
+  String SimuRefineParam::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

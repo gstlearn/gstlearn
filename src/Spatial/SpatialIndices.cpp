@@ -432,7 +432,7 @@ namespace gstlrn
     message("Equivalent Area = %lf\n", eqarea);
   }
 
-  String SpatialIndices::toString(const AStringFormat* strfmt) const
+  String SpatialIndices::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

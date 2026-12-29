@@ -84,7 +84,7 @@ namespace gstlrn
     _isotropic = true;
   }
 
-  String Tensor::toString(const AStringFormat* /*strfmt*/) const
+  String Tensor::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
     sstr << "Radius     = " << toStrVector(String(), _radius) << std::endl;

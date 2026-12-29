@@ -94,7 +94,7 @@ namespace gstlrn
   ** \param[in] strfmt    Format for printout
   **
   *****************************************************************************/
-  String MeshSpherical::toString(const AStringFormat* strfmt) const
+  String MeshSpherical::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
     sstr << toStrTitle(0, "Spherical Meshing characteristics");

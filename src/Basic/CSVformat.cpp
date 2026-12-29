@@ -90,7 +90,7 @@ namespace gstlrn
     return new CSVformat(flagHeader, nSkip, ' ', '.', naString);
   }
 
-  String CSVformat::toString(const AStringFormat* /*strfmt*/) const
+  String CSVformat::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

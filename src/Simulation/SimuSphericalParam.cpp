@@ -58,7 +58,7 @@ namespace gstlrn
 
   SimuSphericalParam::~SimuSphericalParam() {}
 
-  String SimuSphericalParam::toString(const AStringFormat* /*strfmt*/) const
+  String SimuSphericalParam::toString(const AStringFormat& /*strfmt*/) const
   {
     std::stringstream sstr;
 

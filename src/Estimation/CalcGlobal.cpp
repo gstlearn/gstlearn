@@ -23,7 +23,7 @@
 namespace gstlrn
 {
 
-  String Global_Result::toString(const AStringFormat* strfmt) const
+  String Global_Result::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
 

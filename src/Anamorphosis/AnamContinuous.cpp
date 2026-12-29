@@ -73,7 +73,7 @@ namespace gstlrn
     _py.init(pymin, pymax);
   }
 
-  String AnamContinuous::toString(const AStringFormat* strfmt) const
+  String AnamContinuous::toString(const AStringFormat& strfmt) const
   {
     DECLARE_UNUSED(strfmt);
     std::stringstream sstr;

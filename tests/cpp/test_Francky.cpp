@@ -41,8 +41,6 @@ int main(int argc, char* argv[])
   sfn << gslBaseName(__FILE__) << ".out";
   StdoutRedirect sr(sfn.str(), argc, argv);
 
-  DbStringFormat dbfmt(FLAG_STATS, {"Kriging*"});
-
   ASerializable::setPrefixName("test_Francky-");
 
   // Creating the 2-D Grid
@@ -81,7 +79,7 @@ int main(int argc, char* argv[])
 
   // Printout (optional)
   (void)grid->dumpToNF("Grid.NF");
-  grid->display(&dbfmt);
+  grid->display(DbStringFormat(FLAG_STATS, {"Kriging*"}));
 
   message("Test performed successfully\n");
 

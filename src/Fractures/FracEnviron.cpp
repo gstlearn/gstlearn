@@ -94,7 +94,7 @@ namespace gstlrn
     return new FracEnviron(xmax, ymax, deltax, deltay, mean, stdev);
   }
 
-  String FracEnviron::toString(const AStringFormat* strfmt) const
+  String FracEnviron::toString(const AStringFormat& strfmt) const
   {
     std::stringstream sstr;
 
