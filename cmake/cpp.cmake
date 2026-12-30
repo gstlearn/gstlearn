@@ -232,8 +232,31 @@ foreach(FLAVOR ${FLAVORS})
   # Link to Eigen
   target_link_libraries(${FLAVOR} PUBLIC Eigen3::Eigen)
 
-  #target_link_libraries(${FLAVOR} PUBLIC Eigen3::Eigen ${BLAS_LIBRARIES})
-  #target_compile_definitions(${FLAVOR} PUBLIC EIGEN_USE_BLAS)
+  target_link_libraries(${FLAVOR} PUBLIC Eigen3::Eigen ${BLAS_LIBRARIES})
+  target_compile_definitions(${FLAVOR} PUBLIC EIGEN_USE_BLAS)
+
+option(GSTLEARN_USE_LAPACK "Require and link an external LAPACK backend" ON)
+
+if(GSTLEARN_USE_LAPACK)
+  # Optional: uncomment to pin a vendor if multiple BLAS/LAPACK implementations exist.
+  # set(BLA_VENDOR OpenBLAS)
+
+  find_package(LAPACK REQUIRED)
+
+  message(STATUS "LAPACK_FOUND=${LAPACK_FOUND}")
+  message(STATUS "LAPACK_LIBRARIES=${LAPACK_LIBRARIES}")
+  message(STATUS "LAPACK_LINKER_FLAGS=${LAPACK_LINKER_FLAGS}")
+
+  if(NOT LAPACK_LIBRARIES)
+    message(FATAL_ERROR "LAPACK was reported found, but LAPACK_LIBRARIES is empty.")
+  endif()
+
+  target_compile_definitions(${FLAVOR} PRIVATE GSTLEARN_HAS_LAPACK)
+  target_link_libraries(${FLAVOR} PRIVATE ${LAPACK_LIBRARIES})
+  if(LAPACK_LINKER_FLAGS)
+    target_link_options(${FLAVOR} PRIVATE ${LAPACK_LINKER_FLAGS})
+  endif()
+endif()
 
   # Link to Boost (use headers)
   # Target for header-only dependencies. (Boost include directory)

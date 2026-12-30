@@ -150,32 +150,28 @@ namespace gstlrn
     const SpacePoint& pt,
     VectorInt& ranks)
   {
-    // Extract coordinates from the query SpacePoint into a single-row matrix.
-    Id n_features = static_cast<Id>(pt.getNDim());
-    if (n_features != _tree.n_features)
+    // Reuse the member query matrix and KNN instance just like queryClosest.
+    const VectorDouble& test = pt.getCoords();
+    Id n_features = static_cast<Id>(test.size());
+    _query.resize(1, n_features);
+    for (Id i = 0; i < n_features; ++i)
     {
-      messerr(
-        "query data dimension (%d) must match training data dimension (%d).",
-        n_features, _tree.n_features);
+      _query(0, i) = test[i];
+    }
+
+    if (_knn.btree_query(_tree, _query, 1, n_features, n_neighbors))
+    {
       ranks.clear();
       return 1;
     }
 
-    _query.resize(1, n_features);
-    for (Id j = 0; j < n_features; ++j)
+    // Read each neighbor explicitly with getIndex to mirror queryClosest.
+    ranks.resize(n_neighbors);
+    for (Id i = 0; i < n_neighbors; ++i)
     {
-      _query(0, j) = pt.getCoord(j);
+      ranks[i] = _knn.getIndex(0, i);
     }
 
-    // Query the ball tree for a single point and copy the resulting neighbor indices.
-
-    Id err = _knn.btree_query_inPlace(
-      _tree, _query, 1, n_features, n_neighbors, 0, ranks, _distances);
-    if (err != 0)
-    {
-      ranks.clear();
-      return err;
-    }
     return 0;
   }
 
@@ -200,15 +196,14 @@ namespace gstlrn
 
   Id Ball::queryClosest(const VectorDouble& test)
   {
-    KNN knn;
     Id n_features = static_cast<Id>(test.size());
-    MatrixT<double> internal(1, n_features);
+    _query.resize(1, n_features);
     for (Id i = 0; i < n_features; ++i)
     {
-      internal(0, i) = test[i];
+      _query(0, i) = test[i];
     }
-    if (knn.btree_query(_tree, internal, 1, n_features, 1)) return ITEST;
-    return knn.getIndex(0, 0);
+    if (_knn.btree_query(_tree, _query, 1, n_features, 1)) return ITEST;
+    return _knn.getIndex(0, 0);
   }
 
   void Ball::queryRadiusInPlace(
