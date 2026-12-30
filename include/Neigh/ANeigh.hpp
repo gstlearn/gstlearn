@@ -83,6 +83,7 @@ namespace gstlrn
     /// Interface for ANeigh
     virtual Id attach(const Db* dbin, const Db* dbout);
     virtual void getNeigh(Id iech_out, VectorInt& ranks) = 0;
+    virtual void getNeighByCoords(const VectorDouble& coords, VectorInt& ranks);
     virtual Id getNSampleMax(const Db* db) const = 0;
 
     virtual bool hasChanged(Id iech_out) const
@@ -108,6 +109,7 @@ namespace gstlrn
 
     void displayDebug(VectorInt& ranks) const;
     void select(Id iech_out, VectorInt& ranks);
+    void select(const VectorDouble& coords, VectorInt& ranks);
 
     bool isUnchanged() const { return _flagIsUnchanged; }
 

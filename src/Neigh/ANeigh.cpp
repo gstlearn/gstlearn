@@ -123,7 +123,7 @@ namespace gstlrn
     // Nothing can be done unless the Input Db is specifiied
     if (_dbin == nullptr) return;
 
-    _ball.init(_dbin, _ballLeafSize);
+    _ball.init(_dbin, _ballLeafSize, true, 1, true);
   }
 
   void ANeigh::setIsChanged(bool status)
@@ -189,6 +189,21 @@ namespace gstlrn
 
     // Stop the neighborhood search if not enough point is available
     if (static_cast<Id>(ranks.size()) <= 0) return;
+  }
+
+  void ANeigh::select(const VectorDouble& coords, VectorInt& ranks)
+  {
+    getNeighByCoords(coords, ranks);
+  }
+
+  void ANeigh::getNeighByCoords(const VectorDouble& coords, VectorInt& ranks)
+  {
+    DECLARE_UNUSED(coords);
+    DECLARE_UNUSED(ranks);
+    messerr(
+      "Method getNeighByCoords(VectorDouble&, VectorInt&) is not implemented "
+      "for "
+      "this neighborhood type");
   }
 
   /**

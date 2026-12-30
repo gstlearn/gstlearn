@@ -482,7 +482,7 @@ namespace gstlrn
     else
     {
       auto* nbgh = algebra.getNbgh();
-      neigh->select(iechout, *nbgh);
+      neigh->select(coords, *nbgh);
       if (nbgh->size() <= 0) return 0;
       if (static_cast<Id>(nbgh->size()) < _getNbfl())
       {

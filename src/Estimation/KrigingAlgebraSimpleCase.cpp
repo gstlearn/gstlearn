@@ -797,8 +797,7 @@ namespace gstlrn
   {
     if (!_neighUnique) return 0;
     Id numthread = MatrixDense::getNumThreadsForEigen();
-    MatrixDense::setNumThreadsForEigen(
-      5); // OptCustom::query("ompthreads", 1));
+    // MatrixDense::setNumThreadsForEigen(5); // OptCustom::query("ompthreads", 1));
     if (_flagDual)
     {
       if (_needDual()) return 1;
@@ -812,7 +811,7 @@ namespace gstlrn
       else if (_needInvSigma())
         return 1;
     }
-    MatrixDense::setNumThreadsForEigen(numthread);
+    // MatrixDense::setNumThreadsForEigen(numthread);
     return 0;
   }
 

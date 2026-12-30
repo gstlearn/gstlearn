@@ -54,7 +54,6 @@ namespace gstlrn
 
     setBallSearch(useBallTree, leaf_size);
     _onlyMinMax = (FFFF(radius) && _nSect == 1 && !flag_xvalid);
-
     _biPtDist = BiTargetCheckDistance::create(radius, coeffs, angles);
   }
 
@@ -65,6 +64,7 @@ namespace gstlrn
     , _nSect(r._nSect)
     , _nSMax(r._nSMax)
     , _distCont(r._distCont)
+    , _onlyMinMax(r._onlyMinMax)
     , _biPtDist(nullptr)
     , _bipts()
     , _movingInd(r._movingInd)
@@ -98,6 +98,7 @@ namespace gstlrn
       _movingDst = r._movingDst;
       _T1 = r._T1;
       _T2 = r._T2;
+      _onlyMinMax = r._onlyMinMax;
 
       for (Id ipt = 0, npt = static_cast<Id>(r._bipts.size()); ipt < npt; ipt++)
         //_bipts.push_back(dynamic_cast<ABiTargetCheck*>(r._bipts[ipt]->clone()));
@@ -537,9 +538,24 @@ namespace gstlrn
     _neighCompress(ranks);
   }
 
+  void
+    NeighMoving::getNeighByCoords(const VectorDouble& coords, VectorInt& ranks)
+  {
+    Id nech = _dbin->getNSample(true);
+    ranks.fill(-1, nech);
+
+    // Loop on the data points
+
+    _T1.setCoords(coords);
+    if (_onlyMinMax && _useBallSearch)
+    {
+      _movingMinMax(_T1, ranks);
+    }
+  }
+
   Id NeighMoving::_movingMinMax(const SpacePoint& pt, VectorInt& ranks)
   {
-    ranks = getBall().querySpacePoint(_nMaxi, pt, ranks);
+    getBall().querySpacePoint(_nMaxi, pt, ranks);
     if (static_cast<Id>(ranks.size()) < _nMini) return 1;
     return 0;
   }
@@ -576,11 +592,6 @@ namespace gstlrn
       _dbgrid->getSampleAsSTInPlace(iech_out, _T1);
     else
       _dbout->getSampleAsSTInPlace(iech_out, _T1);
-
-    if (_onlyMinMax)
-    {
-      return _movingMinMax(_T1, ranks);
-    }
 
     // Parse all samples
     for (Id jech = 0; jech < nech; jech++)

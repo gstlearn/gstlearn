@@ -471,7 +471,6 @@ typedef std::string String;  // Add to allow aliasing String and std::string
 %include PluriGaussian/CalcModelPGS.hpp
 
 %include Core/Acknowledge.hpp
-%include Core/Seismic.hpp
 
 %include/API/newAPIs.hpp
 

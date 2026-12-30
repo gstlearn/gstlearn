@@ -72,5 +72,10 @@ namespace gstlrn
     mutable VectorDouble _xl; // Lower triangular matrix
     mutable Eigen::LLT<Eigen::MatrixXd>
       _factor; // Cholesky decomposition (Eigen format)
+
+#ifdef GSTLEARN_HAS_LAPACK
+    mutable std::vector<double> _lapackFactor;
+    mutable bool _lapackReady{false};
+#endif
   };
 } // namespace gstlrn

@@ -18,9 +18,31 @@
 #define SQ(i, j, neq) ((j) * neq + (i))
 #define _TL(i, j) _tl[SQ(i, j, neq) - TRI(j)] /* for i >= j */
 #define _XL(i, j) _xl[SQ(i, j, neq) - TRI(j)] /* for i >= j */
+#define _LAPACK_FACTOR(i, j)                                                   \
+  _lapackFactor[SQ(i, j, neq) - TRI(j)] /* for i >= j */
 
 namespace gstlrn
 {
+#ifdef GSTLEARN_HAS_LAPACK
+  extern "C"
+  {
+    void dpotrf_(
+      const char* uplo,
+      const int* n,
+      double* a,
+      const int* lda,
+      int* info);
+    void dpotrs_(
+      const char* uplo,
+      const int* n,
+      const int* nrhs,
+      const double* a,
+      const int* lda,
+      double* b,
+      const int* ldb,
+      int* info);
+  }
+#endif
   CholeskyDense::CholeskyDense(const MatrixSymmetric& mat)
     : ACholesky(mat)
     , _tl()
@@ -104,16 +126,33 @@ namespace gstlrn
   void CholeskyDense::inverseInPlace(MatrixDense& mat) const
   {
     if (!isReady()) return;
-    auto Identity = Eigen::MatrixXd::Identity(_size, _size);
-    mat.eigenMat() = _factor.solve(Identity);
-  }
 
-  void CholeskyDense::solveMatInPlace(const MatrixDense& mat, MatrixDense& res)
-    const
-  {
-    if (!isReady()) return;
+    auto dst = mat.eigenMat();
+    const int n = static_cast<int>(_size);
+
+#ifdef GSTLEARN_HAS_LAPACK
+    if (_lapackReady && dst.rows() == n && dst.cols() == n
+        && static_cast<int>(_lapackFactor.size()) >= n * n)
+    {
+      // Build the identity matrix directly inside the underlying std::vector buffer.
+      dst.setIdentity();
+
+      const char uplo = 'L';
+      const int lda = n;
+      const int nrhs = n;
+      const int ldb = n;
+      int info = 0;
+      dpotrs_(
+        &uplo, &n, &nrhs, _lapackFactor.data(), &lda, dst.data(), &ldb, &info);
+      if (info == 0)
+      {
+        return;
+      }
+    }
+#endif
+
     auto Identity = Eigen::MatrixXd::Identity(_size, _size);
-    res.eigenMat() = _factor.solve(Identity);
+    dst = _factor.solve(Identity);
   }
 
   Id CholeskyDense::addInvLtX(const constvect vecin, vect vecout) const
@@ -123,6 +162,13 @@ namespace gstlrn
     Eigen::Map<Eigen::VectorXd> mvecout(vecout.data(), vecout.size());
     mvecout.noalias() += _factor.matrixL().transpose().solve(mvecin);
     return 0;
+  }
+
+  void CholeskyDense::solveMatInPlace(const MatrixDense& mat, MatrixDense& res)
+    const
+  {
+    if (!isReady()) return;
+    res.eigenMat() = _factor.solve(mat.eigenMat());
   }
 
   Id CholeskyDense::addLtX(const constvect vecin, vect vecout) const
@@ -208,6 +254,31 @@ namespace gstlrn
   Id CholeskyDense::_prepare(const MatrixSymmetric& mat) const
   {
     const auto& a = mat.eigenMat();
+    const int n = static_cast<int>(a.rows());
+
+#ifdef GSTLEARN_HAS_LAPACK
+    _lapackReady = false;
+    if (n > 0 && a.cols() == n)
+    {
+      // Copy into a mutable column-major buffer because dpotrf_ factors in place.
+      _lapackFactor.resize(static_cast<std::size_t>(n) * n);
+      Eigen::Map<Eigen::MatrixXd, Eigen::Unaligned> factorMap(
+        _lapackFactor.data(), n, n);
+      factorMap = a;
+
+      const char uplo = 'L';
+      const int lda = n;
+      int info = 0;
+      dpotrf_(&uplo, &n, _lapackFactor.data(), &lda, &info);
+      if (info == 0)
+      {
+        _lapackReady = true;
+        _setReady();
+        return 0;
+      }
+    }
+#endif
+    // Fallback to Eigen LLT if LAPACK is disabled or factorization fails.
     _factor = a.llt();
     _setReady();
     return 0;
