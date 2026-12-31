@@ -662,18 +662,20 @@ namespace gstlrn
   {
     pvec.clear();
     SpacePoint p(space);
+    Id irel = 0;
     for (Id iabs = 0, nech = getNSample(); iabs < nech; iabs++)
     {
-      if (isActive(iabs))
+      if (isActive(iabs) && !isAllUndefined(iabs))
       {
         getSampleAsSPInPlace(p, iabs);
       }
       else
       {
         if (useSel) continue;
-        p.setIech(iabs);
         p.setFFFF();
       }
+      p.setIech(irel);
+      irel++;
       pvec.push_back(p);
     }
   }
@@ -4943,6 +4945,49 @@ namespace gstlrn
 
   /*****************************************************************************/
   /*!
+   * @brief Copy in 'this' the contents of 'dbin' while:
+   * - reducing the list of variables
+   * - reducing the count of samples
+   * - restricting to the isotopic sub dataset
+   **
+   ** \param[in]  dbin        Input Data Base
+   ** \return  Id
+   **
+   *****************************************************************************/
+
+  Id Db::resetReduceForKriging(const Db* dbin)
+  {
+    VectorInt ranks;
+    ranks.reserve(dbin->getNSample(true));
+    for (Id iech = 0; iech < dbin->getNSample(); iech++)
+    {
+      if (!dbin->isActive(iech)) continue;
+      if (dbin->isAllUndefinedByType(ELoc::Z, iech)) continue;
+      if (dbin->isAllUndefinedByType(ELoc::F, iech)) continue;
+      if (dbin->isAllUndefinedByType(ELoc::V, iech)) continue;
+      if (dbin->isAllUndefinedByType(ELoc::X, iech)) continue;
+      ranks.push_back(iech);
+    }
+    VectorString names;
+    VectorString tmp;
+
+    tmp = dbin->getNames(ERole::X);
+    names.insert(names.end(), tmp.begin(), tmp.end());
+    tmp = dbin->getNames(ERole::Z);
+    names.insert(names.end(), tmp.begin(), tmp.end());
+    tmp = dbin->getNames(ERole::F);
+    names.insert(names.end(), tmp.begin(), tmp.end());
+    tmp = dbin->getNames(ERole::V);
+    names.insert(names.end(), tmp.begin(), tmp.end());
+
+    std::vector<double> v1, v2;
+
+    resetReduce(dbin, names, ranks, false, false);
+    return 0;
+  }
+
+  /*****************************************************************************/
+  /*!
    **  Create a new Data Base with points generated at random
    **
    ** \return  Pointer for the new Db structure
@@ -5240,6 +5285,18 @@ namespace gstlrn
     if (db->resetReduce(dbin, names, ranks, flagIsotopic, verbose) != 0)
     {
       db = dbin->clone();
+    }
+    return db;
+  }
+
+  Db* Db::createReduceForKriging(const Db* dbin)
+  {
+    Db* db = new Db;
+    if (db->resetReduceForKriging(dbin) != 0)
+    {
+      messerr("Error when reducing Db for Kriging");
+      delete db;
+      return nullptr;
     }
     return db;
   }

@@ -137,7 +137,7 @@ namespace gstlrn
     _optimPreProcessedData = false;
   }
 
-  void ACov::optimizationPreProcessForData(const Db* db1) const
+  void ACov::optimizationPreProcessForData(const Db* db1, bool usesel) const
   {
     // Do not proceed to optimization when this is forbidden
     // if (! _optimEnabled) return;
@@ -150,7 +150,7 @@ namespace gstlrn
     // Add projected samples from db1 (optional)
     if (db1 != nullptr)
     {
-      db1->getSamplesAsSP(ps, getSpace());
+      db1->getSamplesAsSP(ps, getSpace(), usesel);
       _optimizationPreProcess(1, ps);
     }
 

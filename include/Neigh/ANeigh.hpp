@@ -82,6 +82,7 @@ namespace gstlrn
 
     /// Interface for ANeigh
     virtual Id attach(const Db* dbin, const Db* dbout);
+    virtual Id attachByCoords(const std::vector<SpacePoint>& points);
     virtual void getNeigh(Id iech_out, VectorInt& ranks) = 0;
     virtual void getNeighByCoords(const VectorDouble& coords, VectorInt& ranks);
     virtual Id getNSampleMax(const Db* db) const = 0;
@@ -109,7 +110,7 @@ namespace gstlrn
 
     void displayDebug(VectorInt& ranks) const;
     void select(Id iech_out, VectorInt& ranks);
-    void select(const VectorDouble& coords, VectorInt& ranks);
+    void selectByCoords(const VectorDouble& coords, VectorInt& ranks);
 
     bool isUnchanged() const { return _flagIsUnchanged; }
 
@@ -155,6 +156,8 @@ namespace gstlrn
     const Db* _dbin;
     const Db* _dbout;
     const DbGrid* _dbgrid; // Equivalent to dbout, defined only for grid
+    std::vector<SpacePoint>
+      _points; // Equivalent to dbin, defined only for coordinates
 
     Id _iechMemo;
     bool _flagSimu;

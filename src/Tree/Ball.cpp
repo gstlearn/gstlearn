@@ -101,6 +101,21 @@ namespace gstlrn
       default_distance_function);
   }
 
+  void Ball::initByCoords(
+    const std::vector<SpacePoint>& points,
+    Id leaf_size,
+    Id default_distance_function)
+  {
+    Id n_samples;
+    Id n_features;
+    auto internal = _getInformationFromCoords(points, &n_samples, &n_features);
+    if (internal.empty()) return;
+
+    _tree = t_btree(
+      std::move(internal), n_samples, n_features, true, leaf_size,
+      default_distance_function);
+  }
+
   KNN Ball::queryAsVVD(const VectorVectorDouble& test, Id n_neighbors)
   {
     KNN knn;
@@ -457,6 +472,39 @@ namespace gstlrn
     }
 
     *n_samples = ns;
+    *n_features = ncol;
+    return internal;
+  }
+
+  MatrixT<double> Ball::_getInformationFromCoords(
+    const std::vector<SpacePoint>& points,
+    Id* n_samples,
+    Id* n_features)
+  {
+    if (points.empty())
+    {
+      *n_samples = 0;
+      *n_features = 0;
+      return {};
+    }
+
+    Id ncol = points[0].getNDim();
+    Id nrowtot = static_cast<Id>(points.size());
+
+    // Core allocation
+    MatrixT<double> internal(nrowtot, ncol);
+
+    // Loading the information from points
+    for (Id irow = 0; irow < nrowtot; irow++)
+    {
+      const VectorDouble& coords = points[irow].getCoords();
+      for (Id icol = 0; icol < ncol; icol++)
+      {
+        internal(irow, icol) = coords[icol];
+      }
+    }
+
+    *n_samples = nrowtot;
     *n_features = ncol;
     return internal;
   }

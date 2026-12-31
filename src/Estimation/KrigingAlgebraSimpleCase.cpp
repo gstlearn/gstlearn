@@ -26,11 +26,11 @@ namespace gstlrn
 {
   KrigingAlgebraSimpleCase::KrigingAlgebraSimpleCase(
     bool flagDual,
+    bool neighUnique,
     const RankHandler* rankHandler,
     const VectorDouble* Z,
     const VectorDouble& Means,
-    Id flagchol,
-    bool neighUnique)
+    Id flagchol)
     : _algForData()
     , _Sigma00(nullptr)
     , _Sigma0(nullptr)
@@ -67,7 +67,6 @@ namespace gstlrn
     {
       _algForData._cholSigma =
         std::make_shared<CholeskyDense>(*_algForData._Sigma);
-      _algForData._invSigmaX = std::make_shared<MatrixDense>();
     }
     else
     {
@@ -75,6 +74,7 @@ namespace gstlrn
       _algForData._XtInvSigma = std::make_shared<MatrixDense>();
     }
 
+    _algForData._invSigmaX = std::make_shared<MatrixDense>();
     _algForData._XtInvSigmaZ = std::make_shared<VectorDouble>();
     _algForData._Sigmac = std::make_shared<MatrixSymmetric>();
     _algForData._invSigmac = std::make_shared<MatrixSymmetric>();
@@ -307,6 +307,14 @@ namespace gstlrn
   {
     _resetAll();
     _flagDual = status;
+    _flagCholesky = status || _neighUnique;
+  }
+
+  void KrigingAlgebraSimpleCase::setNeighUnique(bool nu)
+  {
+    _resetAll();
+    _neighUnique = nu;
+    _flagCholesky = _flagDual || nu;
   }
 
   void KrigingAlgebraSimpleCase::_resetLinkedToZ()
@@ -761,6 +769,7 @@ namespace gstlrn
   {
     if (!_algForData._invSigmaHasChanged) return 0;
     if (_notFindSigma()) return 1;
+
     if (_flagCholesky)
     {
       _algForData._cholSigma =
@@ -796,7 +805,7 @@ namespace gstlrn
   Id KrigingAlgebraSimpleCase::prepare()
   {
     if (!_neighUnique) return 0;
-    Id numthread = MatrixDense::getNumThreadsForEigen();
+    // Id numthread = MatrixDense::getNumThreadsForEigen();
     // MatrixDense::setNumThreadsForEigen(5); // OptCustom::query("ompthreads", 1));
     if (_flagDual)
     {
@@ -1000,6 +1009,7 @@ namespace gstlrn
     else
       AMatrix::prodMatMatInPlace(
         *_algForData._Sigmac, *_algForData._XtInvSigma, *_algForData._X);
+
     // Compute the inverse matrix
     _algForData._invSigmac->resize(_nbfl, _nbfl);
     if (_algForData._Sigmac->invert2(*_algForData._invSigmac))
@@ -1145,7 +1155,7 @@ namespace gstlrn
     if (_flagCholesky)
       _algForData._cholSigma->solve(vZ, vB);
     else
-      AMatrix::productInPlace(vB, *_algForData._InvSigma, vZ, true);
+      AMatrix::productInPlace(vB, *_algForData._InvSigma, vZ, true, false);
     if (_nbfl > 0)
     {
       if (_needBeta()) return 1;
@@ -1153,10 +1163,10 @@ namespace gstlrn
       vect vISXD(*_algForData._invSigmaXBeta);
       if (_flagCholesky)
         AMatrix::productInPlace(
-          vISXD, *_algForData._invSigmaX, *_algForData._Beta);
+          vISXD, *_algForData._invSigmaX, *_algForData._Beta, false, false);
       else
         AMatrix::productInPlace(
-          vISXD, *_algForData._XtInvSigma, *_algForData._Beta, true);
+          vISXD, *_algForData._XtInvSigma, *_algForData._Beta, true, false);
       VH::linearCombinationInPlace(
         1., *_algForData._bDual, -1., *_algForData._invSigmaXBeta,
         *_algForData._bDual);

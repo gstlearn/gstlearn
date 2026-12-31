@@ -48,6 +48,10 @@ namespace gstlrn
       bool all_available = true,
       Id default_distance_function = 1,
       bool useSel = false);
+    void initByCoords(
+      const std::vector<SpacePoint>& points,
+      Id leaf_size = 10,
+      Id default_distance_function = 1);
 
     KNN queryAsVVD(const VectorVectorDouble& test, Id n_neighbors = 1);
     KNN queryOne(const double* test, Id n_features, Id n_neighbors = 1);
@@ -89,6 +93,10 @@ namespace gstlrn
       Id* n_features);
     static MatrixT<double>
       _getInformationFromMesh(const AMesh* mesh, Id* n_samples, Id* n_features);
+    static MatrixT<double> _getInformationFromCoords(
+      const std::vector<SpacePoint>& points,
+      Id* n_samples,
+      Id* n_features);
 
   protected:
     t_btree _tree;

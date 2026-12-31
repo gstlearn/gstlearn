@@ -198,6 +198,7 @@ namespace gstlrn
       const VectorInt& ranks = VectorInt(),
       bool flagIsotopic = false,
       bool verbose = false);
+    Id resetReduceForKriging(const Db* dbin);
     Id resetFromGridRandomized(
       const DbGrid* dbin,
       double randperc = 0.,
@@ -265,6 +266,7 @@ namespace gstlrn
       const VectorInt& ranks = VectorInt(),
       bool flagIsotopic = false,
       bool verbose = false);
+    static Db* createReduceForKriging(const Db* dbin);
     static Db* createFillRandom(
       Id ndat = 10,
       Id ndim = 2,

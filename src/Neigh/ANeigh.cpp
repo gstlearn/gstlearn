@@ -115,6 +115,15 @@ namespace gstlrn
     return 0;
   }
 
+  Id ANeigh::attachByCoords(const std::vector<SpacePoint>& points)
+  {
+    _points = points;
+    if (!_useBallSearch) return 0;
+
+    _ball.initByCoords(_points, _ballLeafSize, 1);
+    return 0;
+  }
+
   void ANeigh::attachBall()
   {
     // Attach the Ball only if the option is switched ON
@@ -123,7 +132,7 @@ namespace gstlrn
     // Nothing can be done unless the Input Db is specifiied
     if (_dbin == nullptr) return;
 
-    _ball.init(_dbin, _ballLeafSize, true, 1, true);
+    _ball.init(_dbin, _ballLeafSize, false, 1, false);
   }
 
   void ANeigh::setIsChanged(bool status)
@@ -151,7 +160,7 @@ namespace gstlrn
   void ANeigh::select(Id iech_out, VectorInt& ranks)
   {
     // Validating the call with respect to the input and output Dbs
-    if (_dbin == nullptr || _dbout == nullptr)
+    if ((_dbin == nullptr && _points.empty()) || _dbout == nullptr)
     {
       messageAbort("'dbin' and 'dbout' must have been attached beforehand");
       return;
@@ -191,7 +200,7 @@ namespace gstlrn
     if (static_cast<Id>(ranks.size()) <= 0) return;
   }
 
-  void ANeigh::select(const VectorDouble& coords, VectorInt& ranks)
+  void ANeigh::selectByCoords(const VectorDouble& coords, VectorInt& ranks)
   {
     getNeighByCoords(coords, ranks);
   }
