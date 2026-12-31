@@ -41,7 +41,9 @@ namespace gstlrn
     RankHandler& operator=(const RankHandler& r);
     virtual ~RankHandler();
 
-    void defineSampleRanks(const VectorInt& nbgh = VectorInt());
+    void defineSampleRanks(
+      const VectorInt& nbgh = VectorInt(),
+      bool usesel = false);
 
     const VectorInt& getSampleRanks(Id ivar) const { return _index[ivar]; }
 

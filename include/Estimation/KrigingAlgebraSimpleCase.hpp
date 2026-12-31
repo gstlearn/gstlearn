@@ -80,11 +80,12 @@ namespace gstlrn
   public:
     KrigingAlgebraSimpleCase(
       bool flagDual = false,
+      bool neighUnique = false,
       const RankHandler* rankhandler = nullptr,
       const VectorDouble* Z = nullptr,
       const VectorDouble& Means = VectorDouble(),
-      Id flagchol = false,
-      bool neighUnique = OptCustom::query("unique", 1));
+      Id flagchol = OptCustom::query("chol", -1));
+
     KrigingAlgebraSimpleCase(KrigingAlgebraSimpleCase& r);
     KrigingAlgebraSimpleCase&
       operator=(const KrigingAlgebraSimpleCase& r) = delete;
@@ -92,8 +93,7 @@ namespace gstlrn
     Id prepare();
 
     void setDual(bool status);
-
-    void setNeighUnique(bool nu = false) { _neighUnique = nu; }
+    void setNeighUnique(bool nu = false);
 
     void resetNewData();
     void setZ(std::shared_ptr<VectorDouble>& Z);

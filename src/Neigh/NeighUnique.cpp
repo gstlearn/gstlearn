@@ -14,6 +14,7 @@
 #include "Db/Db.hpp"
 #include "Mesh/AMesh.hpp"
 #include "Space/ASpace.hpp"
+#include "Space/SpacePoint.hpp"
 
 namespace gstlrn
 {
@@ -117,6 +118,22 @@ namespace gstlrn
 
     // Compress the vector of returned sample ranks
     _neighCompress(ranks);
+  }
+
+  void
+    NeighUnique::getNeighByCoords(const VectorDouble& coords, VectorInt& ranks)
+  {
+    DECLARE_UNUSED(coords);
+    Id nech = _points.size();
+
+    ranks.resize(nech);
+    for (int i = 0; i < nech; i++)
+    {
+      ranks[i] = i;
+    }
+
+    // In case of debug option, dump out neighborhood characteristics
+    if (OptDbg::query(EDbg::NBGH)) _display(ranks);
   }
 
   /****************************************************************************/

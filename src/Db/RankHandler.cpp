@@ -199,7 +199,7 @@ namespace gstlrn
    *
    * @param nbgh Vector giving the ranks of the elligible samples (optional)
    */
-  void RankHandler::defineSampleRanks(const VectorInt& nbgh)
+  void RankHandler::defineSampleRanks(const VectorInt& nbgh, bool usesel)
   {
     // Define the ranks of the samples
     if (nbgh.empty())

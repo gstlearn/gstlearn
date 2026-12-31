@@ -379,8 +379,9 @@ namespace gstlrn
   {
     if (!_isCorrect()) return false;
 
-    // Attach the Input and Output Db
-    _neigh->attach(_dbin, _dbout);
+    std::vector<SpacePoint> points;
+    _dbin->getSamplesAsSP(points, _model->getSpace(), true);
+    _neigh->attachByCoords(points);
 
     // Define the means of each variable
     _means = _model->getMeans();
@@ -388,12 +389,14 @@ namespace gstlrn
     // Possible adjust the means in case of presence of 'matLC'
     _meansTarget = _means;
 
-    _model->optimizationPreProcessForData(_dbin);
+    _model->optimizationPreProcessForData(_dbin, true);
     _model->manage(_dbin, _dbout);
     if (_neighUnique)
     {
       auto* nbgh = _algebra.getNbgh();
-      _neigh->select(0, *nbgh);
+      _neigh->selectByCoords(
+        _pout->getCoords(),
+        *nbgh); // the coords does not matter here, as the neigh is unique and does not depend on coords
       updateLHS(_algebra, *_model, tabwork);
       _algebra.prepare();
     }
@@ -482,7 +485,7 @@ namespace gstlrn
     else
     {
       auto* nbgh = algebra.getNbgh();
-      neigh->select(coords, *nbgh);
+      neigh->selectByCoords(coords, *nbgh);
       if (nbgh->size() <= 0) return 0;
       if (static_cast<Id>(nbgh->size()) < _getNbfl())
       {

@@ -56,6 +56,8 @@ namespace gstlrn
 
     /// Interface for ANeigh
     void getNeigh(Id iech_out, VectorInt& ranks) override;
+    void
+      getNeighByCoords(const VectorDouble& coords, VectorInt& ranks) override;
     Id getNSampleMax(const Db* db) const override;
     bool hasChanged(Id iech_out) const override;
 
