@@ -220,10 +220,13 @@ namespace gstlrn
   {
     auto* neighLocal = ANeigh::createDefaultNeighborhood(neigh, dbin, dbout);
     auto* neighBench = dynamic_cast<NeighBench*>(neighLocal);
-    if (krigopt.getCalcul() == EKrigOpt::POINT && !krigopt.hasColCok()
-        && !krigopt.hasMatLC() && neighBench == nullptr && model->getNVar() == 1
-        && OptCustom::query("NotOptimSimpleCase", 0) == 0
-        && !dbout->hasLocator(ELoc::DOM))
+    auto* neighMoving = dynamic_cast<NeighMoving*>(neighLocal);
+    if (
+      krigopt.getCalcul() == EKrigOpt::POINT && !krigopt.hasColCok()
+      && !krigopt.hasMatLC() && neighBench == nullptr && model->getNVar() == 1
+      && (neighMoving == nullptr || !neighMoving->getFlagSector()) // TODO repair this case to allow optimization case
+      && OptCustom::query("NotOptimSimpleCase", 0) == 0
+      && !dbout->hasLocator(ELoc::DOM))
     {
       OptCustom::define("Optim", 1);
       CalcKrigingSimpleCase krige(flag_est, flag_std, flag_varz);

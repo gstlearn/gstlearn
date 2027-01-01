@@ -12,7 +12,6 @@
 #include "Basic/AException.hpp"
 #include "Basic/Message.hpp"
 #include "Basic/VectorHelper.hpp"
-#include "Boolean/ModelBoolean.hpp"
 #include "LinearOp/CholeskyDense.hpp"
 #include "Matrix/EigenVectors.hpp"
 #include "Matrix/MatrixDense.hpp"

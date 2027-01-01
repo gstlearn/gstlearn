@@ -132,7 +132,7 @@ namespace gstlrn
     // Nothing can be done unless the Input Db is specifiied
     if (_dbin == nullptr) return;
 
-    _ball.init(_dbin, _ballLeafSize, false, 1, false);
+    _ball.init(_dbin, _ballLeafSize, true, 1, false);
   }
 
   void ANeigh::setIsChanged(bool status)

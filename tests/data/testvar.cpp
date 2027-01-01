@@ -13,6 +13,7 @@
 
 #include "Basic/File.hpp"
 #include "Basic/Law.hpp"
+#include "Basic/OptCustom.hpp"
 #include "Basic/OptDbg.hpp"
 #include "Core/Ascii.hpp"
 #include "Db/Db.hpp"
@@ -43,6 +44,9 @@ int main(int argc, char* argv[])
 
   /* Initializations */
 
+  OptCustom::define(
+    "useLapack",
+    0); // numerical differences occur with lapack which is not alaways available. This option allows to disable it for testing purposes.
   dbout = nullptr;
   vario = nullptr;
   model = nullptr;

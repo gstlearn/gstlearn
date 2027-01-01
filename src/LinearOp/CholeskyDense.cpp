@@ -9,11 +9,13 @@
 /*                                                                            */
 /******************************************************************************/
 #include "LinearOp/CholeskyDense.hpp"
+#include "Basic/OptCustom.hpp"
 #include "Matrix/MatrixDense.hpp"
 #include "Matrix/MatrixSymmetric.hpp"
 #include "geoslib_define.h"
 #include <Eigen/src/Core/Matrix.h>
 #include <cmath>
+#include <iostream>
 #include <vector>
 
 #define TRI(i) (((i) * ((i) + 1)) / 2)
@@ -64,7 +66,180 @@ namespace gstlrn
       const int* ldb,
       int* info);
   }
+
 #endif
+
+  namespace
+  {
+
+    bool canUseLapack()
+    {
+#ifdef GSTLEARN_HAS_LAPACK
+      return OptCustom::query("useLapack", 1);
+#endif
+      return false;
+    }
+
+#ifdef GSTLEARN_HAS_LAPACK
+    // Factorize a symmetric positive-definite matrix in place using LAPACK.
+    bool
+      factorLapack(const Eigen::MatrixXd& a, int n, std::vector<double>& factor)
+    {
+      if (n <= 0 || a.cols() != n) return false;
+
+      factor.resize(static_cast<std::size_t>(n) * n);
+      Eigen::Map<Eigen::MatrixXd, Eigen::Unaligned> factorMap(
+        factor.data(), n, n);
+      factorMap = a;
+
+      const char uplo = 'L';
+      const int lda = n;
+      int info = 0;
+      dpotrf_(&uplo, &n, factor.data(), &lda, &info);
+      return info == 0;
+    }
+
+    // Solve L * L^T * X = B in place using LAPACK.
+    bool solvePotrsLapack(
+      const std::vector<double>& factor,
+      int n,
+      int nrhs,
+      double* rhs,
+      int ldb)
+    {
+      if (static_cast<int>(factor.size()) < n * n) return false;
+      const char uplo = 'L';
+      const int lda = n;
+      int info = 0;
+      dpotrs_(&uplo, &n, &nrhs, factor.data(), &lda, rhs, &ldb, &info);
+      return info == 0;
+    }
+
+    // Multiply a vector by L or L^T into a temporary buffer using BLAS.
+    void applyTriangularMulLapack(
+      const std::vector<double>& factor,
+      int n,
+      char trans,
+      const constvect vecin,
+      vect vecout)
+    {
+      std::vector<double> work(vecin.begin(), vecin.end());
+      const char uplo = 'L';
+      const char diag = 'N';
+      const int lda = n;
+      const int incx = 1;
+      dtrmv_(&uplo, &trans, &diag, &n, factor.data(), &lda, work.data(), &incx);
+      for (int i = 0; i < n; ++i) vecout[i] += work[i];
+    }
+
+    // Solve L * y = x or L^T * y = x into a temporary buffer using LAPACK.
+    bool applyTriangularSolveLapack(
+      const std::vector<double>& factor,
+      int n,
+      char trans,
+      const constvect vecin,
+      vect vecout)
+    {
+      std::vector<double> rhs(vecin.begin(), vecin.end());
+      const char uplo = 'L';
+      const char diag = 'N';
+      const int lda = n;
+      const int nrhs = 1;
+      const int ldb = n;
+      int info = 0;
+      dtrtrs_(
+        &uplo, &trans, &diag, &n, &nrhs, factor.data(), &lda, rhs.data(), &ldb,
+        &info);
+      if (info != 0) return false;
+      for (int i = 0; i < n; ++i) vecout[i] += rhs[i];
+      return true;
+    }
+
+    // Compute 2 * sum(log(diag(L))) from the LAPACK factor.
+    double logDetLapack(const std::vector<double>& factor, Id n)
+    {
+      double det = 0.0;
+      for (Id i = 0; i < n; ++i)
+      {
+        det += std::log(factor[(static_cast<std::size_t>(i) * n) + i]);
+      }
+      return 2.0 * det;
+    }
+#endif
+
+    // Eigen LLT fallback helpers.
+    void
+      factorEigen(const Eigen::MatrixXd& a, Eigen::LLT<Eigen::MatrixXd>& factor)
+    {
+      factor = a.llt();
+    }
+
+    void solveMatEigen(
+      const Eigen::LLT<Eigen::MatrixXd>& factor,
+      const MatrixDense& rhs,
+      MatrixDense& res)
+    {
+      res.eigenMat() = factor.solve(rhs.eigenMat());
+    }
+
+    void addSolveVecEigen(
+      const Eigen::LLT<Eigen::MatrixXd>& factor,
+      const constvect vecin,
+      vect vecout)
+    {
+      Eigen::Map<const Eigen::VectorXd> bm(vecin.data(), vecin.size());
+      Eigen::Map<Eigen::VectorXd> xm(vecout.data(), vecout.size());
+      xm += factor.solve(bm);
+    }
+
+    void addLXEigen(
+      const Eigen::LLT<Eigen::MatrixXd>& factor,
+      const constvect vecin,
+      vect vecout)
+    {
+      Eigen::Map<const Eigen::VectorXd> mvecin(vecin.data(), vecin.size());
+      Eigen::Map<Eigen::VectorXd> mvecout(vecout.data(), vecout.size());
+      mvecout.noalias() += factor.matrixL() * mvecin;
+    }
+
+    void addLtXEigen(
+      const Eigen::LLT<Eigen::MatrixXd>& factor,
+      const constvect vecin,
+      vect vecout)
+    {
+      Eigen::Map<const Eigen::VectorXd> mvecin(vecin.data(), vecin.size());
+      Eigen::Map<Eigen::VectorXd> mvecout(vecout.data(), vecout.size());
+      mvecout.noalias() += factor.matrixL().transpose() * mvecin;
+    }
+
+    void addInvLXEigen(
+      const Eigen::LLT<Eigen::MatrixXd>& factor,
+      const constvect vecin,
+      vect vecout)
+    {
+      Eigen::Map<const Eigen::VectorXd> mvecin(vecin.data(), vecin.size());
+      Eigen::Map<Eigen::VectorXd> mvecout(vecout.data(), vecout.size());
+      mvecout.noalias() += factor.matrixL().solve(mvecin);
+    }
+
+    void addInvLtXEigen(
+      const Eigen::LLT<Eigen::MatrixXd>& factor,
+      const constvect vecin,
+      vect vecout)
+    {
+      Eigen::Map<const Eigen::VectorXd> mvecin(vecin.data(), vecin.size());
+      Eigen::Map<Eigen::VectorXd> mvecout(vecout.data(), vecout.size());
+      mvecout.noalias() += factor.matrixL().transpose().solve(mvecin);
+    }
+
+    double logDetEigen(const Eigen::LLT<Eigen::MatrixXd>& factor)
+    {
+      auto diag = factor.matrixLLT().diagonal();
+      double det = 0.0;
+      for (Id i = 0; i < factor.rows(); i++) det += std::log(diag[i]);
+      return 2.0 * det;
+    }
+  } // namespace
 
   CholeskyDense::CholeskyDense(const MatrixSymmetric& mat)
     : ACholesky(mat)
@@ -174,29 +349,15 @@ namespace gstlrn
 
 #ifdef GSTLEARN_HAS_LAPACK
     _lapackReady = false;
-    if (n > 0 && a.cols() == n)
+    if (canUseLapack() && factorLapack(a, n, _lapackFactor))
     {
-      // Copy into a mutable column-major buffer because dpotrf_ factors in place.
-      _lapackFactor.resize(static_cast<std::size_t>(n) * n);
-      Eigen::Map<Eigen::MatrixXd, Eigen::Unaligned> factorMap(
-        _lapackFactor.data(), n, n);
-      factorMap = a;
-
-      const char uplo = 'L';
-      const int lda = n;
-      int info = 0;
-      dpotrf_(&uplo, &n, _lapackFactor.data(), &lda, &info);
-      if (info == 0)
-      {
-        _lapackReady = true;
-        _setReady();
-        return 0;
-      }
+      _lapackReady = true;
+      _setReady();
+      return 0;
     }
 #endif
 
-    // Fallback to Eigen LLT when LAPACK is disabled or factorization fails.
-    _factor = a.llt();
+    factorEigen(a, _factor);
     _setReady();
     return 0;
   }
@@ -223,20 +384,12 @@ namespace gstlrn
     const int n = static_cast<int>(_size);
     dst.setIdentity();
 
-#ifdef GSTLEARN_HAS_LAPACK
-    if (_lapackReady && dst.rows() == n && dst.cols() == n
-        && static_cast<int>(_lapackFactor.size()) >= n * n)
+    if (canUseLapack() && dst.rows() == n && dst.cols() == n)
     {
-      const char uplo = 'L';
-      const int lda = n;
-      const int nrhs = n;
-      const int ldb = n;
-      int info = 0;
-      dpotrs_(
-        &uplo, &n, &nrhs, _lapackFactor.data(), &lda, dst.data(), &ldb, &info);
-      if (info == 0) return;
-    }
+#ifdef GSTLEARN_HAS_LAPACK
+      if (solvePotrsLapack(_lapackFactor, n, n, dst.data(), n)) return;
 #endif
+    }
 
     dst = _factor.solve(dst);
   }
@@ -246,30 +399,26 @@ namespace gstlrn
   {
     if (!isReady())
     {
-      std::cout << "not ready" << std::endl;
+      messerr(
+        "CholeskyDense::solveMatInPlace: Cholesky factorization is not ready");
       return;
     }
     const int n = static_cast<int>(_size);
     res.reset(mat.getNRows(), mat.getNCols());
     res.eigenMat() = mat.eigenMat();
 
-#ifdef GSTLEARN_HAS_LAPACK
-    if (_lapackReady && res.eigenMat().rows() == n
-        && static_cast<int>(_lapackFactor.size()) >= n * n)
+    if (canUseLapack() && res.eigenMat().rows() == n)
     {
-      const char uplo = 'L';
-      const int lda = n;
+#ifdef GSTLEARN_HAS_LAPACK
       const int nrhs = static_cast<int>(res.eigenMat().cols());
-      const int ldb = n;
-      int info = 0;
-      dpotrs_(
-        &uplo, &n, &nrhs, _lapackFactor.data(), &lda, res.eigenMat().data(),
-        &ldb, &info);
-      if (info == 0) return;
-    }
+      if (solvePotrsLapack(_lapackFactor, n, nrhs, res.eigenMat().data(), n))
+      {
+        return;
+      }
 #endif
+    }
 
-    res.eigenMat() = _factor.solve(mat.eigenMat());
+    solveMatEigen(_factor, mat, res);
   }
 
   Id CholeskyDense::addSolveX(const constvect vecin, vect vecout) const
@@ -277,29 +426,20 @@ namespace gstlrn
     if (!isReady()) return 1;
     const int n = static_cast<int>(_size);
 
-#ifdef GSTLEARN_HAS_LAPACK
-    if (_lapackReady && static_cast<int>(vecin.size()) == n
+    if (canUseLapack() && static_cast<int>(vecin.size()) == n
         && static_cast<int>(vecout.size()) == n)
     {
+#ifdef GSTLEARN_HAS_LAPACK
       std::vector<double> rhs(vecin.begin(), vecin.end());
-      const char uplo = 'L';
-      const int lda = n;
-      const int nrhs = 1;
-      const int ldb = n;
-      int info = 0;
-      dpotrs_(
-        &uplo, &n, &nrhs, _lapackFactor.data(), &lda, rhs.data(), &ldb, &info);
-      if (info == 0)
+      if (solvePotrsLapack(_lapackFactor, n, 1, rhs.data(), n))
       {
         for (int i = 0; i < n; ++i) vecout[i] += rhs[i];
         return 0;
       }
-    }
 #endif
+    }
 
-    Eigen::Map<const Eigen::VectorXd> bm(vecin.data(), vecin.size());
-    Eigen::Map<Eigen::VectorXd> xm(vecout.data(), vecout.size());
-    xm += _factor.solve(bm);
+    addSolveVecEigen(_factor, vecin, vecout);
     return 0;
   }
 
@@ -308,27 +448,16 @@ namespace gstlrn
     if (!isReady()) return 1;
     const int n = static_cast<int>(_size);
 
-#ifdef GSTLEARN_HAS_LAPACK
-    if (_lapackReady && static_cast<int>(vecin.size()) == n
+    if (canUseLapack() && static_cast<int>(vecin.size()) == n
         && static_cast<int>(vecout.size()) == n)
     {
-      std::vector<double> work(vecin.begin(), vecin.end());
-      const char uplo = 'L';
-      const char trans = 'N';
-      const char diag = 'N';
-      const int lda = n;
-      const int incx = 1;
-      dtrmv_(
-        &uplo, &trans, &diag, &n, _lapackFactor.data(), &lda, work.data(),
-        &incx);
-      for (int i = 0; i < n; ++i) vecout[i] += work[i];
+#ifdef GSTLEARN_HAS_LAPACK
+      applyTriangularMulLapack(_lapackFactor, n, 'N', vecin, vecout);
       return 0;
-    }
 #endif
+    }
 
-    Eigen::Map<const Eigen::VectorXd> mvecin(vecin.data(), vecin.size());
-    Eigen::Map<Eigen::VectorXd> mvecout(vecout.data(), vecout.size());
-    mvecout.noalias() += _factor.matrixL() * mvecin;
+    addLXEigen(_factor, vecin, vecout);
     return 0;
   }
 
@@ -337,27 +466,16 @@ namespace gstlrn
     if (!isReady()) return 1;
     const int n = static_cast<int>(_size);
 
-#ifdef GSTLEARN_HAS_LAPACK
-    if (_lapackReady && static_cast<int>(vecin.size()) == n
+    if (canUseLapack() && static_cast<int>(vecin.size()) == n
         && static_cast<int>(vecout.size()) == n)
     {
-      std::vector<double> work(vecin.begin(), vecin.end());
-      const char uplo = 'L';
-      const char trans = 'T';
-      const char diag = 'N';
-      const int lda = n;
-      const int incx = 1;
-      dtrmv_(
-        &uplo, &trans, &diag, &n, _lapackFactor.data(), &lda, work.data(),
-        &incx);
-      for (int i = 0; i < n; ++i) vecout[i] += work[i];
+#ifdef GSTLEARN_HAS_LAPACK
+      applyTriangularMulLapack(_lapackFactor, n, 'T', vecin, vecout);
       return 0;
-    }
 #endif
+    }
 
-    Eigen::Map<const Eigen::VectorXd> mvecin(vecin.data(), vecin.size());
-    Eigen::Map<Eigen::VectorXd> mvecout(vecout.data(), vecout.size());
-    mvecout.noalias() += _factor.matrixL().transpose() * mvecin;
+    addLtXEigen(_factor, vecin, vecout);
     return 0;
   }
 
@@ -366,32 +484,18 @@ namespace gstlrn
     if (!isReady()) return 1;
     const int n = static_cast<int>(_size);
 
-#ifdef GSTLEARN_HAS_LAPACK
-    if (_lapackReady && static_cast<int>(vecin.size()) == n
+    if (canUseLapack() && static_cast<int>(vecin.size()) == n
         && static_cast<int>(vecout.size()) == n)
     {
-      std::vector<double> rhs(vecin.begin(), vecin.end());
-      const char uplo = 'L';
-      const char trans = 'N';
-      const char diag = 'N';
-      const int lda = n;
-      const int nrhs = 1;
-      const int ldb = n;
-      int info = 0;
-      dtrtrs_(
-        &uplo, &trans, &diag, &n, &nrhs, _lapackFactor.data(), &lda, rhs.data(),
-        &ldb, &info);
-      if (info == 0)
+#ifdef GSTLEARN_HAS_LAPACK
+      if (applyTriangularSolveLapack(_lapackFactor, n, 'N', vecin, vecout))
       {
-        for (int i = 0; i < n; ++i) vecout[i] += rhs[i];
         return 0;
       }
-    }
 #endif
+    }
 
-    Eigen::Map<const Eigen::VectorXd> mvecin(vecin.data(), vecin.size());
-    Eigen::Map<Eigen::VectorXd> mvecout(vecout.data(), vecout.size());
-    mvecout.noalias() += _factor.matrixL().solve(mvecin);
+    addInvLXEigen(_factor, vecin, vecout);
     return 0;
   }
 
@@ -400,32 +504,18 @@ namespace gstlrn
     if (!isReady()) return 1;
     const int n = static_cast<int>(_size);
 
-#ifdef GSTLEARN_HAS_LAPACK
-    if (_lapackReady && static_cast<int>(vecin.size()) == n
+    if (canUseLapack() && static_cast<int>(vecin.size()) == n
         && static_cast<int>(vecout.size()) == n)
     {
-      std::vector<double> rhs(vecin.begin(), vecin.end());
-      const char uplo = 'L';
-      const char trans = 'T';
-      const char diag = 'N';
-      const int lda = n;
-      const int nrhs = 1;
-      const int ldb = n;
-      int info = 0;
-      dtrtrs_(
-        &uplo, &trans, &diag, &n, &nrhs, _lapackFactor.data(), &lda, rhs.data(),
-        &ldb, &info);
-      if (info == 0)
+#ifdef GSTLEARN_HAS_LAPACK
+      if (applyTriangularSolveLapack(_lapackFactor, n, 'T', vecin, vecout))
       {
-        for (int i = 0; i < n; ++i) vecout[i] += rhs[i];
         return 0;
       }
-    }
 #endif
+    }
 
-    Eigen::Map<const Eigen::VectorXd> mvecin(vecin.data(), vecin.size());
-    Eigen::Map<Eigen::VectorXd> mvecout(vecout.data(), vecout.size());
-    mvecout.noalias() += _factor.matrixL().transpose().solve(mvecin);
+    addInvLtXEigen(_factor, vecin, vecout);
     return 0;
   }
 
@@ -438,23 +528,15 @@ namespace gstlrn
   double CholeskyDense::computeLogDeterminant() const
   {
     if (!isReady()) return TEST;
-    double det = 0.0;
 
-#ifdef GSTLEARN_HAS_LAPACK
-    if (_lapackReady)
+    if (canUseLapack())
     {
-      const Id n = _size;
-      for (Id i = 0; i < n; ++i)
-      {
-        det += std::log(_lapackFactor[static_cast<std::size_t>(i) * n + i]);
-      }
-      return 2.0 * det;
-    }
+#ifdef GSTLEARN_HAS_LAPACK
+      return logDetLapack(_lapackFactor, _size);
 #endif
+    }
 
-    auto diag = _factor.matrixLLT().diagonal();
-    for (Id i = 0; i < _factor.rows(); i++) det += std::log(diag[i]);
-    return 2.0 * det;
+    return logDetEigen(_factor);
   }
 
   VectorDouble CholeskyDense::getLowerTriangle() const
@@ -490,15 +572,16 @@ namespace gstlrn
     Id neq = _size;
     _tl.resize(_getTriangleSize());
 
-#ifdef GSTLEARN_HAS_LAPACK
-    if (_lapackReady)
+    if (canUseLapack())
     {
+#ifdef GSTLEARN_HAS_LAPACK
       for (Id ip = 0; ip < neq; ip++)
         for (Id jp = 0; jp <= ip; jp++)
-          _TL(ip, jp) = _lapackFactor[static_cast<std::size_t>(jp) * neq + ip];
+          _TL(ip, jp) =
+            _lapackFactor[(static_cast<std::size_t>(jp) * neq) + ip];
       return 0;
-    }
 #endif
+    }
 
     Eigen::MatrixXd mymat = _factor.matrixL();
     for (Id ip = 0; ip < neq; ip++)
