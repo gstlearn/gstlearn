@@ -257,7 +257,6 @@ namespace gstlrn
     , _factor(m._factor)
 #ifdef GSTLEARN_HAS_LAPACK
     , _lapackFactor(m._lapackFactor)
-    , _lapackReady(m._lapackReady)
 #endif
   {
     _empty = m._empty;
@@ -273,7 +272,6 @@ namespace gstlrn
       _factor = m._factor;
 #ifdef GSTLEARN_HAS_LAPACK
       _lapackFactor = m._lapackFactor;
-      _lapackReady = m._lapackReady;
 #endif
       _empty = m._empty;
     }
@@ -287,13 +285,9 @@ namespace gstlrn
     , _factor(std::move(m._factor))
 #ifdef GSTLEARN_HAS_LAPACK
     , _lapackFactor(std::move(m._lapackFactor))
-    , _lapackReady(m._lapackReady)
 #endif
   {
     _empty = m._empty;
-#ifdef GSTLEARN_HAS_LAPACK
-    m._lapackReady = false;
-#endif
     m._empty = true;
   }
 
@@ -307,8 +301,6 @@ namespace gstlrn
       _factor = std::move(m._factor);
 #ifdef GSTLEARN_HAS_LAPACK
       _lapackFactor = std::move(m._lapackFactor);
-      _lapackReady = m._lapackReady;
-      m._lapackReady = false;
 #endif
       _empty = m._empty;
       m._empty = true;
@@ -333,7 +325,6 @@ namespace gstlrn
     _xl.clear();
 #ifdef GSTLEARN_HAS_LAPACK
     _lapackFactor.clear();
-    _lapackReady = false;
 #endif
   }
 
@@ -347,11 +338,9 @@ namespace gstlrn
     const auto& a = mat.eigenMat();
 
 #ifdef GSTLEARN_HAS_LAPACK
-    _lapackReady = false;
     const int n = static_cast<int>(a.rows());
     if (canUseLapack() && factorLapack(a, n, _lapackFactor))
     {
-      _lapackReady = true;
       _setReady();
       return 0;
     }

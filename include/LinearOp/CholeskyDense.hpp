@@ -73,6 +73,5 @@ namespace gstlrn
     mutable Eigen::LLT<Eigen::MatrixXd>
       _factor; // Cholesky decomposition (Eigen format)
     mutable std::vector<double> _lapackFactor;
-    mutable bool _lapackReady{false};
   };
 } // namespace gstlrn
