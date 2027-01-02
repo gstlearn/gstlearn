@@ -245,7 +245,7 @@ namespace gstlrn
       bool flagInvertRow = false,
       bool flagInvertCol = false);
 
-    static void setNumThreadsForEigen(Id nthreads)
+    static void setNumThreadsForEigen(int nthreads)
     {
       if (nthreads <= 0)
       {

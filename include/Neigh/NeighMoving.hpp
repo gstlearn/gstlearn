@@ -190,7 +190,7 @@ namespace gstlrn
     Id _nSMax; /* Maximum number of points per 2-D sector */
     double _distCont; /* Distance for continuous neighborhood */
     bool
-      _onlyMinMax; /* True if only the minimum and maximum number of points are used */
+      _canUseOptimizedVersion; /* True if only the minimum and maximum number of points are used */
 
     BiTargetCheckDistance* _biPtDist;
     std::vector<ABiTargetCheck*> _bipts;

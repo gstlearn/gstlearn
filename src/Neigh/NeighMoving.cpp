@@ -53,7 +53,7 @@ namespace gstlrn
     setFlagXvalid(flag_xvalid);
 
     setBallSearch(useBallTree, leaf_size);
-    _onlyMinMax = (FFFF(radius) && _nSect == 1 && !flag_xvalid);
+    _canUseOptimizedVersion = _nSect == 1 && !flag_xvalid;
     _biPtDist = BiTargetCheckDistance::create(radius, coeffs, angles);
   }
 
@@ -64,7 +64,7 @@ namespace gstlrn
     , _nSect(r._nSect)
     , _nSMax(r._nSMax)
     , _distCont(r._distCont)
-    , _onlyMinMax(r._onlyMinMax)
+    , _canUseOptimizedVersion(r._canUseOptimizedVersion)
     , _biPtDist(nullptr)
     , _bipts()
     , _movingInd(r._movingInd)
@@ -98,7 +98,7 @@ namespace gstlrn
       _movingDst = r._movingDst;
       _T1 = r._T1;
       _T2 = r._T2;
-      _onlyMinMax = r._onlyMinMax;
+      _canUseOptimizedVersion = r._canUseOptimizedVersion;
 
       for (Id ipt = 0, npt = static_cast<Id>(r._bipts.size()); ipt < npt; ipt++)
         //_bipts.push_back(dynamic_cast<ABiTargetCheck*>(r._bipts[ipt]->clone()));
@@ -298,7 +298,6 @@ namespace gstlrn
   void NeighMoving::addBiTargetCheck(ABiTargetCheck* abpc)
   {
     _bipts.push_back(abpc);
-    _onlyMinMax = false;
   }
 
   bool NeighMoving::getFlagSector() const
@@ -547,10 +546,22 @@ namespace gstlrn
     // Loop on the data points
 
     _T1.setCoords(coords);
-    if (_onlyMinMax && _useBallSearch)
+    if (!getFlagSector() && _useBallSearch)
     {
       _movingMinMax(_T1, ranks);
     }
+    for (Id iech: ranks)
+    {
+      bool reject = false;
+      _dbin->getSampleAsSTInPlace(iech, _T2);
+      for (Id ipt = 0, npt = _getNBiPts(); ipt < npt && !reject; ipt++)
+      {
+        if (!_bipts[ipt]->isOK(_T1, _T2)) reject = true;
+      }
+      if (!reject && !_biPtDist->isOK(_T1, _T2)) reject = true;
+      if (reject) ranks[iech] = -1;
+    }
+    _neighCompress(ranks);
   }
 
   Id NeighMoving::_movingMinMax(const SpacePoint& pt, VectorInt& ranks)
