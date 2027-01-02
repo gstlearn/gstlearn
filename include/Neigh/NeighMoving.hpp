@@ -74,6 +74,8 @@ namespace gstlrn
     /// Interface for ANeigh
     Id attach(const Db* dbin, const Db* dbout = nullptr) override;
     void getNeigh(Id iech_out, VectorInt& ranks) override;
+    void
+      getNeighByCoords(const VectorDouble& coords, VectorInt& ranks) override;
     bool hasChanged(Id iech_out) const override;
     VectorDouble summary(Id iech_out) override;
     Id getNSampleMax(const Db* db) const override;
@@ -97,7 +99,7 @@ namespace gstlrn
       Id nsmax = ITEST,
       const VectorDouble& coeffs = VectorDouble(),
       const VectorDouble& angles = VectorDouble(),
-      bool useBallTree = false,
+      bool useBallTree = true,
       Id leaf_size = 10,
       const ASpaceSharedPtr& space = ASpaceSharedPtr());
     static NeighMoving*
@@ -166,6 +168,7 @@ namespace gstlrn
   private:
     Id _getNBiPts() const { return static_cast<Id>(_bipts.size()); }
 
+    Id _movingMinMax(const SpacePoint& pt, VectorInt& ranks);
     Id _moving(Id iech_out, VectorInt& ranks, double eps = EPSILON9);
     Id _movingSectorDefine(double dx, double dy) const;
     void _movingSectorNsmax(Id nsel, VectorInt& ranks);
@@ -186,6 +189,8 @@ namespace gstlrn
     Id _nSect; /* Number of 2-D angular sectors */
     Id _nSMax; /* Maximum number of points per 2-D sector */
     double _distCont; /* Distance for continuous neighborhood */
+    bool
+      _canUseOptimizedVersion; /* True if only the minimum and maximum number of points are used */
 
     BiTargetCheckDistance* _biPtDist;
     std::vector<ABiTargetCheck*> _bipts;

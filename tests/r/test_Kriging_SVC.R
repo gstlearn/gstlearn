@@ -97,6 +97,7 @@ err = kriging_SVC(dbin = dbin, dbout = dbout, model = model, neigh = neigh,
 # Using the *kriging* function
 # ----------------------------------------------------------------------------
 OptCustom_define("NotOptimSimpleCase", 1)
+OptCustom_define("useLapack", 0)
 pr = NULL
 if (nfac == 0) {pr = "OK"}
 if (nfac >  0) {pr = "KED"}

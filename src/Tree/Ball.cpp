@@ -101,6 +101,21 @@ namespace gstlrn
       default_distance_function);
   }
 
+  void Ball::initByCoords(
+    const std::vector<SpacePoint>& points,
+    Id leaf_size,
+    Id default_distance_function)
+  {
+    Id n_samples;
+    Id n_features;
+    auto internal = _getInformationFromCoords(points, &n_samples, &n_features);
+    if (internal.empty()) return;
+
+    _tree = t_btree(
+      std::move(internal), n_samples, n_features, true, leaf_size,
+      default_distance_function);
+  }
+
   KNN Ball::queryAsVVD(const VectorVectorDouble& test, Id n_neighbors)
   {
     KNN knn;
@@ -145,6 +160,36 @@ namespace gstlrn
     return knn;
   }
 
+  Id Ball::querySpacePoint(
+    Id n_neighbors,
+    const SpacePoint& pt,
+    VectorInt& ranks)
+  {
+    // Reuse the member query matrix and KNN instance just like queryClosest.
+    const VectorDouble& test = pt.getCoords();
+    Id n_features = static_cast<Id>(test.size());
+    _query.resize(1, n_features);
+    for (Id i = 0; i < n_features; ++i)
+    {
+      _query(0, i) = test[i];
+    }
+
+    if (_knn.btree_query(_tree, _query, 1, n_features, n_neighbors))
+    {
+      ranks.clear();
+      return 1;
+    }
+
+    // Read each neighbor explicitly with getIndex to mirror queryClosest.
+    ranks.resize(n_neighbors);
+    for (Id i = 0; i < n_neighbors; ++i)
+    {
+      ranks[i] = _knn.getIndex(0, i);
+    }
+
+    return 0;
+  }
+
   KNN Ball::queryOneAsVDFromSP(const SpacePoint& Pt, Id n_neighbors)
   {
     KNN knn;
@@ -166,15 +211,14 @@ namespace gstlrn
 
   Id Ball::queryClosest(const VectorDouble& test)
   {
-    KNN knn;
     Id n_features = static_cast<Id>(test.size());
-    MatrixT<double> internal(1, n_features);
+    _query.resize(1, n_features);
     for (Id i = 0; i < n_features; ++i)
     {
-      internal(0, i) = test[i];
+      _query(0, i) = test[i];
     }
-    if (knn.btree_query(_tree, internal, 1, n_features, 1)) return ITEST;
-    return knn.getIndex(0, 0);
+    if (_knn.btree_query(_tree, _query, 1, n_features, 1)) return ITEST;
+    return _knn.getIndex(0, 0);
   }
 
   void Ball::queryRadiusInPlace(
@@ -428,6 +472,39 @@ namespace gstlrn
     }
 
     *n_samples = ns;
+    *n_features = ncol;
+    return internal;
+  }
+
+  MatrixT<double> Ball::_getInformationFromCoords(
+    const std::vector<SpacePoint>& points,
+    Id* n_samples,
+    Id* n_features)
+  {
+    if (points.empty())
+    {
+      *n_samples = 0;
+      *n_features = 0;
+      return {};
+    }
+
+    Id ncol = points[0].getNDim();
+    Id nrowtot = static_cast<Id>(points.size());
+
+    // Core allocation
+    MatrixT<double> internal(nrowtot, ncol);
+
+    // Loading the information from points
+    for (Id irow = 0; irow < nrowtot; irow++)
+    {
+      const VectorDouble& coords = points[irow].getCoords();
+      for (Id icol = 0; icol < ncol; icol++)
+      {
+        internal(irow, icol) = coords[icol];
+      }
+    }
+
+    *n_samples = nrowtot;
     *n_features = ncol;
     return internal;
   }

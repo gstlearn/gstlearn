@@ -34,6 +34,10 @@ namespace gstlrn
   class SpaceTarget;
   class ModelGeneric;
 
+#ifndef SWIG
+  extern thread_local std::unique_ptr<SpacePoint> _pin;
+  extern thread_local std::unique_ptr<SpacePoint> _pout;
+#endif
   /**
    * \brief
    * Class containing the Data Information.
@@ -194,6 +198,7 @@ namespace gstlrn
       const VectorInt& ranks = VectorInt(),
       bool flagIsotopic = false,
       bool verbose = false);
+    Id resetReduceForKriging(const Db* dbin);
     Id resetFromGridRandomized(
       const DbGrid* dbin,
       double randperc = 0.,
@@ -261,6 +266,7 @@ namespace gstlrn
       const VectorInt& ranks = VectorInt(),
       bool flagIsotopic = false,
       bool verbose = false);
+    static Db* createReduceForKriging(const Db* dbin);
     static Db* createFillRandom(
       Id ndat = 10,
       Id ndim = 2,
@@ -577,6 +583,7 @@ namespace gstlrn
       getVecCoordinate(Id idim, bool useSel = false, bool flag_rotate = true)
         const;
     VectorVectorDouble getAllCoordinates(bool useSel = false) const;
+    VectorVectorDouble getAllCoordinatesByPoints(bool useSel = false) const;
     MatrixDense
       getAllCoordinatesMat(const MatrixDense& box = MatrixDense()) const;
     void setCoordinate(Id iech, Id idim, double value);

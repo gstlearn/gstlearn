@@ -153,6 +153,40 @@ if(Eigen3_FOUND)
     message(STATUS "Found Eigen3 version ${Eigen3_VERSION} in ${Eigen3_DIR}")
 endif()
 
+option(GSTLEARN_USE_BLAS "Use an external BLAS backend when available" OFF)
+option(GSTLEARN_USE_LAPACK "Use an external LAPACK backend when available" ON)
+
+set(GSTLEARN_HAVE_BLAS FALSE)
+if(GSTLEARN_USE_BLAS)
+  find_package(BLAS)
+  if(BLAS_FOUND)
+    set(GSTLEARN_HAVE_BLAS TRUE)
+    message(STATUS "BLAS_LIBRARIES=${BLAS_LIBRARIES}")
+  else()
+    message(WARNING "BLAS was not found; falling back to Eigen without BLAS. Performance will not be optimal.")
+  endif()
+endif()
+
+set(GSTLEARN_HAVE_LAPACK FALSE)
+if(GSTLEARN_USE_LAPACK)
+  # Optional: uncomment to pin a vendor if multiple BLAS/LAPACK implementations exist.
+  # set(BLA_VENDOR OpenBLAS)
+
+  find_package(LAPACK)
+
+  message(STATUS "LAPACK_FOUND=${LAPACK_FOUND}")
+  message(STATUS "LAPACK_LIBRARIES=${LAPACK_LIBRARIES}")
+  message(STATUS "LAPACK_LINKER_FLAGS=${LAPACK_LINKER_FLAGS}")
+
+  if(LAPACK_FOUND AND LAPACK_LIBRARIES)
+    set(GSTLEARN_HAVE_LAPACK TRUE)
+  elseif(LAPACK_FOUND AND NOT LAPACK_LIBRARIES)
+    message(WARNING "LAPACK was reported found, but LAPACK_LIBRARIES is empty; disabling LAPACK. Performance will not be optimal.")
+  else()
+    message(WARNING "LAPACK was not found; falling back to Eigen LLT. Performance will not be optimal.")
+  endif()
+endif()
+
 # Look for NLOPT
 find_package(NLopt REQUIRED)
 if (NLopt_FOUND)
@@ -228,7 +262,21 @@ foreach(FLAVOR ${FLAVORS})
   target_link_libraries(${FLAVOR} PRIVATE gmtsph)
 
   # Link to Eigen
+  # Link to Eigen
   target_link_libraries(${FLAVOR} PUBLIC Eigen3::Eigen)
+
+  if(GSTLEARN_HAVE_BLAS)
+    target_link_libraries(${FLAVOR} PRIVATE ${BLAS_LIBRARIES})
+    target_compile_definitions(${FLAVOR} PUBLIC EIGEN_USE_BLAS)
+  endif()
+
+  if(GSTLEARN_HAVE_LAPACK)
+    target_compile_definitions(${FLAVOR} PRIVATE GSTLEARN_HAS_LAPACK)
+    target_link_libraries(${FLAVOR} PRIVATE ${LAPACK_LIBRARIES})
+    if(LAPACK_LINKER_FLAGS)
+      target_link_options(${FLAVOR} PRIVATE ${LAPACK_LINKER_FLAGS})
+    endif()
+  endif()
 
   # Link to Boost (use headers)
   # Target for header-only dependencies. (Boost include directory)

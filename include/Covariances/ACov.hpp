@@ -572,7 +572,9 @@ namespace gstlrn
       return static_cast<Id>(_ctxt.getNDim(ispace));
     }
 
-    void optimizationPreProcessForData(const Db* db1 = nullptr) const;
+    void optimizationPreProcessForData(
+      const Db* db1 = nullptr,
+      bool usesel = false) const;
 
     virtual void setOptimEnabled(bool enabled) const
     {

@@ -48,12 +48,17 @@ namespace gstlrn
       bool all_available = true,
       Id default_distance_function = 1,
       bool useSel = false);
+    void initByCoords(
+      const std::vector<SpacePoint>& points,
+      Id leaf_size = 10,
+      Id default_distance_function = 1);
 
     KNN queryAsVVD(const VectorVectorDouble& test, Id n_neighbors = 1);
     KNN queryOne(const double* test, Id n_features, Id n_neighbors = 1);
     KNN queryOneAsVD(const VectorDouble& test, Id n_neighbors = 1);
     KNN queryOneAsVDFromSP(const SpacePoint& Pt, Id n_neighbors = 1);
     virtual VectorInt getIndices(const SpacePoint& Pt, Id n_neighbors = 1);
+    Id querySpacePoint(Id n_neighbors, const SpacePoint& pt, VectorInt& ranks);
     Id queryClosest(const VectorDouble& test);
     void queryRadiusInPlace(
       const VectorDouble& test,
@@ -88,9 +93,16 @@ namespace gstlrn
       Id* n_features);
     static MatrixT<double>
       _getInformationFromMesh(const AMesh* mesh, Id* n_samples, Id* n_features);
+    static MatrixT<double> _getInformationFromCoords(
+      const std::vector<SpacePoint>& points,
+      Id* n_samples,
+      Id* n_features);
 
   protected:
     t_btree _tree;
+    KNN _knn;
+    VectorDouble _distances;
+    MatrixT<double> _query;
   };
 
   GSTLEARN_EXPORT MatrixT<Id> findNN(

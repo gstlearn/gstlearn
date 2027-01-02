@@ -115,6 +115,15 @@ namespace gstlrn
     return 0;
   }
 
+  Id ANeigh::attachByCoords(const std::vector<SpacePoint>& points)
+  {
+    _points = points;
+    if (!_useBallSearch) return 0;
+
+    _ball.initByCoords(_points, _ballLeafSize, 1);
+    return 0;
+  }
+
   void ANeigh::attachBall()
   {
     // Attach the Ball only if the option is switched ON
@@ -123,7 +132,7 @@ namespace gstlrn
     // Nothing can be done unless the Input Db is specifiied
     if (_dbin == nullptr) return;
 
-    _ball.init(_dbin, _ballLeafSize);
+    _ball.init(_dbin, _ballLeafSize, true, 1, false);
   }
 
   void ANeigh::setIsChanged(bool status)
@@ -151,7 +160,7 @@ namespace gstlrn
   void ANeigh::select(Id iech_out, VectorInt& ranks)
   {
     // Validating the call with respect to the input and output Dbs
-    if (_dbin == nullptr || _dbout == nullptr)
+    if ((_dbin == nullptr && _points.empty()) || _dbout == nullptr)
     {
       messageAbort("'dbin' and 'dbout' must have been attached beforehand");
       return;
@@ -189,6 +198,21 @@ namespace gstlrn
 
     // Stop the neighborhood search if not enough point is available
     if (static_cast<Id>(ranks.size()) <= 0) return;
+  }
+
+  void ANeigh::selectByCoords(const VectorDouble& coords, VectorInt& ranks)
+  {
+    getNeighByCoords(coords, ranks);
+  }
+
+  void ANeigh::getNeighByCoords(const VectorDouble& coords, VectorInt& ranks)
+  {
+    DECLARE_UNUSED(coords);
+    DECLARE_UNUSED(ranks);
+    messerr(
+      "Method getNeighByCoords(VectorDouble&, VectorInt&) is not implemented "
+      "for "
+      "this neighborhood type");
   }
 
   /**

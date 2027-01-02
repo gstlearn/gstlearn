@@ -9,6 +9,7 @@
 /*                                                                            */
 /******************************************************************************/
 #include "Basic/File.hpp"
+#include "Basic/OptCustom.hpp"
 #include "Core/Ascii.hpp"
 #include "Db/Db.hpp"
 #include "Db/DbStringFormat.hpp"
@@ -48,6 +49,9 @@ int main(int argc, char* argv[])
   auto dbfmt =
     DbStringFormat(FLAG_SUMMARY | FLAG_EXTEND | FLAG_STATS | FLAG_ARRAY);
 
+  OptCustom::define(
+    "useLapack",
+    1); // numerical differences occur with lapack which is not alaways available. This option allows to disable it for testing purposes.
   /* Initializations */
 
   dbin = nullptr;

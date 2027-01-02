@@ -10,6 +10,7 @@
 /******************************************************************************/
 #include "Estimation/KrigingSystemSimpleCase.hpp"
 #include "Anamorphosis/AnamHermite.hpp"
+#include "Basic/OptCustom.hpp"
 #include "Basic/OptDbg.hpp"
 #include "Basic/VectorHelper.hpp"
 #include "Basic/VectorNumT.hpp"
@@ -360,8 +361,6 @@ namespace gstlrn
     auto* nbgh = algebra.getNbgh();
     auto* rkh = algebra.getRankHandler();
     rkh->defineSampleRanks(*nbgh);
-    //_dbin->getSampleRanksInPlace(sampleRanks, VectorInt(), *nbgh);
-    // if (model.evalCovMatSymInPlaceFromIdx(*Sigma, _dbin, *sampleRanks, nullptr, false)) return;
 
     if (model.evalCovMatOptimInPlace(
           *Sigma, _dbin, *rkh, _krigopt, ECalcMember::LHS, tabwork))
@@ -370,7 +369,6 @@ namespace gstlrn
           *X, _dbin, *sampleRanks, ECalcMember::LHS))
       return;
     algebra.updateSampleRanks();
-    // if (algebra.setData(Z, sampleRanks, _meansTarget)) return;
   }
 
   /**
@@ -381,8 +379,9 @@ namespace gstlrn
   {
     if (!_isCorrect()) return false;
 
-    // Attach the Input and Output Db
-    _neigh->attach(_dbin, _dbout);
+    std::vector<SpacePoint> points;
+    _dbin->getSamplesAsSP(points, _model->getSpace(), true);
+    _neigh->attachByCoords(points);
 
     // Define the means of each variable
     _means = _model->getMeans();
@@ -390,12 +389,14 @@ namespace gstlrn
     // Possible adjust the means in case of presence of 'matLC'
     _meansTarget = _means;
 
-    _model->optimizationPreProcessForData(_dbin);
+    _model->optimizationPreProcessForData(_dbin, true);
     _model->manage(_dbin, _dbout);
     if (_neighUnique)
     {
       auto* nbgh = _algebra.getNbgh();
-      _neigh->select(0, *nbgh);
+      _neigh->selectByCoords(
+        _pout->getCoords(),
+        *nbgh); // the coords does not matter here, as the neigh is unique and does not depend on coords
       updateLHS(_algebra, *_model, tabwork);
       _algebra.prepare();
     }
@@ -423,13 +424,27 @@ namespace gstlrn
 
   Id KrigingSystemSimpleCase::estimate(
     Id iechout,
-    SpacePoint& pin,
-    SpacePoint& pout,
+    const VectorDouble& coords,
     VectorDouble& tabwork,
     KrigingAlgebraSimpleCase& algebra,
     ModelGeneric& model,
     ANeigh* neigh)
   {
+
+    if (!_pin)
+    {
+      _pin = std::make_unique<SpacePoint>(model.getSpace());
+    }
+    if (!_pout)
+    {
+      _pout = std::make_unique<SpacePoint>(model.getSpace());
+    }
+
+    for (Id idim = 0; idim < static_cast<Id>(model.getNDim()); idim++)
+    {
+      _pin->setCoord(idim, coords[idim]);
+      _pout->setCoord(idim, coords[idim]);
+    }
 
     if (!_dbout->isActive(iechout)) return 0;
     if (!_isReady)
@@ -470,7 +485,7 @@ namespace gstlrn
     else
     {
       auto* nbgh = algebra.getNbgh();
-      neigh->select(iechout, *nbgh);
+      neigh->selectByCoords(coords, *nbgh);
       if (nbgh->size() <= 0) return 0;
       if (static_cast<Id>(nbgh->size()) < _getNbfl())
       {
@@ -489,7 +504,7 @@ namespace gstlrn
 
     model.evalCovVecRHSInPlace(
       Sigma0->getViewOnColumnModify(0), *algebra.getRankHandler(), iechout,
-      _krigopt, pin, pout, tabwork);
+      _krigopt, *_pin, *_pout, tabwork);
     if (_getNbfl() > 0)
       model.evalDriftMatByTargetInPlace(*X0, _dbout, iechout, _krigopt);
     algebra.updateRHS();

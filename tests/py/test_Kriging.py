@@ -327,7 +327,6 @@ ndat = 40
 verbose = False
 general = True
 gl.OptCustom.define("ompthreads", 10)
-gl.OptCustom.define("unique", 0)
 
 if general:
     nbtests = 0

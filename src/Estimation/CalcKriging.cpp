@@ -13,7 +13,6 @@
 #include "DataBase/ColID.hpp"
 #include "Db/Db.hpp"
 #include "Db/DbGrid.hpp"
-#include "Estimation/CalcKrigingSimpleCase.hpp"
 #include "Estimation/KrigOpt.hpp"
 #include "Estimation/KrigingSystem.hpp"
 #include "Model/Model.hpp"

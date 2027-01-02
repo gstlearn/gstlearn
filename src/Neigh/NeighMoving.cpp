@@ -9,6 +9,7 @@
 /*                                                                            */
 /******************************************************************************/
 #include "Neigh/NeighMoving.hpp"
+#include "Basic/Message.hpp"
 #include "Basic/OptCustom.hpp"
 #include "Basic/OptDbg.hpp"
 #include "Basic/SerializeHDF5.hpp"
@@ -53,7 +54,7 @@ namespace gstlrn
     setFlagXvalid(flag_xvalid);
 
     setBallSearch(useBallTree, leaf_size);
-
+    _canUseOptimizedVersion = _nSect == 1 && !flag_xvalid;
     _biPtDist = BiTargetCheckDistance::create(radius, coeffs, angles);
   }
 
@@ -64,6 +65,7 @@ namespace gstlrn
     , _nSect(r._nSect)
     , _nSMax(r._nSMax)
     , _distCont(r._distCont)
+    , _canUseOptimizedVersion(r._canUseOptimizedVersion)
     , _biPtDist(nullptr)
     , _bipts()
     , _movingInd(r._movingInd)
@@ -97,6 +99,7 @@ namespace gstlrn
       _movingDst = r._movingDst;
       _T1 = r._T1;
       _T2 = r._T2;
+      _canUseOptimizedVersion = r._canUseOptimizedVersion;
 
       for (Id ipt = 0, npt = static_cast<Id>(r._bipts.size()); ipt < npt; ipt++)
         //_bipts.push_back(dynamic_cast<ABiTargetCheck*>(r._bipts[ipt]->clone()));
@@ -533,6 +536,45 @@ namespace gstlrn
 
     // Compress the vector of returned sample ranks
     _neighCompress(ranks);
+  }
+
+  void
+    NeighMoving::getNeighByCoords(const VectorDouble& coords, VectorInt& ranks)
+  {
+    if (!_useBallSearch || getFlagSector())
+    {
+      ranks.clear();
+      messerr(
+        "NeighMoving::getNeighByCoords: This function is only available when "
+        "using BallTree search without angular sectors.");
+      return;
+    }
+
+    _T1.setCoords(coords);
+    if (!getFlagSector() && _useBallSearch)
+    {
+      _movingMinMax(_T1, ranks);
+    }
+
+    for (Id& iech: ranks)
+    {
+      bool reject = false;
+      _dbin->getSampleAsSTInPlace(iech, _T2);
+      for (Id ipt = 0, npt = _getNBiPts(); ipt < npt && !reject; ipt++)
+      {
+        if (!_bipts[ipt]->isOK(_T1, _T2)) reject = true;
+      }
+      if (!reject && !_biPtDist->isOK(_T1, _T2)) reject = true;
+      if (reject) iech = -1;
+    }
+    std::erase_if(ranks.getVector(), [](Id iech) { return iech < 0; });
+  }
+
+  Id NeighMoving::_movingMinMax(const SpacePoint& pt, VectorInt& ranks)
+  {
+    getBall().querySpacePoint(_nMaxi, pt, ranks);
+    if (static_cast<Id>(ranks.size()) < _nMini) return 1;
+    return 0;
   }
 
   /****************************************************************************/

@@ -88,7 +88,7 @@ namespace gstlrn
       const MatrixDense& aimat,
       const VectorDouble& bimat,
       VectorDouble& xmat);
-
+    bool invertByCholesky(MatrixSymmetric& tabout);
     bool _isPhysicallyPresent(Id irow, Id icol) const override;
     void _setValues(const double* values, bool byCol = true) override;
     Id _invert() override;

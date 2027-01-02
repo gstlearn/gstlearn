@@ -146,25 +146,22 @@ namespace gstlrn
     /***************************************/
     /* Loop on the targets to be processed */
     /***************************************/
-
     KrigingAlgebraSimpleCase algebra(ksys.getAlgebra());
     bool use_parallel = !getModelGeneric()->isNoStat();
     Id nech_out = getDbout()->getNSample();
     auto nbthread = static_cast<I32>(OptCustom::query(
       "ompthreads", 1)); // TODO : would like to use more threads
 
-    SpacePoint pin(getModelGeneric()->getSpace());
-    SpacePoint pout(getModelGeneric()->getSpace());
     ModelGeneric model(*ksys.getModel());
-    auto ndim = getModelGeneric()->getSpace()->getNDim();
-    const VectorVectorDouble coords = getDbout()->getAllCoordinates();
+    const VectorVectorDouble coords = getDbout()->getAllCoordinatesByPoints();
     static ANeigh* neigh = nullptr;
 
     bool hassel = getDbout()->hasLocator(ELoc::SEL);
     const double* selcol =
       hassel ? getDbout()->getColumnPtrUnprotected(ERole::SEL) : nullptr;
+
 #pragma omp threadprivate(neigh)
-#pragma omp parallel for firstprivate(pin, pout, tabwork, algebra, model)      \
+#pragma omp parallel for firstprivate(tabwork, algebra, model)                 \
   schedule(guided) num_threads(nbthread) if (use_parallel)
     for (Id iech_out = 0; iech_out < nech_out; iech_out++)
     {
@@ -178,12 +175,8 @@ namespace gstlrn
       {
         neigh->reset();
       }
-      // TODO : encapsulate in Db (threadsafe)
-      for (Id idim = 0; idim < static_cast<Id>(ndim); idim++)
-      {
-        pin.setCoord(idim, coords[idim][iech_out]);
-      }
-      ksys.estimate(iech_out, pin, pout, tabwork, algebra, model, neigh);
+
+      ksys.estimate(iech_out, coords[iech_out], tabwork, algebra, model, neigh);
 
       // Store the results in an API structure (only if flagSingleTarget)
       if (_iechSingleTarget >= 0)

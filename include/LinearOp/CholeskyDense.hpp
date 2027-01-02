@@ -56,6 +56,7 @@ namespace gstlrn
       const MatrixSymmetric& a,
       MatrixSymmetric& b);
     MatrixDense inverse() const;
+    void inverseInPlace(MatrixDense& mat) const;
     void clear();
     bool empty() const;
 
@@ -71,5 +72,6 @@ namespace gstlrn
     mutable VectorDouble _xl; // Lower triangular matrix
     mutable Eigen::LLT<Eigen::MatrixXd>
       _factor; // Cholesky decomposition (Eigen format)
+    mutable std::vector<double> _lapackFactor;
   };
 } // namespace gstlrn

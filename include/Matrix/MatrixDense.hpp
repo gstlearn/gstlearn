@@ -244,6 +244,21 @@ namespace gstlrn
       const VectorInt& colKeep = VectorInt(),
       bool flagInvertRow = false,
       bool flagInvertCol = false);
+
+    static void setNumThreadsForEigen(int nthreads)
+    {
+      if (nthreads <= 0)
+      {
+        Eigen::setNbThreads(1);
+      }
+      else
+      {
+        Eigen::setNbThreads(nthreads);
+      }
+    }
+
+    static int getNumThreadsForEigen() { return Eigen::nbThreads(); }
+
 #ifndef SWIG
     static void
       sum(const MatrixDense* mat1, const MatrixDense* mat2, MatrixDense* mat3);
