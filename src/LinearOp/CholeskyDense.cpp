@@ -345,10 +345,10 @@ namespace gstlrn
   Id CholeskyDense::_prepare(const MatrixSymmetric& mat) const
   {
     const auto& a = mat.eigenMat();
-    const int n = static_cast<int>(a.rows());
 
 #ifdef GSTLEARN_HAS_LAPACK
     _lapackReady = false;
+    const int n = static_cast<int>(a.rows());
     if (canUseLapack() && factorLapack(a, n, _lapackFactor))
     {
       _lapackReady = true;

@@ -153,7 +153,7 @@ if(Eigen3_FOUND)
     message(STATUS "Found Eigen3 version ${Eigen3_VERSION} in ${Eigen3_DIR}")
 endif()
 
-option(GSTLEARN_USE_BLAS "Use an external BLAS backend when available" ON)
+option(GSTLEARN_USE_BLAS "Use an external BLAS backend when available" OFF)
 option(GSTLEARN_USE_LAPACK "Use an external LAPACK backend when available" ON)
 
 set(GSTLEARN_HAVE_BLAS FALSE)
