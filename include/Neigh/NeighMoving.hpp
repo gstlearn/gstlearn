@@ -99,7 +99,7 @@ namespace gstlrn
       Id nsmax = ITEST,
       const VectorDouble& coeffs = VectorDouble(),
       const VectorDouble& angles = VectorDouble(),
-      bool useBallTree = false,
+      bool useBallTree = true,
       Id leaf_size = 10,
       const ASpaceSharedPtr& space = ASpaceSharedPtr());
     static NeighMoving*

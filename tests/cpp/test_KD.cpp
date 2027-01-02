@@ -138,7 +138,8 @@ int main(int argc, char* argv[])
   Id nmini = 5;
   Id nmaxi = 5;
   double radius = 1.;
-  NeighMoving* neighM = NeighMoving::create(false, nmaxi, radius, nmini);
+  NeighMoving* neighM =
+    NeighMoving::create(false, nmaxi, radius, nmini, 1, ITEST, {}, {}, true);
   neighM->display();
 
   // ====================== Conditional Expectation =====================
