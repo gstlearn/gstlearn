@@ -180,7 +180,8 @@ int main(int argc, char* argv[])
   neighI->display();
 
   // Creating a Moving Neighborhood
-  NeighMoving* neighM = NeighMoving::create(false, 25);
+  NeighMoving* neighM =
+    NeighMoving::create(false, 25, TEST, 1, 1, ITEST, {}, {}, true);
   neighM->display();
 
   // Unique Neighborhood

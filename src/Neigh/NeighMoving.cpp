@@ -9,6 +9,7 @@
 /*                                                                            */
 /******************************************************************************/
 #include "Neigh/NeighMoving.hpp"
+#include "Basic/Message.hpp"
 #include "Basic/OptCustom.hpp"
 #include "Basic/OptDbg.hpp"
 #include "Basic/SerializeHDF5.hpp"
@@ -540,17 +541,22 @@ namespace gstlrn
   void
     NeighMoving::getNeighByCoords(const VectorDouble& coords, VectorInt& ranks)
   {
-    Id nech = _dbin->getNSample(true);
-    ranks.fill(-1, nech);
-
-    // Loop on the data points
+    if (!_useBallSearch || getFlagSector())
+    {
+      ranks.clear();
+      messerr(
+        "NeighMoving::getNeighByCoords: This function is only available when "
+        "using BallTree search without angular sectors.");
+      return;
+    }
 
     _T1.setCoords(coords);
     if (!getFlagSector() && _useBallSearch)
     {
       _movingMinMax(_T1, ranks);
     }
-    for (Id iech: ranks)
+
+    for (Id& iech: ranks)
     {
       bool reject = false;
       _dbin->getSampleAsSTInPlace(iech, _T2);
@@ -559,9 +565,9 @@ namespace gstlrn
         if (!_bipts[ipt]->isOK(_T1, _T2)) reject = true;
       }
       if (!reject && !_biPtDist->isOK(_T1, _T2)) reject = true;
-      if (reject) ranks[iech] = -1;
+      if (reject) iech = -1;
     }
-    _neighCompress(ranks);
+    std::erase_if(ranks.getVector(), [](Id iech) { return iech < 0; });
   }
 
   Id NeighMoving::_movingMinMax(const SpacePoint& pt, VectorInt& ranks)

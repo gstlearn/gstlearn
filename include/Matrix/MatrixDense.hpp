@@ -257,7 +257,7 @@ namespace gstlrn
       }
     }
 
-    static Id getNumThreadsForEigen() { return Eigen::nbThreads(); }
+    static int getNumThreadsForEigen() { return Eigen::nbThreads(); }
 
 #ifndef SWIG
     static void
