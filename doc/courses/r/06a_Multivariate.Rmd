@@ -32,6 +32,7 @@ In this preamble, we load the **gstlearn** library and clean the workspace.
 ```{r Loading_libraries, message=FALSE,results=FALSE}
 rm(list=ls())
 library(gstlearn)
+OptCustom_define("useLapack", 0)
 ```
 
 We load two data bases:

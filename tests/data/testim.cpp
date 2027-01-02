@@ -51,7 +51,7 @@ int main(int argc, char* argv[])
 
   OptCustom::define(
     "useLapack",
-    0); // numerical differences occur with lapack which is not alaways available. This option allows to disable it for testing purposes.
+    1); // numerical differences occur with lapack which is not alaways available. This option allows to disable it for testing purposes.
   /* Initializations */
 
   dbin = nullptr;

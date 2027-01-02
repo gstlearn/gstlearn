@@ -121,7 +121,7 @@ int main(int argc, char* argv[])
   sfn << gslBaseName(__FILE__) << ".out";
   StdoutRedirect sr(sfn.str(), argc, argv);
   OptCustom::define("ompthreads", 8);
-  OptCustom::define("useLapack", 0);
+  OptCustom::define("useLapack", 1);
   OptCst::define(ECst::NTCOL, -1);
   OptCst::define(ECst::NTROW, -1);
 
